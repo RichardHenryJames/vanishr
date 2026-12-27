@@ -481,6 +481,16 @@ so the listing, the declarations and the app have to say the same thing. The res
 rules, child-safety and data-safety requirements) is summarised in the [threat model](THREAT-MODEL.md#nearby-people-080); what follows is
 the checklist and the exact text.
 
+### Console status (2026-12-27)
+
+Done and saved in Play Console: release with bundle 57 (replaces 56; not sent for review), Advertising ID (yes), Ads (yes),
+Target audience (18 and over, minors restricted) and Data safety (imported from a CSV built on Play's own export template: approximate
+location, crash logs, diagnostics, app interactions and device IDs shared with Google for ads; name, user IDs, interests/status and
+direct messages to the official account collected; encrypted in transit; deletion URL set).
+Still open: finish the content rating questionnaire (started: Social; dating, public nudity and public violence all No; the remaining
+questions were not reached), set the category to Social and the developer website, delete the old en-IN listing, trader status, then
+send for review. The console page stopped painting in the automation window, so these were not done.
+
 ### What to change in Play Console
 
 - [ ] **Release:** a new release of `irl-0.8.0-57.aab` (code 57) with the release notes below. The Play build has no admin remote-photos
