@@ -14,7 +14,7 @@ if ($settings.googleSiteVerification -and $settings.googleSiteVerification -cnot
 $feed = Get-Content (Join-Path $Stage 'updates.json') -Raw | ConvertFrom-Json
 $version = [string]$feed.versionName
 if ($version -cnotmatch '^\d+\.\d+\.\d+$' -or $feed.versionCode -le 0 -or $feed.apkUrl -cne "$($settings.origin)/vanishr-$version.apk") { throw 'Invalid website release metadata.' }
-$apk = Get-Item (Join-Path $Stage "vanishr-$version.apk")
+$apk = Get-Item (Join-Path $Stage "irl-$version.apk")
 if ($apk.Length -ne $feed.size -or (Get-FileHash $apk.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -ne $feed.sha256) { throw 'Website release metadata does not match the APK.' }
 $assets = @('app-overview.jpg', 'app-overview-mobile.jpg', 'social.jpg', 'app-chats.png', 'app-chat.png', 'app-disappearing.png', 'app-photos.png', 'app-group.png', 'app-verify.png', 'app-random.png', 'app-nearby.png', 'app-people.png', 'manrope.ttf', 'MANROPE-OFL.txt', 'lucide.min.js', 'LUCIDE-LICENSE.txt')
 $static = @('site.css', 'site.js', 'robots.txt', 'sitemap.xml', 'llms.txt', 'app-ads.txt', 'icon.png', 'favicon.ico', 'apple-touch-icon.png', 'ota/settings.json', 'ota/admin-identity.json') + @($assets | ForEach-Object { 'assets/' + $_ })
@@ -81,7 +81,9 @@ foreach ($relative in $pages) {
 $config = Get-Content (Join-Path $source 'vercel.json') -Raw | ConvertFrom-Json
 $policy = "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; style-src 'self'; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; script-src 'self' https://www.googletagmanager.com $($schemaHashes -join ' '); connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; upgrade-insecure-requests"
 ($config.headers[0].headers | Where-Object key -eq 'Content-Security-Policy').value = $policy
-$config.headers[1].source = "/vanishr-$version.apk"
-($config.headers[1].headers | Where-Object key -eq 'Content-Disposition').value = "attachment; filename=vanishr-$version.apk"
+$config.headers[1].source = "/irl-$version.apk"
+($config.headers[1].headers | Where-Object key -eq 'Content-Disposition').value = "attachment; filename=irl-$version.apk"
+# Apps installed before the rename only accept an update from /vanishr-<version>.apk, so the feed keeps that address and it forwards to the IRL file.
+$config.redirects += [pscustomobject]@{ source = "/vanishr-$version.apk"; destination = "/irl-$version.apk"; permanent = $false }
 [IO.File]::WriteAllText((Join-Path $Stage 'vercel.json'), ($config | ConvertTo-Json -Depth 16), [Text.UTF8Encoding]::new($false))
 [pscustomobject]@{ Settings = $settings; Pages = $pages; Files = @($static + $pages + @('vercel.json')) }

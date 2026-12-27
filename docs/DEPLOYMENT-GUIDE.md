@@ -255,7 +255,7 @@ For a new app release, set:
 $Stage = (Resolve-Path (Join-Path $Root ".tools\vercel-download-$Version")).Path
 Get-ChildItem -LiteralPath $Stage -Recurse -Force -File
 $LocalFeed = Get-Content -LiteralPath "$Stage\updates.json" -Raw | ConvertFrom-Json
-$Apk = Get-Item -LiteralPath "$Stage\vanishr-$Version.apk"
+$Apk = Get-Item -LiteralPath "$Stage\irl-$Version.apk"
 $ApkHash = (Get-FileHash -LiteralPath $Apk.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($LocalFeed.versionName -ne $Version -or $LocalFeed.versionCode -ne $VersionCode -or
     $LocalFeed.apkUrl -ne "$Origin/vanishr-$Version.apk" -or
@@ -441,8 +441,8 @@ if (($Response.Headers['Content-Type'] -join ',') -notmatch '^application/json\b
 }
 $PublicDirectory = Join-Path $Root ".tools\public-download-$Version"
 New-Item -ItemType Directory -Path $PublicDirectory -Force | Out-Null
-$DownloadedApk = Join-Path $PublicDirectory "vanishr-$Version.apk"
-Invoke-WebRequest -Uri $PublicFeed.apkUrl -OutFile $DownloadedApk `
+$DownloadedApk = Join-Path $PublicDirectory "irl-$Version.apk"
+Invoke-WebRequest -Uri "$Origin/irl-$Version.apk" -OutFile $DownloadedApk `
     -MaximumRedirection 0 -TimeoutSec 180
 $PublicHash = (Get-FileHash -LiteralPath $DownloadedApk -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($PublicHash -ne $LocalFeed.sha256 -or

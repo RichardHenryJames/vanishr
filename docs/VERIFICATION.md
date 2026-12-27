@@ -28,6 +28,19 @@ Random chat and Nearby tiles, and a centred layout on tablets.
   permissions (`READ_MEDIA_IMAGES`, `READ_MEDIA_VISUAL_USER_SELECTED`, `READ_EXTERNAL_STORAGE`, removed by `src/play/AndroidManifest.xml`).
   The signed bundle's manifest was checked for them, it installed and opened on the emulator, and only the real ad IDs are in the dex.
   The direct-download APK still has the feature.
+- **Published (2026-12-27).** Play submission 17 (Production build 57, App content, Store settings) was published; submission 18 (the
+  store listing: name, icon, screenshots, English and Hindi text, en-IN removed) was sent and is in review. A saved listing draft is not
+  sent until it is saved from the *Review* step and submitted in Publishing overview; this was missed at first, which is why the live
+  listing kept the old Vanishr name and green logo for a while.
+- **Direct download 0.8.0 / code 57** is at `https://vanishr-download.vercel.app/irl-0.8.0.apk` (deployment `dpl_8h29P3fXsxwDA3srCDT2xbG335gW`).
+  The files are now named `irl-<version>.apk` and `irl-<version>-source.zip`. The update feed keeps `apkUrl` at `/vanishr-<version>.apk`,
+  because installed apps accept an update only from that address, and the site redirects it to the IRL file. Checked from the public
+  site: the feed reports 0.8.0 / 57 with `no-store`; both the new and the legacy address deliver the same bytes (SHA-256 `eead4323…c970`);
+  the file is signed by the original release certificate (`c78586eb…5924c`); the launcher and in-app logo inside the APK are the IRL
+  icon; the signed settings file served is the committed one. The stage holds 40 files / 68,599,593 bytes. Audit and verification records:
+  `.tools\distribution-audit-0.8.0.json` and `.tools\public-release-verification-0.8.0.json`. Not tested: installing 0.8.0 over a 0.7.2
+  install from the in-app update button on a device. `prepare-website.ps1` now expects the `irl-` names, so it works for 0.8.0 onward,
+  not for a 0.7.2 stage.
 - **Not verified:** a real location fix, a physical phone, a Google Play install, Google sign-in in the release build, and discarding a photo
   sent by a modified client.
 

@@ -116,18 +116,19 @@ foreach ($dependency in $inventory) {
 if (Get-ChildItem $source -Recurse -File | Where-Object { $_.FullName -match '[\\/]\.secrets[\\/]|[\\/]\.env($|\.)|\.(p12|pem|keystore|jks)$|id_rsa|deployment\.json' }) {
     throw 'A forbidden private artifact was found in the source bundle.'
 }
-Compress-Archive -Path (Join-Path $source '*') -DestinationPath (Join-Path $stage "vanishr-$Version-source.zip")
-Copy-Item $apkFile (Join-Path $stage "vanishr-$Version.apk")
+Compress-Archive -Path (Join-Path $source '*') -DestinationPath (Join-Path $stage "irl-$Version-source.zip")
+Copy-Item $apkFile (Join-Path $stage "irl-$Version.apk")
 Copy-Item (Join-Path $tools 'libsignal-v0.102.3.tar.gz') (Join-Path $stage 'libsignal-0.102.3-source.tar.gz')
 Copy-Item (Join-Path $noticesDirectory 'LICENSE.txt') (Join-Path $stage 'LICENSE.txt')
 Copy-Item (Join-Path $noticesDirectory 'NOTICES.txt') (Join-Path $stage 'THIRD-PARTY-NOTICES.txt')
-$apk = Get-Item (Join-Path $stage "vanishr-$Version.apk")
+$apk = Get-Item (Join-Path $stage "irl-$Version.apk")
 $hash = (Get-FileHash $apk.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
 $update = [ordered]@{
     schemaVersion = 1
     versionCode = $versionCode
     versionName = $Version
     minSdk = $minSdk
+    # Installed apps accept an update only from this address, so it stays; the website redirects it to the IRL-named file.
     apkUrl = "https://vanishr-download.vercel.app/vanishr-$Version.apk"
     sha256 = $hash
     size = $apk.Length
