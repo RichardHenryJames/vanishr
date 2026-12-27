@@ -14,6 +14,9 @@ $screens = [ordered]@{
     'app-photos.png' = '03-photos.png'
     'app-group.png' = '08-group.png'
     'app-verify.png' = '07-verify.png'
+    'app-random.png' = 'random-chat.png'
+    'app-nearby.png' = 'nearby.png'
+    'app-people.png' = 'nearby-people.png'
 }
 Add-Type -AssemblyName System.Drawing
 if (-not $BrandingOnly) {
@@ -68,8 +71,8 @@ function Draw-Screen($graphics, [string]$name, [int]$left, [int]$top, [int]$heig
     } finally { $attributes.Dispose(); $scaler.Dispose() }
     $brush = [Drawing.TextureBrush]::new($scaled)
     $brush.TranslateTransform($left, $top)
-    $pen = [Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml('#b4c5be'), 2)
-    $shade = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(6, 24, 39, 36))
+    $pen = [Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml('#cfc6ee'), 2)
+    $shade = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(6, 31, 26, 58))
     try {
         for ($spread = 12; $spread -ge 1; $spread--) {
             $shadow = New-RoundedPath ($left - $spread) ($top - $spread + 10) ($width + 2 * $spread) ($height + 2 * $spread) ($radius + $spread)
@@ -88,11 +91,11 @@ function Save-Jpeg($bitmap, [string]$path) {
 function Write-Board([string]$name, [int]$width, [int]$height, [scriptblock]$draw) {
     $bitmap = [Drawing.Bitmap]::new($width, $height)
     $graphics = [Drawing.Graphics]::FromImage($bitmap)
-    $green = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#dfede5'))
-    $blue = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#e5ebf6'))
-    $coral = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#f4e3e7'))
+    $green = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#e4dcfb'))
+    $blue = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#e2e9fb'))
+    $coral = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#f7e0ec'))
     try {
-        $graphics.Clear([Drawing.ColorTranslator]::FromHtml('#f3f7f4'))
+        $graphics.Clear([Drawing.ColorTranslator]::FromHtml('#f7f6fd'))
         $graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
         $graphics.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::AntiAlias
         & $draw $graphics $green $blue $coral
@@ -106,7 +109,7 @@ Write-Board 'app-overview.jpg' 1600 840 {
     $graphics.FillRectangle($blue, 600, 380, 400, 460)
     $graphics.FillRectangle($coral, 1000, 380, 600, 460)
     Draw-Screen $graphics 'app-chats.png' 278 400 680
-    Draw-Screen $graphics 'app-photos.png' 1016 400 660
+    Draw-Screen $graphics 'app-random.png' 1016 400 660
     Draw-Screen $graphics 'app-chat.png' 623 330 780
 }
 Write-Board 'app-overview-mobile.jpg' 780 1120 {
@@ -122,18 +125,18 @@ Write-Board 'social.jpg' 1200 630 {
     $graphics.FillRectangle($green, 0, 420, 400, 210)
     $graphics.FillRectangle($blue, 400, 420, 400, 210)
     $graphics.FillRectangle($coral, 800, 420, 400, 210)
-    $brush = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#182724'))
+    $brush = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#1f1a3a'))
     $title = [Drawing.Font]::new($fonts.Families[0], 96, [Drawing.FontStyle]::Bold, [Drawing.GraphicsUnit]::Pixel)
     $body = [Drawing.Font]::new($fonts.Families[0], 28, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
     $logo = [Drawing.Bitmap]::FromFile((Join-Path $root 'download/icon.png'))
     try {
         $graphics.TextRenderingHint = [Drawing.Text.TextRenderingHint]::AntiAliasGridFit
         $graphics.DrawImage($logo, 65, 88, 88, 88)
-        $graphics.DrawString('Vanishr', $title, $brush, 168, 70)
-        $graphics.DrawString("Encrypted disappearing chat.`nFor Android.", $body, $brush, 70, 207)
+        $graphics.DrawString('IRL', $title, $brush, 168, 70)
+        $graphics.DrawString("Random chat and friends nearby.`nFor Android, 18+.", $body, $brush, 70, 207)
         $graphics.DrawString('Development build / Open source', $body, $brush, 70, 482)
-        Draw-Screen $graphics 'app-photos.png' 1040 120 640
-        Draw-Screen $graphics 'app-chat.png' 800 50 660
+        Draw-Screen $graphics 'app-random.png' 1040 120 640
+        Draw-Screen $graphics 'app-chats.png' 800 50 660
     } finally { $logo.Dispose(); $brush.Dispose(); $title.Dispose(); $body.Dispose() }
 }
 $fonts.Dispose()

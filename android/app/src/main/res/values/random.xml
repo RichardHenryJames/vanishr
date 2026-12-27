@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rc_title">Random chat</string>
+    <string name="rc_tile_sub">Meet someone new</string>
+    <string name="nb_tile_sub">People around you</string>
+    <string name="rc_age_body">Random chat is for adults only. Enter your date of birth. It is checked on this phone and is not stored or sent.</string>
+    <string name="rc_intro_title">Before your first random chat</string>
+    <string name="rc_rule_nickname">Strangers see only your nickname, never your username or name.</string>
+    <string name="rc_rule_keep">Chats vanish when either of you moves on, unless you both tap Keep. No photos until then.</string>
+    <string name="rc_rule_kind">Be kind. No nudity, abuse or asking for money. Report or block anyone in a tap.</string>
+    <string name="rc_start">Start random chat</string>
+    <string name="rc_searching">Finding someone\u2026</string>
+    <string name="rc_searching_hint">People who share your interests come first.</string>
+    <string name="rc_quiet">Not many people are searching right now. Keep this open, or invite friends.</string>
+    <string name="rc_edit">Change nickname or interests</string>
+    <string name="rc_slow_down">Too many tries. Wait a minute, then try again.</string>
+    <string name="rc_try_again">Try again</string>
+    <string name="rc_invite_text">Random chat and meet people nearby on IRL, private and encrypted. Get it on Google Play: %1$s</string>
+    <string name="rc_connecting">Connecting\u2026</string>
+    <string name="rc_chatting">Chatting with %1$s. Say hi!</string>
+    <string name="rc_chatting_shared">Chatting with %1$s \u00B7 %2$d in common</string>
+    <string name="rc_waiting_keep">Waiting for %1$s to keep the chat too.</string>
+    <string name="rc_wants_keep">%1$s wants to keep chatting. Tap Keep!</string>
+    <string name="rc_friends">You are friends now. %1$s stays in your chats.</string>
+    <string name="rc_ended">%1$s left the chat.</string>
+    <string name="rc_keep">Keep</string>
+    <string name="rc_next">Next</string>
+    <string name="rc_find_new">Find someone new</string>
+    <string name="rc_leave">Leave chat</string>
+    <string name="rc_tagline">Random chat and people nearby, in private.</string>
+</resources>

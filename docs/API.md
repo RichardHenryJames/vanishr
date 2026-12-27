@@ -63,7 +63,21 @@ independent of login attempts. No access bearer is required or sent on renewal.
 | `GET /account/backup` | DEVICE owner, 12 reads/min/device | Encrypted octet stream | 404 `not_found` when absent or expired; reads never renew expiry |
 | `GET /account/backup/status` | DEVICE owner, shared read limit | `{exists,size,updatedAt,expiresAt}` | Size and timestamps only |
 | `DELETE /account/backup` | DEVICE owner, shared write limit | Empty -> 204 | Idempotent immediate deletion |
-| `POST /safety/reports` | DEVICE reporter | `{targetId,reason,messageId?,groupId?}` -> `{id,expiresAt}`, 201 | Metadata only; five reports per account per 24h; atomic TTL <=30 days |
+| `POST /safety/reports` | DEVICE reporter | `{targetId,reason,messageId?,groupId?}` -> `{id,expiresAt}`, 201 | Metadata only; five reports per account per 24h; atomic TTL <=30 days. From 0.8.0 three different reporters within a day also hide the target from Nearby for seven days |
+| `PUT /nearby/profile` | DEVICE owner; 30/hour/account, 8 cell changes/day | `{cellX,cellY,nickname,interests,activity?,activityMinutes,adult:true}` -> `{nickname,interests,activity,activityUntil,visibleUntil}` | Opt-in. A grid cell index (0.05 degree), never coordinates; visible 12 h from this call; 403 `adult_required` unless `adult` is true, 403 `nearby_hidden` while hidden after reports; 400 for a nickname with links, contact details or more than four digits |
+| `GET /nearby/profile` | DEVICE owner | The same object, 404 when not joined or expired | None |
+| `DELETE /nearby/profile` | DEVICE owner | Empty -> 204 | Removes the profile and every hello to or from the account |
+| `GET /nearby/people?radius=25|50|100` | DEVICE owner with a live profile, 60/hour | At most 40 of `{userId,nickname,interests,sharedInterests,activity,distanceKm,activeAt,waved}` | 403 `nearby_off` without a profile. `distanceKm` is 0, 10, 25, 50 or 100; blocked and matched accounts are left out |
+| `POST /nearby/waves/{userId}` | DEVICE owner with a live profile; 40/day | `{matched}` | The target must be visible, unblocked and within 100 km. A hello lives 7 days; a hello back makes a match and removes both |
+| `GET /nearby/waves` | DEVICE owner, 120/hour | `{incoming:[...],matches:[{userId,createdAt}],outgoing}` | Incoming hellos from visible people (at most 50) and matches (at most 100) not blocked either way |
+| `DELETE /nearby/waves/{userId}` | DEVICE owner | Empty -> 204 | Declines an incoming hello |
+| `POST /random/next` | DEVICE owner, adult; 30/10 min | `{nickname,interests,adult:true}` -> State `{status,sessionId,userId,nickname,interests,sharedInterests,peerReady,kept,peerKept}` | Ends any current pairing, then waits or pairs with someone searching (shared interests first; blocked, matched and recently paired people excluded); 403 `adult_required`, or `nearby_hidden` while hidden after reports. `status` is `idle`, `waiting`, `matched`, `ended` or `friends` |
+| `GET /random/waiting` | DEVICE owner, 60/min | State | Keeps the search alive and pairs; an entry not polled for a minute is removed |
+| `DELETE /random/waiting` | DEVICE owner | Empty -> 204 | Stops searching |
+| `GET /random/sessions/{id}` | DEVICE member of the pairing, 60/min | State | 404 for others; pairings are removed after 24 hours |
+| `POST /random/sessions/{id}/ready` | DEVICE member | State | The member has saved the other person and can receive |
+| `POST /random/sessions/{id}/keep` | DEVICE member | State | When both keep, `friends`: recorded like a Nearby match, with both nicknames |
+| `DELETE /random/sessions/{id}` | DEVICE member | Empty -> 204 | Ends the pairing |
 | `GET /safety/reports` | Current ADMIN and permanent pin | At most 50 report records | Earliest expiry first; reads do not renew retention |
 | `DELETE /safety/reports/{reportId}` | Current ADMIN and permanent pin | Empty -> 204 | Removes a reviewed report idempotently |
 | `GET /users/id/{userId}/profile` | DEVICE | `{userId,handle,displayName}` | Shared account metadata; private nicknames are never returned |
@@ -89,6 +103,13 @@ auth endpoints intentionally handle public/authentication material. The relay
 cannot cryptographically prove an arbitrary malicious client submitted real
 ciphertext. It has no plaintext message field or decrypt functionality, and
 tests demonstrate the official client's encryption-before-upload path.
+
+## Discovery aliases (0.8.0)
+
+Someone known only through random chat or Nearby is returned by `GET /users/id/{userId}/profile` (and the contact lookups) with an alias
+`irl--<12 hex>` as the handle, their discovery nickname as the display name and `masked: true`, never their username. `GET /users/{alias}`
+resolves an alias only among the caller's own pairings and matches. Looking the account up by its real username unmasks it for the caller for
+a day. Usernames beginning `irl--` are refused at registration and rename.
 
 ## Account type
 

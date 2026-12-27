@@ -55,7 +55,7 @@ final class SecureSheet extends BottomSheetDialog {
         content.setPadding(design.dp(22), design.dp(8), design.dp(22), design.dp(26));
         content.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
         content.setSaveEnabled(false); content.setSaveFromParentEnabled(false);
-        View handle = new View(getContext()); handle.setBackground(design.background(Ui.dark ? Ui.OUTLINE : Color.rgb(213, 221, 216), 2, 0));
+        View handle = new View(getContext()); handle.setBackground(design.background(Ui.dark ? Ui.OUTLINE : Color.rgb(214, 209, 232), 2, 0));
         LinearLayout.LayoutParams handleSize = new LinearLayout.LayoutParams(design.dp(30), design.dp(4));
         handleSize.gravity = Gravity.CENTER_HORIZONTAL; handleSize.topMargin = design.dp(1); handleSize.bottomMargin = design.dp(12);
         content.addView(handle, handleSize);

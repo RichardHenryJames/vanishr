@@ -36,7 +36,7 @@ final class RemoteSettings implements AutoCloseable {
     static final long CLOCK_SKEW = TimeUnit.HOURS.toMillis(36);
     // When the newest signed file that existed was issued, as of cutting this version. A file issued before it is refused, so that an older
     // signed file (a copy somebody kept) cannot be offered to a fresh install. `scripts\sign-ota-settings.ps1 -Check` prints the value to use.
-    static final long BUILD_ISSUED_FLOOR = 1_792_218_486_339L;
+    static final long BUILD_ISSUED_FLOOR = 1_798_354_100_334L;
     // A sequence is a counter, not a date: nothing sensible gets near this, and a mistake or a stolen key cannot use up all of the numbers.
     static final long MAX_SEQUENCE = 1_000_000;
     static final int MAX_NEWLINES = 6;

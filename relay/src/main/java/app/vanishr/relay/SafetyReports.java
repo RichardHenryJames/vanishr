@@ -45,12 +45,14 @@ public class SafetyReports {
     private final StringRedisTemplate redis;
     private final ObjectMapper json;
     private final Clock clock;
+    private final NearbyPeople nearby;
     private final DefaultRedisScript<String> submit = new DefaultRedisScript<>();
 
     public SafetyReports(AccountDirectory accounts, GroupDirectory groups, RedisRelay direct, GroupMessages groupMessages,
-                         RateLimiter rates, JdbcTemplate database, StringRedisTemplate redis, ObjectMapper json, Clock clock) {
+                         RateLimiter rates, JdbcTemplate database, StringRedisTemplate redis, ObjectMapper json, Clock clock,
+                         NearbyPeople nearby) {
         this.accounts = accounts; this.groups = groups; this.direct = direct; this.groupMessages = groupMessages;
-        this.rates = rates; this.database = database; this.redis = redis; this.json = json; this.clock = clock;
+        this.rates = rates; this.database = database; this.redis = redis; this.json = json; this.clock = clock; this.nearby = nearby;
         submit.setLocation(new ClassPathResource("redis/safety-report.lua")); submit.setResultType(String.class);
     }
 
@@ -82,6 +84,7 @@ public class SafetyReports {
         } catch (JsonProcessingException failure) { throw new IllegalStateException("Report serialization failed"); }
         if ("FULL".equals(result)) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "safety_queue_full");
         if (!"OK".equals(result)) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "safety_review_unavailable");
+        nearby.reported(request.targetId(), actor.userId());
         return new Accepted(report.id(), report.expiresAt());
     }
 

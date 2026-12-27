@@ -31,7 +31,8 @@ final class RelayApi implements AutoCloseable {
                     "group_full","group_capacity","group_changed","group_not_ready","group_identity_changed","group_owner_required","owner_must_close_group",
                     "photo_peer_offline", "photo_session_ended", "photo_transfer_busy", "photo_identity_changed", "admin_required",
                     "block_capacity", "safety_queue_full", "safety_review_unavailable", "safety_operation_in_progress",
-                    "legacy_media_pending", "connection_cleanup_failed", "account_cleanup_failed", "admin_identity_unavailable").contains(code) ? code : "";
+                    "legacy_media_pending", "connection_cleanup_failed", "account_cleanup_failed", "admin_identity_unavailable",
+                    "nearby_off", "adult_required", "nearby_hidden").contains(code) ? code : "";
         }
         String userMessage() {
             if (code.equals("block_capacity")) return "You have reached the 512-account block limit. Unblock an account before adding another.";
@@ -42,7 +43,7 @@ final class RelayApi implements AutoCloseable {
             if (code.equals("connection_cleanup_failed") || code.equals("account_cleanup_failed"))
                 return "Deletion cleanup did not finish. Keep the app installed and retry deletion cleanup.";
             if (code.equals("admin_identity_unavailable")) return "The admin identity could not be verified. Try again later.";
-            if (code.equals("photo_peer_offline")) return "The other phone is offline. Ask them to open Vanishr.";
+            if (code.equals("photo_peer_offline")) return "The other phone is offline. Ask them to open IRL.";
             if (code.equals("photo_session_ended")) return "Photo access ended. A new approval is required.";
             if (code.equals("photo_identity_changed")) return "This contact's identity changed. Verify it again.";
             if (code.equals("admin_required")) return "Only administrators can request photo access.";
@@ -57,7 +58,7 @@ final class RelayApi implements AutoCloseable {
             if (status == 401) return "Sign-in failed or your session expired. Sign in again.";
             if (status == 409 && code.equals("device_already_registered")) return "This account has a different registered device. Replace it only if you intend to move the account here.";
             if (status == 409 && code.equals("account_unavailable")) return "That username is already taken. Choose another username.";
-            if (status == 409 && code.equals("prekeys_unavailable")) return "This contact has no available first-message keys. Ask them to update and open Vanishr, then retry. Do not clear app data.";
+            if (status == 409 && code.equals("prekeys_unavailable")) return "This contact has no available first-message keys. Ask them to update and open IRL, then retry. Do not clear app data.";
             if (status == 404) return "The requested account or item was not found.";
             if (status >= 500) return "The service is temporarily unavailable. Try again shortly.";
             return "The request could not be completed. Try again.";

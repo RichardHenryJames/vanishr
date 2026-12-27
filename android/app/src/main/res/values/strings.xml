@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sign_in">Sign in</string>
-    <string name="create_account">Create account</string>
-    <string name="replace_device">Replace previous device</string>
-    <string name="identity_verified">Identity verified independently</string>
-    <string name="notifications">New message notifications</string>
-    <string name="working">Working</string>
-    <string name="opening_vanishr">Opening Vanishr</string>
-    <plurals name="chats_selected">
+    <string name="sign_in" translatable="false">Sign in</string>
+    <string name="create_account" translatable="false">Create account</string>
+    <string name="replace_device" translatable="false">Replace previous device</string>
+    <string name="identity_verified" translatable="false">Identity verified independently</string>
+    <string name="notifications" translatable="false">New message notifications</string>
+    <string name="working" translatable="false">Working</string>
+    <string name="opening_vanishr" translatable="false">Opening IRL</string>
+    <plurals name="chats_selected" translatable="false">
         <item quantity="one">%1$d selected</item>
         <item quantity="other">%1$d selected</item>
     </plurals>
-    <string name="list_details">Show details in the chat list</string>
+    <string name="list_details" translatable="false">Show details in the chat list</string>
     <item name="startup_progress" type="id" />
 </resources>

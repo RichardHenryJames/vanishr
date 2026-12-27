@@ -1856,7 +1856,7 @@ class RelayIntegrationTest {
             }
         }
         List<String> tables = database.queryForList("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name", String.class);
-        assertEquals(List.of("account_backups", "account_blocks", "account_deletion_receipts", "accounts", "admin_identity", "admin_introductions", "devices", "fallback_prekeys", "flyway_schema_history", "group_members", "prekeys", "private_groups"), tables);
+        assertEquals(List.of("account_backups", "account_blocks", "account_deletion_receipts", "accounts", "admin_identity", "admin_introductions", "devices", "fallback_prekeys", "flyway_schema_history", "group_members", "nearby_matches", "nearby_profiles", "nearby_waves", "prekeys", "private_groups", "random_sessions", "random_waiting"), tables);
         // The only stored user blob is one client-encrypted backup per account with no plaintext metadata column.
         assertEquals(List.of("user_id", "ciphertext", "updated_at", "expires_at"), database.queryForList(
             "SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name='account_backups' ORDER BY ordinal_position", String.class));
@@ -2890,6 +2890,175 @@ class RelayIntegrationTest {
         assertThrows(ApiException.class, () -> google.signIn(new GoogleAuth.SignIn(oldPartition.id(), "synthetic-id-token".repeat(8))));
         assertEquals(1, database.queryForObject("SELECT COUNT(*) FROM accounts", Integer.class));
         assertEquals(AccountDirectory.UserType.USER, directory.accountType(newAccount.userId()).userType());
+    }
+
+    private Map<String, Object> nearbyProfile(int cellX, int cellY, String nickname, long interests) {
+        return new HashMap<>(Map.of("cellX", cellX, "cellY", cellY, "nickname", nickname, "interests", interests,
+                "activityMinutes", 0, "adult", true));
+    }
+
+    @Test void nearbyPeopleAreAdultOptInCoarseAndTalkOnlyAfterBothWave() throws Exception {
+        Device alice = device("nearby_alice"), bob = device("nearby_bob"), far = device("nearby_far"), carol = device("nearby_carol");
+        request(get("/nearby/people"), alice).andExpect(status().isForbidden()).andExpect(content().json("{\"error\":\"nearby_off\"}"));
+        Map<String, Object> minor = nearbyProfile(2500, 1500, "Alice", 3);
+        minor.put("adult", false);
+        request(body(put("/nearby/profile"), minor), alice).andExpect(status().isForbidden()).andExpect(content().json("{\"error\":\"adult_required\"}"));
+        for (String bad : List.of("Call 9876543210", "www.example.com", "a", "x".repeat(25), "<b>hi</b>"))
+            request(body(put("/nearby/profile"), nearbyProfile(2500, 1500, bad, 0)), alice).andExpect(status().isBadRequest());
+        Map<String, Object> half = nearbyProfile(2500, 1500, "Alice", 3);
+        half.put("activity", 2);
+        request(body(put("/nearby/profile"), half), alice).andExpect(status().isBadRequest());
+
+        request(body(put("/nearby/profile"), nearbyProfile(2500, 1500, "Alice", 0b0111)), alice).andExpect(status().isOk());
+        Map<String, Object> now = nearbyProfile(2501, 1500, "Bob", 0b0110);
+        now.put("activity", 0); now.put("activityMinutes", 60);
+        request(body(put("/nearby/profile"), now), bob).andExpect(status().isOk()).andExpect(jsonPath("$.activity").value(0));
+        request(body(put("/nearby/profile"), nearbyProfile(2540, 1500, "Far Away", 0)), far).andExpect(status().isOk());
+        request(body(put("/nearby/profile"), nearbyProfile(2500, 1501, "Carol", 1)), carol).andExpect(status().isOk());
+        request(put("/account/blocks/" + carol.userId()), alice).andExpect(status().isNoContent());
+
+        String people = request(get("/nearby/people"), alice).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].userId").value(bob.userId().toString())).andExpect(jsonPath("$[0].nickname").value("Bob"))
+                .andExpect(jsonPath("$[0].sharedInterests").value(2)).andExpect(jsonPath("$[0].distanceKm").value(10))
+                .andExpect(jsonPath("$[0].activity").value(0)).andReturn().getResponse().getContentAsString();
+        Set<String> exposed = new HashSet<>();
+        json.readTree(people).get(0).fieldNames().forEachRemaining(exposed::add);
+        assertEquals(Set.of("userId", "nickname", "interests", "sharedInterests", "activity", "distanceKm", "activeAt", "waved"),
+                exposed, "No handle, key or position leaves the relay");
+
+        request(post("/nearby/waves/" + far.userId()), alice).andExpect(status().isNotFound());
+        request(post("/nearby/waves/" + carol.userId()), alice).andExpect(status().isNotFound());
+        request(post("/nearby/waves/" + alice.userId()), alice).andExpect(status().isBadRequest());
+        request(post("/nearby/waves/" + bob.userId()), alice).andExpect(status().isOk()).andExpect(jsonPath("$.matched").value(false));
+        request(get("/nearby/people"), alice).andExpect(jsonPath("$[0].waved").value(true));
+        request(get("/nearby/waves"), alice).andExpect(jsonPath("$.outgoing").value(1)).andExpect(jsonPath("$.matches.length()").value(0));
+        request(get("/nearby/waves"), bob).andExpect(jsonPath("$.incoming.length()").value(1))
+                .andExpect(jsonPath("$.incoming[0].userId").value(alice.userId().toString())).andExpect(jsonPath("$.incoming[0].distanceKm").value(10));
+
+        request(post("/nearby/waves/" + alice.userId()), bob).andExpect(status().isOk()).andExpect(jsonPath("$.matched").value(true));
+        for (Device person : List.of(alice, bob)) {
+            Device other = person == alice ? bob : alice;
+            request(get("/nearby/waves"), person).andExpect(jsonPath("$.incoming.length()").value(0)).andExpect(jsonPath("$.outgoing").value(0))
+                    .andExpect(jsonPath("$.matches.length()").value(1)).andExpect(jsonPath("$.matches[0].userId").value(other.userId().toString()));
+            request(get("/nearby/people"), person).andExpect(jsonPath("$[?(@.userId == '" + other.userId() + "')]").isEmpty());
+        }
+        assertEquals(0, database.queryForObject("SELECT COUNT(*) FROM nearby_waves", Integer.class));
+
+        request(put("/account/blocks/" + alice.userId()), bob).andExpect(status().isNoContent());
+        request(get("/nearby/waves"), alice).andExpect(jsonPath("$.matches.length()").value(0));
+        assertEquals(0, database.queryForObject("SELECT COUNT(*) FROM nearby_matches", Integer.class));
+
+        request(delete("/nearby/profile"), bob).andExpect(status().isNoContent());
+        request(get("/nearby/profile"), bob).andExpect(status().isNotFound());
+        request(get("/nearby/people"), far).andExpect(status().isOk());
+    }
+
+    @Test void nearbyLimitsHowOftenAPositionMovesAndDeletesWithTheAccount() throws Exception {
+        Device walker = device("nearby_walker"), watcher = device("nearby_watcher");
+        for (int step = 0; step < 8; step++)
+            request(body(put("/nearby/profile"), nearbyProfile(2500 + step, 1500, "Walker", 0)), walker).andExpect(status().isOk());
+        request(body(put("/nearby/profile"), nearbyProfile(2520, 1500, "Walker", 0)), walker).andExpect(status().isTooManyRequests());
+        request(body(put("/nearby/profile"), nearbyProfile(2507, 1500, "Walker Two", 1)), walker).andExpect(status().isOk());
+        request(body(put("/nearby/profile"), nearbyProfile(2507, 1500, "Watcher", 0)), watcher).andExpect(status().isOk());
+        database.update("UPDATE nearby_profiles SET visible_until = now() - interval '1 second' WHERE user_id = ?", walker.userId());
+        request(get("/nearby/people"), watcher).andExpect(jsonPath("$.length()").value(0));
+        assertEquals(0, database.queryForObject("SELECT COUNT(*) FROM nearby_profiles WHERE visible_until > now() AND user_id = ?", Integer.class, walker.userId()));
+        database.update("DELETE FROM accounts WHERE id = ?", walker.userId());
+        assertEquals(0, database.queryForObject("SELECT COUNT(*) FROM nearby_profiles WHERE user_id = ?", Integer.class, walker.userId()));
+    }
+
+    @Test void threeReportsHideAPersonFromNearbyAndStopThemComingBack() throws Exception {
+        assignAdmin(device("nearby_moderator"));
+        Device target = device("nearby_target"), first = device("nearby_r1"), second = device("nearby_r2"), third = device("nearby_r3");
+        for (Device person : List.of(target, first, second, third))
+            request(body(put("/nearby/profile"), nearbyProfile(2500, 1500, "Person " + person.userId().toString().substring(0, 4), 0)), person).andExpect(status().isOk());
+        request(get("/nearby/people"), first).andExpect(jsonPath("$[?(@.userId == '" + target.userId() + "')]").isNotEmpty());
+        for (Device reporter : List.of(first, second))
+            request(body(post("/safety/reports"), new SafetyReports.Submission(target.userId(), SafetyReports.Reason.HARASSMENT, null, null)), reporter).andExpect(status().isCreated());
+        request(get("/nearby/people"), third).andExpect(jsonPath("$[?(@.userId == '" + target.userId() + "')]").isNotEmpty());
+        request(body(post("/safety/reports"), new SafetyReports.Submission(target.userId(), SafetyReports.Reason.HARASSMENT, null, null)), third).andExpect(status().isCreated());
+        request(get("/nearby/people"), third).andExpect(jsonPath("$[?(@.userId == '" + target.userId() + "')]").isEmpty());
+        request(body(put("/nearby/profile"), nearbyProfile(2500, 1500, "Again", 0)), target).andExpect(status().isForbidden())
+                .andExpect(content().json("{\"error\":\"nearby_hidden\"}"));
+    }
+
+    private Map<String, Object> randomSearch(String nickname, long interests, boolean adult) {
+        return Map.of("nickname", nickname, "interests", interests, "adult", adult);
+    }
+
+    private JsonNode answer(ResultActions result) throws Exception {
+        return json.readTree(result.andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
+    }
+
+    @Test void randomChatPairsAdultsKeepsOnlyWhenBothAgreeAndShowsOnlyNicknames() throws Exception {
+        Device alice = device("random_alice"), bob = device("random_bob"), carol = device("random_carol");
+        database.update("UPDATE accounts SET display_name = 'Bob Realname' WHERE id = ?", bob.userId());
+        request(body(post("/random/next"), randomSearch("Ally", 3, false)), alice).andExpect(status().isForbidden())
+                .andExpect(content().json("{\"error\":\"adult_required\"}"));
+        request(body(post("/random/next"), randomSearch("Ally", 3, true)), alice).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("waiting"));
+        JsonNode bobs = answer(request(body(post("/random/next"), randomSearch("Bobby", 6, true)), bob));
+        assertEquals("matched", bobs.get("status").asText());
+        assertEquals("Ally", bobs.get("nickname").asText());
+        assertEquals(1, bobs.get("sharedInterests").asInt());
+        JsonNode alices = answer(request(get("/random/waiting"), alice));
+        assertEquals("matched", alices.get("status").asText());
+        assertEquals(bob.userId().toString(), alices.get("userId").asText());
+        String session = alices.get("sessionId").asText();
+
+        JsonNode profile = answer(request(get("/users/id/" + bob.userId() + "/profile"), alice));
+        assertEquals("Bobby", profile.get("displayName").asText());
+        assertTrue(profile.get("masked").asBoolean());
+        String alias = profile.get("handle").asText();
+        assertTrue(alias.startsWith("irl--"));
+
+        request(post("/random/sessions/" + session + "/ready"), alice).andExpect(status().isOk());
+        request(get("/random/sessions/" + session), bob).andExpect(jsonPath("$.peerReady").value(true));
+        request(get("/random/sessions/" + session), carol).andExpect(status().isNotFound());
+        request(post("/random/sessions/" + session + "/keep"), alice).andExpect(jsonPath("$.status").value("matched")).andExpect(jsonPath("$.kept").value(true));
+        request(get("/random/sessions/" + session), bob).andExpect(jsonPath("$.peerKept").value(true));
+        request(post("/random/sessions/" + session + "/keep"), bob).andExpect(jsonPath("$.status").value("friends"));
+        request(get("/random/sessions/" + session), alice).andExpect(jsonPath("$.status").value("friends"));
+        request(get("/nearby/waves"), alice).andExpect(jsonPath("$.matches[0].userId").value(bob.userId().toString()));
+
+        // Friends from a pairing still see each other by nickname; the alias finds them again only for each other.
+        request(get("/users/" + alias), alice).andExpect(status().isOk()).andExpect(jsonPath("$.userId").value(bob.userId().toString()));
+        request(get("/users/" + alias), carol).andExpect(status().isNotFound());
+        request(get("/users/id/" + bob.userId() + "/profile"), alice).andExpect(jsonPath("$.displayName").value("Bobby"));
+        // Looking the account up by its real username shows its own profile again.
+        request(get("/users/random_bob"), alice).andExpect(status().isOk());
+        request(get("/users/id/" + bob.userId() + "/profile"), alice).andExpect(jsonPath("$.displayName").value("Bob Realname"))
+                .andExpect(jsonPath("$.handle").value("random_bob")).andExpect(jsonPath("$.masked").doesNotExist());
+        request(body(post("/auth/register"), Map.of("handle", "irl--abc123", "password", "test-only-password-12345")), null)
+                .andExpect(status().isConflict());
+    }
+
+    @Test void nearbyListShowsNicknamesNotAccountNames() throws Exception {
+        Device seen = device("nearby_seen"), viewer = device("nearby_viewer");
+        database.update("UPDATE accounts SET display_name = 'Real Name' WHERE id = ?", seen.userId());
+        request(body(put("/nearby/profile"), nearbyProfile(2500, 1500, "Star", 0)), seen).andExpect(status().isOk());
+        request(get("/users/id/" + seen.userId() + "/profile"), viewer).andExpect(jsonPath("$.displayName").value("Star"))
+                .andExpect(jsonPath("$.masked").value(true));
+    }
+
+    @Test void randomChatEndsOnNextAndSkipsBlockedAndJustMetPeople() throws Exception {
+        Device alice = device("random_a"), bob = device("random_b"), carol = device("random_c");
+        request(body(post("/random/next"), randomSearch("Alice", 0, true)), alice).andExpect(jsonPath("$.status").value("waiting"));
+        String session = answer(request(body(post("/random/next"), randomSearch("Bob", 0, true)), bob)).get("sessionId").asText();
+
+        // Bob moves on: the pairing ends for both, and the two are not paired again at once.
+        request(body(post("/random/next"), randomSearch("Bob", 0, true)), bob).andExpect(jsonPath("$.status").value("waiting"));
+        request(get("/random/sessions/" + session), alice).andExpect(jsonPath("$.status").value("ended"));
+        request(body(post("/random/next"), randomSearch("Alice", 0, true)), alice).andExpect(jsonPath("$.status").value("waiting"));
+        request(body(post("/random/next"), randomSearch("Carol", 0, true)), carol).andExpect(jsonPath("$.status").value("matched"))
+                .andExpect(jsonPath("$.nickname").value("Bob"));
+
+        request(put("/account/blocks/" + carol.userId()), alice).andExpect(status().isNoContent());
+        request(body(post("/random/next"), randomSearch("Carol", 0, true)), carol).andExpect(jsonPath("$.status").value("waiting"));
+        request(get("/random/waiting"), alice).andExpect(jsonPath("$.status").value("waiting"));
+        request(delete("/random/waiting"), alice).andExpect(status().isNoContent());
+        request(get("/random/waiting"), alice).andExpect(jsonPath("$.status").value("idle"));
+        database.update("DELETE FROM accounts WHERE id = ?", carol.userId());
+        assertEquals(0, database.queryForObject("SELECT COUNT(*) FROM random_waiting", Integer.class));
     }
 
     static final class TestVault implements SecureVault {

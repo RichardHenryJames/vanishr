@@ -34,7 +34,7 @@ final class AccountSafety {
         }
         String userMessage() {
             return switch (reason) {
-                case DIFFERENT_ACCOUNT -> "That sign-in belongs to a different account. Choose the Google account used to create this Vanishr account.";
+                case DIFFERENT_ACCOUNT -> "That sign-in belongs to a different account. Choose the Google account used to create this IRL account.";
                 case EXPIRED -> "Deletion confirmation expired. Try again to get a fresh sign-in.";
                 case INVALID -> "A fresh account-only sign-in could not be verified. Check that your phone's date and time are automatic, then try again.";
             };
@@ -104,7 +104,7 @@ final class AccountSafety {
     }
 
     void requireNotDeleting() throws DeletionPendingException {
-        if (deletionCompleted) throw new SecurityException("The deleted account is closed. Reopen Vanishr before starting another sign-in.");
+        if (deletionCompleted) throw new SecurityException("The deleted account is closed. Reopen IRL before starting another sign-in.");
         if (deleting) throw new DeletionPendingException(serverDeleted);
     }
 
@@ -188,18 +188,21 @@ final class AccountSafety {
         refreshReady = true;
     }
 
-    void block(ChatEngine.Peer peer) throws Exception {
+    void block(ChatEngine.Peer peer) throws Exception { block(Objects.requireNonNull(peer).userId()); }
+
+    /** Blocks an account that is not necessarily a contact, such as someone seen in Nearby. */
+    void block(UUID userId) throws Exception {
         ChatEngine.Account owner = owner(true);
-        target(Objects.requireNonNull(peer).userId(), owner.userId());
-        if (!isBlocked(peer.userId()) && blockedUsers().size() >= MAX_BLOCKS)
+        target(Objects.requireNonNull(userId), owner.userId());
+        if (!isBlocked(userId) && blockedUsers().size() >= MAX_BLOCKS)
             throw new IllegalStateException("The blocked account list is full");
-        PhotoSharingService.endFor(owner.userId(), peer.userId());
+        PhotoSharingService.endFor(owner.userId(), userId);
         refreshReady = false;
         nextRefresh = 0;
-        engine.groupApi().call("PUT", "/account/blocks/" + peer.userId(), null, Void.class);
+        engine.groupApi().call("PUT", "/account/blocks/" + userId, null, Void.class);
         requireCurrentAccount(owner);
-        vault.transaction(() -> { vault.put(BLOCKED + peer.userId(), new byte[]{1}); return null; });
-        engine.discardBlockedContact(peer.userId());
+        vault.transaction(() -> { vault.put(BLOCKED + userId, new byte[]{1}); return null; });
+        engine.discardBlockedContact(userId);
     }
 
     void unblock(UUID peerId) throws Exception {

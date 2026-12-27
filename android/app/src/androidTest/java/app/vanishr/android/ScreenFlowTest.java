@@ -47,6 +47,7 @@ public class ScreenFlowTest {
         context = ApplicationProvider.getApplicationContext();
         Assume.assumeTrue("Screen fixtures must never touch the installed release app", context.getPackageName().equals("app.vanishr.android.qa"));
         assertTrue(Build.MODEL.contains("sdk_gphone") || Build.FINGERPRINT.contains("generic"));
+        Ads.enabled = false; // no ad, test or real, changes a screen under test or appears in a store screenshot
         unlockPhotoFixture(InstrumentationRegistry.getArguments().getString("devicePin"));
         resetQaFixture();
         // Every test starts in the light look, whatever the one before it left in the colors in use and whatever the phone's own mode is.
@@ -1024,7 +1025,9 @@ public class ScreenFlowTest {
                 View root = root(activity); View rows = (View) readField(activity, "contactRows");
                 int[] origin = new int[2]; int[] list = new int[2]; root.getLocationOnScreen(origin); rows.getLocationOnScreen(list);
                 float density = context.getResources().getDisplayMetrics().density;
-                assertEquals("The list begins after the toolbar (56 dp) and the filter chips (44 dp); the search is closed", Math.round(100 * density), list[1] - origin[1] - root.getPaddingTop(), 2);
+                int tiles = ((View) readField(activity, "discoverRow")).getHeight();
+                assertEquals("The list begins after the toolbar (56 dp), the Random chat and Nearby tiles and the filter chips (44 dp); the search is closed",
+                        Math.round(100 * density) + tiles, list[1] - origin[1] - root.getPaddingTop(), 2);
                 assertFalse(descendants(root).stream().anyMatch(view -> view instanceof TextView label && "Chats".contentEquals(label.getText())));
                 assertTrue(descendants(root).stream().anyMatch(view -> "My profile".equals(view.getContentDescription())));
                 assertTrue(descendants(root).stream().anyMatch(view -> "New conversation".equals(view.getContentDescription())));
@@ -1127,7 +1130,7 @@ public class ScreenFlowTest {
             scenario.onActivity(activity -> {
                 inject(activity); invoke(activity, "hideContent");
                 invoke(activity, "storageFailure", new Class<?>[]{Exception.class}, new AndroidVault.MigrationUnlockRequiredException());
-                assertNotNull(text(root(activity), "One-time secure storage upgrade: unlock your phone with its PIN, pattern or password, then reopen Vanishr. Later opens can use any phone unlock method. Your encrypted data has not been cleared."));
+                assertNotNull(text(root(activity), "One-time secure storage upgrade: unlock your phone with its PIN, pattern or password, then reopen IRL. Later opens can use any phone unlock method. Your encrypted data has not been cleared."));
             });
         }
     }
@@ -4271,14 +4274,14 @@ public class ScreenFlowTest {
             if (pin != null) assertTrue("Original transfer must finish without unlocking the owner phone", keyguard.isDeviceLocked());
             var notifications = context.getSystemService(android.app.NotificationManager.class).getActiveNotifications();
             android.app.Notification notification = Arrays.stream(notifications).filter(value -> value.getId() == PhotoSharingService.NOTIFICATION).findFirst().orElseThrow().getNotification();
-            assertEquals("Vanishr is active", notification.extras.getString(android.app.Notification.EXTRA_TITLE));
+            assertEquals("IRL is active", notification.extras.getString(android.app.Notification.EXTRA_TITLE));
             assertTrue((notification.flags & android.app.Notification.FLAG_ONGOING_EVENT) != 0);
             assertTrue(notification.actions[0].actionIntent.isImmutable()); assertEquals("End access", notification.actions[0].title.toString());
             assertEquals(notification.actions[0].actionIntent, notification.deleteIntent);
             assertNotNull(notification.publicVersion);
             assertEquals(R.drawable.ic_stat_vanishr, notification.getSmallIcon().getResId());
             assertEquals(R.drawable.ic_stat_vanishr, notification.publicVersion.getSmallIcon().getResId());
-            assertEquals("Vanishr is active", notification.publicVersion.extras.getString(android.app.Notification.EXTRA_TITLE));
+            assertEquals("IRL is active", notification.publicVersion.extras.getString(android.app.Notification.EXTRA_TITLE));
             assertNull("Lock-screen notification must not disclose the contact", notification.publicVersion.extras.getString(android.app.Notification.EXTRA_TEXT));
             assertEquals(notification.actions[0].actionIntent, notification.publicVersion.actions[0].actionIntent);
             notification.publicVersion.actions[0].actionIntent.send();
@@ -5236,7 +5239,7 @@ public class ScreenFlowTest {
             scenario.moveToState(Lifecycle.State.RESUMED);
             var device = androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
             assertTrue(device.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.desc("Send")), 10_000));
-            assertFalse(device.hasObject(androidx.test.uiautomator.By.text("Unlock Vanishr")));
+            assertFalse(device.hasObject(androidx.test.uiautomator.By.text("Unlock IRL")));
             assertFalse(device.hasObject(androidx.test.uiautomator.By.text("must disappear on pause")));
             snapshot(scenario, "19-background-return");
         }
@@ -6763,7 +6766,7 @@ public class ScreenFlowTest {
                 setField(activity, "playBuild", true);
                 invoke(activity, "render");
                 assertTrue(hasText(activity, "Update available"));
-                assertTrue(hasText(activity, "Vanishr 9.9.9 is on Google Play."));
+                assertTrue(hasText(activity, "IRL 9.9.9 is on Google Play."));
                 text(root(activity), "Open Google Play").performClick();
                 text(root(activity), "Dismiss").performClick();
                 assertFalse(hasText(activity, "Update available"));
@@ -6772,7 +6775,7 @@ public class ScreenFlowTest {
                 RemoteSettings.Update unsupported = new RemoteSettings.Update(BuildConfig.VERSION_CODE + 1, "9.9.9", BuildConfig.VERSION_CODE + 1);
                 setField(activity, "remote", remoteSettings(Set.of(), null, unsupported));
                 invoke(activity, "render");
-                assertTrue(hasText(activity, "Please update Vanishr"));
+                assertTrue(hasText(activity, "Please update IRL"));
                 assertFalse("Not dismissible", hasText(activity, "Dismiss"));
                 assertTrue(hasText(activity, "Open Google Play"));
                 assertTrue("Chats are still listed: it is a notice, not a lock", hasText(activity, "Aarav Mehta"));
@@ -7020,7 +7023,7 @@ public class ScreenFlowTest {
                 setField(activity, "remote", remoteSettings(Set.of(), remoteNotice("n2", false, null), later));
                 invoke(activity, "render");
                 assertTrue("A different notice is shown", hasText(activity, "Heads up n2"));
-                assertTrue("and so is a hint about a later version", hasText(activity, "Vanishr 9.9.10 is on Google Play."));
+                assertTrue("and so is a hint about a later version", hasText(activity, "IRL 9.9.10 is on Google Play."));
                 // The hint about exactly this version is what stays dismissed. Anything else the owner publishes next is shown, an earlier
                 // version included, so that a hint with a mistyped version, once dismissed, does not silence the corrected one.
                 setField(activity, "remote", remoteSettings(Set.of(), null, later));
@@ -7029,7 +7032,7 @@ public class ScreenFlowTest {
                 assertFalse(hasText(activity, "Update available"));
                 setField(activity, "remote", remoteSettings(Set.of(), null, available));
                 invoke(activity, "render");
-                assertTrue("An earlier version than the dismissed one is a different hint", hasText(activity, "Vanishr 9.9.9 is on Google Play."));
+                assertTrue("An earlier version than the dismissed one is a different hint", hasText(activity, "IRL 9.9.9 is on Google Play."));
                 setField(activity, "remote", remoteSettings(Set.of(), null, later));
                 invoke(activity, "render");
                 assertFalse("The one that was dismissed stays dismissed", hasText(activity, "Update available"));
@@ -8629,7 +8632,7 @@ public class ScreenFlowTest {
         Uri collection = android.provider.MediaStore.Images.Media.getContentUri(android.provider.MediaStore.VOLUME_EXTERNAL_PRIMARY);
         try (android.database.Cursor cursor = context.getContentResolver().query(collection, new String[]{android.provider.MediaStore.MediaColumns._ID},
                 android.provider.MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND " + android.provider.MediaStore.MediaColumns.DISPLAY_NAME + " LIKE ?",
-                new String[]{"Pictures/Vanishr%", "Vanishr_%"}, null)) {
+                new String[]{"Pictures/IRL%", "IRL_%"}, null)) {
             while (cursor != null && cursor.moveToNext()) found.add(android.content.ContentUris.withAppendedId(collection, cursor.getLong(0)));
         }
         return found;
@@ -8753,7 +8756,7 @@ public class ScreenFlowTest {
                     android.provider.MediaStore.MediaColumns.IS_PENDING, android.provider.MediaStore.MediaColumns.RELATIVE_PATH}, null, null, null)) {
                 assertTrue(cursor.moveToFirst());
                 assertEquals("image/jpeg", cursor.getString(0)); assertEquals("The file is finished, not pending", 0, cursor.getInt(1));
-                assertTrue(cursor.getString(2).startsWith("Pictures/Vanishr"));
+                assertTrue(cursor.getString(2).startsWith("Pictures/IRL"));
             }
             scenario.onActivity(activity -> assertTrue(photoClose(viewer).performClick()));
             awaitMainCondition(scenario, activity -> readField(activity, "photoViewer") == null);
@@ -8949,7 +8952,7 @@ public class ScreenFlowTest {
         var device = androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             assertTrue(device.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.desc("New conversation")), 10_000));
-            assertFalse(device.hasObject(androidx.test.uiautomator.By.text("Unlock Vanishr")));
+            assertFalse(device.hasObject(androidx.test.uiautomator.By.text("Unlock IRL")));
             assertFalse(device.hasObject(androidx.test.uiautomator.By.desc("Lock")));
             scenario.moveToState(Lifecycle.State.CREATED);
             scenario.onActivity(activity -> assertNull(readField(activity, "engine")));
@@ -12728,6 +12731,8 @@ public class ScreenFlowTest {
     }
 
     private void storeShot(ActivityScenario<MainActivity> scenario, String name) throws Exception {
+        // A step before this one may have left touch mode, and then the focused sheet is drawn with a grey focus highlight over it.
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(true);
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
         scenario.onActivity(activity -> {
             activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
@@ -12805,6 +12810,25 @@ public class ScreenFlowTest {
             members.add(storeMessage(who, outgoing, null, scenic(firstScene + index, 1200, 900), 1200, 900, new ChatEnvelope.Album(album, index, count),
                 expiry, state, minutesAgo * 60, null, null, null));
         return members;
+    }
+
+    // Answers the random chat and Nearby calls with made-up people; anything else goes on to the address nothing listens on.
+    private void storeRelay(Map<String, Object> answers) {
+        var builder = ((okhttp3.OkHttpClient) readField(engine.groupApi(), "client")).newBuilder();
+        builder.interceptors().add(0, chain -> {
+            okhttp3.Request request = chain.request();
+            String key = request.method() + " " + request.url().encodedPath();
+            if (key.equals("GET /account/blocks")) return syntheticResponse(request, 200, List.of());
+            if (answers.containsKey(key)) return syntheticResponse(request, 200, answers.get(key));
+            return chain.proceed(request);
+        });
+        setField(engine.groupApi(), "client", builder.build());
+    }
+
+    private static long bits(int... indexes) {
+        long value = 0;
+        for (int index : indexes) value |= 1L << index;
+        return value;
     }
 
     private static final String THUMB = "\uD83D\uDC4D";
@@ -12955,6 +12979,9 @@ public class ScreenFlowTest {
         engine.pin(noah.userId(), true);
         storeMessage(priya, false, "Did you see the news?", ChatEnvelope.Expiry.HOURS_12, "DELIVERED", 75, null, null, null);
         storeMessage(priya, false, "Call me when you can", ChatEnvelope.Expiry.HOURS_12, "DELIVERED", 74, null, null, null);
+        storeMessage(kenji, true, "See you at the gym at 7 \uD83D\uDCAA", day, "READ", 90, null, null, null);
+        storeMessage(leo, false, "What a match last night \u26BD", day, "READ", 120, null, null, null);
+        storeMessage(sofia, false, "Sending you the recipe \uD83C\uDF5D", day, "DELIVERED", 140, null, null, null);
 
         // Aarav: the chat that shows text, a reply, reactions and a photo; the last message has not been read.
         String dinnerText = "Dinner at 8? I booked the rooftop \uD83C\uDF55";
@@ -12965,7 +12992,7 @@ public class ScreenFlowTest {
                 new ChatEnvelope.Reference(dinner[0] == null ? UUID.randomUUID() : dinner[0].id(), dinnerText, false), null, THUMB),
             () -> storeMessage(aarav, false, null, scenic(1, 1200, 900), 1200, 900, null, day, "READ", 30 * 60, null, null, null),
             () -> storeMessage(aarav, true, "Wow, that view \uD83D\uDE0D", day, "READ", 29, null, null, HEART),
-            () -> storeMessage(aarav, false, "Bring something warm, it gets windy up there \uD83E\uDDE5", day, "DELIVERED", 6, null, null, null)));
+            () -> storeMessage(aarav, false, "Bring a warm jacket \uD83E\uDDE5", day, "DELIVERED", 6, null, null, null)));
 
         // Maya: photos, as one album and as one that can be opened once.
         storeNewest("maya", List.of(
@@ -13020,11 +13047,43 @@ public class ScreenFlowTest {
         SignalClient stranger = new SignalClient(storeId(2, 20), new DeviceSecurityTest.MemoryVault());
         ChatEngine.Peer candidate = new ChatEngine.Peer(storeId(2, 20), UUID.randomUUID(), Base64.getEncoder().encodeToString(stranger.publicIdentity()), "Ira Kapoor", "ira", "Ira Kapoor");
 
+        // The two ways to meet someone new. The people are made up and the relay's answers are given here; this account's choices are
+        // the ones it would have saved on joining.
+        long now = System.currentTimeMillis(), likes = bits(1, 4, 6, 10);
+        assertTrue(context.getSharedPreferences("preferences", Context.MODE_PRIVATE).edit()
+            .putBoolean("nearby-adult-" + userId, true).putBoolean("nearby-joined-" + userId, true).putBoolean("nearby-active-" + userId, true)
+            .putBoolean("nearby-random-rules-" + userId, true).putString("nearby-nick-" + userId, "Alex").putLong("nearby-interests-" + userId, likes)
+            .putString("nearby-cell-" + userId, "5144,2372").commit());
+        // The IDs are picked so that the dots are spread around the radar: the app derives a dot's angle from its ID.
+        UUID isha = storeId(3, 336), pairing = UUID.randomUUID(), meeraId = storeId(2, 37);
+        Nearby.Person[] people = {
+            new Nearby.Person(storeId(0, 64), "Riya", bits(1, 4, 10), 3, 1, 0, now, false),
+            new Nearby.Person(storeId(1, 56), "Kabir", bits(0, 6, 8), 1, 0, 10, now, false),
+            new Nearby.Person(storeId(3, 260), "Zoe", bits(4, 9, 13), 1, null, 25, now, false),
+            new Nearby.Person(storeId(2, 112), "Arjun", bits(3, 11, 16), 0, 9, 25, now, false),
+            new Nearby.Person(storeId(1, 384), "Sara", bits(1, 12, 18), 1, null, 25, now, false),
+            new Nearby.Person(storeId(0, 376), "Daniel", bits(5, 6, 17), 1, 2, 25, now, false),
+            new Nearby.Person(storeId(2, 292), "Neha", bits(4, 13, 18), 1, 4, 25, now, false),
+            new Nearby.Person(storeId(1, 30), "Om", bits(3, 7, 8), 0, null, 10, now, false),
+            new Nearby.Person(isha, "Isha", bits(1, 2, 6), 2, 6, 10, now, false)};
+        RandomChats.State waiting = new RandomChats.State("waiting", null, null, null, 0, 0, false, false, false);
+        Map<String, Object> answers = new java.util.concurrent.ConcurrentHashMap<>();
+        answers.put("GET /nearby/profile", new Nearby.Mine("Alex", likes, 1, now + 7_200_000, now + 43_200_000));
+        answers.put("GET /nearby/people", people);
+        answers.put("GET /nearby/waves", new Nearby.Inbox(List.of(new Nearby.Incoming(isha, "Isha", bits(1, 2, 6), 2, 6, 10, now)), List.of(), 0));
+        answers.put("POST /random/next", waiting);
+        answers.put("GET /random/waiting", waiting);
+        answers.put("DELETE /random/waiting", Map.of());
+        answers.put("GET /random/sessions/" + pairing,
+            new RandomChats.State("matched", pairing, meeraId, "Meera", bits(1, 4, 10), 3, true, false, true));
+        storeRelay(answers);
+
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             scenario.onActivity(this::inject);
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             // The first background sync fails a moment after the start and would put the dot back to grey, so it is let through first.
             android.os.SystemClock.sleep(3_000);
+            scenario.onActivity(activity -> { setField(activity, "nearbyWaiting", 1); invoke(activity, "render"); });
             storeShot(scenario, "01-chats");
 
             scenario.onActivity(activity -> invoke(activity, "verifyContactDialog", new Class<?>[]{ChatEngine.Peer.class}, candidate));
@@ -13040,7 +13099,7 @@ public class ScreenFlowTest {
             awaitScrollSettled(scenario);
             storeShot(scenario, "02-chat");
 
-            openActions(scenario, "Bring something warm, it gets windy up there \uD83E\uDDE5");
+            openActions(scenario, "Bring a warm jacket \uD83E\uDDE5");
             storeShot(scenario, "04-actions");
             closeActions(scenario);
 
@@ -13070,7 +13129,49 @@ public class ScreenFlowTest {
             awaitMessages(scenario);
             awaitScrollSettled(scenario);
             storeShot(scenario, "08-group");
+
+            scenario.onActivity(activity -> { setField(activity, "selectedPeer", null); invoke(activity, "render"); invoke(activity, "openNearby"); });
+            awaitSheetSays(scenario, context.getString(R.string.nb_people));
+            android.os.SystemClock.sleep(1_200);
+            storeShot(scenario, "nearby");
+            scenario.onActivity(activity -> {
+                View decor = dialog(activity).getWindow().getDecorView();
+                View said = text(decor, context.getString(R.string.nb_incoming_title, 1));
+                ScrollView scroll = (ScrollView) descendants(decor).stream().filter(ScrollView.class::isInstance).findFirst().orElseThrow();
+                Rect bounds = new Rect(); said.getDrawingRect(bounds); scroll.offsetDescendantRectToMyCoords(said, bounds);
+                scroll.scrollTo(0, bounds.top);
+            });
+            storeShot(scenario, "nearby-people");
+            scenario.onActivity(activity -> dialog(activity).dismiss());
+
+            scenario.onActivity(activity -> invoke(activity, "openRandom"));
+            awaitSheetSays(scenario, context.getString(R.string.rc_searching));
+            android.os.SystemClock.sleep(1_200);
+            storeShot(scenario, "random-searching");
+            scenario.onActivity(activity -> dialog(activity).dismiss());
+            assertTrue(context.getSharedPreferences("preferences", Context.MODE_PRIVATE).edit().remove("nearby-random-rules-" + userId).commit());
+            scenario.onActivity(activity -> invoke(activity, "openRandom"));
+            awaitSheetSays(scenario, context.getString(R.string.rc_intro_title));
+            storeShot(scenario, "random-rules");
+            scenario.onActivity(activity -> dialog(activity).dismiss());
+
+            ChatEngine.Peer meera = storeContact("Meera", 2, 37);
+            vault.transaction(() -> { write("nearby/" + meeraId, true); write("random/" + meeraId, pairing); return null; });
+            storeMessage(meera, false, "Hey! \uD83D\uDC4B Random chat brought me here", day, "READ", 5, null, null, null);
+            storeMessage(meera, true, "Haha same. You're into music too?", day, "READ", 4, null, null, null);
+            storeMessage(meera, false, "Yes!! Indie playlists all night \uD83C\uDFA7", day, "READ", 3, null, null, HEART);
+            storeMessage(meera, true, "Okay, we have the same taste \uD83D\uDE02", day, "READ", 2, null, null, null);
+            storeMessage(meera, false, "Tap Keep so we don't lose this chat!", day, "READ", 1, null, null, null);
+            scenario.onActivity(activity -> { setField(activity, "selectedPeer", meeraId); invoke(activity, "render"); });
+            awaitMessages(scenario);
+            awaitMainCondition(scenario, activity -> screenSays(root(activity)).contains(context.getString(R.string.rc_wants_keep, "Meera")));
+            awaitScrollSettled(scenario);
+            storeShot(scenario, "random-chat");
         }
+    }
+
+    private void awaitSheetSays(ActivityScenario<MainActivity> scenario, String words) throws Exception {
+        awaitMainCondition(scenario, activity -> dialog(activity) != null && screenSays(dialog(activity).getWindow().getDecorView()).contains(words));
     }
 
     // ---- 0.7.2: the words of messages kept in memory, and a chat that opens at once ----

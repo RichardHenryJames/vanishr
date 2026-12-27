@@ -26,7 +26,7 @@ public class DeviceSecurityTest {
         assertTrue(PushService.isWakeSignal(allowed));
         assertFalse(PushService.isWakeSignal(unexpected));
         var notification = PushService.genericNotification(ApplicationProvider.getApplicationContext());
-        assertEquals("Vanishr", notification.extras.getString(android.app.Notification.EXTRA_TITLE));
+        assertEquals("IRL", notification.extras.getString(android.app.Notification.EXTRA_TITLE));
         assertEquals("New message", notification.extras.getString(android.app.Notification.EXTRA_TEXT));
         assertEquals(android.app.Notification.VISIBILITY_PRIVATE, notification.visibility);
         assertEquals(60_000L, notification.getTimeoutAfter());

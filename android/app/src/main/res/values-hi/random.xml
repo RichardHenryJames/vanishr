@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rc_title">रैंडम चैट</string>
+    <string name="rc_tile_sub">किसी नए से मिलें</string>
+    <string name="nb_tile_sub">आस-पास के लोग</string>
+    <string name="rc_age_body">रैंडम चैट सिर्फ़ वयस्कों के लिए है। अपनी जन्मतिथि डालें। यह इसी फ़ोन पर जाँची जाती है, न सहेजी जाती है न भेजी जाती है।</string>
+    <string name="rc_intro_title">पहली रैंडम चैट से पहले</string>
+    <string name="rc_rule_nickname">अनजान लोगों को सिर्फ़ आपका निकनेम दिखता है, यूज़रनेम या नाम कभी नहीं।</string>
+    <string name="rc_rule_keep">आप दोनों में से कोई आगे बढ़े तो चैट मिट जाती है, जब तक दोनों \'रखें\' न दबाएँ। तब तक फ़ोटो नहीं भेज सकते।</string>
+    <string name="rc_rule_kind">अच्छे से पेश आएँ। अश्लीलता, गाली या पैसे माँगना मना है। किसी को भी एक टैप में रिपोर्ट या ब्लॉक करें।</string>
+    <string name="rc_start">रैंडम चैट शुरू करें</string>
+    <string name="rc_searching">कोई ढूँढ रहे हैं\u2026</string>
+    <string name="rc_searching_hint">आपके जैसे शौक वाले लोग पहले मिलते हैं।</string>
+    <string name="rc_quiet">अभी ज़्यादा लोग नहीं ढूँढ रहे। इसे खुला रखें, या दोस्तों को बुलाएँ।</string>
+    <string name="rc_edit">निकनेम या शौक बदलें</string>
+    <string name="rc_slow_down">बहुत ज़्यादा कोशिशें हो गईं। एक मिनट रुककर फिर कोशिश करें।</string>
+    <string name="rc_try_again">फिर कोशिश करें</string>
+    <string name="rc_invite_text">IRL पर रैंडम चैट करें और आस-पास के लोगों से मिलें, प्राइवेट और एन्क्रिप्टेड। Google Play से लें: %1$s</string>
+    <string name="rc_connecting">जोड़ रहे हैं\u2026</string>
+    <string name="rc_chatting">%1$s से चैट। हाय बोलें!</string>
+    <string name="rc_chatting_shared">%1$s से चैट \u00B7 %2$d शौक एक जैसे</string>
+    <string name="rc_waiting_keep">%1$s के भी चैट रखने का इंतज़ार है।</string>
+    <string name="rc_wants_keep">%1$s चैट जारी रखना चाहते हैं। \'रखें\' दबाएँ!</string>
+    <string name="rc_friends">अब आप दोस्त हैं। %1$s आपकी चैट में रहेंगे।</string>
+    <string name="rc_ended">%1$s चैट छोड़कर चले गए।</string>
+    <string name="rc_keep">रखें</string>
+    <string name="rc_next">अगला</string>
+    <string name="rc_find_new">किसी नए को ढूँढें</string>
+    <string name="rc_leave">चैट छोड़ें</string>
+    <string name="rc_tagline">रैंडम चैट और आस-पास के लोग, पूरी प्राइवेसी के साथ।</string>
+</resources>

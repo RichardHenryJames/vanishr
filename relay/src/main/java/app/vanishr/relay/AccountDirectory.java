@@ -22,7 +22,13 @@ public class AccountDirectory {
     public record GoogleAccount(UUID userId, String handle) { }
     public record Username(UUID userId, String handle) { }
     public record UsernameChange(@NotNull @Pattern(regexp = USERNAME_PATTERN) String handle) { }
-    public record Profile(UUID userId, String handle, String displayName) { }
+    /** {@code masked} is set when the name shown is a discovery nickname, not the account's own (see {@link Discovery}). */
+    public record Profile(UUID userId, String handle, String displayName,
+                          @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_DEFAULT) boolean masked) {
+        public Profile(UUID userId, String handle, String displayName) { this(userId, handle, displayName, false); }
+    }
+    /** Usernames starting with this are aliases for people met through discovery; no account may use one. */
+    static final String ALIAS_PREFIX = "irl--";
     public record ProfileChange(@NotBlank @Size(max = 40) String displayName) { }
     public enum UserType { USER, ADMIN }
     public record AccountType(UUID userId, UserType userType) { }
@@ -68,6 +74,7 @@ public class AccountDirectory {
     }
 
     public UUID create(String handle, String passwordHash) {
+        if (handle.startsWith(ALIAS_PREFIX)) throw new ApiException(HttpStatus.CONFLICT, "account_unavailable");
         UUID id = UUID.randomUUID();
         try { database.update("INSERT INTO accounts(id, handle, password_hash) VALUES (?, ?, ?)", id, handle, passwordHash); }
         catch (DataIntegrityViolationException failure) { throw new ApiException(HttpStatus.CONFLICT, "account_unavailable"); }
@@ -99,6 +106,7 @@ public class AccountDirectory {
     }
 
     public Username rename(UUID userId, UsernameChange change) {
+        if (change.handle().startsWith(ALIAS_PREFIX)) throw new ApiException(HttpStatus.CONFLICT, "account_unavailable");
         try {
             if (database.update("UPDATE accounts SET handle = ? WHERE id = ?", change.handle(), userId) != 1)
                 throw new ApiException(HttpStatus.NOT_FOUND, "not_found");

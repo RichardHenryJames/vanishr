@@ -16,6 +16,14 @@ import static app.vanishr.android.RelayApi.JSON;
 final class ChatEngine implements AutoCloseable {
     static final String USERNAME_PATTERN = "[a-z0-9_-]{3,32}";
     static final String USERNAME_HINT = "Use 3-32 lowercase letters, numbers, underscores or hyphens";
+    /** Marks a saved contact that came from a nearby match and has not been verified by comparing safety numbers. */
+    private static final String NEARBY = "nearby/";
+    /** Marks a stranger from random chat: the contact lasts only as long as the pairing, unless both keep it. Holds the session id. */
+    private static final String RANDOM = "random/";
+    /** A random stranger this phone left; what still arrives from them is dropped. Holds the time the marker expires. */
+    private static final String LEFT = "random-left/";
+    /** The relay's alias prefix for people met through Nearby or random chat; shown by nickname, never by username. */
+    static final String ALIAS_PREFIX = "irl--";
     static final int MIN_PASSWORD = 12;
     record Account(String origin, String handle, UUID userId, UUID deviceId, String accessToken, long expiresAt, boolean enrolled,
                    String refreshToken, long refreshExpiresAt) {
@@ -42,7 +50,9 @@ final class ChatEngine implements AutoCloseable {
     }
     record Username(UUID userId, String handle) { }
     record UsernameChange(String handle) { }
-    record Profile(UUID userId, String handle, String displayName) { }
+    record Profile(UUID userId, String handle, String displayName, boolean masked) {
+        Profile(UUID userId, String handle, String displayName) { this(userId, handle, displayName, false); }
+    }
     record ProfileChange(String displayName) { }
     record Contact(UUID userId, UUID deviceId, String identityKey) { }
     record KeyCount(int remaining, boolean fallbackSupported, int fallbackKeyId, long fallbackExpiresAt) {
@@ -193,7 +203,9 @@ final class ChatEngine implements AutoCloseable {
     AdminOnboarding onboarding() { return onboarding; }
     AccountBackup backup() { return backup; }
     AccountSafety safety() { return safety; }
-    boolean independentlyVerified(UUID userId) { return savedContact(userId) && !onboarding.automatic(userId); }
+    boolean independentlyVerified(UUID userId) { return savedContact(userId) && !onboarding.automatic(userId) && vault.get(NEARBY + userId) == null; }
+    /** A contact met through a nearby match: it can chat, but nobody compared safety numbers, so it is not shown or treated as verified. */
+    boolean nearbyContact(UUID userId) { return savedContact(userId) && vault.get(NEARBY + userId) != null; }
     boolean automaticConnection(UUID userId) { return savedContact(userId) && onboarding.connected(userId); }
     // Online, typing and last seen follow a normal chat; groups, profile photos and backups still need independent verification.
     boolean sharesPresence(UUID userId) { return independentlyVerified(userId) || automaticConnection(userId); }
@@ -292,6 +304,8 @@ final class ChatEngine implements AutoCloseable {
         validateProfile(profile, userId);
         Peer saved = read("contact/" + userId, Peer.class);
         if (account == null || saved == null) throw new SecurityException("Contact is not saved in this account");
+        // A discovery alias never replaces what a contact added by username already shows, and a random stranger is never given more than a nickname.
+        if (profile.masked() ? vault.get(NEARBY + userId) == null : vault.get(RANDOM + userId) != null) return;
         String nickname = privateName(saved);
         String name = nickname.isEmpty() ? (profile.displayName() == null ? profile.handle() : profile.displayName()) : nickname;
         vault.transaction(() -> {
@@ -526,9 +540,96 @@ final class ChatEngine implements AutoCloseable {
             onboarding.manuallyVerified(current);
             signal.verifyPeer(current.userId(), Base64.getDecoder().decode(current.identityKey()));
             write("contact/" + current.userId(), current);
+            vault.remove(NEARBY + current.userId());
+            vault.remove(RANDOM + current.userId());
             if (!privateName(current).isEmpty()) renameContact(current, privateName(current));
             return null;
         });
+    }
+
+    /**
+     * Saves someone met through a nearby match. Both people said hi, but nobody compared safety numbers, so the identity the relay shows
+     * is pinned as first seen (like any first contact) and marked: it can chat, but it is not verified, and it gets no groups, profile
+     * photos, presence or backup until the person verifies it with addPeer.
+     */
+    Peer addNearbyMatch(UUID userId) throws Exception {
+        safety.requireAllowed(userId);
+        if (!authenticated()) throw new SecurityException("Sign in before adding a contact");
+        Peer saved = read("contact/" + userId, Peer.class);
+        if (saved != null) return saved;
+        Peer peer = discovered(userId);
+        vault.transaction(() -> {
+            signal.verifyPeer(userId, Base64.getDecoder().decode(peer.identityKey()));
+            write("contact/" + userId, peer);
+            write(NEARBY + userId, true);
+            return null;
+        });
+        return peer;
+    }
+
+    private Peer discovered(UUID userId) throws Exception {
+        Contact contact = api.call("GET", "/users/id/" + userId, null, Contact.class);
+        if (contact == null || !userId.equals(contact.userId()) || contact.deviceId() == null || contact.identityKey() == null)
+            throw new SecurityException("Invalid contact response");
+        safetyNumber(contact.userId(), contact.identityKey());
+        Profile profile = api.call("GET", "/users/id/" + userId + "/profile", null, Profile.class);
+        validateProfile(profile, userId);
+        return new Peer(userId, contact.deviceId(), contact.identityKey(), profile.displayName() == null ? profile.handle() : profile.displayName(),
+                profile.handle(), profile.displayName());
+    }
+
+    // ---- Random chat: a stranger is a temporary, chat-only contact ----
+
+    boolean randomContact(UUID userId) { return savedContact(userId) && vault.get(RANDOM + userId) != null; }
+
+    UUID randomSession(UUID userId) { return read(RANDOM + userId, UUID.class); }
+
+    List<UUID> randomContacts() {
+        List<UUID> found = new ArrayList<>();
+        for (String name : vault.names(RANDOM)) {
+            try { found.add(UUID.fromString(name.substring(RANDOM.length()))); }
+            catch (IllegalArgumentException invalid) { /* not one of ours; it is left alone */ }
+        }
+        return found;
+    }
+
+    /** Saves the stranger a random pairing introduced, or returns null when this person is already a contact of their own. */
+    Peer addRandomPeer(UUID userId, UUID session) throws Exception {
+        safety.requireAllowed(userId);
+        if (!authenticated()) throw new SecurityException("Sign in before adding a contact");
+        Peer saved = read("contact/" + userId, Peer.class);
+        if (saved != null && vault.get(RANDOM + userId) == null) return null;
+        Peer peer = discovered(userId);
+        vault.transaction(() -> {
+            signal.verifyPeer(userId, Base64.getDecoder().decode(peer.identityKey()));
+            write("contact/" + userId, peer);
+            write(NEARBY + userId, true);
+            write(RANDOM + userId, session);
+            vault.remove(LEFT + userId);
+            return null;
+        });
+        return peer;
+    }
+
+    /** Both chose to stay in touch: the stranger becomes a chat-only contact like a nearby match. */
+    void keepRandom(UUID userId) throws Exception {
+        vault.transaction(() -> { vault.remove(RANDOM + userId); return null; });
+    }
+
+    /** The pairing is over: the chat and the contact are removed, and what still arrives from them is dropped for a day. */
+    void leaveRandom(UUID userId) throws Exception {
+        Peer peer = read("contact/" + userId, Peer.class);
+        vault.transaction(() -> { write(LEFT + userId, System.currentTimeMillis() + 86_400_000L); return null; });
+        if (peer != null && vault.get(RANDOM + userId) != null) forget(peer);
+        else vault.transaction(() -> { vault.remove(RANDOM + userId); return null; });
+    }
+
+    private boolean leftRandom(UUID userId) throws Exception {
+        Long until = read(LEFT + userId, Long.class);
+        if (until == null) return false;
+        if (until > System.currentTimeMillis()) return true;
+        vault.transaction(() -> { vault.remove(LEFT + userId); return null; });
+        return false;
     }
 
     void clearChat(UUID peerId) throws Exception {
@@ -645,6 +746,8 @@ final class ChatEngine implements AutoCloseable {
             photos.forget(peer);
             signal.forgetPeer(peer.userId());
             vault.remove("contact/" + peer.userId());
+            vault.remove(NEARBY + peer.userId());
+            vault.remove(RANDOM + peer.userId());
             vault.remove("contact-name/" + peer.userId());
             vault.remove("muted/" + peer.userId());
             vault.remove("pinned/" + peer.userId());
@@ -677,6 +780,8 @@ final class ChatEngine implements AutoCloseable {
                     if (peerId.equals(read(name, ProfilePhotos.Queued.class).packet().recipientId())) vault.remove(name);
             }
             vault.remove("contact/" + peerId);
+            vault.remove(NEARBY + peerId);
+            vault.remove(RANDOM + peerId);
             vault.remove("contact-name/" + peerId);
             vault.remove("muted/" + peerId);
             vault.remove("pinned/" + peerId);
@@ -1358,6 +1463,9 @@ final class ChatEngine implements AutoCloseable {
         // From the device that was the official admin's until the pin moved: not read, and deleted at the relay, so that it neither stops every
         // sync that meets it nor is offered again. (A message from a device the app does not know is not this; see AdminOnboarding.)
         if (onboarding.fromRetiredContact(message.senderId(), message.senderDeviceId())) { discard(message); return; }
+        // Left in random chat: whatever they still send is dropped. Strangers cannot send pictures.
+        if (read("contact/" + message.senderId(), Peer.class) == null && leftRandom(message.senderId())
+                || message.mediaId() != null && vault.get(RANDOM + message.senderId()) != null) { discard(message); return; }
         if (!signal.isVerified(message.senderId()) || read("contact/" + message.senderId(), Peer.class) == null
                 || onboarding.rotationPending(message.senderId()))
             onboarding.acceptIncoming(message.senderId(), message.senderDeviceId());

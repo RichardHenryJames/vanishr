@@ -24,14 +24,17 @@ public class RelayController {
     private final RateLimiter rates;
     private final GenericNotifier notifications;
     private final Presence presence;
+    private final Discovery discovery;
 
-    public RelayController(AuthService auth, AccountDirectory accounts, RedisRelay relay, RateLimiter rates, GenericNotifier notifications, Presence presence) {
+    public RelayController(AuthService auth, AccountDirectory accounts, RedisRelay relay, RateLimiter rates, GenericNotifier notifications, Presence presence,
+                           Discovery discovery) {
         this.auth = auth;
         this.accounts = accounts;
         this.relay = relay;
         this.rates = rates;
         this.notifications = notifications;
         this.presence = presence;
+        this.discovery = discovery;
     }
 
     @GetMapping("/health") public Map<String, String> health() { return Map.of("status", "up"); }
@@ -81,8 +84,12 @@ public class RelayController {
     public void disablePush(@AuthenticationPrincipal Actor actor) { notifications.unregister(actor.deviceId()); }
 
     @GetMapping("/users/{handle}") public AccountDirectory.Contact contact(@AuthenticationPrincipal Actor actor, @PathVariable String handle) {
-        AccountDirectory.Contact contact = accounts.contact(handle);
+        boolean alias = handle.startsWith(AccountDirectory.ALIAS_PREFIX);
+        AccountDirectory.Contact contact = alias
+                ? accounts.contact(discovery.resolve(actor.userId(), handle).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "not_found")))
+                : accounts.contact(handle);
         accounts.requireInteraction(actor.userId(), contact.userId());
+        if (!alias) discovery.lookedUp(actor.userId(), contact.userId());
         return contact;
     }
     @GetMapping("/users/id/{userId}") public AccountDirectory.Contact contact(@AuthenticationPrincipal Actor actor, @PathVariable UUID userId) {
@@ -147,7 +154,7 @@ public class RelayController {
 
     @GetMapping("/users/id/{userId}/profile") public AccountDirectory.Profile profile(@AuthenticationPrincipal Actor actor, @PathVariable UUID userId) {
         accounts.requireInteraction(actor.userId(), userId);
-        return accounts.profile(userId);
+        return discovery.view(actor.userId(), accounts.profile(userId));
     }
 
     @PostMapping("/keys") @ResponseStatus(HttpStatus.NO_CONTENT)

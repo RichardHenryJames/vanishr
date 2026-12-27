@@ -1,6 +1,6 @@
-# Vanishr
+# IRL: Random Chat Nearby (formerly Vanishr)
 
-Android-first direct and private-group disappearing chat. The signed client encrypts text and
+Android-first random chat, friends nearby, and direct and private-group disappearing chat. The signed client encrypts text and
 images before upload; a Java 21 / Spring Boot relay handles only ciphertext and
 minimal delivery metadata. **Development foundation, not an audited production
 messenger. Do not use it for real sensitive conversations yet.**
@@ -11,6 +11,28 @@ Download the currently published signed Android APK, matching application/libsig
 license notices at **https://vanishr-download.vercel.app**.
 The public [update feed](https://vanishr-download.vercel.app/updates.json), not
 the latest Git version, determines which release users can download and discover.
+
+Release **0.8.0/code 57** renames Vanishr **IRL: Random Chat Nearby** (violet look, new icon; the package name, domain and repository are
+unchanged) and lets adults who choose it **chat with strangers** and **make friends nearby**. *Random chat* asks for a date of birth
+(checked on the phone and not kept) and a nickname, pairs people who are searching at the same moment (shared interests first), and drops
+the chat when either side leaves unless both tap *Keep*; strangers cannot send photos. *Nearby* explains what location is used before
+Android asks for it (approximate only, only while the sheet is open; a city can be chosen instead), and then shows a radar and a list of
+people in the same area with their interests, how far they are (rounded to about 10, 25, 50 or 100 km) and what they are up for right now
+(chai, a walk, studying together, and so on, for two hours). A person says hi; when both have, a chat opens. Both kinds of new contact are
+marked "not verified yet" and get no groups, profile photos or presence until the person compares safety numbers, and there are Report and
+Block everywhere. The new screens are in English and Hindi. **Relay: migrations V15 and V16 with `/nearby/*` and `/random/*` (required,
+backward compatible for every earlier app).** The relay holds a coarse grid cell, nicknames, interests, hellos and short-lived pairings;
+never coordinates or message text. New permission: `ACCESS_COARSE_LOCATION`. The in-app policy version changed, so everyone accepts the
+terms again. See the [threat model](docs/THREAT-MODEL.md#nearby-people-080), the [API](docs/API.md) and the
+[verification](docs/VERIFICATION.md#release-080--irl-random-chat-and-nearby-2026-12-27). The Play listing must declare approximate location,
+restrict the audience to 18+ and complete the child-safety standards (see [PLAY-STORE.md](docs/PLAY-STORE.md#irl-random-chat-and-nearby-080)).
+Emulator tests only.
+
+**Ads (0.8.0).** The app shows Google AdMob ads: a banner under the chat list, one native ad among the people in Nearby and a full-screen
+ad after random chat (not after the first chat, at most one every 90 seconds), never inside a conversation or on the sign-in, age, safety or
+report screens. The ads SDK starts only once the chat list is shown, after Google's consent check (UMP), and receives nothing from chats or
+the account; debug and QA builds use Google's test ad units ([Ads.java](android/app/src/main/java/app/vanishr/android/Ads.java)). The
+website publishes `app-ads.txt`, and instrumented tests turn ads off. See [THREAT-MODEL.md](docs/THREAT-MODEL.md#ads-080).
 
 Release **0.7.2/code 54** makes a long chat open at once. On the test emulator a chat that had run for two or three pages (157 messages, a window of
 the newest 100) showed its first messages after 0.5 to 1.3 s and its whole window after 2.5 to 4.8 s, and opening it again did the same work again,
@@ -283,7 +305,7 @@ See [0.4.7 verification](docs/VERIFICATION.md#release-046--play-candidate).
 Release 0.4.5/code 26 adds the Vanishr logo (launcher and themed icon,
 notification icon, app headers, website favicon and social preview) and an
 official-admin chat. Accounts created after the relay update automatically get
-the permanent official admin, **Vanishr (@vanishr)**, in their chat list; the
+the permanent official admin, **Vanishr (@vanishr)** (renamed **IRL (@irl)** on 2026-12-27), in their chat list; the
 admin sees those new accounts in a paged list (64 per page). The signed app pins
 the official relay origin and the admin's account/device/public-identity
 fingerprint, so this one conversation needs no manual safety-number step, and an

@@ -605,7 +605,7 @@ public class ReleaseWorkflowTest {
         try (Peer peer = peer(BuildConfig.DEFAULT_RELAY_ORIGIN);
              ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             awaitText("Continue with Google");
-            assertFalse("The phone is already unlocked", device.hasObject(By.text("Unlock Vanishr")));
+            assertFalse("The phone is already unlocked", device.hasObject(By.text("Unlock IRL")));
             capture("02-release-sign-in");
             clickText("Sign up");
             String handle = "release_ui_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
@@ -711,7 +711,7 @@ public class ReleaseWorkflowTest {
             assertFalse(device.hasObject(By.text("One-time release verification")));
             scenario.moveToState(Lifecycle.State.RESUMED);
             awaitText(peer.handle());
-            assertFalse(device.hasObject(By.text("Unlock Vanishr")));
+            assertFalse(device.hasObject(By.text("Unlock IRL")));
             capture("08-release-background-return");
             assertFalse("Consumed view-once content must not return after reopening", device.hasObject(By.text("One-time release verification")));
             device.sleep();
@@ -724,7 +724,7 @@ public class ReleaseWorkflowTest {
             device.pressEnter();
             eventually(() -> keyguard.isDeviceLocked() ? null : Boolean.TRUE);
             awaitText(peer.handle());
-            assertFalse("Phone unlock must be sufficient", device.hasObject(By.text("Unlock Vanishr")));
+            assertFalse("Phone unlock must be sufficient", device.hasObject(By.text("Unlock IRL")));
             capture("08b-release-phone-unlock");
             scenario.moveToState(Lifecycle.State.CREATED);
             ChatEngine.Account expired;

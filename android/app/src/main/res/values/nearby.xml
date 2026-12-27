@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nb_title">Nearby</string>
+    <string name="nb_entry">Find people nearby</string>
+    <string name="nb_tagline">Make friends near you</string>
+    <string name="nb_promo_title">Meet people near you</string>
+    <string name="nb_promo_body">Say hi to adults nearby who share your interests. You choose what to show, and you chat only when you both say hi.</string>
+    <string name="nb_promo_cta">Try Nearby</string>
+    <string name="nb_intro_title">Meet people near you</string>
+    <string name="nb_intro_body">See adults around you who share your interests. Say hi, and chat only when they say hi back.</string>
+    <string name="nb_point_area">Only your approximate area (about 5 km wide) is shared, never your exact location.</string>
+    <string name="nb_point_adults">For adults aged 18 and over only.</string>
+    <string name="nb_point_mutual">Nobody can message you unless you both say hi.</string>
+    <string name="nb_point_control">Hide yourself or leave at any time.</string>
+    <string name="nb_get_started">Get started</string>
+    <string name="nb_not_now">Not now</string>
+    <string name="nb_age_title">Confirm your age</string>
+    <string name="nb_age_body">Nearby is for adults only. Enter your date of birth. It is checked on this phone and is not stored or sent.</string>
+    <string name="nb_day">Day</string>
+    <string name="nb_month">Month</string>
+    <string name="nb_year">Year</string>
+    <string name="nb_continue">Continue</string>
+    <string name="nb_age_error_date">Enter a valid date of birth.</string>
+    <string name="nb_age_under">Random chat and Nearby are only for people aged 18 and over.</string>
+    <string name="nb_loc_title">Use your approximate location?</string>
+    <string name="nb_loc_body">IRL uses your approximate location, only while this screen is open, to show people in your area. Your phone turns it into a square about 5 km wide, and only that square is sent to IRL\'s server, where it is kept for up to 12 hours. Your exact location never leaves your phone. You can hide or delete it at any time.</string>
+    <string name="nb_loc_city">Choose a city instead</string>
+    <string name="nb_loc_denied">Location is not available. Choose a city instead, or allow location in Settings.</string>
+    <string name="nb_city_title">Choose your city</string>
+    <string name="nb_profile_title">Your nearby profile</string>
+    <string name="nb_nickname">Nickname</string>
+    <string name="nb_nickname_error">Use 2 to 24 letters or numbers, with no phone numbers or links.</string>
+    <string name="nb_interests">Your interests (up to 8)</string>
+    <string name="nb_interests_limit">You can choose up to 8 interests.</string>
+    <string name="nb_save_go">Show me who is nearby</string>
+    <string name="nb_save">Save</string>
+    <string name="nb_my_profile">Edit my profile</string>
+    <string name="nb_visible">You are visible to people nearby</string>
+    <string name="nb_hidden">You are hidden</string>
+    <string name="nb_hide_me">Hide me</string>
+    <string name="nb_show_me">Show me</string>
+    <string name="nb_leave">Delete my nearby profile</string>
+    <string name="nb_leave_body">This removes your nearby profile and any hellos waiting for an answer. Chats you already started stay.</string>
+    <string name="nb_delete">Delete</string>
+    <string name="nb_cancel">Cancel</string>
+    <string name="nb_radius">Distance</string>
+    <string name="nb_km">%1$d km</string>
+    <string name="nb_now_title">What are you up for?</string>
+    <string name="nb_now_none">Nothing right now</string>
+    <string name="nb_now_hint">Shown to people nearby for 2 hours</string>
+    <string name="nb_requests">Said hi to you</string>
+    <string name="nb_hi_back">Say hi back</string>
+    <string name="nb_dismiss">Not now</string>
+    <string name="nb_people">People nearby</string>
+    <string name="nb_loading">Looking around\u2026</string>
+    <string name="nb_empty">No one nearby yet</string>
+    <string name="nb_empty_body">Nearby is just starting where you are. Invite friends, then check back soon.</string>
+    <string name="nb_invite">Invite friends</string>
+    <string name="nb_invite_text">Make friends near you on IRL: private, end-to-end encrypted chats. Get it on Google Play: %1$s</string>
+    <string name="nb_say_hi">Say hi \uD83D\uDC4B</string>
+    <string name="nb_hi_sent">Hi sent</string>
+    <string name="nb_distance_here">In your area</string>
+    <string name="nb_distance_about">Around %1$d km</string>
+    <string name="nb_up_for">Up for %1$s</string>
+    <string name="nb_shared">%1$d in common</string>
+    <string name="nb_matched">You and %1$s can chat now</string>
+    <string name="nb_open_chat">Open chat</string>
+    <string name="nb_hi_sent_toast">Hi sent. You can chat if they say hi back.</string>
+    <string name="nb_report">Report</string>
+    <string name="nb_block">Block</string>
+    <string name="nb_block_title">Block %1$s?</string>
+    <string name="nb_block_body">They will not see you or reach you, and blocking cannot be undone from here.</string>
+    <string name="nb_safety_note">Nobody here is verified. Never share money, passwords or where you live. Report anything that feels wrong.</string>
+    <string name="nb_unverified">Met nearby, identity not verified yet</string>
+    <string name="nb_verify_identity">Verify identity</string>
+    <string name="nb_hidden_after_reports">Your profile was hidden after reports and will be reviewed.</string>
+    <string name="nb_error_off">Turn on Nearby to do that.</string>
+    <string name="nb_error_adult">Random chat and Nearby are only for people aged 18 and over.</string>
+    <string name="nb_connect_error">Cannot reach Nearby right now. Check your connection and try again.</string>
+    <string name="nb_incoming_count">%1$d new hi on Nearby</string>
+    <string name="nb_person_title">Nearby</string>
+    <string name="nb_back">Back</string>
+    <string name="nb_change_area">Update my area</string>
+    <string name="nb_use_location">Use my location</string>
+    <string name="nb_report_title">Report %1$s</string>
+    <string name="nb_report_confirm">The moderator receives your account ID, the reported account and the reason. Nothing from your chats is uploaded. Three reports from different people hide an account from Nearby while it is reviewed.</string>
+    <string name="nb_send_report">Send report</string>
+    <string name="nb_report_sent">Report sent. Thank you for keeping Nearby safe.</string>
+    <string name="nb_blocked_done">Blocked. They can no longer see or reach you.</string>
+    <string name="nb_hidden_note">You are hidden. Nobody nearby can see you, and you cannot see them.</string>
+    <string name="nb_incoming_title">%1$d said hi to you</string>
+    <string name="nb_radar_note">Distances are rounded, and the direction on the radar is only a spread, not where someone really is.</string>
+    <string name="nb_radar_desc">%1$d people nearby</string>
+    <string name="nb_fresh_chat">New chat</string>
+    <string-array name="nb_report_reasons">
+        <item>Spam or scam</item>
+        <item>Harassment</item>
+        <item>Sexual content</item>
+        <item>Child safety</item>
+        <item>Pretending to be someone</item>
+        <item>Threats</item>
+        <item>Something else</item>
+    </string-array>
+    <string-array name="nb_interest_names">
+        <item>Cricket</item>
+        <item>Music</item>
+        <item>Movies</item>
+        <item>Gaming</item>
+        <item>Travel</item>
+        <item>Fitness</item>
+        <item>Food</item>
+        <item>Tech</item>
+        <item>Startups</item>
+        <item>Books</item>
+        <item>Photography</item>
+        <item>Anime</item>
+        <item>Fashion</item>
+        <item>Art</item>
+        <item>Study</item>
+        <item>Career</item>
+        <item>Memes</item>
+        <item>Pets</item>
+        <item>Dance</item>
+        <item>Cars and bikes</item>
+        <item>Poetry</item>
+        <item>Football</item>
+        <item>Languages</item>
+        <item>Yoga</item>
+    </string-array>
+    <string-array name="nb_activity_names">
+        <item>chai \uD83C\uDF75</item>
+        <item>coffee \u2615</item>
+        <item>a walk \uD83D\uDEB6</item>
+        <item>a workout \uD83D\uDCAA</item>
+        <item>studying together \uD83D\uDCDA</item>
+        <item>sports \uD83C\uDFCF</item>
+        <item>a movie \uD83C\uDFAC</item>
+        <item>food \uD83C\uDF5C</item>
+        <item>just chatting \uD83D\uDCAC</item>
+        <item>gaming \uD83C\uDFAE</item>
+        <item>music \uD83C\uDFB5</item>
+        <item>exploring the city \uD83D\uDDFA\uFE0F</item>
+    </string-array>
+    <string-array name="nb_city_names">
+        <item>Delhi</item>
+        <item>Mumbai</item>
+        <item>Bengaluru</item>
+        <item>Hyderabad</item>
+        <item>Chennai</item>
+        <item>Kolkata</item>
+        <item>Pune</item>
+        <item>Ahmedabad</item>
+        <item>Jaipur</item>
+        <item>Lucknow</item>
+        <item>Chandigarh</item>
+        <item>Bhopal</item>
+        <item>Indore</item>
+        <item>Patna</item>
+        <item>Nagpur</item>
+        <item>Kochi</item>
+        <item>Surat</item>
+        <item>Visakhapatnam</item>
+        <item>Coimbatore</item>
+        <item>Guwahati</item>
+        <item>Bhubaneswar</item>
+        <item>Ranchi</item>
+        <item>Dehradun</item>
+        <item>Noida</item>
+        <item>Gurugram</item>
+        <item>Ludhiana</item>
+        <item>Varanasi</item>
+        <item>Thiruvananthapuram</item>
+        <item>Raipur</item>
+        <item>Vadodara</item>
+    </string-array>
+    <string name="ad_label">Ad</string>
+</resources>

@@ -6,28 +6,28 @@
     <style name="Theme.Vanishr.Light" parent="Theme.Material3.Light.NoActionBar">
         <item name="android:fontFamily">@font/manrope</item>
         <item name="fontFamily">@font/manrope</item>
-        <item name="colorPrimary">#146C58</item>
+        <item name="colorPrimary">#6842E8</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorPrimaryContainer">#DDF1E9</item>
-        <item name="colorOnPrimaryContainer">#164D3E</item>
+        <item name="colorPrimaryContainer">#EDE9FE</item>
+        <item name="colorOnPrimaryContainer">#2C1A73</item>
         <item name="colorSecondary">#355CBE</item>
         <item name="colorSecondaryContainer">#E8EDFA</item>
         <item name="colorSurface">#FFFFFF</item>
         <item name="colorSurfaceContainer">#FFFFFF</item>
         <item name="colorSurfaceContainerHigh">#FFFFFF</item>
-        <item name="colorSurfaceContainerHighest">#F5F8F6</item>
+        <item name="colorSurfaceContainerHighest">#F7F6FD</item>
         <item name="android:fontVariationSettings">"'wght' 500"</item>
-        <item name="colorOnSurface">#182724</item>
-        <item name="colorOnSurfaceVariant">#67756F</item>
-        <item name="colorOutline">#E2E8E4</item>
+        <item name="colorOnSurface">#1C1634</item>
+        <item name="colorOnSurfaceVariant">#68627E</item>
+        <item name="colorOutline">#E8E5F3</item>
         <item name="colorError">#A63F50</item>
-        <item name="android:colorBackground">#F5F8F6</item>
+        <item name="android:colorBackground">#F7F6FD</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:navigationBarColor">#F5F8F6</item>
+        <item name="android:navigationBarColor">#F7F6FD</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:windowBackground">#F5F8F6</item>
+        <item name="android:windowBackground">#F7F6FD</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Vanishr.Dialog</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Vanishr.BottomSheet</item>
@@ -36,29 +36,29 @@
     <style name="Theme.Vanishr.Dark" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:fontFamily">@font/manrope</item>
         <item name="fontFamily">@font/manrope</item>
-        <item name="colorPrimary">#4FC3A1</item>
-        <item name="colorOnPrimary">#00382B</item>
-        <item name="colorPrimaryContainer">#1A4235</item>
-        <item name="colorOnPrimaryContainer">#C8F0E2</item>
+        <item name="colorPrimary">#B09AFF</item>
+        <item name="colorOnPrimary">#1E0F5C</item>
+        <item name="colorPrimaryContainer">#30245E</item>
+        <item name="colorOnPrimaryContainer">#E5DEFF</item>
         <item name="colorSecondary">#92AAF2</item>
         <item name="colorSecondaryContainer">#1F2B4D</item>
-        <item name="colorSurface">#18221F</item>
-        <item name="colorSurfaceContainer">#18221F</item>
-        <item name="colorSurfaceContainerHigh">#18221F</item>
-        <item name="colorSurfaceContainerHighest">#0E1513</item>
+        <item name="colorSurface">#1C182E</item>
+        <item name="colorSurfaceContainer">#1C182E</item>
+        <item name="colorSurfaceContainerHigh">#1C182E</item>
+        <item name="colorSurfaceContainerHighest">#100D1D</item>
         <item name="android:fontVariationSettings">"'wght' 500"</item>
-        <item name="colorOnSurface">#E6EFEB</item>
-        <item name="colorOnSurfaceVariant">#A3B3AC</item>
-        <item name="colorOutline">#46564F</item>
+        <item name="colorOnSurface">#EDEAF9</item>
+        <item name="colorOnSurfaceVariant">#ADA7C4</item>
+        <item name="colorOutline">#544C78</item>
         <item name="colorError">#F08C9B</item>
-        <item name="android:colorBackground">#0E1513</item>
-        <item name="android:textColorHint">#8A9B94</item>
+        <item name="android:colorBackground">#100D1D</item>
+        <item name="android:textColorHint">#948EB0</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:navigationBarColor">#0E1513</item>
+        <item name="android:navigationBarColor">#100D1D</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:windowBackground">#0E1513</item>
+        <item name="android:windowBackground">#100D1D</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Vanishr.Dialog.Dark</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Vanishr.BottomSheet.Dark</item>
@@ -76,7 +76,7 @@
     <style name="ThemeOverlay.Vanishr.Dialog.Dark" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="shapeAppearance">@style/Shape.Vanishr</item>
         <item name="shapeAppearanceCornerExtraLarge">@style/Shape.Vanishr</item>
-        <item name="colorSurfaceContainerHigh">#18221F</item>
+        <item name="colorSurfaceContainerHigh">#1C182E</item>
         <item name="android:windowMinWidthMajor">85%</item>
         <item name="android:windowMinWidthMinor">92%</item>
     </style>
@@ -92,7 +92,7 @@
         <item name="elevationOverlayEnabled">false</item>
         <item name="android:backgroundDimAmount">0.5</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:navigationBarColor">#18221F</item>
+        <item name="android:navigationBarColor">#1C182E</item>
     </style>
     <style name="Widget.Vanishr.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
         <item name="shapeAppearance">@style/Shape.Vanishr</item>
@@ -100,7 +100,7 @@
     </style>
     <style name="Widget.Vanishr.BottomSheet.Dark" parent="Widget.Material3.BottomSheet.Modal">
         <item name="shapeAppearance">@style/Shape.Vanishr</item>
-        <item name="backgroundTint">#18221F</item>
+        <item name="backgroundTint">#1C182E</item>
     </style>
     <style name="Theme.Vanishr.MessageActions" parent="Theme.Material3.Light.NoActionBar">
         <item name="android:windowIsFloating">false</item>

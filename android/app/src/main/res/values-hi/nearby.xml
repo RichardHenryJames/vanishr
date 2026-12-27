@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nb_title">आस-पास</string>
+    <string name="nb_entry">आस-पास के लोग खोजें</string>
+    <string name="nb_tagline">अपने आस-पास दोस्त बनाएं</string>
+    <string name="nb_promo_title">अपने आस-पास के लोगों से मिलें</string>
+    <string name="nb_promo_body">अपने जैसे शौक वाले वयस्कों को हाय बोलें। क्या दिखाना है, यह आप तय करते हैं, और चैट तभी शुरू होती है जब आप दोनों हाय बोलें।</string>
+    <string name="nb_promo_cta">आस-पास आज़माएं</string>
+    <string name="nb_intro_title">अपने आस-पास के लोगों से मिलें</string>
+    <string name="nb_intro_body">अपने जैसे शौक वाले वयस्कों को देखें। हाय बोलें, और बातचीत तभी शुरू होगी जब सामने वाला भी हाय बोले।</string>
+    <string name="nb_point_area">सिर्फ़ आपका अनुमानित इलाका (करीब 5 किमी चौड़ा) साझा होता है, आपकी सटीक लोकेशन कभी नहीं।</string>
+    <string name="nb_point_adults">सिर्फ़ 18 साल या उससे ज़्यादा उम्र वालों के लिए।</string>
+    <string name="nb_point_mutual">जब तक आप दोनों हाय न बोलें, कोई आपको मैसेज नहीं कर सकता।</string>
+    <string name="nb_point_control">जब चाहें खुद को छिपाएं या हट जाएं।</string>
+    <string name="nb_get_started">शुरू करें</string>
+    <string name="nb_not_now">अभी नहीं</string>
+    <string name="nb_age_title">अपनी उम्र की पुष्टि करें</string>
+    <string name="nb_age_body">आस-पास सिर्फ़ वयस्कों के लिए है। अपनी जन्मतिथि भरें। यह इसी फ़ोन पर जाँची जाती है, न सेव होती है और न भेजी जाती है।</string>
+    <string name="nb_day">दिन</string>
+    <string name="nb_month">महीना</string>
+    <string name="nb_year">साल</string>
+    <string name="nb_continue">आगे बढ़ें</string>
+    <string name="nb_age_error_date">सही जन्मतिथि भरें।</string>
+    <string name="nb_age_under">रैंडम चैट और आस-पास सिर्फ़ 18 साल या उससे ज़्यादा उम्र वालों के लिए हैं।</string>
+    <string name="nb_loc_title">अनुमानित लोकेशन इस्तेमाल करें?</string>
+    <string name="nb_loc_body">आपके इलाके के लोग दिखाने के लिए IRL आपकी अनुमानित लोकेशन इस्तेमाल करता है, वह भी सिर्फ़ तब जब यह स्क्रीन खुली हो। आपका फ़ोन उसे करीब 5 किमी चौड़े एक वर्ग में बदल देता है, और सिर्फ़ वही वर्ग IRL के सर्वर पर भेजा जाता है, जहाँ वह 12 घंटे तक रहता है। आपकी सटीक लोकेशन फ़ोन से बाहर नहीं जाती। आप कभी भी इसे छिपा या मिटा सकते हैं।</string>
+    <string name="nb_loc_city">इसके बजाय शहर चुनें</string>
+    <string name="nb_loc_denied">लोकेशन उपलब्ध नहीं है। शहर चुनें, या सेटिंग में लोकेशन की अनुमति दें।</string>
+    <string name="nb_city_title">अपना शहर चुनें</string>
+    <string name="nb_profile_title">आपकी आस-पास की प्रोफ़ाइल</string>
+    <string name="nb_nickname">उपनाम</string>
+    <string name="nb_nickname_error">2 से 24 अक्षर या अंक लिखें। फ़ोन नंबर या लिंक न डालें।</string>
+    <string name="nb_interests">आपकी रुचियाँ (ज़्यादा से ज़्यादा 8)</string>
+    <string name="nb_interests_limit">आप ज़्यादा से ज़्यादा 8 रुचियाँ चुन सकते हैं।</string>
+    <string name="nb_save_go">आस-पास के लोग देखें</string>
+    <string name="nb_save">सेव करें</string>
+    <string name="nb_my_profile">मेरी प्रोफ़ाइल बदलें</string>
+    <string name="nb_visible">आप आस-पास के लोगों को दिख रहे हैं</string>
+    <string name="nb_hidden">आप छिपे हुए हैं</string>
+    <string name="nb_hide_me">खुद को छिपाएं</string>
+    <string name="nb_show_me">खुद को दिखाएं</string>
+    <string name="nb_leave">आस-पास की मेरी प्रोफ़ाइल मिटाएं</string>
+    <string name="nb_leave_body">इससे आपकी प्रोफ़ाइल और जवाब का इंतज़ार कर रहे हाय हट जाएँगे। शुरू हो चुकी चैट बनी रहेंगी।</string>
+    <string name="nb_delete">मिटाएं</string>
+    <string name="nb_cancel">रद्द करें</string>
+    <string name="nb_radius">दूरी</string>
+    <string name="nb_km">%1$d किमी</string>
+    <string name="nb_now_title">अभी किसके मूड में हैं?</string>
+    <string name="nb_now_none">अभी कुछ नहीं</string>
+    <string name="nb_now_hint">आस-पास के लोगों को 2 घंटे तक दिखेगा</string>
+    <string name="nb_requests">आपको हाय बोला</string>
+    <string name="nb_hi_back">वापस हाय बोलें</string>
+    <string name="nb_dismiss">अभी नहीं</string>
+    <string name="nb_people">आस-पास के लोग</string>
+    <string name="nb_loading">आस-पास देख रहे हैं…</string>
+    <string name="nb_empty">अभी आस-पास कोई नहीं</string>
+    <string name="nb_empty_body">आपके इलाके में आस-पास अभी शुरू ही हुआ है। दोस्तों को बुलाएं और जल्दी फिर देखें।</string>
+    <string name="nb_invite">दोस्तों को बुलाएं</string>
+    <string name="nb_invite_text">IRL पर अपने आस-पास दोस्त बनाएं: प्राइवेट, एंड-टू-एंड एन्क्रिप्टेड चैट। Google Play से लें: %1$s</string>
+    <string name="nb_say_hi">हाय बोलें 👋</string>
+    <string name="nb_hi_sent">हाय भेजा</string>
+    <string name="nb_distance_here">आपके इलाके में</string>
+    <string name="nb_distance_about">करीब %1$d किमी</string>
+    <string name="nb_up_for">%1$s के मूड में</string>
+    <string name="nb_shared">%1$d एक जैसी</string>
+    <string name="nb_matched">अब आप और %1$s चैट कर सकते हैं</string>
+    <string name="nb_open_chat">चैट खोलें</string>
+    <string name="nb_hi_sent_toast">हाय भेज दिया। सामने वाला भी हाय बोले तो चैट शुरू हो जाएगी।</string>
+    <string name="nb_report">रिपोर्ट करें</string>
+    <string name="nb_block">ब्लॉक करें</string>
+    <string name="nb_block_title">%1$s को ब्लॉक करें?</string>
+    <string name="nb_block_body">वे आपको देख नहीं पाएँगे और आप तक पहुँच नहीं पाएँगे। ब्लॉक को यहाँ से वापस नहीं किया जा सकता।</string>
+    <string name="nb_safety_note">यहाँ किसी की पहचान जाँची हुई नहीं है। पैसे, पासवर्ड या अपना पता किसी को न दें। कुछ भी ठीक न लगे तो रिपोर्ट करें।</string>
+    <string name="nb_unverified">आस-पास मिले, पहचान की जाँच अभी नहीं हुई</string>
+    <string name="nb_verify_identity">पहचान जाँचें</string>
+    <string name="nb_hidden_after_reports">रिपोर्ट के बाद आपकी प्रोफ़ाइल छिपा दी गई है, उसकी समीक्षा होगी।</string>
+    <string name="nb_error_off">यह करने के लिए आस-पास चालू करें।</string>
+    <string name="nb_error_adult">रैंडम चैट और आस-पास सिर्फ़ 18 साल या उससे ज़्यादा उम्र वालों के लिए हैं।</string>
+    <string name="nb_connect_error">अभी आस-पास से जुड़ नहीं पा रहे। कनेक्शन देखकर फिर कोशिश करें।</string>
+    <string name="nb_incoming_count">आस-पास पर %1$d नया हाय</string>
+    <string name="nb_person_title">आस-पास</string>
+    <string name="nb_back">वापस</string>
+    <string name="nb_change_area">मेरा इलाका बदलें</string>
+    <string name="nb_use_location">मेरी लोकेशन इस्तेमाल करें</string>
+    <string name="nb_report_title">%1$s की रिपोर्ट करें</string>
+    <string name="nb_report_confirm">मॉडरेटर को आपका अकाउंट आईडी, रिपोर्ट किया गया अकाउंट और वजह मिलती है। आपकी चैट का कुछ भी अपलोड नहीं होता। अलग-अलग तीन लोगों की रिपोर्ट आने पर समीक्षा तक वह अकाउंट आस-पास से छिपा दिया जाता है।</string>
+    <string name="nb_send_report">रिपोर्ट भेजें</string>
+    <string name="nb_report_sent">रिपोर्ट भेज दी गई। आस-पास को सुरक्षित रखने के लिए शुक्रिया।</string>
+    <string name="nb_blocked_done">ब्लॉक हो गया। अब वे आपको देख या आप तक पहुँच नहीं सकते।</string>
+    <string name="nb_hidden_note">आप छिपे हुए हैं। आस-पास कोई आपको नहीं देख सकता, और आप भी किसी को नहीं देख सकते।</string>
+    <string name="nb_incoming_title">%1$d ने आपको हाय बोला</string>
+    <string name="nb_radar_note">दूरी करीब-करीब बताई जाती है, और रडार पर दिशा सिर्फ़ फैलाव है, किसी की असली जगह नहीं।</string>
+    <string name="nb_radar_desc">आस-पास %1$d लोग</string>
+    <string name="nb_fresh_chat">नई चैट</string>
+    <string-array name="nb_report_reasons">
+        <item>स्पैम या ठगी</item>
+        <item>परेशान करना</item>
+        <item>अश्लील सामग्री</item>
+        <item>बच्चों की सुरक्षा</item>
+        <item>किसी और का रूप धरना</item>
+        <item>धमकी</item>
+        <item>कुछ और</item>
+    </string-array>
+    <string-array name="nb_interest_names">
+        <item>क्रिकेट</item>
+        <item>संगीत</item>
+        <item>फ़िल्में</item>
+        <item>गेमिंग</item>
+        <item>घूमना-फिरना</item>
+        <item>फ़िटनेस</item>
+        <item>खान-पान</item>
+        <item>टेक</item>
+        <item>स्टार्टअप</item>
+        <item>किताबें</item>
+        <item>फ़ोटोग्राफ़ी</item>
+        <item>एनीमे</item>
+        <item>फ़ैशन</item>
+        <item>कला</item>
+        <item>पढ़ाई</item>
+        <item>करियर</item>
+        <item>मीम्स</item>
+        <item>पालतू जानवर</item>
+        <item>डांस</item>
+        <item>गाड़ियाँ और बाइक</item>
+        <item>शायरी</item>
+        <item>फ़ुटबॉल</item>
+        <item>भाषाएँ</item>
+        <item>योग</item>
+    </string-array>
+    <string-array name="nb_activity_names">
+        <item>चाय 🍵</item>
+        <item>कॉफ़ी ☕</item>
+        <item>सैर 🚶</item>
+        <item>वर्कआउट 💪</item>
+        <item>साथ में पढ़ाई 📚</item>
+        <item>खेलना 🏏</item>
+        <item>फ़िल्म 🎬</item>
+        <item>खाना 🍜</item>
+        <item>बस गपशप 💬</item>
+        <item>गेमिंग 🎮</item>
+        <item>संगीत 🎵</item>
+        <item>शहर घूमना 🗺️</item>
+    </string-array>
+    <string-array name="nb_city_names">
+        <item>दिल्ली</item>
+        <item>मुंबई</item>
+        <item>बेंगलुरु</item>
+        <item>हैदराबाद</item>
+        <item>चेन्नई</item>
+        <item>कोलकाता</item>
+        <item>पुणे</item>
+        <item>अहमदाबाद</item>
+        <item>जयपुर</item>
+        <item>लखनऊ</item>
+        <item>चंडीगढ़</item>
+        <item>भोपाल</item>
+        <item>इंदौर</item>
+        <item>पटना</item>
+        <item>नागपुर</item>
+        <item>कोच्चि</item>
+        <item>सूरत</item>
+        <item>विशाखापत्तनम</item>
+        <item>कोयंबटूर</item>
+        <item>गुवाहाटी</item>
+        <item>भुवनेश्वर</item>
+        <item>रांची</item>
+        <item>देहरादून</item>
+        <item>नोएडा</item>
+        <item>गुरुग्राम</item>
+        <item>लुधियाना</item>
+        <item>वाराणसी</item>
+        <item>तिरुवनंतपुरम</item>
+        <item>रायपुर</item>
+        <item>वडोदरा</item>
+    </string-array>
+    <string name="ad_label">विज्ञापन</string>
+</resources>

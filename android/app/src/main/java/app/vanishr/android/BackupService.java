@@ -39,7 +39,7 @@ public final class BackupService extends Service {
         PendingIntent open = PendingIntent.getActivity(context, NOTIFICATION,
                 new Intent(context, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        String title = "Vanishr is active";
+        String title = "IRL is active";
         Notification publicVersion = new Notification.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_vanishr)
                 .setContentTitle(title).setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOngoing(true).setOnlyAlertOnce(true).setCategory(Notification.CATEGORY_SERVICE).build();

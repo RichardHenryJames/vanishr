@@ -276,10 +276,8 @@ versions/configurations distributed through Play, not just one test run.
 
 ### Cross-cutting draft answers
 
-- **Ads:** `false` / No ads based on the current
-  [app dependencies](../android/app/build.gradle) and app code. Recheck the
-  merged release and third-party inventory before the owner answers. Website
-  analytics is not an advertising integration in the Android app.
+- **Ads:** `true` from 0.8.0, which shows Google AdMob ads (see the IRL checklist below). Website analytics remains separate and is
+  not part of the Android app.
 - **Encryption in transit:** HTTPS/WSS and official libsignal are implemented
   paths, not evidence that every final SDK/configuration was inspected. Verify
   all release network flows before selecting Yes. No cleartext fallback.
@@ -364,14 +362,14 @@ versions/configurations distributed through Play, not just one test run.
 - [ ] Google sign-in is currently limited to approved test accounts. Ensure
   reviewers can use an approved flow without unplanned provider restrictions;
   a screen saying "Google login" is not evidence reviewers can authenticate.
-- [ ] The official human admin is shown as **Vanishr / @vanishr** and is trusted
+- [ ] The official human admin is shown as **IRL / @irl** (renamed from Vanishr / @vanishr on 2026-12-27) and is trusted
   only through the signed pin. Do not modify production admin identity or waive
   independent verification for ordinary contacts to make review easier.
 - [ ] Decide the actual target audience/age groups, category, countries and
   access restrictions. Do not guess 18+, "all ages," or a child-directed answer
   from a codebase with no validated age process. Review Families obligations if
   relevant.
-- [ ] Answer ads (currently No), content rating, user-generated content,
+- [ ] Answer ads (Yes from 0.8.0), content rating, user-generated content,
   social/communication features, App access, Data safety, account deletion,
   photo/video and foreground-service declarations based on the submitted app.
 - [ ] Assess Child Safety Standards applicability, including Google's current
@@ -475,11 +473,164 @@ settings/No thanks worked. Screenshots and machine-readable results are session
 artifacts, not production evidence. No app, relay, provider, mailbox, live
 account or store-submission behavior was validated by those website checks.
 
+## IRL: random chat and Nearby (0.8.0)
+
+Release 0.8.0 / code 57 renames the app **IRL: Random Chat Nearby** and adds opt-in random chat and Nearby for adults. Google treats an
+app that connects people it does not know, or lets people communicate anonymously, as needing age restriction and child-safety controls,
+so the listing, the declarations and the app have to say the same thing. The research behind these choices (title search terms, location
+rules, child-safety and data-safety requirements) is summarised in the [threat model](THREAT-MODEL.md#nearby-people-080); what follows is
+the checklist and the exact text.
+
+### What to change in Play Console
+
+- [ ] **Release:** a new release of `irl-0.8.0-57.aab` (code 57) with the release notes below. The Play build has no admin remote-photos
+  feature and no gallery permissions (`src/play/AndroidManifest.xml`); chat photos use the system photo picker, so nothing about photo
+  access is declared. The relay with migration V16 must be published
+  first (done 2026-12-27), or random chat shows "cannot connect" for everyone.
+- [ ] **App category:** Social (was Communication). A Social app falls under the Child Safety Standards policy.
+- [ ] **Target audience and content:** target age group **18 and over only**; do not tick any younger group; the app does not appeal to
+  children. Under *Policy and programs > App content > Target audience*, use Play's **restrict minor access** control (Google's tools to block
+  minors) because the core of the app is now meeting people one does not know.
+- [ ] **Child Safety Standards:** published standards URL `https://vanishr-download.vercel.app/terms/#child-safety` (names the app, states
+  the CSAE/CSAM prohibition, lists the in-app report path and the contact); in-app mechanism for feedback = Report and Block in every chat,
+  random chat and Nearby, and the support email; a named point of contact (the owner); declare that CSAM is acted on in line with the
+  published standards and the law. **Publish the updated website first**, so that the URL and the privacy policy describe random chat.
+- [ ] **Data safety** (a legal declaration made by the account holder; do not submit it without their yes):
+  - Location, **approximate location**: collected, optional (Nearby is off until chosen), not shared with third parties, encrypted in transit,
+    purpose *App functionality* (and *Personalization* for the list), users can request deletion (the Nearby profile can be deleted in the app, and the
+    account on the web). The app never asks for precise location.
+  - Personal info: **User IDs** (account ID, username, nickname), **Name** (the optional shared display name and the discovery nickname);
+    **Other info** for the interests and the "up for" status (Google has no separate interests type).
+  - **No** date of birth is collected (it is checked on the phone and not stored); do not declare it.
+  - Messages are end-to-end encrypted and not readable by the developer, so message content is not declared as collected; a report contains
+    identifiers and a reason only.
+  - Replace the earlier "no data collected" answer: that was not right even before Nearby (accounts, device IDs and routing metadata exist).
+- [ ] **Permissions declaration:** `ACCESS_COARSE_LOCATION` is foreground-only and needs no special declaration form (no background or precise
+  location). The in-app disclosure (the page "Use your approximate location?") appears before Android's own prompt and has a "Choose a city
+  instead" alternative, as Play requires for location.
+- [ ] **Content rating:** redo the questionnaire (user-generated content, communication between users including strangers, shares user
+  location, no sexual content produced by the app); expect a mature rating.
+- [ ] **Ads:** **yes** (Google AdMob; app ID `ca-app-pub-2225161543339119~9039999492`, banner, interstitial and native units in
+  [Ads.java](../android/app/src/main/java/app/vanishr/android/Ads.java)). **Advertising ID:** yes, for advertising or marketing, analytics and
+  fraud prevention. **Store settings:** developer website `https://vanishr-download.vercel.app`, where AdMob reads `app-ads.txt`.
+  **Data safety also** declares what Google documents the Mobile Ads SDK collects and shares for advertising, analytics and fraud
+  prevention ([AdMob disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure)): approximate location (from
+  the IP address), app interactions, crash logs and diagnostics, and device or other IDs (advertising ID, app set ID).
+  **Account deletion:** unchanged URL, and the pages now list the random chat and Nearby data it removes.
+- [ ] **Store listing**, English (United States), and **Hindi (hi-IN)** as below, with the graphics described under *Graphics*.
+
+### Store listing text (English)
+
+- **App name (23):** `IRL: Random Chat Nearby`
+- **Short description (80):** `Random chat with strangers, make friends nearby. Private chats vanish. 18+ only.`
+- **Full description:**
+
+```
+IRL is where adults (18+) meet new people: random chat with strangers, and friends nearby. Then keep talking privately, with messages that vanish.
+
+RANDOM CHAT
+• Get paired with someone new who is searching right now.
+• People who share your interests come first: music, cricket, movies, gaming, travel, food and more.
+• Strangers see only your nickname, never your username.
+• Like them? Both tap Keep and you stay friends. Not your vibe? Tap Next.
+
+MAKE FRIENDS NEARBY
+• See people in your area who share your interests, on a radar and a list.
+• See what they are up for right now: chai, coffee, a walk, a movie, studying together and more.
+• Say hi. A chat opens only when you both say hi, so nobody can message you out of the blue.
+• Choose a city instead of sharing your location, hide yourself, or delete your Nearby profile at any time.
+
+PRIVATE CHATS THAT VANISH
+• Messages and photos are end-to-end encrypted.
+• Choose how long they last: view once, 12 hours or 24 hours.
+• Photos from random chat strangers are not accepted until you both tap Keep.
+• Invite-only private groups of up to 200 people.
+
+YOUR LOCATION STAYS APPROXIMATE
+• IRL asks only for approximate location, and only while Nearby is open.
+• Your phone turns it into a square about 5 km wide, and only that square is sent. Your exact location never leaves your phone.
+
+SAFETY FIRST
+• Random chat and Nearby are for adults only (18+).
+• Report or block anyone in a tap. A report carries account IDs and a reason, not your chats.
+• Nobody is verified. Never send money or share where you live, meet only in public places and tell a friend.
+
+The random chat and Nearby screens are in English and Hindi.
+
+Disappearing messages are not DRM: a person can still photograph what they see. IRL (formerly Vanishr) is open-source development software and has not been independently security audited. No advertising in your conversations.
+```
+
+- **Release notes (en-US):** `New: random chat (18+) with shared interests first. Tap Keep to stay friends, or Next. Make friends nearby: see who's around and say hi. New name and look: IRL, formerly Vanishr. Private, encrypted chats that vanish.`
+
+### Store listing text (Hindi, hi-IN)
+
+- **App name (28):** `IRL: रैंडम चैट, आस-पास दोस्त`
+- **Short description (74):** `अनजान लोगों से रैंडम चैट करें, आस-पास दोस्त बनाएं। गायब होने वाली चैट। 18+`
+- **Full description:**
+
+```
+IRL पर 18 साल या उससे ज़्यादा उम्र के लोग नए लोगों से मिलते हैं: अनजान लोगों से रैंडम चैट और आस-पास के दोस्त। फिर प्राइवेट चैट, जिसमें मैसेज अपने आप मिट जाते हैं।
+
+रैंडम चैट
+• अभी खोज रहे किसी नए व्यक्ति से जुड़ें।
+• जिनकी पसंद आपसे मिलती है, वे पहले: संगीत, क्रिकेट, फ़िल्में, गेमिंग, घूमना, खाना और भी।
+• अनजान लोगों को सिर्फ़ आपका निकनेम दिखता है, यूज़रनेम कभी नहीं।
+• पसंद आए तो दोनों 'रखें' दबाएं और दोस्त बने रहें। नहीं तो 'अगला' दबाएं।
+
+आस-पास नए दोस्त बनाएं
+• अपने इलाके के उन लोगों को रडार और लिस्ट में देखें जिनके शौक आपसे मिलते हैं।
+• देखें कि अभी कौन किसके मूड में है: चाय, कॉफ़ी, सैर, फ़िल्म, साथ में पढ़ाई और बहुत कुछ।
+• हाय बोलें। चैट तभी खुलती है जब आप दोनों हाय बोलें, इसलिए कोई अचानक आपको मैसेज नहीं कर सकता।
+• लोकेशन देने के बजाय शहर चुनें, खुद को छिपाएं, या जब चाहें आस-पास की अपनी प्रोफ़ाइल मिटा दें।
+
+प्राइवेट चैट जो मिट जाती हैं
+• मैसेज और फ़ोटो एंड-टू-एंड एन्क्रिप्टेड हैं।
+• तय करें कि मैसेज कितनी देर रहे: एक बार देखने तक, 12 घंटे या 24 घंटे।
+• रैंडम चैट में अनजान लोगों की फ़ोटो तब तक नहीं आती जब तक दोनों 'रखें' न दबाएं।
+• सिर्फ़ न्योते पर चलने वाले प्राइवेट ग्रुप, 200 लोगों तक।
+
+आपकी लोकेशन अनुमानित ही रहती है
+• IRL सिर्फ़ अनुमानित लोकेशन माँगता है, वह भी तभी जब आस-पास खुला हो।
+• आपका फ़ोन उसे करीब 5 किमी चौड़े एक वर्ग में बदल देता है और सिर्फ़ वही वर्ग भेजा जाता है। आपकी सटीक लोकेशन फ़ोन से बाहर नहीं जाती।
+
+सुरक्षा
+• रैंडम चैट और आस-पास सिर्फ़ वयस्कों (18+) के लिए हैं।
+• किसी को भी एक टैप में रिपोर्ट या ब्लॉक करें। रिपोर्ट में अकाउंट आईडी और वजह जाती है, आपकी चैट नहीं।
+• किसी की पहचान जाँची हुई नहीं है। पैसे न भेजें, अपना पता न बताएं, सार्वजनिक जगह पर ही मिलें और किसी दोस्त को बता दें।
+
+रैंडम चैट और आस-पास की स्क्रीन हिंदी और अंग्रेज़ी में हैं।
+
+ज़रूरी बात
+गायब होने वाले मैसेज DRM नहीं हैं: कोई फ़ोटो खींच सकता है। IRL (पहले Vanishr) ओपन-सोर्स डेवलपमेंट सॉफ़्टवेयर है और इसका स्वतंत्र सुरक्षा ऑडिट नहीं हुआ है। आपकी चैट के अंदर कोई विज्ञापन नहीं आता।
+```
+
+- **Release notes (hi-IN):** `नया: रैंडम चैट (18+), पसंद मिलने वाले पहले। 'रखें' दबाकर दोस्त बनें या 'अगला'। आस-पास दोस्त बनाएं: देखें कौन पास में है और हाय बोलें। नया नाम और रूप: IRL (पहले Vanishr)। गायब होने वाली प्राइवेट चैट।`
+
+### Graphics
+
+All files are under `.tools\play-store-0.8.0\upload\` (session artifacts, not committed):
+
+- `graphics\irl-icon-512.png` (32-bit, the launcher artwork) and `graphics\irl-feature-en.png` / `irl-feature-hi.png` (1024 x 500, no alpha).
+- `phone-en\irl-phone-en-01..08.png` and `phone-hi\irl-phone-hi-01..08.png` (1080 x 1920): eight panels cut from one continuous canvas, so
+  the strip scrolls as one picture. Each holds a real screen of the app (only cropped, scaled and placed), a caption under 20% of the height
+  and a few 3D decorations (generated art). Order: random chat, Nearby radar, say hi, interests and rules, vanishing chats, photos, groups,
+  home.
+- `tablet-7\irl-tab7-01..08-*.png` (1080 x 1920) and `tablet-10\irl-tab10-01..08-*.png` (1440 x 2560): the same continuous backdrop with no
+  added text, as Google asks for large screens; each panel shows a real tablet screen (cropped to the app's column), some with a second real
+  sheet over it.
+
+The captures come from `ScreenFlowTest#storeListingScreenshots`, which now also answers the random chat and Nearby calls with made-up
+people: `.\scripts\make-store-screenshots.ps1 -Name irl` (and `-Name irl-hi -Locale hi-IN`, `-Name tab10 -Size 1440x2560 -Density 288`,
+`-Name tab7 -Size 1080x1920 -Density 288`). The panels and feature graphic are composed by `.tools\play-store-0.8.0\compose\compose.js`
+(headless Chromium through `playwright-core`; `node compose.js tablet` renders only the tablet sets).
+
 ## Official guidance consulted
 
 Google can change policy and Console requirements. Re-read the current full
 policies (not only summaries) at submission time.
 
+- [Age-restricted content and functionality (apps that connect strangers must block minors)](https://support.google.com/googleplay/android-developer/answer/16302250)
+- [Metadata: title of 30 characters or fewer, no promotional text](https://support.google.com/googleplay/android-developer/answer/9898842)
 - [User Data: privacy, prominent disclosure and consent](https://support.google.com/googleplay/android-developer/answer/10144311)
 - [Account deletion requirements, including an external email request path](https://support.google.com/googleplay/android-developer/answer/13327111)
 - [Data safety definitions and developer responsibility](https://support.google.com/googleplay/android-developer/answer/10787469)

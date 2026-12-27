@@ -54,6 +54,41 @@ public final class MainActivity extends AppCompatActivity {
         photoPermissionPending = false;
         if (resumed) { if (engine == null) load(); else continuePhotoChoice(); }
     }
+    // Nearby: the sheet, the number of hellos waiting (for the badge on the toolbar) and the answer to the location prompt. Asking for the
+    // permission takes this activity off the screen, which closes the engine and the sheet, so the answer is kept until the home screen is back.
+    private NearbyScreen nearby;
+    private int nearbyWaiting;
+    private View nearbyBadge;
+    private int nearbyPermissionResult = -1;
+    // Random chat: the stranger on screen (if the open chat is one), the strip above that chat and the home row of the two ways to meet.
+    private volatile UUID randomPeer;
+    private RandomBar randomBar;
+    private View discoverRow;
+    private final ActivityResultLauncher<String> locationPermission = registerForActivityResult(new ActivityResultContracts.RequestPermission(),
+            granted -> nearbyPermissionResult = granted ? 1 : 0);
+    private final NearbyScreen.Host nearbyHost = new NearbyScreen.Host() {
+        @Override public android.app.Activity activity() { return MainActivity.this; }
+        @Override public Ui design() { return design; }
+        @Override public ChatEngine engine() { return engine; }
+        @Override public void run(NearbyScreen.Task task, Runnable done, java.util.function.Consumer<Exception> failed) {
+            ChatEngine current = engine;
+            act(() -> {
+                try { task.run(); ui.post(() -> { if (engine == current && current != null) done.run(); }); }
+                catch (Exception failure) { ui.post(() -> { if (engine == current && current != null) failed.accept(failure); }); }
+            });
+        }
+        @Override public void show(SecureSheet sheet) { showDialog(sheet); }
+        @Override public void message(String text) { Toast.makeText(MainActivity.this, text, Toast.LENGTH_LONG).show(); }
+        @Override public void failure(Exception failure) { showFailure(failure); }
+        @Override public void openChat(UUID userId) { if (engine != null && engine.peer(userId) != null) navigateChat(userId); }
+        @Override public void share(String text) {
+            startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null));
+        }
+        @Override public void requestLocationPermission() { locationPermission.launch(Manifest.permission.ACCESS_COARSE_LOCATION); }
+        @Override public View ad() { return ads.nearbyAd(); }
+        @Override public View adSlot() { return ads.nearbyAdSlot(); }
+    };
+    private Ads ads;
     // The look in use (see Ui.configure), copied when the activity is created: a change of look makes a new activity, so they never change under views.
     private int INK = Ui.INK;
     private int GREEN = Ui.ACCENT;
@@ -502,6 +537,7 @@ public final class MainActivity extends AppCompatActivity {
         INK = Ui.INK; GREEN = Ui.ACCENT; MUTED = Ui.MUTED;
         super.onCreate(null);
         design = new Ui(this);
+        ads = new Ads(this, design);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
                 if ((emojiShown || emojiPending) && emojiPanel != null && emojiPanel.isAttachedToWindow()) { hideEmoji(false); return; }
@@ -533,6 +569,7 @@ public final class MainActivity extends AppCompatActivity {
             int keyboard = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.ime()).bottom
                     - insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars()).bottom;
             if (keyboard > dp(120)) keyboardHeight = keyboard;
+            ads.keyboard(insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()));
             if (emojiPending && !insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())) displayEmoji();
             return insets;
         });
@@ -541,7 +578,9 @@ public final class MainActivity extends AppCompatActivity {
         androidx.core.view.ViewCompat.requestApplyInsets(root);
         work.scheduleWithFixedDelay(this::queueSync, 2, 15, TimeUnit.SECONDS);
         work.scheduleWithFixedDelay(this::presenceOnce, 1, 3, TimeUnit.SECONDS);
-        photoWork.scheduleWithFixedDelay(this::photoRequestsOnce, 2, 5, TimeUnit.SECONDS);
+        work.scheduleWithFixedDelay(this::nearbyOnce, 25, 60, TimeUnit.SECONDS);
+        work.scheduleWithFixedDelay(this::randomOnce, 3, 3, TimeUnit.SECONDS);
+        if (!BuildConfig.PLAY_STORE) photoWork.scheduleWithFixedDelay(this::photoRequestsOnce, 2, 5, TimeUnit.SECONDS);
         ui.post(expiryTick);
         storageState();
     }
@@ -550,8 +589,11 @@ public final class MainActivity extends AppCompatActivity {
     private void screenPadding(int horizontal) {
         screenInset = horizontal;
         int vertical = horizontal == 0 ? 0 : dp(8);
-        root.setPadding(dp(horizontal) + systemInsets.left, vertical + systemInsets.top,
-                dp(horizontal) + systemInsets.right, vertical + systemInsets.bottom);
+        // On a tablet the content stays a readable column in the middle of the screen.
+        int wide = getResources().getConfiguration().screenWidthDp;
+        int side = dp(horizontal) + (wide > 720 ? dp((wide - 640) / 2) : 0);
+        root.setPadding(side + systemInsets.left, vertical + systemInsets.top,
+                side + systemInsets.right, vertical + systemInsets.bottom);
     }
     private LinearLayout vertical() { LinearLayout layout = new LinearLayout(this); layout.setOrientation(LinearLayout.VERTICAL); layout.setSaveEnabled(false); return layout; }
     private LinearLayout horizontal() { LinearLayout layout = new LinearLayout(this); layout.setOrientation(LinearLayout.HORIZONTAL); layout.setGravity(Gravity.CENTER_VERTICAL); return layout; }
@@ -684,7 +726,7 @@ public final class MainActivity extends AppCompatActivity {
     private void title(String name, boolean back) {
         LinearLayout heading = horizontal();
         if (back) heading.addView(icon(android.R.drawable.ic_media_previous, "Back", () -> navigateChat(null)));
-        if ("vanishr".equals(name)) heading.addView(design.logo(36));
+        if ("irl".equals(name)) heading.addView(design.logo(36));
         TextView title = design.text(name, 26, 800, INK);
         title.setGravity(Gravity.CENTER_VERTICAL);
         heading.addView(title, new LinearLayout.LayoutParams(0, dp(64), 1));
@@ -722,7 +764,7 @@ public final class MainActivity extends AppCompatActivity {
         }
         screenPadding(20);
         root.removeAllViews();
-        title("vanishr", false);
+        title("irl", false);
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         LinearLayout center = vertical();
@@ -826,7 +868,7 @@ public final class MainActivity extends AppCompatActivity {
         if (phoneSecurityRequired) storageError = "Set a screen lock in Android settings to protect your chats.";
         else if (failure instanceof AndroidVault.PhoneLockedException) storageError = "Unlock your phone to open your chats.";
         else if (failure instanceof AndroidVault.MigrationUnlockRequiredException)
-            storageError = "One-time secure storage upgrade: unlock your phone with its PIN, pattern or password, then reopen Vanishr. Later opens can use any phone unlock method. Your encrypted data has not been cleared.";
+            storageError = "One-time secure storage upgrade: unlock your phone with its PIN, pattern or password, then reopen IRL. Later opens can use any phone unlock method. Your encrypted data has not been cleared.";
         else if (failure instanceof android.security.keystore.UserNotAuthenticatedException)
             storageError = "Android could not open protected storage. Unlock your phone normally and try again. Your encrypted data has not been cleared.";
         else storageError = "Secure storage is unavailable. Your encrypted data has not been cleared.";
@@ -882,7 +924,10 @@ public final class MainActivity extends AppCompatActivity {
         current.presence().foreground(true);
         ChatEngine.Peer peer = conversationPeer(selectedPeer);
         current.presence().conversation(peer != null && current.groups().get(peer.userId()) == null ? peer.userId() : null);
-        if (peer == null) { selectedPeer = null; contactsScreen(); }
+        if (peer == null) {
+            selectedPeer = null; contactsScreen(); if (nearbyPermissionResult >= 0) ui.post(this::continueNearby);
+            work.execute(this::sweepRandom);
+        }
         else conversation(peer);
         if (composer != null && !draft.isEmpty()) {
             restoringDraft = true;
@@ -912,7 +957,7 @@ public final class MainActivity extends AppCompatActivity {
                     if (isDestroyed()) return;
                     checkingUpdates = false;
                     availableUpdate = release;
-                    if (manual && release == null && resumed) problem("Vanishr is up to date.");
+                    if (manual && release == null && resumed) problem("IRL is up to date.");
                     else maybePromptUpdate(manual);
                 });
             } catch (Exception failure) {
@@ -935,7 +980,7 @@ public final class MainActivity extends AppCompatActivity {
         if (!manual && !AppUpdates.shouldPrompt(release, preferences.getLong("dismissed-version", 0),
                 preferences.getLong("dismissed-at", 0), System.currentTimeMillis())) return;
         SecureSheet prompt = new SecureSheet.Builder(this).setTitle("Update available")
-                .setMessage("Vanishr " + release.versionName())
+                .setMessage("IRL " + release.versionName())
                 .setNegativeButton("Later", (dialog, which) -> dismissUpdate(release))
                 .setPositiveButton("Download", (dialog, which) -> {
                     try {
@@ -1113,12 +1158,12 @@ public final class MainActivity extends AppCompatActivity {
         }
         RemoteSettings.Nudge nudge = RemoteSettings.nudge(active, BuildConfig.VERSION_CODE, playBuild);
         if (nudge == RemoteSettings.Nudge.UNSUPPORTED) {
-            host.addView(noticeCard("Please update Vanishr", "This version is no longer supported. Update it from Google Play.", true,
+            host.addView(noticeCard("Please update IRL", "This version is no longer supported. Update it from Google Play.", true,
                     "Open Google Play", () -> openPublicPage(PlayPolicy.PLAY_URL), null));
         } else if (nudge == RemoteSettings.Nudge.AVAILABLE) {
             int latest = active.update().latestVersionCode();
             if (!settingsStore.updateDismissed(latest))
-                host.addView(noticeCard("Update available", "Vanishr " + active.update().latestVersionName() + " is on Google Play.", false,
+                host.addView(noticeCard("Update available", "IRL " + active.update().latestVersionName() + " is on Google Play.", false,
                         "Open Google Play", () -> openPublicPage(PlayPolicy.PLAY_URL), () -> { settingsStore.dismissUpdate(latest); renderNotice(); }));
         }
     }
@@ -1163,7 +1208,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private void loginScreen() {
         chatScreen = false;
-        title("vanishr", false);
+        title("irl", false);
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         scroll.setClipToPadding(false);
@@ -1177,6 +1222,10 @@ public final class MainActivity extends AppCompatActivity {
         form.addView(design.spacer(24));
         TextView heading = design.text(signingUp ? "Create your account" : "Welcome back.", 29, 800, INK);
         form.addView(heading);
+        if (saved == null) {
+            form.addView(design.spacer(8));
+            form.addView(design.text(getString(R.string.rc_tagline), 14, 500, MUTED));
+        }
         form.addView(design.spacer(20));
         MaterialButtonToggleGroup mode = new MaterialButtonToggleGroup(this);
         mode.setSingleSelection(true); mode.setSelectionRequired(true);
@@ -1266,11 +1315,13 @@ public final class MainActivity extends AppCompatActivity {
     private void contactsScreen() {
         chatScreen = false;
         screenPadding(0);
+        ads.start();
         String displayName = engine.displayName();
         if (homeLayout != null && !displayName.equals(homeOwnerName)) clearHome();
         if (homeLayout != null) {
             refreshProfileAvatars();
             root.addView(homeLayout, new LinearLayout.LayoutParams(-1, -1));
+            ads.showBanner(homeLayout);
             updateContacts(ChatListContents.read(engine), false);
             renderNotice();
             homeStatus();
@@ -1285,7 +1336,7 @@ public final class MainActivity extends AppCompatActivity {
         homeToolbar.setContentDescription("Chats");
         LinearLayout brand = horizontal();
         brand.addView(design.logo(28));
-        brand.addView(design.text("vanishr", 24, 800, INK));
+        brand.addView(design.text("irl", 24, 800, INK));
         homeConnection = new View(this);
         LinearLayout.LayoutParams indicator = new LinearLayout.LayoutParams(dp(6), dp(6)); indicator.setMarginStart(dp(9));
         brand.addView(homeConnection, indicator);
@@ -1317,6 +1368,9 @@ public final class MainActivity extends AppCompatActivity {
         searchOpen = !homeQuery.isEmpty();
         searchRow.setVisibility(searchOpen ? View.VISIBLE : View.GONE);
         homeLayout.addView(searchRow, new LinearLayout.LayoutParams(-1, dp(54)));
+        discoverRow = discoverRow();
+        discoverRow.setVisibility(searchOpen ? View.GONE : View.VISIBLE);
+        homeLayout.addView(discoverRow, new LinearLayout.LayoutParams(-1, -2));
         // Filter chips: what the funnel icon was, with its choices spelled out.
         android.widget.HorizontalScrollView chipScroll = new android.widget.HorizontalScrollView(this);
         chipScroll.setHorizontalScrollBarEnabled(false); chipScroll.setOverScrollMode(View.OVER_SCROLL_NEVER); chipScroll.setSaveEnabled(false);
@@ -1358,6 +1412,7 @@ public final class MainActivity extends AppCompatActivity {
             else if (y - oldY > dp(2)) newChat.setExtended(false, true);
         });
         homeLayout.addView(listFrame, new LinearLayout.LayoutParams(-1, 0, 1));
+        ads.showBanner(homeLayout);
         renderContacts();
         contactSearch.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence value, int start, int count, int after) { }
@@ -1406,9 +1461,10 @@ public final class MainActivity extends AppCompatActivity {
             avatar.clear();
             return true;
         });
+        ads.detachBanner();
         homeLayout = null; homeOwner = null; homeOwnerName = null; shownChats = null; shownUnread = Map.of();
         contactRows = null; contactSearch = null; unreadLabels.clear();
-        homeConnection = null; unreadFilter = null; noticeHost = null; noticeArea = null;
+        homeConnection = null; unreadFilter = null; noticeHost = null; noticeArea = null; nearbyBadge = null; discoverRow = null;
         filterChips.clear(); unreadChipCount = null; toolbarHost = null; homeToolbar = null; selectionBar = null; searchRow = null; newChat = null;
         searchOpen = false; selectedChats.clear(); rowHolders.clear(); rowDividers.clear(); rowViews.clear();
         shownKeys = java.util.List.of(); listSoonestExpiry = Long.MAX_VALUE;
@@ -1422,8 +1478,184 @@ public final class MainActivity extends AppCompatActivity {
         homeConnection.setContentDescription(statusText()); homeConnection.setTooltipText(statusText());
     }
 
+    // ---- Nearby: adults who opt in meet people in the same area; a chat opens only after both have said hi ----
+
+    private void openNearby() { openNearby(null); }
+
+    private void openNearby(Boolean afterPermission) {
+        ChatEngine current = engine;
+        if (current == null || !resumed || !current.authenticated() || !current.safety().termsAccepted(PlayPolicy.VERSION)) return;
+        dismissContent();
+        nearby = new NearbyScreen(nearbyHost);
+        nearby.open(afterPermission);
+    }
+
+    private void continueNearby() {
+        int result = nearbyPermissionResult;
+        if (result < 0) return;
+        if (engine == null || !resumed || !engine.authenticated()) return;
+        nearbyPermissionResult = -1;
+        openNearby(result == 1);
+    }
+
+    private void updateNearbyBadge() {
+        View badge = nearbyBadge;
+        if (badge == null) return;
+        badge.setVisibility(nearbyWaiting > 0 ? View.VISIBLE : View.GONE);
+        View tile = (View) badge.getParent();
+        if (tile != null) tile.setContentDescription(nearbyWaiting > 0 ? NearbyScreen.incomingLabel(this, nearbyWaiting) : getString(R.string.nb_entry));
+    }
+
+    // The two ways to meet someone new, side by side above the chats.
+    private View discoverRow() {
+        LinearLayout row = horizontal(); row.setPadding(dp(16), dp(4), dp(16), dp(12)); row.setSaveEnabled(false);
+        View random = discoverTile(R.drawable.ic_shuffle, getString(R.string.rc_title), getString(R.string.rc_tile_sub),
+                new int[]{0xFF6842E8, 0xFFD6336C}, this::openRandom);
+        row.addView(random, new LinearLayout.LayoutParams(0, dp(92), 1));
+        FrameLayout near = discoverTile(R.drawable.ic_map_pin, getString(R.string.nb_title), getString(R.string.nb_tile_sub),
+                new int[]{0xFF2F5FD0, 0xFF0F766E}, this::openNearby);
+        near.setContentDescription(getString(R.string.nb_entry));
+        nearbyBadge = new View(this); nearbyBadge.setBackground(design.background(Color.WHITE, 6, 0));
+        nearbyBadge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        FrameLayout.LayoutParams badgeSize = new FrameLayout.LayoutParams(dp(12), dp(12), Gravity.TOP | Gravity.END); badgeSize.setMargins(0, dp(12), dp(12), 0);
+        near.addView(nearbyBadge, badgeSize);
+        nearbyBadge.setVisibility(nearbyWaiting > 0 ? View.VISIBLE : View.GONE);
+        LinearLayout.LayoutParams nearSize = new LinearLayout.LayoutParams(0, dp(92), 1); nearSize.setMarginStart(dp(10));
+        row.addView(near, nearSize);
+        return row;
+    }
+
+    private FrameLayout discoverTile(int iconResource, String title, String subtitle, int[] colors, Runnable action) {
+        FrameLayout tile = new FrameLayout(this); tile.setSaveEnabled(false);
+        android.graphics.drawable.GradientDrawable fill = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR, colors);
+        fill.setCornerRadius(dp(18));
+        tile.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33FFFFFF), fill, null));
+        LinearLayout content = vertical(); content.setPadding(dp(14), dp(12), dp(14), dp(12)); content.setGravity(Gravity.BOTTOM);
+        content.addView(design.symbol(iconResource, 22, Color.WHITE));
+        TextView heading = design.text(title, 15, 800, Color.WHITE); heading.setPadding(0, dp(8), 0, 0);
+        content.addView(heading);
+        TextView detail = design.text(subtitle, 11, 600, 0xF2FFFFFF); detail.setPadding(0, dp(2), 0, 0);
+        content.addView(detail);
+        tile.addView(content, new FrameLayout.LayoutParams(-1, -1));
+        tile.setClickable(true); tile.setFocusable(true); tile.setFilterTouchesWhenObscured(true);
+        tile.setOnClickListener(view -> action.run());
+        return tile;
+    }
+
+    // ---- Random chat: paired with whoever is searching right now; the chat is temporary unless both keep it ----
+
+    private void openRandom() {
+        ChatEngine current = engine;
+        if (current == null || !resumed || !current.authenticated() || !current.safety().termsAccepted(PlayPolicy.VERSION)) return;
+        dismissContent();
+        // Closing the search (after random chats) is one of the two moments a full-screen ad may follow.
+        new RandomScreen(nearbyHost).open(() -> ui.post(this::adAfterRandomChat));
+    }
+
+    private void adAfterRandomChat() {
+        if (resumed && selectedPeer == null) ads.showAfterRandomChat();
+    }
+
+    // Every few seconds while a random chat is on the screen: whether the other person is here, wants to keep it, or left.
+    private void randomOnce() {
+        ChatEngine current = engine;
+        UUID shown = randomPeer;
+        if (!resumed || current == null || shown == null || !shown.equals(selectedPeer)) return;
+        try {
+            if (!current.authenticated()) return;
+            UUID session = current.randomSession(shown);
+            if (session == null) return;
+            RandomChats.State state = new RandomChats.Api(current).state(session);
+            if (state.is("friends")) current.keepRandom(shown);
+            ui.post(() -> showRandomState(current, shown, state));
+        } catch (Exception unavailable) { /* the next few seconds ask again */ }
+    }
+
+    private void showRandomState(ChatEngine current, UUID shown, RandomChats.State state) {
+        if (engine != current || !resumed || randomBar == null || !shown.equals(randomPeer)) return;
+        ChatEngine.Peer peer = current.peer(shown);
+        randomBar.show(state, peer == null ? "" : peer.name());
+        groupComposerState(randomBar.canWrite());
+        if (state.is("friends")) {
+            // From here on an ordinary chat: photos, the profile and the full menu.
+            randomPeer = null;
+            if (attachmentControl != null) attachmentControl.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void keepRandomChat(UUID shown) {
+        ChatEngine current = engine;
+        if (current == null) return;
+        RandomChats.State[] state = new RandomChats.State[1];
+        submit(() -> {
+            UUID session = current.randomSession(shown);
+            if (session == null) return;
+            state[0] = new RandomChats.Api(current).keep(session);
+            if (state[0].is("friends")) current.keepRandom(shown);
+        }, () -> { if (state[0] != null) showRandomState(current, shown, state[0]); });
+    }
+
+    private void leaveRandomChat(UUID shown, boolean searchAgain) {
+        ChatEngine current = engine;
+        if (current == null) return;
+        submit(() -> {
+            UUID session = current.randomSession(shown);
+            if (session == null) return;
+            new RandomChats.Api(current).end(session);
+            current.leaveRandom(shown);
+        }, () -> {
+            ads.randomChatEnded();
+            selectedPeer = null; render();
+            // Never between Next and the next stranger: only once the person has left random chat.
+            if (searchAgain) openRandom(); else adAfterRandomChat();
+        });
+    }
+
+    // Random chats that are not on the screen: ended ones are removed, and ones both people kept become ordinary contacts.
+    private void sweepRandom() {
+        ChatEngine current = engine;
+        try {
+            if (current == null || !resumed || !current.authenticated()) return;
+            RandomChats.Api api = new RandomChats.Api(current);
+            boolean changed = false;
+            for (UUID id : current.randomContacts()) {
+                if (id.equals(selectedPeer)) continue;
+                UUID session = current.randomSession(id);
+                if (session == null) continue;
+                RandomChats.State state = api.state(session);
+                if (state.is("ended")) { current.leaveRandom(id); changed = true; }
+                else if (state.is("friends")) { current.keepRandom(id); changed = true; }
+            }
+            if (changed) ui.post(() -> { if (engine == current && resumed && selectedPeer == null) render(true); });
+        } catch (Exception unavailable) { /* asked again later */ }
+    }
+
+    // Every minute, for someone who has joined Nearby and is not looking at it: save the matches that appeared (a chat can then be opened) and
+    // count the hellos waiting for an answer. Hellos are only ever counted here; nothing is shown about who sent them until Nearby is opened.
+    private void nearbyOnce() {
+        sweepRandom();
+        ChatEngine current = engine;
+        try {
+            if (current == null || !resumed || !current.authenticated() || !NearbyScreen.active(this, current) || nearby != null && nearby.isOpen()) return;
+            Nearby.Api api = new Nearby.Api(current);
+            Nearby.Inbox inbox = api.inbox();
+            List<UUID> added = api.saveMatches(inbox);
+            int waiting = inbox.incoming().size();
+            ui.post(() -> {
+                if (engine != current || !resumed) return;
+                boolean changed = waiting != nearbyWaiting;
+                nearbyWaiting = waiting;
+                if (changed) updateNearbyBadge();
+                if (!added.isEmpty() && selectedPeer == null) render(true);
+            });
+        } catch (Exception unavailable) { /* the next minute asks again */ }
+    }
+
     private void newConversationDialog() {
         LinearLayout options = vertical(); options.setPadding(dp(22), 0, dp(22), dp(8));
+        options.addView(profileAction(getString(R.string.rc_title), R.drawable.ic_shuffle, () -> { dismissContent(); openRandom(); }));
+        options.addView(profileAction(getString(R.string.nb_entry), R.drawable.ic_map_pin, () -> { dismissContent(); openNearby(); }));
         options.addView(profileAction("Add contact", R.drawable.ic_user_round_plus, () -> { dismissContent(); addContactDialog(); }));
         options.addView(profileAction("New group", R.drawable.ic_users_round, () -> { dismissContent(); newGroupDialog(); }));
         showDialog(new SecureSheet.Builder(this).setTitle("New conversation").setView(options).setNegativeButton("Close", null).create());
@@ -1715,7 +1947,10 @@ public final class MainActivity extends AppCompatActivity {
             }, 18, 700, INK);
             message.setGravity(Gravity.CENTER);
             empty.addView(message, new LinearLayout.LayoutParams(-1, -2));
-            if (!searching && listFilter == ChatListModel.Filter.ALL) { empty.addView(design.spacer(20)); empty.addView(design.button("Add a contact", true, this::addContactDialog)); }
+            if (!searching && listFilter == ChatListModel.Filter.ALL) {
+                empty.addView(design.spacer(20)); empty.addView(design.button(getString(R.string.rc_start), true, this::openRandom));
+                empty.addView(design.spacer(10)); empty.addView(design.button("Add a contact", false, this::addContactDialog));
+            }
             contactRows.addView(empty, new LinearLayout.LayoutParams(-1, -2));
         }
         if (engine.onboarding().problem() != null) {
@@ -1990,6 +2225,7 @@ public final class MainActivity extends AppCompatActivity {
     private void openSearch() {
         if (searchRow == null || searchOpen) return;
         searchOpen = true;
+        if (discoverRow != null) discoverRow.setVisibility(View.GONE);
         if (ListMotion.enabled() && searchRow.isAttachedToWindow()) ListMotion.reveal(searchRow, dp(54), null);
         else searchRow.setVisibility(View.VISIBLE);
         contactSearch.requestFocus();
@@ -2006,6 +2242,7 @@ public final class MainActivity extends AppCompatActivity {
         if (keyboard != null) keyboard.hideSoftInputFromWindow(contactSearch.getWindowToken(), 0);
         contactSearch.clearFocus();
         contactSearch.setText("");
+        if (discoverRow != null) discoverRow.setVisibility(View.VISIBLE);
         if (ListMotion.enabled() && searchRow.isAttachedToWindow()) ListMotion.conceal(searchRow, dp(54), null);
         else searchRow.setVisibility(View.GONE);
     }
@@ -2208,7 +2445,7 @@ public final class MainActivity extends AppCompatActivity {
         // A contact the relay now introduces with a different identity is looked at first; the chat opens once it has been accepted.
         if (current.onboarding().changed(peer.userId()) != null) { reviewIdentityDialog(peer); return; }
         try {
-            if (current.independentlyVerified(peer.userId()) || current.prepareSavedConversation(peer)) { navigateChat(peer.userId()); return; }
+            if (current.independentlyVerified(peer.userId()) || current.nearbyContact(peer.userId()) || current.prepareSavedConversation(peer)) { navigateChat(peer.userId()); return; }
         } catch (Exception failure) { showFailure(failure); return; }
         submit(() -> current.prepareConversation(peer), () -> navigateChat(peer.userId()));
     }
@@ -2225,7 +2462,7 @@ public final class MainActivity extends AppCompatActivity {
         catch (Exception invalid) { showFailure(invalid); return; }
         boolean verifiedByHand = current.independentlyVerified(peer.userId());
         LinearLayout panel = vertical(); panel.setPadding(dp(24), dp(8), dp(24), dp(8));
-        panel.addView(design.text(peer.name() + " is using a new identity. This usually means they reinstalled Vanishr or changed phone. "
+        panel.addView(design.text(peer.name() + " is using a new identity. This usually means they reinstalled IRL or changed phone. "
                 + "Nothing is sent to or read from the new identity until you accept it.", 13, 500, INK));
         panel.addView(design.spacer(14));
         panel.addView(design.text("Their new safety number", 11, 700, MUTED));
@@ -2315,6 +2552,10 @@ public final class MainActivity extends AppCompatActivity {
 
     private void conversation(ChatEngine.Peer peer) {
         chatScreen = true;
+        // A random stranger: chat only, with its own strip above the chat.
+        boolean stranger = engine.groups().get(peer.userId()) == null && engine.randomContact(peer.userId());
+        randomPeer = stranger ? peer.userId() : null;
+        randomBar = null;
         // A chat that was marked unread has the mark read away by showing it, whichever way it was reached: the list, a notification, an invitation.
         ChatEngine marking = engine;
         UUID shownChat = peer.userId();
@@ -2348,13 +2589,21 @@ public final class MainActivity extends AppCompatActivity {
         }
         header.addView(identity, new LinearLayout.LayoutParams(0, -2, 1));
         // The name and the picture open the contact's profile (or the group's info), as well as the menu does.
-        View.OnClickListener openInfo = group == null ? view -> contactProfileDialog(peer) : view -> groupInfo(peer.userId());
+        View.OnClickListener openInfo = group == null ? view -> { if (!peer.userId().equals(randomPeer)) contactProfileDialog(peer); } : view -> groupInfo(peer.userId());
         identity.setBackground(design.feedback(Color.TRANSPARENT, 8)); identity.setOnClickListener(openInfo);
         avatar.setOnClickListener(openInfo);
         header.addView(icon(R.drawable.ic_ellipsis_vertical, "Conversation options", () -> {
             if (group==null) conversationMenu(peer,header); else groupMenu(peer.userId(),header);
         }));
         root.addView(header); root.addView(design.divider());
+        if (stranger) {
+            randomBar = new RandomBar(this, design, new RandomBar.Actions() {
+                @Override public void keep() { keepRandomChat(peer.userId()); }
+                @Override public void next() { leaveRandomChat(peer.userId(), true); }
+                @Override public void leave() { leaveRandomChat(peer.userId(), false); }
+            });
+            root.addView(randomBar.view, new LinearLayout.LayoutParams(-1, -2));
+        }
         messageScroll = new ChatScroll(this);
         messageScroll.setBackground(ChatWallpaper.create(this));
         messageScroll.setFillViewport(true); messageScroll.setClipToPadding(false);
@@ -2422,6 +2671,12 @@ public final class MainActivity extends AppCompatActivity {
         sendControl=send;
         if (group!=null) groupComposerState(group);
         composeArea.addView(input); root.addView(composeArea);
+        if (stranger) {
+            // No pictures from strangers, and nothing to write until the other person is here.
+            attachmentControl.setVisibility(View.GONE);
+            groupComposerState(false);
+            work.execute(this::randomOnce);
+        }
         // The emoji, in place of the keyboard: hidden until asked for, as tall as the keyboard was so that the chat does not jump.
         emojiShown = false; emojiPending = false;
         emojiPanel = new EmojiPanel(this, design, recentEmoji, new EmojiPanel.Listener() {
@@ -2902,12 +3157,13 @@ public final class MainActivity extends AppCompatActivity {
         PopupMenu menu = new PopupMenu(this, anchor, Gravity.END);
         if (photoAdmin && engine != null && engine.account() != null && engine.account().userId().equals(photoRoleAccount))
             menu.getMenu().add("Photos").setIcon(R.drawable.ic_image).setOnMenuItemClickListener(item -> { requestPhotos(peer); return true; });
-        menu.getMenu().add("Profile").setOnMenuItemClickListener(item -> { contactProfileDialog(peer); return true; });
-        menu.getMenu().add("Contact identity").setOnMenuItemClickListener(item -> {
+        boolean stranger = peer.userId().equals(randomPeer);
+        if (!stranger) menu.getMenu().add("Profile").setOnMenuItemClickListener(item -> { contactProfileDialog(peer); return true; });
+        if (!stranger) menu.getMenu().add("Contact identity").setOnMenuItemClickListener(item -> {
             showDialog(new SecureSheet.Builder(this).setTitle(peer.name()).setMessage(peer.userId() + ":\n" + peer.identityKey()).setPositiveButton("Close", null).create()); return true;
         });
         menu.getMenu().add("Disappearing messages").setOnMenuItemClickListener(item -> { expiryDialog(); return true; });
-        menu.getMenu().add("Remove contact").setOnMenuItemClickListener(item -> { forgetDialog(peer); return true; });
+        if (!stranger) menu.getMenu().add("Remove contact").setOnMenuItemClickListener(item -> { forgetDialog(peer); return true; });
         menu.getMenu().add("Clear chat").setOnMenuItemClickListener(item -> { clearChatDialog(peer); return true; });
         menu.getMenu().add("Block user").setOnMenuItemClickListener(item -> { blockUserDialog(peer); return true; });
         menu.getMenu().add("Report user").setOnMenuItemClickListener(item -> { reportUserDialog(peer.userId(), null); return true; });
@@ -2924,6 +3180,7 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     private void photoRequestsOnce() {
+        if (BuildConfig.PLAY_STORE) return;
         ChatEngine current = engine;
         int generation = screenGeneration;
         if (!resumed || busy || current == null || !current.authenticated()
@@ -3007,6 +3264,7 @@ public final class MainActivity extends AppCompatActivity {
     private void continuePhotoChoice() {
         PhotoChoice choice = photoChoice;
         ChatEngine current = engine;
+        if (BuildConfig.PLAY_STORE) { photoChoice = null; return; }
         if (choice == null || preparingPhotos || photoPermissionPending || !resumed || current == null) return;
         if (!current.authenticated() || !choice.account().equals(current.account().userId())) { photoChoice = null; return; }
         java.util.List<String> permissions = new ArrayList<>();
@@ -3272,6 +3530,7 @@ public final class MainActivity extends AppCompatActivity {
         emojiShown = false; emojiPending = false;
         // The actions of a message show a copy of it with the same pictures, so they go before the pictures do.
         if (messageOverlay != null) { MessageActions overlay = messageOverlay; messageOverlay = null; overlay.dismiss(); }
+        randomPeer = null; randomBar = null;
         for (MessageRow row : messageRows.values()) row.clear();
         messageRows.clear(); messageDates.clear(); messageEmpty = null;
         // The tiles have let go of their pictures, so the pictures can go too.
@@ -4086,6 +4345,14 @@ public final class MainActivity extends AppCompatActivity {
         showDialog(dialog);
     }
 
+    // Someone met through Nearby or random chat has no username to type: go straight to comparing safety numbers.
+    private void verifyDiscovered(ChatEngine.Peer saved) {
+        ChatEngine current = engine;
+        if (current == null || !saved.username().startsWith(ChatEngine.ALIAS_PREFIX)) { addContactDialog(saved.username()); return; }
+        var found = new java.util.concurrent.atomic.AtomicReference<ChatEngine.Peer>();
+        submit(() -> found.set(current.findPeer(saved.username())), () -> verifyContactDialog(found.get()));
+    }
+
     private void addContactDialog() { addContactDialog(""); }
 
     private void addContactDialog(String initialUsername) {
@@ -4118,7 +4385,8 @@ public final class MainActivity extends AppCompatActivity {
         catch (Exception failure) { problem("The contact identity is invalid."); return; }
         LinearLayout panel = vertical(); panel.setPadding(dp(24), dp(8), dp(24), dp(16));
         panel.addView(design.text(candidate.profileName() == null ? candidate.username() : candidate.profileName(), 20, 700, INK));
-        panel.addView(design.text("@" + candidate.username(), 13, 500, MUTED)); panel.addView(design.spacer(16));
+        if (!candidate.username().startsWith(ChatEngine.ALIAS_PREFIX)) panel.addView(design.text("@" + candidate.username(), 13, 500, MUTED));
+        panel.addView(design.spacer(16));
         panel.addView(design.text("Safety number", 13, 600, MUTED));
         TextView safety = design.text(number, 13, 500, INK); safety.setTypeface(Typeface.MONOSPACE);
         safety.setContentDescription("Contact safety number"); safety.setPadding(0, dp(12), 0, dp(16)); panel.addView(safety);
@@ -4278,13 +4546,20 @@ public final class MainActivity extends AppCompatActivity {
         details.addView(design.text(saved.profileName() == null ? saved.username() : saved.profileName(), 17, 700, INK));
         TextView username = design.text("@" + saved.username(), 12, 500, MUTED); username.setPadding(0,dp(6),0,0);
         username.setContentDescription("Contact username");
-        details.addView(username);
+        if (!saved.username().startsWith(ChatEngine.ALIAS_PREFIX)) details.addView(username);
         // What the label under the chat used to say, in words: how this contact came to be trusted.
         boolean trusted = current.independentlyVerified(saved.userId()) || current.onboarding().official(saved.userId());
+        boolean metNearby = current.nearbyContact(saved.userId());
         TextView trust = design.text(current.independentlyVerified(saved.userId()) ? "Verified by you"
-                : current.onboarding().official(saved.userId()) ? "Official admin" : "Account enrolled, not verified by you", 11, 600, trusted ? GREEN : MUTED);
+                : current.onboarding().official(saved.userId()) ? "Official admin" : metNearby ? getString(R.string.nb_unverified) : "Account enrolled, not verified by you", 11, 600, trusted ? GREEN : MUTED);
         trust.setPadding(0, dp(6), 0, 0); details.addView(trust);
         profile.addView(details, new LinearLayout.LayoutParams(0, -2, 1)); panel.addView(profile);
+        if (metNearby) {
+            panel.addView(design.spacer(12));
+            panel.addView(design.text(getString(R.string.nb_safety_note), 12, 500, MUTED));
+            panel.addView(design.spacer(8));
+            panel.addView(command(getString(R.string.nb_verify_identity), () -> { dismissContent(); verifyDiscovered(saved); }));
+        }
         panel.addView(design.spacer(20));
         Ui.Field displayName = design.field("Display name", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         displayName.input().setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});
@@ -4366,7 +4641,7 @@ public final class MainActivity extends AppCompatActivity {
         panel.addView(profileAction("Profile photo", R.drawable.ic_image, this::profilePhotoDialog));
         panel.addView(profileAction("Share username", R.drawable.ic_message_circle, () -> {
             Intent share = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "@" + current.account().handle());
-            startActivity(Intent.createChooser(share, "Vanishr username"));
+            startActivity(Intent.createChooser(share, "IRL username"));
         }));
         panel.addView(profileAction("Verify identity", R.drawable.ic_shield_check, this::identityDialog));
         panel.addView(profileAction("Backup & restore", R.drawable.ic_lock_keyhole, this::backupDialog));
@@ -4419,6 +4694,7 @@ public final class MainActivity extends AppCompatActivity {
         panel.addView(profileAction("Terms & safety", R.drawable.ic_shield_check, () -> openPublicPage(PlayPolicy.TERMS_URL)));
         panel.addView(profileAction("Support", R.drawable.ic_message_circle, this::contactSupport));
         panel.addView(profileAction("Licenses & source", R.drawable.ic_file_text, () -> { dismissContent(); legalNotices(); }));
+        if (ads.privacyChoices()) panel.addView(profileAction("Ad privacy choices", R.drawable.ic_shield_check, ads::showPrivacyChoices));
         TextView settingsInfo = design.text(settingsStatus(), 11, 500, MUTED);
         settingsInfo.setPadding(dp(16), dp(10), 0, 0); settingsInfo.setContentDescription("Remote settings status");
         panel.addView(settingsInfo);
@@ -4607,7 +4883,7 @@ public final class MainActivity extends AppCompatActivity {
         LinearLayout panel = vertical(); panel.setPadding(dp(22), dp(8), dp(22), dp(12));
         if (!enabled) {
             panel.addView(design.text("Back up your verified contacts and the private nicknames you gave them, so you can restore them on a new phone. "
-                + "The backup is encrypted on this phone with a recovery key that only you hold. Vanishr cannot read the backup or recover the key. "
+                + "The backup is encrypted on this phone with a recovery key that only you hold. IRL cannot read the backup or recover the key. "
                 + "Messages, photos, private keys and sign-in details are never backed up.", 13, 500, INK));
             panel.addView(design.spacer(10));
             panel.addView(profileAction("Turn on backup", R.drawable.ic_lock_keyhole, () -> beginBackup(current)));
@@ -4627,8 +4903,8 @@ public final class MainActivity extends AppCompatActivity {
     private String backupSummary(UUID owner) {
         long success = BackupState.lastSuccess(this, owner), now = System.currentTimeMillis();
         boolean failed = BackupState.lastFailed(this, owner);
-        if (BackupService.busy()) return "Backing up now. You can leave Vanishr; the upload finishes in the background.";
-        if (success == 0) return failed ? "Backup is on, but the first upload did not finish. Vanishr will try again when you open it."
+        if (BackupService.busy()) return "Backing up now. You can leave IRL; the upload finishes in the background.";
+        if (success == 0) return failed ? "Backup is on, but the first upload did not finish. IRL will try again when you open it."
             : "Backup is on. The first upload is waiting to run.";
         String when = now - success < 60_000 ? "just now" : android.text.format.DateUtils.getRelativeTimeSpanString(
             success, now, android.text.format.DateUtils.MINUTE_IN_MILLIS).toString().toLowerCase(Locale.getDefault());
@@ -4667,7 +4943,7 @@ public final class MainActivity extends AppCompatActivity {
         dismissContent();
         LinearLayout content = vertical(); content.setPadding(dp(22), dp(8), dp(22), dp(12));
         content.addView(design.text((first ? "Backup is on. " : "") + "Write this key down or keep it in a password manager. You need it to restore your contacts on a new phone. "
-            + "Vanishr cannot recover it for you. Keep it private: it unlocks your backup. You can show it again from Backup & restore.", 13, 500, INK));
+            + "IRL cannot recover it for you. Keep it private: it unlocks your backup. You can show it again from Backup & restore.", 13, 500, INK));
         content.addView(design.spacer(14));
         TextView code = design.text(text, 14, 700, INK);
         code.setTypeface(Typeface.MONOSPACE); code.setContentDescription("Recovery key");
@@ -4679,7 +4955,7 @@ public final class MainActivity extends AppCompatActivity {
     private void disableBackupDialog(ChatEngine current) {
         dismissContent();
         showDialog(new SecureSheet.Builder(this).setTitle("Turn off backup?")
-            .setMessage("The encrypted backup is deleted from the Vanishr server and this phone forgets the recovery key. "
+            .setMessage("The encrypted backup is deleted from the IRL server and this phone forgets the recovery key. "
                 + "Your contacts on this phone are not changed. You will not be able to restore from the deleted backup.")
             .setNegativeButton("Cancel", null).setPositiveButton("Turn off", (dialog, which) -> {
                 if (BackupService.busy()) { problem("A backup is still uploading. Try again in a moment."); return; }
@@ -4692,7 +4968,7 @@ public final class MainActivity extends AppCompatActivity {
         dismissContent();
         LinearLayout content = vertical(); content.setPadding(dp(22), dp(8), dp(22), dp(12));
         content.addView(design.text("Enter the recovery key you saved when backup was turned on. A contact is restored only when its current identity matches "
-            + "the one you verified before; anything else must be verified again. Keep Vanishr open until this finishes.", 13, 500, INK));
+            + "the one you verified before; anything else must be verified again. Keep IRL open until this finishes.", 13, 500, INK));
         content.addView(design.spacer(12));
         Ui.Field key = design.field("Recovery key", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
         key.input().setTypeface(Typeface.MONOSPACE);
@@ -4777,7 +5053,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private void contactSupport() {
         Intent email = new Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", PlayPolicy.SUPPORT, null))
-                .putExtra(Intent.EXTRA_SUBJECT, "Vanishr support");
+                .putExtra(Intent.EXTRA_SUBJECT, "IRL support");
         try { startActivity(email); }
         catch (ActivityNotFoundException failure) { problem("Email " + PlayPolicy.SUPPORT + ". Never include passwords, sign-in tokens or private keys."); }
     }
@@ -4802,7 +5078,7 @@ public final class MainActivity extends AppCompatActivity {
         agree.setText("I agree to the Terms and have read the Privacy policy.");
         content.addView(agree);
         ScrollView scroll = new ScrollView(this); scroll.addView(content);
-        SecureSheet sheet = new SecureSheet.Builder(this).setTitle("Before using Vanishr").setView(scroll)
+        SecureSheet sheet = new SecureSheet.Builder(this).setTitle("Before using IRL").setView(scroll)
             .setNegativeButton("Cancel", null).setPositiveButton("Continue", null).create();
         sheet.setOnShowListener(ignored -> {
             sheet.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
@@ -4819,7 +5095,7 @@ public final class MainActivity extends AppCompatActivity {
     private void policyScreen() {
         chatScreen = false;
         engine.presence().foreground(false);
-        title("vanishr", false);
+        title("irl", false);
         LinearLayout content = policyDetails();
         MaterialCheckBox agree = new MaterialCheckBox(this);
         agree.setText("I agree to the Terms and have read the Privacy policy.");
@@ -4947,7 +5223,7 @@ public final class MainActivity extends AppCompatActivity {
             deletionRetry(authorization.userMessage()); return;
         }
         if (failure instanceof RelayApi.ApiFailure apiFailure && apiFailure.status == 401) {
-            deletionRetry("Deletion was not authorized. Check your password or choose the Google account used to create this Vanishr account."); return;
+            deletionRetry("Deletion was not authorized. Check your password or choose the Google account used to create this IRL account."); return;
         }
         if (failure instanceof RelayApi.ApiFailure apiFailure) { deletionRetry(apiFailure.userMessage()); return; }
         if (failure instanceof java.io.IOException) {
@@ -4976,7 +5252,7 @@ public final class MainActivity extends AppCompatActivity {
         clearProfileAvatars(); dismissContent();
         root.removeAllViews();
         screenPadding(20);
-        title("vanishr", false);
+        title("irl", false);
         ChatEngine current = engine;
         LinearLayout content = vertical();
         content.addView(design.text("Account deletion is pending", 22, 700, INK));
@@ -5733,6 +6009,7 @@ public final class MainActivity extends AppCompatActivity {
         composerPeer=null;
         sendControl=null; attachmentControl=null;
         homeQuery=""; listFilter = ChatListModel.Filter.ALL;
+        nearby = null; nearbyWaiting = 0;
         conversationName = null; conversationUsername = null;
         contactStatus = null;
         messageScroll = null; shownEntries = java.util.List.of(); actionError = null;
@@ -5746,6 +6023,7 @@ public final class MainActivity extends AppCompatActivity {
 
     @Override protected void onResume() {
         super.onResume(); resumed = true;
+        ads.resume();
         if (engine == null) load();
         else { render(); showGoogleDeletionFailure(); if (googleAttempt != null && googleAttempt.idToken != null) completeGoogle(); }
         checkForUpdates(false);
@@ -5757,11 +6035,14 @@ public final class MainActivity extends AppCompatActivity {
         notificationIntent(intent);
         if (resumed) { if (engine == null) load(); else render(); }
     }
-    @Override protected void onPause() { resumed = false; hideContent(); super.onPause(); }
+    // Our own full-screen ad covers the app without the person leaving it, so the screen underneath is kept for when the ad closes.
+    // Leaving the app from the ad still stops this activity, which clears the screen as leaving it otherwise does.
+    @Override protected void onPause() { resumed = false; ads.pause(); if (!ads.fullScreen()) hideContent(); super.onPause(); }
+    @Override protected void onStop() { if (!resumed && ads.fullScreen()) hideContent(); super.onStop(); }
     @Override public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) resumeAfterPhoneUnlock();
     }
     @Override protected void onSaveInstanceState(Bundle state) { super.onSaveInstanceState(new Bundle()); }
-    @Override protected void onDestroy() { clearProfileAvatars(); selectedProfilePhoto = null; profilePhotoOwner = null; dismissContent(); if (googleCancellation != null) googleCancellation.cancel(); if (googleAttempt != null) googleAttempt.idToken = null; googleAttempt = null; ui.removeCallbacksAndMessages(null); unregisterReceiver(pushRefresh); unregisterReceiver(phoneUnlocked); if (cameraImage != null) cameraImage.recycle(); work.shutdown(); reader.shutdownNow(); previewReader.shutdownNow(); imageWork.shutdown(); saveWork.shutdown(); photoWork.shutdownNow(); updateWork.shutdownNow(); super.onDestroy(); }
+    @Override protected void onDestroy() { clearProfileAvatars(); selectedProfilePhoto = null; profilePhotoOwner = null; dismissContent(); if (googleCancellation != null) googleCancellation.cancel(); if (googleAttempt != null) googleAttempt.idToken = null; googleAttempt = null; ui.removeCallbacksAndMessages(null); ads.destroy(); unregisterReceiver(pushRefresh); unregisterReceiver(phoneUnlocked); if (cameraImage != null) cameraImage.recycle(); work.shutdown(); reader.shutdownNow(); previewReader.shutdownNow(); imageWork.shutdown(); saveWork.shutdown(); photoWork.shutdownNow(); updateWork.shutdownNow(); super.onDestroy(); }
 }

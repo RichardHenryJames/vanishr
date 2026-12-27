@@ -126,7 +126,7 @@ first, including the absent Google/Firebase client configuration.
    device and identity it names. `.\scripts\sign-admin-identity.ps1 -Check` prints what is committed;
    `prepare-download.ps1` runs `-Check -AppRelease` right after the settings check and stops if the app and the certificate
    disagree. See [Changing the admin's phone](#changing-the-admins-phone).
-7. The logo is one picture, [Overlapping Green Chat Bubbles.png](<../Overlapping Green Chat Bubbles.png>): a square with a flat
+7. The logo is one picture, [IRL Chat Bubble.png](<../IRL Chat Bubble.png>): a square with a flat
    background and the artwork on it. [prepare-brand-assets.ps1](../scripts/prepare-brand-assets.ps1) makes every logo file from it:
    the in-app logo and the website's icon and favicon (the picture with rounded corners), the Apple icon (the plain square), the
    launcher icon (the artwork scaled to sit inside the adaptive icon's safe circle, over the picture's own background, whose colour

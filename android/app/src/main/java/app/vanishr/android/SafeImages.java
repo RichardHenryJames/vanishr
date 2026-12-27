@@ -18,7 +18,7 @@ final class SafeImages {
     private SafeImages() { }
 
     /**
-     * Writes a received photo, unchanged, into the shared Pictures/Vanishr folder through MediaStore. Android 10 and later
+     * Writes a received photo, unchanged, into the shared Pictures/IRL folder through MediaStore. Android 10 and later
      * need no storage permission for a file the app creates. Nothing is written for a format the gallery cannot show.
      */
     @androidx.annotation.RequiresApi(29)
@@ -32,9 +32,9 @@ final class SafeImages {
         ContentResolver resolver = context.getContentResolver();
         String stamp = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss", java.util.Locale.ROOT));
         ContentValues values = new ContentValues();
-        values.put(MediaStore.MediaColumns.DISPLAY_NAME, "Vanishr_" + stamp + extension);
+        values.put(MediaStore.MediaColumns.DISPLAY_NAME, "IRL_" + stamp + extension);
         values.put(MediaStore.MediaColumns.MIME_TYPE, type);
-        values.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Vanishr");
+        values.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/IRL");
         values.put(MediaStore.MediaColumns.IS_PENDING, 1);
         Uri item = resolver.insert(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), values);
         if (item == null) throw new IOException("Gallery unavailable");

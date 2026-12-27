@@ -16,8 +16,8 @@ $version = [string]$feed.versionName
 if ($version -cnotmatch '^\d+\.\d+\.\d+$' -or $feed.versionCode -le 0 -or $feed.apkUrl -cne "$($settings.origin)/vanishr-$version.apk") { throw 'Invalid website release metadata.' }
 $apk = Get-Item (Join-Path $Stage "vanishr-$version.apk")
 if ($apk.Length -ne $feed.size -or (Get-FileHash $apk.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -ne $feed.sha256) { throw 'Website release metadata does not match the APK.' }
-$assets = @('app-overview.jpg', 'app-overview-mobile.jpg', 'social.jpg', 'app-chats.png', 'app-chat.png', 'app-disappearing.png', 'app-photos.png', 'app-group.png', 'app-verify.png', 'manrope.ttf', 'MANROPE-OFL.txt', 'lucide.min.js', 'LUCIDE-LICENSE.txt')
-$static = @('site.css', 'site.js', 'robots.txt', 'sitemap.xml', 'llms.txt', 'icon.png', 'favicon.ico', 'apple-touch-icon.png', 'ota/settings.json', 'ota/admin-identity.json') + @($assets | ForEach-Object { 'assets/' + $_ })
+$assets = @('app-overview.jpg', 'app-overview-mobile.jpg', 'social.jpg', 'app-chats.png', 'app-chat.png', 'app-disappearing.png', 'app-photos.png', 'app-group.png', 'app-verify.png', 'app-random.png', 'app-nearby.png', 'app-people.png', 'manrope.ttf', 'MANROPE-OFL.txt', 'lucide.min.js', 'LUCIDE-LICENSE.txt')
+$static = @('site.css', 'site.js', 'robots.txt', 'sitemap.xml', 'llms.txt', 'app-ads.txt', 'icon.png', 'favicon.ico', 'apple-touch-icon.png', 'ota/settings.json', 'ota/admin-identity.json') + @($assets | ForEach-Object { 'assets/' + $_ })
 foreach ($relative in $static) {
     $target = Join-Path $Stage $relative
     $null = New-Item -ItemType Directory -Path (Split-Path $target -Parent) -Force
@@ -26,7 +26,7 @@ foreach ($relative in $static) {
 $consentPanel = @'
 <aside class="consent-strip" id="analytics-consent" aria-label="Website analytics choice" hidden>
   <div class="wrap consent-inner">
-    <div class="consent-copy"><h2>Help improve Vanishr</h2><p>Allow Google Analytics for site visits and downloads? No chat data. <a href="/privacy/#analytics">Privacy</a></p><p data-consent-status data-consent-note hidden></p></div>
+    <div class="consent-copy"><h2>Help improve IRL</h2><p>Allow Google Analytics for site visits and downloads? No chat data. <a href="/privacy/#analytics">Privacy</a></p><p data-consent-status data-consent-note hidden></p></div>
     <div class="consent-actions"><button class="button secondary" type="button" data-consent-deny>No thanks</button><button class="button primary" type="button" data-consent-allow>Allow</button></div>
   </div>
 </aside>

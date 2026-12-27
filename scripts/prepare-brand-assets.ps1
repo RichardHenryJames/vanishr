@@ -1,11 +1,11 @@
 #requires -Version 7.4
-# Makes every logo file of the app and the website from one picture, "Overlapping Green Chat Bubbles.png": a square, flat-coloured
+# Makes every logo file of the app and the website from one picture, "IRL Chat Bubble.png": a square, flat-coloured
 # background with the artwork on it. With -Verify nothing is written; it stops if a committed file is not what this picture gives.
 # -PlayIcon <path> also writes the 512 x 512 icon that the Google Play listing asks for (outside the repository, not verified).
 param([switch]$Verify, [string]$PlayIcon)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$sourceName = 'Overlapping Green Chat Bubbles.png'
+$sourceName = 'IRL Chat Bubble.png'
 Add-Type -AssemblyName System.Drawing
 
 function Write-Asset([string]$RelativePath, [byte[]]$Bytes) {

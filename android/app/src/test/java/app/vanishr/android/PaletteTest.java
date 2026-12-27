@@ -67,21 +67,20 @@ public class PaletteTest {
             double ratio = Palette.contrast(pair.foreground(), pair.ground());
             assertTrue(pair.name() + " is " + String.format("%.2f", ratio) + " to 1 in the light look", ratio >= 4.5);
         }
-        // Two were already under 4.5 in the light look before the dark one was added (small grey text on my bubble, the initials of a warm
-        // avatar). They are kept as they were, and the palette test below holds every light color to its old value.
-        assertEquals("muted on my bubble, as it was", 4.10, Palette.contrast(Palette.LIGHT.muted(), Palette.LIGHT.tint()), 0.01);
+        // One is under 4.5 in the light look, the initials of a warm avatar, as it was before the dark look was added.
         assertEquals("warm on its tint, as it was", 4.37, Palette.contrast(Palette.LIGHT.warm(), Palette.LIGHT.warmTint()), 0.01);
+        assertTrue("muted on my bubble", Palette.contrast(Palette.LIGHT.muted(), Palette.LIGHT.tint()) >= 4.5);
     }
 
-    @Test public void theLightLookIsExactlyWhatItWasBeforeTheDarkOneWasAdded() {
+    @Test public void theLightLookIsTheIrlViolet() {
         Palette.Colors c = Palette.LIGHT;
         assertFalse(c.dark());
-        assertEquals(0xFF182724, c.ink()); assertEquals(0xFF67756F, c.muted()); assertEquals(0xFFF5F8F6, c.canvas()); assertEquals(0xFFFFFFFF, c.surface());
-        assertEquals(0xFFE2E8E4, c.line()); assertEquals(0xFF146C58, c.primary()); assertEquals(0xFFDDF1E9, c.tint());
+        assertEquals(0xFF1C1634, c.ink()); assertEquals(0xFF68627E, c.muted()); assertEquals(0xFFF7F6FD, c.canvas()); assertEquals(0xFFFFFFFF, c.surface());
+        assertEquals(0xFFE8E5F3, c.line()); assertEquals(0xFF6842E8, c.primary()); assertEquals(0xFFEDE9FE, c.tint());
         assertEquals(0xFF355CBE, c.blue()); assertEquals(0xFFE8EDFA, c.blueTint()); assertEquals(0xFFA63F50, c.error()); assertEquals(0xFFFCEEF0, c.errorTint());
         assertEquals(0xFF896B19, c.warm()); assertEquals(0xFFF7EFD6, c.warmTint());
-        assertEquals(0xFFCDE4DA, c.quoteTint()); assertEquals(0xFFEEF3F0, c.quoteSurface()); assertEquals(0xFF40524C, c.snippet());
-        assertEquals(0xFFDDE8E2, c.doodles()); assertEquals(0x14146C58, c.ripple());
+        assertEquals(0xFFE4DEFD, c.quoteTint()); assertEquals(0xFFF3F1FC, c.quoteSurface()); assertEquals(0xFF4A4464, c.snippet());
+        assertEquals(0xFFE5E0F7, c.doodles()); assertEquals(0x146842E8, c.ripple());
         // The pairs that are two colors in the dark look are one in the light look.
         assertEquals(c.primary(), c.accent()); assertEquals(c.muted(), c.mutedFill()); assertEquals(c.blue(), c.blueFill());
         assertEquals(c.error(), c.errorFill()); assertEquals(c.warm(), c.warmFill()); assertEquals(c.line(), c.outline());

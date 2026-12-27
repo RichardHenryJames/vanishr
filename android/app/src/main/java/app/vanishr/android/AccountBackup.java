@@ -181,7 +181,7 @@ final class AccountBackup {
 
     /** Rejects anything the app itself would not have written; a backup is untrusted input until fully validated. */
     static Snapshot decode(byte[] json, UUID owner) throws Rejected {
-        Rejected unreadable = new Rejected("This backup is damaged or was made by a newer version of Vanishr.");
+        Rejected unreadable = new Rejected("This backup is damaged or was made by a newer version of IRL.");
         Snapshot snapshot;
         try { snapshot = JSON.fromJson(new String(json, StandardCharsets.UTF_8), Snapshot.class); }
         catch (RuntimeException failure) { throw unreadable; }

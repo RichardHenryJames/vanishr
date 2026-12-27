@@ -1649,6 +1649,84 @@ constraint it drops exists under the name the first migration gives it); several
 same time under load; and what happens to a contact's pinned identity when a second device
 appears.
 
+## Nearby people (0.8.0)
+
+Nearby is an opt-in way for adults to find other adults in the same area and, once both have said hi, to chat. It is the first feature
+in which the relay holds something about where an account is, so its limits are stated here.
+
+**What the relay holds (table `nearby_profiles`, `nearby_waves`, `nearby_matches`, migration V15).** For an account that has joined: the
+index of a grid cell 0.05 degrees wide (about 5.5 km by 5 km in India) that the phone worked out itself, a nickname of 2 to 24 characters
+(letters, digits and a few marks; no more than four digits; no link or messenger names), a 32-bit mask over a fixed list of interests, an
+optional "up for" status from a fixed list that expires after 2 to 6 hours, the time the person confirmed they are an adult, and an expiry
+12 hours after the last refresh. The phone sends no coordinates: it asks Android for an approximate location (`ACCESS_COARSE_LOCATION` only,
+never fine or background location, asked for while the sheet is open), turns it into the cell and drops it. A person can choose a city
+instead, and then no location is read at all. Rows past their expiry are ignored by every query and deleted every five minutes.
+
+**What other people see.** Nickname, interests, status and a distance between cell centres rounded to "in your area" or about 10, 25, 50
+or 100 km, at most 40 people nearest first. Never the username, the cell, the account's identity key or a direction (the radar's angle is
+a hash of the account ID and means nothing). Distances from two cells carry their own rounding error of up to a cell, which is the point.
+
+**Tracking and scraping.** Because only a cell is known, the best anyone can learn about a person is their cell, however they ask.
+To make a sweep of a city costly the relay allows each account 8 changes of cell a day, 30 profile updates and 60 list reads an hour, 40
+hellos a day and 120 inbox reads an hour, and a list shows people within at most 100 km. An attacker with many accounts can still map where
+joined people are to the size of a cell; Nearby does not claim to stop that, only to keep it to cell size and make it slow. A person using a
+fake position (a city they are not in) is not detected.
+
+**Contact and consent.** Nothing is delivered to anyone without a saved contact. A hello is a row, not a message. When both accounts have
+said hi the relay records a match, and each phone then saves the other as a contact from the match. The relay does not hold the match open
+for ever: it is deleted when either account blocks the other or is erased, and a blocked pair is hidden from each other's list and inbox.
+A pending hello is kept 7 days, at most 100 per recipient.
+
+**What a match is not.** The identity key of a match comes from the relay, so it is the relay's word: a malicious relay could in principle
+introduce another key at that first contact, as it could for any first contact pinned without a comparison. The phone therefore marks a match
+(`nearby/<id>` in the vault) and `ChatEngine.independentlyVerified` is false for it: it shows "not verified yet", cannot be invited to a group,
+receives no profile photo, shares no online or typing status and is not in the encrypted contacts backup, until the person compares safety
+numbers (Contact profile, Verify identity), which removes the mark. Chat itself is the same Signal session as any other contact.
+
+**Minors and abuse.** The sheet asks for a date of birth, checks it on the phone and sends only "adult" (the relay stores when). It is a
+neutral entry with no preset age, and a person who enters an age under 18 is refused on that phone for a day. This is not proof of age: it
+can be walked round, and the Play listing is separately restricted to adults. Reports are the ordinary safety reports (metadata only,
+moderated by the pinned admin, 30 days); three different accounts reporting one person within a day hides them from Nearby for seven days
+(`nearby-hidden:<id>` in Redis), which a few colluding accounts could use to hide someone, and which the admin can only clear by waiting
+for it to expire. There is no automatic detection of grooming, sexual content or scams in Nearby, because chats are end-to-end encrypted and
+Nearby shows no free text beyond the nickname. Nobody in Nearby is verified, and the screens say so.
+
+**What the relay's operator can see that it could not before.** Which accounts have joined Nearby, their cell, nickname, interests, status, who
+said hi to whom and which pairs matched, and when. End-to-end encryption does not cover any of that. The privacy policy says so.
+
+## Random chat (0.8.0)
+
+Random chat pairs two adults who are searching at the same moment. It is the riskiest feature in the app: strangers, in private, with chats
+that vanish.
+
+**What the relay holds (`random_waiting`, `random_sessions`, migration V16).** While searching: the account, its chosen nickname and interest
+mask, removed when paired, on cancel, or a minute after the phone stops polling. A pairing: both IDs, nicknames, interests, ready and keep
+flags and times, deleted after 24 hours. When both keep, the pair is stored in `nearby_matches` with both nicknames until a block or
+erasure. Nothing about location, and no message content.
+
+**Limits.** 30 new searches per 10 minutes and 60 polls a minute per account; blocked pairs, matched pairs and pairs from the last two
+minutes are not paired again. Three reports from different accounts in a day remove a person from random chat and Nearby for seven days.
+
+**What the app does with a stranger.** The stranger is a temporary contact shown only by nickname, with chat only: no attach button, no
+profile, photos they send are discarded, and the chat is removed when either side leaves (what still arrives from someone who was left is
+dropped for a day). The identity key comes from the relay, as for a Nearby match, so it is shown as not verified once kept.
+
+**Residual risks.** Age is self-declared on the phone; the Play listing restricts minors but cannot prove age. There is no automatic
+moderation: messages are end-to-end encrypted, so harmful content can only be acted on through reports and blocks, which carry no message
+text. A determined abuser can create new accounts; rate limits slow this but do not stop it. Colluding accounts could hide someone by
+reporting them.
+
+## Ads (0.8.0)
+
+Google's Mobile Ads SDK and consent SDK (UMP) are part of the app. They are closed source and run in the app's process with its permissions,
+so they are inside the trust boundary: nothing from chats, contacts, the account, nicknames, interests or the Nearby square is passed to
+them, but code in the same process could technically read what the app reads. The SDK collects the advertising ID, IP address (and the
+approximate location derived from it), ad interactions, diagnostics and device information, and shares them with Google and its partners.
+
+Ads appear only on the chat list, among Nearby results and after random chat. Ad content is capped at the teen rating. The full-screen ad is
+a separate activity: while it covers the app, the screen underneath is kept (and not redrawn), and leaving the app from the ad wipes it as
+leaving the app always does. The app's own windows stay `FLAG_SECURE`; the ad's window is Google's.
+
 ## Notification navigation
 
 From 0.3.6, an absent notification preference defaults to enabled. Existing saved

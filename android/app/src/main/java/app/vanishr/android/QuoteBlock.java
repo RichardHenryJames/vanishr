@@ -60,7 +60,7 @@ final class QuoteBlock extends LinearLayout {
     QuoteBlock opens(Runnable action) {
         setOnClickListener(view -> action.run());
         // Clipped to the rounded corners of the quote by the outline set in the constructor.
-        setForeground(new RippleDrawable(ColorStateList.valueOf(Ui.dark ? 0x2EFFFFFF : 0x24146C58), null, new ColorDrawable(Color.WHITE)));
+        setForeground(new RippleDrawable(ColorStateList.valueOf(Ui.dark ? 0x2EFFFFFF : 0x246842E8), null, new ColorDrawable(Color.WHITE)));
         ViewCompat.replaceAccessibilityAction(this, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK, "Go to the quoted message", null);
         return this;
     }

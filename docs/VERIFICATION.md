@@ -1,7 +1,74 @@
 # Verification and release gates
 
-Evidence refreshed on Windows, 2026-11-21 UTC. This is a development foundation,
+Evidence refreshed on Windows, 2026-12-26 UTC. This is a development foundation,
 not a production security assessment or independent audit.
+
+## Release 0.8.0 / IRL random chat and Nearby (2026-12-27)
+
+The app is now **IRL: Random Chat Nearby** (violet palette and new icon; package, domain and repository unchanged). Added after the Nearby
+work below: **random chat** (relay migration V16, `/random/*`), masked profiles for people met through discovery, a redesigned home with
+Random chat and Nearby tiles, and a centred layout on tablets.
+
+- **Relay tests** (`mvn -B -ntp verify`): 120 run, 0 failures, 2 skipped as before; three new integration tests cover pairing, keeping,
+  reports and blocks for random chat.
+- **Android:** unit tests, `lintDebug` and `lintRelease` pass; the instrumentation compiles.
+- **On emulators:** random chat age, rules, searching, pairing with shared interests, messages, Keep (friends), Next, "left the chat",
+  a late message being dropped, report and block; Nearby two-account flow again; an under-18 entry refused; tablet layout.
+- **Live relay:** V16 published to Azure (`/health` up). The signed bundle (`bundletool` universal APK) created a throwaway account on the
+  live relay, searched in random chat, published a Nearby profile for a chosen city, then deleted the account; the server showed no rows
+  left. Found on the way and fixed: a failed first Nearby publish returned to the introduction without saying why.
+- **Store assets** (not committed): see [PLAY-STORE.md](PLAY-STORE.md#irl-random-chat-and-nearby-080).
+- **Build 56** (replaces 55, which was only saved in a Play draft): saved photos now go to `Pictures/IRL` with an `IRL_` prefix (the code
+  still used a discarded working name). Unit tests and `lintDebug` pass, the five photo-saving instrumentation tests pass on the emulator,
+  and the signed bundle reports versionCode 56.
+- **Ads** (added to build 56 before it was uploaded): Google's test ads on an emulator showed the banner under the chat list, the native ad
+  between people in Nearby and the full-screen ad after random chats; closing the full-screen ad returned to the same screen without a reload,
+  and leaving the app while it showed cleared the screen.
+- **Build 57** (replaces 56 in the Play draft): the Google Play build no longer has the admin remote-photos feature or the gallery
+  permissions (`READ_MEDIA_IMAGES`, `READ_MEDIA_VISUAL_USER_SELECTED`, `READ_EXTERNAL_STORAGE`, removed by `src/play/AndroidManifest.xml`).
+  The signed bundle's manifest was checked for them, it installed and opened on the emulator, and only the real ad IDs are in the dex.
+  The direct-download APK still has the feature.
+- **Not verified:** a real location fix, a physical phone, a Google Play install, Google sign-in in the release build, and discarding a photo
+  sent by a modified client.
+
+Earlier 0.8.0 evidence (Nearby only, 2026-12-26):
+
+Design and limits: [THREAT-MODEL.md](THREAT-MODEL.md#nearby-people-080), [API.md](API.md) (the `/nearby` rows) and the Play checklist in
+[PLAY-STORE.md](PLAY-STORE.md#irl-random-chat-and-nearby-080). The app is positioned for adults (18+) who want to meet people near them and then chat privately.
+It is an opt-in layer over the existing encrypted messenger. **Relay migration V15 (`nearby_profiles`, `nearby_waves`, `nearby_matches`) is
+additive; the relay must be published before this version is released or Nearby cannot connect.** Version 0.8.0 / code 55; the terms version
+(`PlayPolicy.VERSION`) is `2026-12-26`, so every user accepts the new terms once.
+
+- **What it does.** An adult confirms a date of birth (checked on the phone only; the relay stores an "adult confirmed" time, not the date), reads
+  the location disclosure, and either allows approximate location or picks a city. The phone sends one square of about 5.5 km (a grid cell),
+  never coordinates. The relay returns up to 40 people within 25, 50 or 100 km with a rounded distance (0, 10, 25, 50 or 100 km), their
+  nickname, interests (a 24-item list) and an optional "up for" status (12 fixed choices, 2 hours). Saying hi sends a wave; a chat opens
+  only when both have waved, as a chat-only contact marked "met nearby, identity not verified" until the user verifies it.
+- **Safety rules enforced on the relay.** Nickname 2 to 24 characters, no links or messenger names; at most 8 moves to another square a day, 30
+  profile updates, 60 list reads and 120 inbox reads an hour, 40 waves a day; a profile is visible 12 hours; waves last 7 days; blocking removes
+  waves and matches between the two accounts; three different reporters within 24 hours hide a person from Nearby for 7 days and stop them
+  coming back; deleting the account removes the Nearby rows.
+- **Relay tests** (`mvn -f relay/pom.xml test`): 117 run, 0 failures, 2 skipped as before. New integration tests:
+  `nearbyPeopleAreAdultOptInCoarseAndTalkOnlyAfterBothWave`, `nearbyLimitsHowOftenAPositionMovesAndDeletesWithTheAccount` and
+  `threeReportsHideAPersonFromNearbyAndStopThemComingBack`; the table-list assertion now includes the three new tables.
+- **Android tests:** `:app:testDebugUnitTest` 196 pass (new `NearbyTest`: grid cell, distance buckets, age check, nickname rules);
+  `:client-core` 38 pass; `:app:lintDebug` passes (the nine existing non-translatable strings were marked `translatable="false"` so that the
+  Hindi strings could be added without a MissingTranslation error).
+- **On two emulators against a local relay** (Android 12, `google_apis`, a local CA): sign-up, terms, Nearby introduction, age, location
+  disclosure, Android's permission prompt, city picker, profile with interests, radar and list; a real two-account flow (A says hi, B sees the
+  hello and says hi back, both save the contact, an encrypted message from A reaches B: state DELIVERED); the contact profile shows "met nearby,
+  identity not verified", and "Verify identity" turns the chat header to verified; Hide me, Show me and Delete my nearby profile; the report and
+  block pages; the Hindi UI. Ten made-up people around Delhi were seeded for the radar and list.
+- **Not verified.**
+  - The real location fix (`ACCESS_COARSE_LOCATION` through the fused and network providers) could not be tested: the emulator gives no coarse
+    fix, so only the city fallback ran. The code path is covered by review and by the grid-cell unit tests, not by a device.
+  - Report and block from the Nearby list showed their pages but could not complete for the seeded people (they have no device); the
+    relay behaviour is covered by the integration tests above.
+  - No physical phone and no load test were used. The new Terms, Privacy, Security and Delete-account pages are written but are only visible
+    to the public after the website is published.
+- **Store assets** (not committed): `.tools\play-store-0.8.0\screenshots\en-US` (5) and `hi-IN` (4), 1080 x 1920 24-bit PNG without alpha,
+  real screens with made-up people, and `feature-graphic-1024x500.png`. The screens were taken from the emulator framebuffer because the app
+  keeps `FLAG_SECURE` on, as in 0.7.0; no protection of the app was changed for them.
 
 ## Release 0.7.2 / A chat that opens at once, a startup bar that keeps flowing and a dark look (2026-11-20)
 

@@ -35,6 +35,13 @@ public class AccountSafety {
         cleanup.direct(actor.userId(), peer);
         database.update("DELETE FROM admin_introductions WHERE (user_id = ? AND admin_id = ?) OR (user_id = ? AND admin_id = ?)",
                 actor.userId(), peer, peer, actor.userId());
+        // Neither account may keep a pending wave or a nearby match with the other.
+        database.update("DELETE FROM nearby_waves WHERE (from_id = ? AND to_id = ?) OR (from_id = ? AND to_id = ?)",
+                actor.userId(), peer, peer, actor.userId());
+        database.update("DELETE FROM nearby_matches WHERE low_id = LEAST(?::uuid, ?::uuid) AND high_id = GREATEST(?::uuid, ?::uuid)",
+                actor.userId(), peer, actor.userId(), peer);
+        database.update("UPDATE random_sessions SET ended_at = now() WHERE ((first_id = ? AND second_id = ?) OR (first_id = ? AND second_id = ?)) AND ended_at IS NULL",
+                actor.userId(), peer, peer, actor.userId());
         List<Membership> invitations = database.query("""
                 DELETE FROM group_members invitation WHERE state = 'INVITED'
                     AND ((user_id = ? AND EXISTS(SELECT 1 FROM group_members other WHERE other.group_id = invitation.group_id AND other.user_id = ?))
