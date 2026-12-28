@@ -1,0 +1,822 @@
+{
+  "version": 1,
+  "aspect": "4:3",
+  "width": 800,
+  "height": 600,
+  "viewBox": "0 0 800 600",
+  "textZone": {
+    "top": 372,
+    "bottom": 600,
+    "note": "Keep captions in this band; white text is contrast-checked against the colour under it."
+  },
+  "order": [
+    "restaurant",
+    "cafe",
+    "bar",
+    "pub",
+    "brewery",
+    "nightclub",
+    "fast_food",
+    "street_food",
+    "dessert",
+    "food_court",
+    "park",
+    "garden",
+    "lake",
+    "beach",
+    "viewpoint",
+    "trail",
+    "museum",
+    "art_gallery",
+    "theatre",
+    "cinema",
+    "heritage",
+    "market",
+    "mall",
+    "bowling",
+    "arcade",
+    "sports_venue",
+    "amusement",
+    "bookstore",
+    "coworking",
+    "activity_centre",
+    "other"
+  ],
+  "types": {
+    "restaurant": {
+      "id": "restaurant",
+      "category": "food-cafes",
+      "categoryColour": "#F59E0B",
+      "icon": "utensils",
+      "glyph": "restaurant",
+      "pattern": "scallops",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#F59E0B",
+        "to": "#9A3412",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#A1490F",
+        "captionContrast": 6.04,
+        "svg": "venue-art/restaurant.svg"
+      },
+      "dark": {
+        "from": "#704F1F",
+        "to": "#5D2618",
+        "glyph": "#FDEAC9",
+        "captionUnder": "#452A1D",
+        "captionContrast": 13.11,
+        "svg": "venue-art/restaurant-dark.svg"
+      }
+    },
+    "cafe": {
+      "id": "cafe",
+      "category": "food-cafes",
+      "categoryColour": "#F59E0B",
+      "icon": "coffee",
+      "glyph": "cafe",
+      "pattern": "dots",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#D6893A",
+        "to": "#5A3416",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#563216",
+        "captionContrast": 11.27,
+        "svg": "venue-art/cafe.svg"
+      },
+      "dark": {
+        "from": "#634632",
+        "to": "#3A261A",
+        "glyph": "#F6E5D4",
+        "captionUnder": "#2C201D",
+        "captionContrast": 15.77,
+        "svg": "venue-art/cafe-dark.svg"
+      }
+    },
+    "bar": {
+      "id": "bar",
+      "category": "nightlife",
+      "categoryColour": "#202337",
+      "icon": "wine",
+      "glyph": "bar",
+      "pattern": "lines",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#40408A",
+        "to": "#171A2C",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#171A2C",
+        "captionContrast": 17.21,
+        "svg": "venue-art/bar.svg"
+      },
+      "dark": {
+        "from": "#272952",
+        "to": "#151726",
+        "glyph": "#D5D5E5",
+        "captionUnder": "#151726",
+        "captionContrast": 17.76,
+        "svg": "venue-art/bar-dark.svg"
+      }
+    },
+    "pub": {
+      "id": "pub",
+      "category": "nightlife",
+      "categoryColour": "#202337",
+      "icon": "beer",
+      "glyph": "pub",
+      "pattern": "dots",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#6A4A30",
+        "to": "#1B1713",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#2C2218",
+        "captionContrast": 15.57,
+        "svg": "venue-art/pub.svg"
+      },
+      "dark": {
+        "from": "#382D2E",
+        "to": "#171618",
+        "glyph": "#DED7D1",
+        "captionUnder": "#1E1B21",
+        "captionContrast": 17.02,
+        "svg": "venue-art/pub-dark.svg"
+      }
+    },
+    "brewery": {
+      "id": "brewery",
+      "category": "nightlife",
+      "categoryColour": "#202337",
+      "icon": "beer",
+      "glyph": "brewery",
+      "pattern": "chevrons",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#8F6A22",
+        "to": "#231A0B",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#423111",
+        "captionContrast": 12.51,
+        "svg": "venue-art/brewery.svg"
+      },
+      "dark": {
+        "from": "#473A28",
+        "to": "#1B1714",
+        "glyph": "#E6DECE",
+        "captionUnder": "#27221F",
+        "captionContrast": 15.73,
+        "svg": "venue-art/brewery-dark.svg"
+      }
+    },
+    "nightclub": {
+      "id": "nightclub",
+      "category": "nightlife",
+      "categoryColour": "#202337",
+      "icon": "music",
+      "glyph": "nightclub",
+      "pattern": "rays",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#8D75FF",
+        "to": "#1D1840",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#1F1941",
+        "captionContrast": 16.49,
+        "svg": "venue-art/nightclub.svg"
+      },
+      "dark": {
+        "from": "#463E80",
+        "to": "#181631",
+        "glyph": "#E6E1FF",
+        "captionUnder": "#18172E",
+        "captionContrast": 17.49,
+        "svg": "venue-art/nightclub-dark.svg"
+      }
+    },
+    "fast_food": {
+      "id": "fast_food",
+      "category": "food-cafes",
+      "categoryColour": "#F59E0B",
+      "icon": "sandwich",
+      "glyph": "fast_food",
+      "pattern": "plus",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#F97316",
+        "to": "#991B1B",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#8E1D18",
+        "captionContrast": 8.98,
+        "svg": "venue-art/fast_food.svg"
+      },
+      "dark": {
+        "from": "#713E23",
+        "to": "#5C181D",
+        "glyph": "#FEE0CC",
+        "captionUnder": "#40191E",
+        "captionContrast": 15.26,
+        "svg": "venue-art/fast_food-dark.svg"
+      }
+    },
+    "street_food": {
+      "id": "street_food",
+      "category": "food-cafes",
+      "categoryColour": "#F59E0B",
+      "icon": "soup",
+      "glyph": "street_food",
+      "pattern": "confetti",
+      "accent": "#F4F1EA",
+      "light": {
+        "from": "#E8A317",
+        "to": "#7C3F0B",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#8A510D",
+        "captionContrast": 6.43,
+        "svg": "venue-art/street_food.svg"
+      },
+      "dark": {
+        "from": "#6B5124",
+        "to": "#4C2C14",
+        "glyph": "#FAEBCC",
+        "captionUnder": "#3E2C1D",
+        "captionContrast": 13.27,
+        "svg": "venue-art/street_food-dark.svg"
+      }
+    },
+    "dessert": {
+      "id": "dessert",
+      "category": "food-cafes",
+      "categoryColour": "#F59E0B",
+      "icon": "ice-cream-cone",
+      "glyph": "dessert",
+      "pattern": "dots",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#F472B6",
+        "to": "#9D174D",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#901849",
+        "captionContrast": 8.7,
+        "svg": "venue-art/dessert.svg"
+      },
+      "dark": {
+        "from": "#6F3D63",
+        "to": "#5E1638",
+        "glyph": "#FDE0EF",
+        "captionUnder": "#411730",
+        "captionContrast": 15.11,
+        "svg": "venue-art/dessert-dark.svg"
+      }
+    },
+    "food_court": {
+      "id": "food_court",
+      "category": "food-cafes",
+      "categoryColour": "#F59E0B",
+      "icon": "utensils-crossed",
+      "glyph": "food_court",
+      "pattern": "grid",
+      "accent": "#F4F1EA",
+      "light": {
+        "from": "#F4B42C",
+        "to": "#A34508",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#AC6213",
+        "captionContrast": 4.66,
+        "svg": "venue-art/food_court.svg"
+      },
+      "dark": {
+        "from": "#6F582C",
+        "to": "#622F12",
+        "glyph": "#FDEFD1",
+        "captionUnder": "#473320",
+        "captionContrast": 11.92,
+        "svg": "venue-art/food_court-dark.svg"
+      }
+    },
+    "park": {
+      "id": "park",
+      "category": "free-activities",
+      "categoryColour": "#84CC16",
+      "icon": "trees",
+      "glyph": "park",
+      "pattern": "dots",
+      "accent": "#F4F1EA",
+      "light": {
+        "from": "#43A047",
+        "to": "#14532D",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#154F2A",
+        "captionContrast": 9.62,
+        "svg": "venue-art/park.svg"
+      },
+      "dark": {
+        "from": "#295037",
+        "to": "#133727",
+        "glyph": "#D6EAD7",
+        "captionUnder": "#142B25",
+        "captionContrast": 14.98,
+        "svg": "venue-art/park-dark.svg"
+      }
+    },
+    "garden": {
+      "id": "garden",
+      "category": "free-activities",
+      "categoryColour": "#84CC16",
+      "icon": "flower-2",
+      "glyph": "garden",
+      "pattern": "scallops",
+      "accent": "#F4F1EA",
+      "light": {
+        "from": "#84CC16",
+        "to": "#3F6212",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#497311",
+        "captionContrast": 5.61,
+        "svg": "venue-art/garden.svg"
+      },
+      "dark": {
+        "from": "#436123",
+        "to": "#2B3F18",
+        "glyph": "#E4F4CC",
+        "captionUnder": "#28371E",
+        "captionContrast": 12.69,
+        "svg": "venue-art/garden-dark.svg"
+      }
+    },
+    "lake": {
+      "id": "lake",
+      "category": "travel-outdoors",
+      "categoryColour": "#0E9F8E",
+      "icon": "waves",
+      "glyph": "lake",
+      "pattern": "waves",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#0EA5E9",
+        "to": "#0C4A6E",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#0B4769",
+        "captionContrast": 9.91,
+        "svg": "venue-art/lake.svg"
+      },
+      "dark": {
+        "from": "#135278",
+        "to": "#0F324A",
+        "glyph": "#CAEBFA",
+        "captionUnder": "#10283C",
+        "captionContrast": 15.1,
+        "svg": "venue-art/lake-dark.svg"
+      }
+    },
+    "beach": {
+      "id": "beach",
+      "category": "travel-outdoors",
+      "categoryColour": "#0E9F8E",
+      "icon": "umbrella",
+      "glyph": "beach",
+      "pattern": "dots",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#14B8A6",
+        "to": "#0F4C5C",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#0D4855",
+        "captionContrast": 10.12,
+        "svg": "venue-art/beach.svg"
+      },
+      "dark": {
+        "from": "#16595D",
+        "to": "#103341",
+        "glyph": "#CBEFEB",
+        "captionUnder": "#112935",
+        "captionContrast": 15.08,
+        "svg": "venue-art/beach-dark.svg"
+      }
+    },
+    "viewpoint": {
+      "id": "viewpoint",
+      "category": "travel-outdoors",
+      "categoryColour": "#0E9F8E",
+      "icon": "mountain",
+      "glyph": "viewpoint",
+      "pattern": "lines",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#36A0A8",
+        "to": "#1D3557",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#225268",
+        "captionContrast": 8.49,
+        "svg": "venue-art/viewpoint.svg"
+      },
+      "dark": {
+        "from": "#23505E",
+        "to": "#18263E",
+        "glyph": "#D3EAEC",
+        "captionUnder": "#192E3D",
+        "captionContrast": 14,
+        "svg": "venue-art/viewpoint-dark.svg"
+      }
+    },
+    "trail": {
+      "id": "trail",
+      "category": "travel-outdoors",
+      "categoryColour": "#0E9F8E",
+      "icon": "footprints",
+      "glyph": "trail",
+      "pattern": "chevrons",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#0E9F8E",
+        "to": "#14532D",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#105D41",
+        "captionContrast": 7.88,
+        "svg": "venue-art/trail.svg"
+      },
+      "dark": {
+        "from": "#134F53",
+        "to": "#133727",
+        "glyph": "#CAEAE6",
+        "captionUnder": "#133030",
+        "captionContrast": 14.06,
+        "svg": "venue-art/trail-dark.svg"
+      }
+    },
+    "museum": {
+      "id": "museum",
+      "category": "art-culture",
+      "categoryColour": "#D946A8",
+      "icon": "landmark",
+      "glyph": "museum",
+      "pattern": "grid",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#C93C9A",
+        "to": "#4A1D6B",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#471B61",
+        "captionContrast": 13.15,
+        "svg": "venue-art/museum.svg"
+      },
+      "dark": {
+        "from": "#5E2858",
+        "to": "#311949",
+        "glyph": "#F3D4E9",
+        "captionUnder": "#271839",
+        "captionContrast": 16.46,
+        "svg": "venue-art/museum-dark.svg"
+      }
+    },
+    "art_gallery": {
+      "id": "art_gallery",
+      "category": "art-culture",
+      "categoryColour": "#D946A8",
+      "icon": "frame",
+      "glyph": "art_gallery",
+      "pattern": "dots",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#E054B8",
+        "to": "#6B1F5E",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#661E59",
+        "captionContrast": 11.08,
+        "svg": "venue-art/art_gallery.svg"
+      },
+      "dark": {
+        "from": "#673164",
+        "to": "#431A42",
+        "glyph": "#F8D9EF",
+        "captionUnder": "#321936",
+        "captionContrast": 15.81,
+        "svg": "venue-art/art_gallery-dark.svg"
+      }
+    },
+    "theatre": {
+      "id": "theatre",
+      "category": "art-culture",
+      "categoryColour": "#D946A8",
+      "icon": "drama",
+      "glyph": "theatre",
+      "pattern": "rays",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#C0224F",
+        "to": "#3F0A1E",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#590F28",
+        "captionContrast": 13.78,
+        "svg": "venue-art/theatre.svg"
+      },
+      "dark": {
+        "from": "#5B1D3A",
+        "to": "#2B0F1E",
+        "glyph": "#F1CED8",
+        "captionUnder": "#2E1526",
+        "captionContrast": 16.78,
+        "svg": "venue-art/theatre-dark.svg"
+      }
+    },
+    "cinema": {
+      "id": "cinema",
+      "category": "art-culture",
+      "categoryColour": "#D946A8",
+      "icon": "clapperboard",
+      "glyph": "cinema",
+      "pattern": "squares",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#A83CC9",
+        "to": "#1E1B4B",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#48236C",
+        "captionContrast": 12.12,
+        "svg": "venue-art/cinema.svg"
+      },
+      "dark": {
+        "from": "#51286B",
+        "to": "#191837",
+        "glyph": "#ECD4F3",
+        "captionUnder": "#2A1C3F",
+        "captionContrast": 15.71,
+        "svg": "venue-art/cinema-dark.svg"
+      }
+    },
+    "heritage": {
+      "id": "heritage",
+      "category": "art-culture",
+      "categoryColour": "#D946A8",
+      "icon": "castle",
+      "glyph": "heritage",
+      "pattern": "scallops",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#C2551C",
+        "to": "#4A1B09",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#471A09",
+        "captionContrast": 14.79,
+        "svg": "venue-art/heritage.svg"
+      },
+      "dark": {
+        "from": "#5B3226",
+        "to": "#311813",
+        "glyph": "#F2DACD",
+        "captionUnder": "#271818",
+        "captionContrast": 17.07,
+        "svg": "venue-art/heritage-dark.svg"
+      }
+    },
+    "market": {
+      "id": "market",
+      "category": "free-activities",
+      "categoryColour": "#84CC16",
+      "icon": "shopping-basket",
+      "glyph": "market",
+      "pattern": "stripes",
+      "accent": "#F4F1EA",
+      "light": {
+        "from": "#9BB81A",
+        "to": "#46550E",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#44520D",
+        "captionContrast": 8.54,
+        "svg": "venue-art/market.svg"
+      },
+      "dark": {
+        "from": "#4C5925",
+        "to": "#2F3816",
+        "glyph": "#E9EFCD",
+        "captionUnder": "#262C1B",
+        "captionContrast": 14.4,
+        "svg": "venue-art/market-dark.svg"
+      }
+    },
+    "mall": {
+      "id": "mall",
+      "category": "free-activities",
+      "categoryColour": "#84CC16",
+      "icon": "shopping-bag",
+      "glyph": "mall",
+      "pattern": "plus",
+      "accent": "#F4F1EA",
+      "light": {
+        "from": "#5E9E12",
+        "to": "#1F3A0A",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#2C4D0B",
+        "captionContrast": 9.66,
+        "svg": "venue-art/mall.svg"
+      },
+      "dark": {
+        "from": "#334F22",
+        "to": "#192913",
+        "glyph": "#DCEACB",
+        "captionUnder": "#1D2B1C",
+        "captionContrast": 14.85,
+        "svg": "venue-art/mall-dark.svg"
+      }
+    },
+    "bowling": {
+      "id": "bowling",
+      "category": "sports-fitness",
+      "categoryColour": "#22A06B",
+      "icon": "target",
+      "glyph": "bowling",
+      "pattern": "dots",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#22A06B",
+        "to": "#0B3B2E",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#11553D",
+        "captionContrast": 8.78,
+        "svg": "venue-art/bowling.svg"
+      },
+      "dark": {
+        "from": "#1B5045",
+        "to": "#0E2927",
+        "glyph": "#CEEADE",
+        "captionUnder": "#142E2E",
+        "captionContrast": 14.38,
+        "svg": "venue-art/bowling-dark.svg"
+      }
+    },
+    "arcade": {
+      "id": "arcade",
+      "category": "sports-fitness",
+      "categoryColour": "#22A06B",
+      "icon": "gamepad-2",
+      "glyph": "arcade",
+      "pattern": "grid",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#7C5CFF",
+        "to": "#1E1B4B",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#1F1B4A",
+        "captionContrast": 15.98,
+        "svg": "venue-art/arcade.svg"
+      },
+      "dark": {
+        "from": "#3F3480",
+        "to": "#191837",
+        "glyph": "#E2DBFF",
+        "captionUnder": "#181831",
+        "captionContrast": 17.3,
+        "svg": "venue-art/arcade-dark.svg"
+      }
+    },
+    "sports_venue": {
+      "id": "sports_venue",
+      "category": "sports-fitness",
+      "categoryColour": "#22A06B",
+      "icon": "trophy",
+      "glyph": "sports_venue",
+      "pattern": "chevrons",
+      "accent": "#F4F1EA",
+      "light": {
+        "from": "#2FAE6F",
+        "to": "#14532D",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#144F2C",
+        "captionContrast": 9.61,
+        "svg": "venue-art/sports_venue.svg"
+      },
+      "dark": {
+        "from": "#215547",
+        "to": "#133727",
+        "glyph": "#D1EDDF",
+        "captionUnder": "#132B26",
+        "captionContrast": 14.99,
+        "svg": "venue-art/sports_venue-dark.svg"
+      }
+    },
+    "amusement": {
+      "id": "amusement",
+      "category": "travel-outdoors",
+      "categoryColour": "#0E9F8E",
+      "icon": "ferris-wheel",
+      "glyph": "amusement",
+      "pattern": "confetti",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#14B8A6",
+        "to": "#5B21B6",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#3F449F",
+        "captionContrast": 8.27,
+        "svg": "venue-art/amusement.svg"
+      },
+      "dark": {
+        "from": "#16595D",
+        "to": "#3A1B72",
+        "glyph": "#CBEFEB",
+        "captionUnder": "#21294C",
+        "captionContrast": 14.13,
+        "svg": "venue-art/amusement-dark.svg"
+      }
+    },
+    "bookstore": {
+      "id": "bookstore",
+      "category": "networking",
+      "categoryColour": "#6366F1",
+      "icon": "book-open",
+      "glyph": "bookstore",
+      "pattern": "lines",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#6366F1",
+        "to": "#272A6B",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#36398B",
+        "captionContrast": 9.93,
+        "svg": "venue-art/bookstore.svg"
+      },
+      "dark": {
+        "from": "#35387B",
+        "to": "#1E2049",
+        "glyph": "#DDDDFC",
+        "captionUnder": "#21244A",
+        "captionContrast": 14.83,
+        "svg": "venue-art/bookstore-dark.svg"
+      }
+    },
+    "coworking": {
+      "id": "coworking",
+      "category": "tech-startups",
+      "categoryColour": "#3B82F6",
+      "icon": "laptop",
+      "glyph": "coworking",
+      "pattern": "grid",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#3B82F6",
+        "to": "#1E3A8A",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#1C3780",
+        "captionContrast": 11.01,
+        "svg": "venue-art/coworking.svg"
+      },
+      "dark": {
+        "from": "#25447D",
+        "to": "#19295A",
+        "glyph": "#D4E4FD",
+        "captionUnder": "#172244",
+        "captionContrast": 15.57,
+        "svg": "venue-art/coworking-dark.svg"
+      }
+    },
+    "activity_centre": {
+      "id": "activity_centre",
+      "category": "workshops",
+      "categoryColour": "#B45309",
+      "icon": "palette",
+      "glyph": "activity_centre",
+      "pattern": "confetti",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#C2610C",
+        "to": "#4A2106",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#492106",
+        "captionContrast": 13.97,
+        "svg": "venue-art/activity_centre.svg"
+      },
+      "dark": {
+        "from": "#5B361F",
+        "to": "#311B11",
+        "glyph": "#F2DCCA",
+        "captionUnder": "#271A17",
+        "captionContrast": 16.85,
+        "svg": "venue-art/activity_centre-dark.svg"
+      }
+    },
+    "other": {
+      "id": "other",
+      "category": null,
+      "categoryColour": null,
+      "icon": "map-pin",
+      "glyph": "other",
+      "pattern": "dots",
+      "accent": "#B8F36B",
+      "light": {
+        "from": "#4A4F78",
+        "to": "#171A2C",
+        "glyph": "#FFFFFF",
+        "captionUnder": "#22253B",
+        "captionContrast": 15.05,
+        "svg": "venue-art/other.svg"
+      },
+      "dark": {
+        "from": "#2B2F4A",
+        "to": "#151726",
+        "glyph": "#D7D8E1",
+        "captionUnder": "#1A1D2D",
+        "captionContrast": 16.7,
+        "svg": "venue-art/other-dark.svg"
+      }
+    }
+  }
+}

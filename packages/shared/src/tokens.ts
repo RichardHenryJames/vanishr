@@ -29,7 +29,7 @@ export const light: ColorTheme = {
   text: '#171A2C', textSecondary: '#6A6C79', textTertiary: '#777985', textOnAccent: '#171A2C', textOnDark: '#F4F1EA',
   accent: '#B8F36B', accentPressed: '#A6E050', accentSoft: '#E6F9C9',
   violet: '#8D75FF', violetSoft: '#E8E3FF',
-  danger: '#C8362F', dangerSoft: '#F9E1DF', success: '#1F8A4C', warning: '#B7791F',
+  danger: '#C8362F', dangerSoft: '#F9E1DF', success: '#1C7C44', warning: '#926119',
   overlay: 'rgba(23,26,44,0.55)', scrim: 'rgba(23,26,44,0.72)', inverse: '#171A2C', inverseText: '#F4F1EA',
 };
 
@@ -46,10 +46,15 @@ export const dark: ColorTheme = {
 export const themes = { light, dark } as const;
 export type ThemeName = keyof typeof themes;
 
-/** Manrope (variable). Mobile loads weights 400, 500, 600, 700, 800 as separate families. */
+/**
+ * Manrope (variable) for Latin. Manrope has no Devanagari: Hindi text uses Noto Sans Devanagari (web: next/font/google, loaded only
+ * for the `hi` locale; mobile: @expo-google-fonts/noto-sans-devanagari embedded in the build). Same weights 400 to 800.
+ */
 export const fontFamily = {
   sans: 'Manrope',
+  hindi: 'Noto Sans Devanagari',
   mobile: { 400: 'Manrope_400Regular', 500: 'Manrope_500Medium', 600: 'Manrope_600SemiBold', 700: 'Manrope_700Bold', 800: 'Manrope_800ExtraBold' },
+  mobileHindi: { 400: 'NotoSansDevanagari_400Regular', 500: 'NotoSansDevanagari_500Medium', 600: 'NotoSansDevanagari_600SemiBold', 700: 'NotoSansDevanagari_700Bold', 800: 'NotoSansDevanagari_800ExtraBold' },
 } as const;
 
 export interface TypeStyle { size: number; line: number; weight: 400 | 500 | 600 | 700 | 800; tracking: number; uppercase?: boolean }

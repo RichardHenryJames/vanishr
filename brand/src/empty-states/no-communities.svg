@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" aria-hidden="true">
+  <!-- No communities yet: three people and a way to add one more. -->
+  <circle cx="160" cy="122" r="96" fill="@disc@"/>
+  <path d="M250.5 63.1A108 108 0 1 1 233.7 43.1" fill="none" stroke="@line@" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="242.7" cy="52.6" r="7" fill="@lime@"/>
+  <ellipse cx="160" cy="198" rx="62" ry="6" fill="@ink@" fill-opacity=".08"/>
+  <circle cx="116" cy="124" r="29" fill="@paper@" stroke="@ink@" stroke-width="4"/>
+  <circle cx="116" cy="116" r="9" fill="@ink@"/>
+  <path d="M101 143a15 13 0 0 1 30 0z" fill="@ink@"/>
+  <circle cx="204" cy="124" r="29" fill="@violet@" stroke="@ink@" stroke-width="4"/>
+  <circle cx="204" cy="116" r="9" fill="@ink@"/>
+  <path d="M189 143a15 13 0 0 1 30 0z" fill="@ink@"/>
+  <circle cx="160" cy="100" r="31" fill="@lime@" stroke="@ink@" stroke-width="4"/>
+  <circle cx="160" cy="92" r="10" fill="@ink@"/>
+  <path d="M144 120a16 14 0 0 1 32 0z" fill="@ink@"/>
+  <circle cx="160" cy="168" r="15" fill="@ink@"/>
+  <path d="M160 161v14M153 168h14" stroke="@lime@" stroke-width="4" stroke-linecap="round"/>
+</svg>
