@@ -1,6 +1,7 @@
 package app.irlaround.api;
 
 import java.io.IOException;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -69,8 +70,8 @@ public class IrlStartupGuard implements BeanFactoryPostProcessor, EnvironmentAwa
         List<String> origins = p.cors().allowedOrigins().stream().map(String::strip).filter(o -> !o.isEmpty()).toList();
         if (origins.isEmpty()) problems.add("irl.cors.allowed-origins (IRL_CORS_ORIGINS) must list the web origins");
         else if (origins.stream().anyMatch(o -> !o.startsWith("https://"))) problems.add("irl.cors.allowed-origins (IRL_CORS_ORIGINS) must all be https origins");
-        if (!p.webBaseUrl().startsWith("https://")) problems.add("irl.web-base-url (IRL_WEB_BASE_URL) must be https");
-        if (!p.apiBaseUrl().startsWith("https://")) problems.add("irl.api-base-url (IRL_API_BASE_URL) must be https");
+        if (!publicHttps(p.webBaseUrl())) problems.add("irl.web-base-url (IRL_WEB_BASE_URL) must be a public https URL");
+        if (!publicHttps(p.apiBaseUrl())) problems.add("irl.api-base-url (IRL_API_BASE_URL) must be a public https URL");
         if (p.demoData().enabled()) problems.add("irl.demo-data.enabled (IRL_DEMO_DATA) must be false");
         if (!writable(Path.of(p.media().directory()))) problems.add("irl.media.directory (IRL_MEDIA_DIR) must be a writable directory");
         return problems;
@@ -92,6 +93,17 @@ public class IrlStartupGuard implements BeanFactoryPostProcessor, EnvironmentAwa
         }
         if (!code.matches("[0-9]{6}")) problems.add("irl.review.code (IRL_REVIEW_CODE) must be exactly 6 digits");
         return problems;
+    }
+
+    /** Loopback names are refused too: they are the fallbacks, so accepting them would hide a missing setting. */
+    private static boolean publicHttps(String url) {
+        if (!url.startsWith("https://")) return false;
+        try {
+            String host = URI.create(url).getHost();
+            return host != null && !host.equalsIgnoreCase("localhost") && !host.startsWith("127.") && !host.equals("[::1]");
+        } catch (IllegalArgumentException invalid) {
+            return false;
+        }
     }
 
     private static boolean writable(Path directory) {

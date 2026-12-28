@@ -108,6 +108,10 @@ class IrlStartupGuardTest {
         defaults.remove("irl.web-base-url");
         defaults.remove("irl.api-base-url");
         assertEquals(2, problems(defaults).size(), "the localhost defaults are not acceptable in production");
+        for (String loopback : List.of("https://localhost", "https://LOCALHOST:8443", "https://127.0.0.1", "https://[::1]:8443", "https://", "https://bad host")) {
+            assertOneProblem(with("irl.web-base-url", loopback), "irl.web-base-url");
+            assertOneProblem(with("irl.api-base-url", loopback), "irl.api-base-url");
+        }
     }
 
     @Test
