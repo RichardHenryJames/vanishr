@@ -3,7 +3,6 @@ package app.irlaround.api.places.osm;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -18,6 +17,7 @@ import java.util.UUID;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.places.PlacesIntegrationTest;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -30,6 +30,12 @@ class OsmImporterTest extends PlacesIntegrationTest {
         try (InputStream in = OsmImporterTest.class.getResourceAsStream("/places/overpass-blr-sample.json")) {
             return OsmDataset.read(in, objectMapper).elements();
         }
+    }
+
+    /** osm_ref is unique across cities, so every test starts without the places an earlier test imported from the same recording. */
+    @BeforeEach
+    void forgetEarlierImports() throws IOException {
+        db.update("DELETE FROM irl.venues WHERE osm_ref IN (:refs)", Db.p("refs", fixture().stream().map(OsmElement::ref).toList()));
     }
 
     CityArea scratchCity() {
@@ -175,12 +181,12 @@ class OsmImporterTest extends PlacesIntegrationTest {
         OsmElement flea = named(elements, "Sunday Flea");
         String slug = (String) row(city, flea.ref()).get("slug");
         List<OsmElement> changed = new ArrayList<>(elements);
-        changed.set(changed.indexOf(flea), withTag(withTag(flea, "website", "https://sundayflea.example/"), "name", "Sunday Flea Market"));
+        changed.set(changed.indexOf(flea), withTag(withTag(flea, "description:en", "Weekly flea market"), "name", "Sunday Flea Market"));
         ImportSummary summary = importer.importCity(city, changed, false);
         assertEquals(1, summary.updated(), summary.toString());
         Map<String, Object> row = row(city, flea.ref());
         assertEquals("Sunday Flea Market", row.get("name"));
-        assertEquals("https://sundayflea.example/", row.get("website"));
+        assertEquals("Weekly flea market", row.get("description"));
         assertEquals(slug, row.get("slug"), "a place keeps its address when OSM renames it");
         assertEquals(summary.selected(), importer.importCity(city, changed, false).unchanged());
     }
@@ -196,7 +202,7 @@ class OsmImporterTest extends PlacesIntegrationTest {
         db.update("UPDATE irl.venues SET source = 'admin' WHERE osm_ref = :r", Db.p("r", twin.ref()));
 
         List<OsmElement> changed = new ArrayList<>(elements);
-        changed.set(changed.indexOf(flea), withTag(withTag(flea, "name", "OSM Renamed Flea"), "website", "https://flea.example/"));
+        changed.set(changed.indexOf(flea), withTag(withTag(flea, "name", "OSM Renamed Flea"), "description:en", "OSM description"));
         changed.set(changed.indexOf(twin), withTag(twin, "name", "OSM Renamed Bites"));
         ImportSummary summary = importer.importCity(city, changed, false);
 
@@ -205,7 +211,6 @@ class OsmImporterTest extends PlacesIntegrationTest {
         Map<String, Object> flearow = row(city, flea.ref());
         assertEquals("Sunday Flea (hand written)", flearow.get("name"));
         assertEquals("Edited by an admin", flearow.get("description"));
-        assertNull(flearow.get("website"));
         assertEquals("Brand Bites", row(city, twin.ref()).get("name"));
         assertEquals("admin", row(city, twin.ref()).get("source"), "the importer never takes a place back from an admin");
     }
