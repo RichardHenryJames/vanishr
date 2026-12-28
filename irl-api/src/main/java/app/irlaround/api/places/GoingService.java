@@ -226,14 +226,14 @@ public class GoingService {
         else if (when.equals("past")) past = true;
         else throw ApiException.invalid("when", "Use upcoming or past.");
         int limit = Cursors.limit(limitValue);
-        MapSqlParameterSource params = Db.p("u", user, "n", limit + 1, "kept", PAST_KEPT_DAYS);
+        MapSqlParameterSource params = Db.p("u", user, "n", limit + 1, "kept", PAST_KEPT_DAYS, "now", clock.instant());
         String keyset = "";
         Cursors.TimeKey key = Cursors.decodeTimeId(cursor);
         if (key != null) {
             params.addValue("cd", key.time().atZone(ZoneOffset.UTC).toLocalDate()).addValue("cv", UUID.fromString(key.id()));
             keyset = past ? " AND (vv.visit_date, vv.venue_id) < (:cd, :cv)" : " AND (vv.visit_date, vv.venue_id) > (:cd, :cv)";
         }
-        String local = "(now() AT TIME ZONE c.timezone)::date";
+        String local = "(CAST(:now AS timestamptz) AT TIME ZONE c.timezone)::date";
         String range = past ? "vv.visit_date < " + local + " AND vv.visit_date >= " + local + " - :kept" : "vv.visit_date >= " + local;
         List<Row> rows = db.list("SELECT vv.venue_id, vv.visit_date, vv.time_window, vv.visibility, vv.note FROM irl.venue_visits vv JOIN irl.venues v ON v.id = vv.venue_id "
                         + "AND v.status = 'active' JOIN irl.cities c ON c.id = v.city_id WHERE vv.user_id = :u AND " + range + keyset

@@ -88,9 +88,10 @@ public class PlacesHomeSections implements Spi.HomeSectionProvider {
         if (all.isEmpty()) return List.of();
 
         Map<UUID, VenueSummary> venues = cards.summaries(all, near);
-        Map<UUID, Agg> week = stats.aggregate(union(specs, weekAhead), today, weekAhead, viewer);
+        List<UUID> weekIds = withoutWeekend(specs);
+        Map<UUID, Agg> week = stats.aggregate(weekIds, today, weekAhead, viewer);
         Map<UUID, Agg> weekend = stats.aggregate(specs.get(1).ids(), weekStart, weekEnd, viewer);
-        Map<UUID, HangoutGoing> weekCards = stats.cards(union(specs, weekAhead), week, null);
+        Map<UUID, HangoutGoing> weekCards = stats.cards(weekIds, week, null);
         Map<UUID, HangoutGoing> weekendCards = stats.cards(specs.get(1).ids(), weekend, null);
 
         String lang = Viewer.lang();
@@ -116,7 +117,8 @@ public class PlacesHomeSections implements Spi.HomeSectionProvider {
         return new Spec(position, id, picked.ids(), from, to, false, picked.byDistance());
     }
 
-    private static List<UUID> union(List<Spec> specs, LocalDate ignored) {
+    /** Every place whose card counts people over the next week; the weekend section counts its own range. */
+    private static List<UUID> withoutWeekend(List<Spec> specs) {
         Set<UUID> ids = new LinkedHashSet<>();
         for (Spec spec : specs) if (!spec.id().equals("going-this-weekend")) ids.addAll(spec.ids());
         return new ArrayList<>(ids);

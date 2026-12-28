@@ -1,5 +1,6 @@
 package app.irlaround.api.places;
 
+import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -24,10 +25,12 @@ import org.springframework.stereotype.Component;
 public class PlaceCards {
     private final Db db;
     private final Images images;
+    private final Clock clock;
 
-    public PlaceCards(Db db, Images images) {
+    public PlaceCards(Db db, Images images, Clock clock) {
         this.db = db;
         this.images = images;
+        this.clock = clock;
     }
 
     /** Summaries by id. {@code near} fills {@code distanceKm}; pass null when the caller sent no coordinates. */
@@ -35,7 +38,8 @@ public class PlaceCards {
         List<UUID> wanted = new ArrayList<>(new LinkedHashSet<>(ids.stream().filter(Objects::nonNull).toList()));
         Map<UUID, VenueSummary> found = new HashMap<>();
         if (wanted.isEmpty()) return found;
-        MapSqlParameterSource params = Db.p("ids", wanted);
+        MapSqlParameterSource params = Db.p("ids", wanted, "now", clock.instant());
+        String today = "(CAST(:now AS timestamptz) AT TIME ZONE c.timezone)::date";
         String distance = "NULL::double precision";
         if (near != null) {
             params.addValue("nlat", near.lat()).addValue("nlng", near.lng());
@@ -44,9 +48,9 @@ public class PlaceCards {
         db.list("SELECT v.id, v.slug, c.slug AS city_slug, v.name, v.locality, v.address, " + Geo.columns("v.location", "loc")
                         + ", v.category_ids, v.kind, v.confidence, v.venue_type, v.attribution, " + distance + " AS dist_m, " + Images.columns("cm", "cover") + ", "
                         + "(SELECT count(DISTINCT vv.user_id) FROM irl.venue_visits vv JOIN irl.users gu ON gu.id = vv.user_id AND gu.status = 'active' "
-                        + "WHERE vv.venue_id = v.id AND vv.visit_date BETWEEN (now() AT TIME ZONE c.timezone)::date AND (now() AT TIME ZONE c.timezone)::date + 6) AS going_week, "
+                        + "WHERE vv.venue_id = v.id AND vv.visit_date BETWEEN " + today + " AND " + today + " + 6) AS going_week, "
                         + "(SELECT count(*) FROM irl.events e WHERE e.venue_id = v.id AND e.status = 'published' AND e.visibility = 'public' "
-                        + "AND coalesce(e.ends_at, e.starts_at + interval '6 hours') >= now()) AS upcoming "
+                        + "AND coalesce(e.ends_at, e.starts_at + interval '6 hours') >= CAST(:now AS timestamptz)) AS upcoming "
                         + "FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id LEFT JOIN irl.media_assets cm ON cm.id = v.cover_media_id AND cm.status = 'ready' "
                         + "WHERE v.id IN (:ids) AND v.status = 'active'", params,
                 (rs, i) -> new VenueSummary(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("city_slug"), rs.getString("name"), rs.getString("locality"),

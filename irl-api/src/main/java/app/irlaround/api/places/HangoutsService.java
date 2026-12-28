@@ -35,6 +35,8 @@ public class HangoutsService {
     static final double DEFAULT_RADIUS_KM = 10;
     static final double MAX_RADIUS_KM = 100;
     private static final int MAX_FILTER_VALUES = 10;
+    /** The deepest offset {@link Cursors#decodeOffset} accepts; paging stops there. */
+    private static final int MAX_OFFSET = 10_000;
 
     public record Query(String city, String type, String category, String q, Double lat, Double lng, Double radiusKm, String date, String sort,
                         String cursor, Integer limit) { }
@@ -110,7 +112,8 @@ public class HangoutsService {
         };
         boolean more = ids.size() > limit;
         List<UUID> page = more ? ids.subList(0, limit) : ids;
-        return new Cursors.Page<>(hydrate(page, near, date, date, viewer), more ? Cursors.encodeOffset(offset + limit) : null);
+        String next = more && offset + limit <= MAX_OFFSET ? Cursors.encodeOffset(offset + limit) : null;
+        return new Cursors.Page<>(hydrate(page, near, date, date, viewer), next);
     }
 
     /** Candidates: the top places by popularity (index order) plus every place somebody is going to that day, then exact scoring. */
