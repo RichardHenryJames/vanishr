@@ -20,12 +20,12 @@ Dev database used for the dataset load: Docker container `irl-places-pg` (postgi
 | 0. Read brief, CONTRIBUTING, API.md, types.ts, foundation; merged `irl-around` | done |
 | 1. Fetcher `scripts/import-places-fetch.mjs` (Overpass, cache, backoff, whitelist of tags) | done, all 8 metros fetched (counts below) |
 | 2. Importer (`places/osm/`): cleaning, mapping, dedupe, caps, popularity, idempotent upsert, hidden-after-two-misses, runner | done, compiled, loaded 14,349 places into the dev DB |
-| 3. Going API (`GoingService`, `GoingNotifier`, `PlacesController`, purge job) | written, compiled, **not yet tested** |
-| 4. Hangouts (`HangoutsService`) | written, compiled, **not yet tested** |
-| 5. Home sections (`PlacesHomeSections`) | written, compiled, **not yet tested** |
-| 6. Demo seeder (`GoingDemoSeeder`, order 65), erasure/export (`PlacesData`) | written, **not yet tested** |
-| 7. Public routes chain (`PlacesPublicRoutes`) | written (needed because IrlSecurity PUBLIC_GET lacks the two paths) |
-| 8. Tests | todo |
+| 3. Going API (`GoingService`, `GoingNotifier`, `PlacesController`, purge job) | done, tested |
+| 4. Hangouts (`HangoutsService`) | done, tested |
+| 5. Home sections (`PlacesHomeSections`) | done, tested |
+| 6. Demo seeder (`GoingDemoSeeder`, order 65), erasure/export (`PlacesData`) | done, tested |
+| 7. Public routes chain (`PlacesPublicRoutes`) | done (needed because IrlSecurity PUBLIC_GET lacks the two paths) |
+| 8. Tests | done: 91 places tests pass (`mvn -q -B -pl irl-api test "-Dtest=app.irlaround.api.places.**.*Test"`, 2026-12-28) |
 | 9. Docs `docs/irl/PLACES.md`, notes for the lead, `scripts/import-places.ps1` | todo |
 | 10. EXPLAIN findings, perf numbers, final report | todo |
 
