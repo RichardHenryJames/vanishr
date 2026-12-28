@@ -169,8 +169,9 @@ public class VenueService {
         VenueSummary summary = cards.load(List.of(id), near, caller).stream().findFirst().orElseThrow(ApiException::notFound);
         record Extra(String description, List<UUID> imageIds, UUID cover, String website, String instagram, String hoursJson, String hoursRaw, String source,
                      boolean canEdit) { }
-        Extra x = db.one("SELECT v.description, v.image_ids, v.cover_media_id, v.website, v.instagram_handle, v.opening_hours::text AS hours, v.opening_hours_raw, v.source, "
-                        + canEdit("v", caller) + " AS can_edit FROM irl.venues v WHERE v.id = :id", EventAccess.bind(Db.p("id", id), caller),
+        Extra x = db.one("SELECT CASE WHEN :hindi THEN coalesce(v.description_hi, v.description) ELSE v.description END AS description, "
+                        + "v.image_ids, v.cover_media_id, v.website, v.instagram_handle, v.opening_hours::text AS hours, v.opening_hours_raw, v.source, "
+                        + canEdit("v", caller) + " AS can_edit FROM irl.venues v WHERE v.id = :id", EventAccess.bind(Db.p("id", id, "hindi", "hi".equals(Viewer.lang())), caller),
                 (rs, i) -> new Extra(rs.getString("description"), Db.uuids(rs, "image_ids"), Db.uuid(rs, "cover_media_id"), rs.getString("website"),
                         rs.getString("instagram_handle"), rs.getString("hours"), rs.getString("opening_hours_raw"), rs.getString("source"), rs.getBoolean("can_edit")))
                 .orElseThrow(ApiException::notFound);

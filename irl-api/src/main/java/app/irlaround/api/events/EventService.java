@@ -283,10 +283,11 @@ public class EventService {
         record Extra(String description, String address, List<UUID> imageIds, String bookingUrl, String visibility, int comments, int shares,
                      Instant verified, String cancelledReason, Instant createdAt, Instant updatedAt, UUID cityId, String sourceName, String sourceKind,
                      String sourceUrl, boolean canEdit) { }
-        Extra x = db.one("SELECT e.description, e.address, e.image_ids, e.booking_url, e.visibility, e.comment_count, e.share_count, e.last_verified_at, "
+        Extra x = db.one("SELECT CASE WHEN :hindi THEN coalesce(e.description_hi, e.description) ELSE e.description END AS description, "
+                        + "e.address, e.image_ids, e.booking_url, e.visibility, e.comment_count, e.share_count, e.last_verified_at, "
                         + "e.cancelled_reason, e.created_at, e.updated_at, e.city_id, e.source_url, s.name AS source_name, s.kind AS source_kind, "
                         + EventAccess.canEdit("e", caller) + " AS can_edit FROM irl.events e LEFT JOIN irl.event_sources s ON s.id = e.source_id WHERE e.id = :id",
-                EventAccess.bind(Db.p("id", id), caller),
+                EventAccess.bind(Db.p("id", id, "hindi", "hi".equals(lang)), caller),
                 (rs, i) -> new Extra(rs.getString("description"), rs.getString("address"), Db.uuids(rs, "image_ids"), rs.getString("booking_url"),
                         rs.getString("visibility"), rs.getInt("comment_count"), rs.getInt("share_count"), Db.instant(rs, "last_verified_at"),
                         rs.getString("cancelled_reason"), Db.instant(rs, "created_at"), Db.instant(rs, "updated_at"), Db.uuid(rs, "city_id"),

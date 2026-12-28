@@ -14,6 +14,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Geo;
@@ -28,7 +29,8 @@ import org.springframework.stereotype.Component;
  * Loads the curated suggestions in {@code data/curated/*.csv} (public landmarks, outdoor places and ideas: no dates, no prices). Columns:
  * title, description, category, venue, address, locality, lat, lng, kind, image_file, attribution, source_note and an optional city (default blr).
  * Each row becomes a venue (confidence suggestion, source curated) and an undated suggestion event at it. Safe to run again: rows are matched
- * by a stable external id and by place name, never duplicated.
+ * by a stable external id and by place name, never duplicated. Files named {@code *.hi.csv} (city, title, description_hi) add the Hindi text,
+ * matched by city and title.
  */
 @Component
 public class CuratedSuggestionLoader {
@@ -50,9 +52,10 @@ public class CuratedSuggestionLoader {
         this.media = media;
     }
 
-    /** Every *.csv in the directory, in name order. A missing directory loads nothing. Photos are read from {@code images} (default: the directory). */
+    /** Every *.csv in the directory, in name order. A missing directory loads nothing. Photos come from the sibling {@code photos} directory if present. */
     public Result loadDirectory(Path dir) {
-        return loadDirectory(dir, dir);
+        Path photos = dir == null || dir.toAbsolutePath().getParent() == null ? null : dir.toAbsolutePath().resolveSibling("photos");
+        return loadDirectory(dir, photos != null && Files.isDirectory(photos) ? photos : dir);
     }
 
     public Result loadDirectory(Path dir, Path images) {
@@ -65,12 +68,10 @@ public class CuratedSuggestionLoader {
             total.errors.add(dir.getFileName() + ": the directory could not be read");
             return total.result();
         }
+        List<Path> translations = files.stream().filter(f -> isTranslation(f.getFileName().toString())).toList();
+        for (Path file : translations) read(file, total, text -> addHindi(text, file.getFileName().toString(), total));
         for (Path file : files) {
-            try {
-                load(Files.readString(file, StandardCharsets.UTF_8), file.getFileName().toString(), images, total);
-            } catch (IOException e) {
-                total.errors.add(file.getFileName() + ": the file could not be read");
-            }
+            if (!translations.contains(file)) read(file, total, text -> load(text, file.getFileName().toString(), images, total));
         }
         return total.result();
     }
@@ -81,9 +82,46 @@ public class CuratedSuggestionLoader {
         return total.result();
     }
 
+    private static boolean isTranslation(String name) {
+        return name.toLowerCase(Locale.ROOT).endsWith(".hi.csv");
+    }
+
+    private static void read(Path file, Counts total, Consumer<String> use) {
+        try {
+            use.accept(Files.readString(file, StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            total.errors.add(file.getFileName() + ": the file could not be read");
+        }
+    }
+
+    private static void addHindi(String csv, String label, Counts out) {
+        List<List<String>> rows = Csv.parse(csv);
+        if (rows.isEmpty()) return;
+        Map<String, Integer> col = header(rows.get(0));
+        if (!col.containsKey("city") || !col.containsKey("title") || !col.containsKey("description_hi")) {
+            out.errors.add(label + ": expected the columns city, title, description_hi");
+            return;
+        }
+        for (List<String> row : rows.subList(1, rows.size())) {
+            String city = cell(row, col, "city"), title = cell(row, col, "title"), text = cell(row, col, "description_hi");
+            if (city != null && title != null && text != null) out.hindi.put(key(city, title), truncate(text, 3000));
+        }
+    }
+
+    private static Map<String, Integer> header(List<String> row) {
+        Map<String, Integer> col = new HashMap<>();
+        for (int i = 0; i < row.size(); i++) col.put(row.get(i).strip().toLowerCase(Locale.ROOT), i);
+        return col;
+    }
+
+    private static String key(String city, String title) {
+        return (city + "|" + title).toLowerCase(Locale.ROOT);
+    }
+
     private static final class Counts {
         int venues, events, updated, skipped;
         final List<String> errors = new ArrayList<>();
+        final Map<String, String> hindi = new HashMap<>();
 
         Result result() {
             return new Result(venues, events, updated, skipped, List.copyOf(errors));
@@ -93,9 +131,7 @@ public class CuratedSuggestionLoader {
     private void load(String csv, String label, Path images, Counts out) {
         List<List<String>> rows = Csv.parse(csv);
         if (rows.isEmpty()) return;
-        Map<String, Integer> col = new HashMap<>();
-        List<String> header = rows.get(0);
-        for (int i = 0; i < header.size(); i++) col.put(header.get(i).strip().toLowerCase(Locale.ROOT), i);
+        Map<String, Integer> col = header(rows.get(0));
         for (String required : List.of("title", "category", "lat", "lng")) {
             if (!col.containsKey(required)) {
                 out.errors.add(label + ": missing column " + required);
@@ -185,6 +221,12 @@ public class CuratedSuggestionLoader {
                 return result.message();
             }
         }
+        String hindi = out.hindi.get(key(city.slug(), title));
+        if (hindi != null) {
+            db.update("UPDATE irl.events SET description_hi = :hi WHERE id = :id AND description_hi IS DISTINCT FROM :hi", Db.p("hi", hindi, "id", result.eventId()));
+            db.update("UPDATE irl.venues SET description_hi = :hi WHERE id = :id AND description = :d AND description_hi IS DISTINCT FROM :hi",
+                    Db.p("hi", hindi, "id", venueId, "d", truncate(description, 3000)));
+        }
         return null;
     }
 
@@ -198,6 +240,9 @@ public class CuratedSuggestionLoader {
         if (existing != null) {
             if (cover != null && existing[1] == null)
                 db.update("UPDATE irl.venues SET cover_media_id = :cover, updated_at = now() WHERE id = :id", Db.p("cover", cover, "id", existing[0]));
+            // our own rows follow the file; a place from another source only gets the text it was missing
+            db.update("UPDATE irl.venues SET description = :d, updated_at = now() WHERE id = :id AND (description IS NULL OR source = 'curated') "
+                    + "AND description IS DISTINCT FROM :d AND cast(:d AS text) IS NOT NULL", Db.p("d", truncate(description, 3000), "id", existing[0]));
             return existing[0];
         }
         UUID id = UUID.randomUUID();

@@ -25,3 +25,18 @@ CREATE INDEX venues_created_by_idx ON irl.venues (created_by) WHERE created_by I
 
 -- Idempotent seeding and importing of sources by name.
 CREATE UNIQUE INDEX event_sources_kind_name_idx ON irl.event_sources (kind, name);
+
+-- Native Hindi descriptions (curated content), shown when the reader's language is Hindi.
+ALTER TABLE irl.venues ADD COLUMN description_hi text CHECK (char_length(description_hi) <= 3000);
+ALTER TABLE irl.events ADD COLUMN description_hi text CHECK (char_length(description_hi) <= 8000);
+
+-- Whoever changes the English text (owner, organizer, admin, importer) without a new translation drops the old Hindi one.
+CREATE FUNCTION irl.drop_stale_hindi() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NEW.description IS DISTINCT FROM OLD.description AND NEW.description_hi IS NOT DISTINCT FROM OLD.description_hi THEN
+        NEW.description_hi := NULL;
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER venues_stale_hindi BEFORE UPDATE OF description ON irl.venues FOR EACH ROW EXECUTE FUNCTION irl.drop_stale_hindi();
+CREATE TRIGGER events_stale_hindi BEFORE UPDATE OF description ON irl.events FOR EACH ROW EXECUTE FUNCTION irl.drop_stale_hindi();
