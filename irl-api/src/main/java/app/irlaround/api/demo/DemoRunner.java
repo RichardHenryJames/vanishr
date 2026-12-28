@@ -27,5 +27,6 @@ public class DemoRunner implements ApplicationRunner {
             log.info("Seeding demo data: {}", seeder.getClass().getSimpleName());
             seeder.seed();
         }
+        log.info("Demo data ready"); // scripts/irl-dev.ps1 waits for this line
     }
 }
