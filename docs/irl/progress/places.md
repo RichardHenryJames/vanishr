@@ -26,7 +26,7 @@ Dev database used for the dataset load: Docker container `irl-places-pg` (postgi
 | 6. Demo seeder (`GoingDemoSeeder`, order 65), erasure/export (`PlacesData`) | done, tested |
 | 7. Public routes chain (`PlacesPublicRoutes`) | done (needed because IrlSecurity PUBLIC_GET lacks the two paths) |
 | 8. Tests | done: 91 places tests pass (`mvn -q -B -pl irl-api test "-Dtest=app.irlaround.api.places.**.*Test"`, 2026-12-28) |
-| 9. Docs `docs/irl/PLACES.md`, notes for the lead, `scripts/import-places.ps1` | todo |
+| 9. Docs `docs/irl/PLACES.md`, notes for the lead, `scripts/import-places.ps1` | script committed; 91/91 re-run green (2026-12-28 23:19); docs in progress |
 | 10. EXPLAIN findings, perf numbers, final report | todo |
 
 ## Dataset (fetched 2026-12-28, committed in `data/places/*.jsonl.gz`, 1.2 MB in total)
