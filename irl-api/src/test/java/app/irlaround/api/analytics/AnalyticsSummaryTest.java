@@ -52,7 +52,8 @@ class AnalyticsSummaryTest extends AdminTestSupport {
     void theSummaryMatchesTheFixturesAcrossRawAndRolledUpDays() throws Exception {
         TestUser mod = moderator(), owner = newUser("owner");
         String city = newCity();
-        LocalDate cohortDay = today.minusDays(40);
+        // far enough back that weeks 1 to 4 of this cohort end before the activity ten days ago, whatever the weekday is today
+        LocalDate cohortDay = today.minusDays(52);
         TestUser u1 = userIn(city, cohortDay), u2 = userIn(city, cohortDay), u3 = userIn(city, today.minusDays(3)), u4 = userIn(city, today.minusDays(1)), u5 = userIn(city, today);
         UUID organizer = newOrganizer(owner.id(), "verified");
         UUID e1 = newEvent(owner.id(), "published", unique("Top event"), city), e2 = newEvent(owner.id(), "published", unique("Second event"), city);
@@ -92,10 +93,10 @@ class AnalyticsSummaryTest extends AdminTestSupport {
         for (LocalDate d = today.minusDays(59); d.isBefore(rollups.rawStart()); d = d.plusDays(1)) rollups.rollupDay(d);
         db.update("DELETE FROM irl.analytics_events WHERE city_id = :c AND occurred_at < :s", Db.p("c", cityId(city), "s", noon(rollups.rawStart()).minusSeconds(12 * 3600)));
 
-        Result result = get("/v1/admin/analytics?from=" + today.minusDays(45) + "&city=" + city, mod);
+        Result result = get("/v1/admin/analytics?from=" + today.minusDays(55) + "&city=" + city, mod);
         assertThat(result.status()).isEqualTo(200);
         JsonNode s = result.json();
-        assertThat(s.path("range").path("from").asText()).startsWith(today.minusDays(45).toString());
+        assertThat(s.path("range").path("from").asText()).startsWith(today.minusDays(55).toString());
         assertThat(s.path("range").path("to").asText()).startsWith(today.plusDays(1).toString());
         assertThat(s.path("registeredUsers").asLong()).isEqualTo(5);
         assertThat(s.path("newUsers").asLong()).isEqualTo(5);
@@ -114,7 +115,7 @@ class AnalyticsSummaryTest extends AdminTestSupport {
         assertThat(s.path("newUsersByCity").get(0).path("citySlug").asText()).isEqualTo(city);
         assertThat(s.path("newUsersByCity").get(0).path("users").asLong()).isEqualTo(5);
 
-        assertThat(s.path("daily")).hasSize(46);
+        assertThat(s.path("daily")).hasSize(56);
         JsonNode d0 = day(s, today);
         assertThat(d0.path("users").asLong()).isEqualTo(3);
         assertThat(d0.path("impressions").asLong()).isEqualTo(3);

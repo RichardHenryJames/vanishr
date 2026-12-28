@@ -64,9 +64,10 @@ public class AnalyticsRollups {
         MapSqlParameterSource p = Db.p("day", java.sql.Date.valueOf(day), "from", from, "to", to, "nil", NO_CITY, "unknown", UNKNOWN_PLATFORM, "active", ACTIVE);
 
         db.update("DELETE FROM irl.analytics_daily WHERE day = :day", p);
+        // grouped by position: each named parameter becomes its own placeholder, so a repeated coalesce() would not match
         counts.put("daily", (long) db.update("INSERT INTO irl.analytics_daily (day, name, city_id, platform, events, users) "
                 + "SELECT :day, name, coalesce(city_id, :nil), coalesce(platform, :unknown), count(*), count(DISTINCT coalesce(user_id, anon_id)) "
-                + "FROM irl.analytics_events WHERE occurred_at >= :from AND occurred_at < :to GROUP BY name, coalesce(city_id, :nil), coalesce(platform, :unknown)", p));
+                + "FROM irl.analytics_events WHERE occurred_at >= :from AND occurred_at < :to GROUP BY 2, 3, 4", p));
         counts.put("daily", counts.get("daily") + db.update("INSERT INTO irl.analytics_daily (day, name, city_id, platform, events, users) "
                 + "SELECT :day, :active, coalesce(city_id, :nil), 'all', count(*), count(DISTINCT coalesce(user_id, anon_id)) "
                 + "FROM irl.analytics_events WHERE occurred_at >= :from AND occurred_at < :to AND city_id IS NOT NULL GROUP BY city_id", p));

@@ -200,17 +200,22 @@ class AdminContentTest extends AdminTestSupport {
         assertThat(created.json().path("radiusKm").asInt()).isEqualTo(25);
         assertThat(post("/v1/admin/cities", admin, body).status()).isEqualTo(409);
 
-        Result live = patch("/v1/admin/cities/" + id, admin, Map.of("status", "live", "radiusKm", 30, "currency", "USD", "center", Map.of("lat", 26.9, "lng", 75.8)));
-        assertThat(live.status()).isEqualTo(200);
-        assertThat(live.json().path("status").asText()).isEqualTo("live");
-        assertThat(live.json().path("radiusKm").asInt()).isEqualTo(30);
-        assertThat(live.json().path("currency").asText()).isEqualTo("USD");
-        assertThat(live.json().path("center").path("lng").asDouble()).isEqualTo(75.8);
-        assertThat(ids(get("/v1/admin/cities?status=live&q=" + slug, admin).json().path("items"), "slug")).containsExactly(slug);
-        assertThat(auditCount("city.create", id)).isEqualTo(1);
-        assertThat(auditCount("city.update", id)).isEqualTo(1);
-        // events can be created in the new city straight away
-        assertThat(newEvent(admin.id(), "published", unique("Event in new city"), slug)).isNotNull();
+        try {
+            Result live = patch("/v1/admin/cities/" + id, admin, Map.of("status", "live", "radiusKm", 30, "currency", "USD", "center", Map.of("lat", 26.9, "lng", 75.8)));
+            assertThat(live.status()).isEqualTo(200);
+            assertThat(live.json().path("status").asText()).isEqualTo("live");
+            assertThat(live.json().path("radiusKm").asInt()).isEqualTo(30);
+            assertThat(live.json().path("currency").asText()).isEqualTo("USD");
+            assertThat(live.json().path("center").path("lng").asDouble()).isEqualTo(75.8);
+            assertThat(ids(get("/v1/admin/cities?status=live&q=" + slug, admin).json().path("items"), "slug")).containsExactly(slug);
+            assertThat(auditCount("city.create", id)).isEqualTo(1);
+            assertThat(auditCount("city.update", id)).isEqualTo(1);
+            // events can be created in the new city straight away
+            assertThat(newEvent(admin.id(), "published", unique("Event in new city"), slug)).isNotNull();
+        } finally {
+            // the database is shared by every test class, and others count the live cities
+            db.update("UPDATE irl.cities SET status = 'hidden' WHERE slug = :s", Db.p("s", slug));
+        }
     }
 
     @Test
