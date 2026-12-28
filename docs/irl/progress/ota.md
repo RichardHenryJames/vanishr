@@ -14,7 +14,7 @@ Branch `irl-ota`, worktree `..\vanishr-wt\ota`. Brief: `docs/irl/briefs/ota.md`.
 | 5. Java tests | 57 passing (`-Dtest=Ota*Test`, 28 Dec 21:30) |
 | 5b. Gaps: Windows backslashes in `metadata.json`, absolute directory in production, public request limits | done (59 tests) |
 | 6. Node CLI (`scripts/ota-self`: gen-signing-key, publish, rollback, list, verify-client) | done, `node --test scripts/ota-self/` 5/5 (commit 866e6b7) |
-| 7. Run a local server, publish a real Expo export, record the commands for mobile | in progress (DB container `irl-ota-pg` on 55440, keys in `.irl-local/ota/`, server on **8095**: 8080 is used by the core stream) |
+| 7. Run a local server, publish a real Expo export, record the commands for mobile | **done** (28 Dec 23:30), see "For the mobile engineer" below. **The server is ready.** |
 | 8. `docs/irl/OTA-SERVER.md`, `docs/irl/notes/ota.md` (notes for the lead) | done (commit 210a190) |
 
 `irl-around` was merged at the start of the 28 Dec evening session (web/mobile/brand files only, no `irl-api` change).
@@ -41,9 +41,85 @@ Branch `irl-ota`, worktree `..\vanishr-wt\ota`. Brief: `docs/irl/briefs/ota.md`.
   routes get their **own** `@Order(0)` security chain inside `app.irlaround.api.ota` (no change to `IrlSecurity` needed).
 * `spring.servlet.multipart.enabled=false` in the dev app, so uploads are parsed by our own streaming readers (tar and multipart/form-data).
 
+## Local run results (28 Dec 2026)
+
+Real `expo export` of the mobile app (SDK 59, `preview`, Android; 2.5 MB bundle, 26 assets) against the dev server:
+
+* `publish.mjs`: published and verified (signature, manifest, 27 asset hashes). Publishing it again stored 0 new and 27 unchanged files.
+* `verify-client.mjs --expect update`: 16/16 pass. `--expect rollback` after an embedded rollback: 12/12 pass.
+* `rollback.mjs --mode previous` and `--mode embedded`, and `list.mjs`: exit 0.
+* With `Host: 10.0.2.2:8095` (the emulator), the asset URLs in the manifest use `10.0.2.2:8095`.
+* The server log has no warnings or errors and does not contain the publisher token.
+
+## For the mobile engineer: exact commands
+
+Before the merge run parts 1 and 3 from this worktree; after it, from the repository root.
+
+### 1. Start the server (keep it running in its own shell)
+
+```powershell
+cd C:\Users\parimalkumar\Desktop\Projects\vanishr-wt\ota
+docker start irl-ota-pg
+# only if the container no longer exists:
+# docker run -d --name irl-ota-pg -e POSTGRES_DB=irl -e POSTGRES_USER=irl -e POSTGRES_PASSWORD=<any> -p 127.0.0.1:55440:5432 postgis/postgis:17-3.5-alpine
+# only if .irl-local\ota is missing (a new key means rebuilding the APK):
+# node scripts\ota-self\gen-signing-key.mjs --out .irl-local\ota --with-token
+$env:JAVA_HOME='C:\Users\parimalkumar\Desktop\Projects\vanishr\.tools\jdk21'; $env:PATH="$env:JAVA_HOME\bin;$env:PATH"
+$env:PORT='8095'; $env:IRL_DEMO_DATA='false'
+$env:IRL_DATABASE_URL='jdbc:postgresql://localhost:55440/irl'
+$env:IRL_DATABASE_PASSWORD=((docker inspect irl-ota-pg --format '{{range .Config.Env}}{{println .}}{{end}}') -match '^POSTGRES_PASSWORD=')[0] -replace '^POSTGRES_PASSWORD=',''
+$env:IRL_OTA_DIRECTORY="$PWD\.irl-local\ota-files"
+$env:IRL_OTA_SIGNING_KEY_PATH="$PWD\.irl-local\ota\private-key.pem"
+$env:IRL_OTA_PUBLISH_TOKEN_SHA256=(Get-Content .irl-local\ota\publish-token.sha256 -Raw).Trim()
+mvn -B -ntp -pl irl-api spring-boot:run *> .irl-local\ota-server.log
+```
+
+Check: `Invoke-RestMethod http://localhost:8095/v1/ota/health` shows `status ok`, `signing True`.
+
+After the merge, a normal IRL dev backend can serve updates instead: give it the three `IRL_OTA_*` variables above.
+
+### 2. Build settings for the emulator APK (in `apps\mobile`)
+
+```powershell
+New-Item -ItemType Directory .irl-local -Force | Out-Null
+Copy-Item C:\Users\parimalkumar\Desktop\Projects\vanishr-wt\ota\.irl-local\ota\irl-ota.crt .irl-local\irl-ota.crt
+$env:IRL_BUILD_PROFILE='preview'
+$env:IRL_UPDATES_URL='http://10.0.2.2:8095/v1/ota/manifest'
+$env:IRL_UPDATES_CERT_PATH='./.irl-local/irl-ota.crt'
+# then prebuild and build the RELEASE variant as usual (a debug build loads from Metro and never takes an OTA)
+```
+
+* The certificate path must be **relative to `apps/mobile`**: Expo's config plugin uses `path.join`, so an absolute path breaks prebuild.
+  A path outside the project also breaks under `subst I:`. That is why it is copied.
+* This is a test certificate. Never commit it as `certs/irl-ota.crt`; the store certificate comes from the owner's key.
+* In a non-store profile a missing certificate is **silently** ignored. Check that the generated `AndroidManifest.xml` has
+  `expo.modules.updates.CODE_SIGNING_CERTIFICATE`.
+
+### 3. Publish an update (after building and installing the APK, then changing some JS)
+
+```powershell
+# in apps\mobile, same shell and variables as the build
+npx expo export --platform android --output-dir dist
+$runtime = tar -xOf android\app\build\outputs\apk\release\app-release.apk assets/fingerprint
+$mobile = (Get-Location).Path
+cd C:\Users\parimalkumar\Desktop\Projects\vanishr-wt\ota      # after the merge: the repository root
+$env:IRL_OTA_PUBLISH_TOKEN=(Get-Content .irl-local\ota\publish-token.txt -Raw).Trim()
+node scripts\ota-self\publish.mjs --dir $mobile\dist --runtime $runtime --channel preview --platform android --api http://localhost:8095 --message "Emulator proof"
+node scripts\ota-self\verify-client.mjs --api http://localhost:8095 --runtime $runtime --channel preview --cert .irl-local\ota\irl-ota.crt --expect update
+```
+
+The app downloads the update on one launch and runs it on the **next** (`fallbackToCacheTimeout: 0`): open, wait, force stop, open.
+The client ignores an update published **before** the APK was built, so publish after building.
+
+To prove rollback: `node scripts\ota-self\rollback.mjs --api http://localhost:8095 --runtime $runtime --platform android --channel preview --mode embedded`
+(same token variable), then verify with `--expect rollback`.
+
+**Not verified:** part 2 (APK build), reading `assets/fingerprint` from an APK, and anything on a device. Verified here: parts 1 and 3
+with the runtime from `npx expo-updates runtimeversion:resolve --platform android`, which needs the same variables as the build.
+
 ## Decisions
 
-(see `docs/irl/OTA-SERVER.md` once written)
+See `docs/irl/OTA-SERVER.md`.
 
 ## Gotchas
 
