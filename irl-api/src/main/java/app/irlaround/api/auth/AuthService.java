@@ -19,7 +19,7 @@ import org.springframework.transaction.support.TransactionTemplate;
  * Turns a verified credential (email code, Google, Apple) into an account and a session. Finds the user by identity, else by the
  * verified email (so the same person signing in another way lands on the same account), else creates one.
  */
-@Component
+@Component("irlAuthService")
 public class AuthService {
     /** What a provider proved. Email addresses are only used when {@code emailVerified}. */
     public record Credential(String provider, String subject, String email, boolean emailVerified, String name) {
