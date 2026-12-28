@@ -244,7 +244,8 @@ function Start-App {
 
     Write-Host "Starting the API (PID $($process.Id))..."
     Wait-ForApp $process {
-        try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 "http://127.0.0.1:$Port/v1/meta" | Out-Null; $true } catch { $false }
+        # A long timeout: giving up on a first, slow request makes the API log an error for the dropped connection.
+        try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 "http://127.0.0.1:$Port/v1/meta" | Out-Null; $true } catch { $false }
     } '/v1/meta' 6
     if ($importPlaces) {
         Write-Host 'Importing places (a few minutes on a busy machine)...'
