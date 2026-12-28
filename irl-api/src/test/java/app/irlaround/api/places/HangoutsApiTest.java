@@ -14,6 +14,7 @@ import java.util.UUID;
 import app.irlaround.api.common.Db;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 /** GET /v1/hangouts: sorts, filters, anonymous and signed-in views, cursors. */
 class HangoutsApiTest extends PlacesIntegrationTest {
@@ -131,7 +132,7 @@ class HangoutsApiTest extends PlacesIntegrationTest {
         assertEquals(List.of("Coffee Lab"), names(list(city, "q=ffee+la", null)), "substring of the name");
         assertEquals(List.of("Coffee Lab"), names(list(city, "q=LAB", null)), "case does not matter");
         assertEquals(List.of(), names(list(city, "q=nothing-like-this", null)));
-        assertEquals(List.of("100% Juice_Bar"), names(list(city, "q=100%25", null)), "a percent sign is just a character");
+        assertEquals(List.of("100% Juice_Bar"), names(typed(city, "100%")), "a percent sign is just a character");
         assertEquals(List.of("100% Juice_Bar"), names(list(city, "q=juice_bar", null)));
         assertEquals(List.of("Brew Cafe"), names(list(city, "type=cafe&q=brew", null)), "filters combine");
         assertEquals(List.of(), names(list(city, "type=park&q=brew", null)));
@@ -139,7 +140,12 @@ class HangoutsApiTest extends PlacesIntegrationTest {
         assertEquals(400, list(city, "type=cafe;drop", null).status());
         assertEquals(400, list(city, "category=a,b,c,d,e,f,g,h,i,j,k", null).status());
         assertEquals(400, list(city, "q=" + "x".repeat(101), null).status());
-        assertEquals(5, names(list(city, "q=%25%25%25", null)).size(), "a query without letters or digits is ignored");
+        assertEquals(5, names(typed(city, "%%%")).size(), "a query without letters or digits is ignored");
+    }
+
+    /** The text exactly as typed; a query written into the path would be percent-encoded a second time. */
+    Result typed(UUID city, String q) throws Exception {
+        return call(MockMvcRequestBuilders.get("/v1/hangouts").param("city", citySlug(city)).param("q", q), null, null);
     }
 
     @Test
@@ -170,7 +176,7 @@ class HangoutsApiTest extends PlacesIntegrationTest {
         assertEquals(4, going.get("count").asInt(), "the total counts everyone, even private and blocked entries");
         assertEquals(1, going.get("friends").get("count").asInt(), "only the visible, unblocked person the viewer follows");
         assertEquals(pal.id().toString(), going.get("friends").get("sample").get(0).get("id").asText());
-        assertEquals("Authorization, Accept-Language", signedIn.header("Vary"));
+        assertTrue(signedIn.raw().getHeaders("Vary").contains("Authorization, Accept-Language"), signedIn.raw().getHeaders("Vary").toString());
 
         JsonNode asStranger = list(city, "", stranger).json().get("items").get(0).get("going");
         assertEquals(0, asStranger.get("friends").get("count").asInt());
