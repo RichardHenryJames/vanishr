@@ -8,15 +8,15 @@ Found at resume: main code for auth, me, catalog, push senders, startup guard an
 
 | # | Item | State |
 |---|---|---|
-| 1 | Auth (`auth/`) | code reviewed, race fix (strict first identity insert); tests written (AuthEmailFlowTest, AuthTokensTest, AuthProvidersTest, AppleJwksSourceTest, MailSendersTest, UsernamesTest). Unit ones pass; integration run in progress |
-| 2 | Me (`users/Me*`) | goingVisibility + `going` pref + export field added; MeTest, MeDeletionAndExportTest written, run in progress |
-| 3 | Catalog | venueTypes fixed; CatalogTest written, run in progress |
+| 1 | Auth (`auth/`) | code reviewed, race fix (strict first identity insert), store-review sign-in (`ReviewAccess`); tests written; full run pending |
+| 2 | Me (`users/Me*`) | goingVisibility + `going` pref + export field added; tests written; full run pending |
+| 3 | Catalog | venueTypes fixed; tests written; full run pending |
 | 4 | Push senders | PushSendersTest passes (12) |
-| 5 | Startup guard | IrlStartupGuardTest passes (13), incl. the real app refusing to start |
-| 6 | Relay hosting | todo (`application-irl.yml`, `IrlHostingTest`) |
-| 7 | PostGIS image/compose/migration/RSS | todo |
-| 8 | `scripts/irl-dev.ps1` | todo |
-| 9 | Demo users | 32 people over 8 metros (`demo/DemoPeople`, `DemoUserSeeder`); DemoUsersTest run in progress |
+| 5 | Startup guard | IrlStartupGuardTest written incl. review-code rules; rerun pending |
+| 6 | Relay hosting | `application-irl.yml`, `IrlHostingTest`, `IrlDisabledTest` written; run pending |
+| 7 | PostGIS image/compose/migration/RSS | Dockerfile only |
+| 8 | `scripts/irl-dev.ps1` | written; verification running (status, stop, sign-in flow against the dev API OK) |
+| 9 | Demo users | 31 people seeded by the dev run over 8 metros |
 | 10 | Docs (BACKEND.md, ENVIRONMENT.md) | todo |
 | 11 | Tests | see above |
 
