@@ -62,7 +62,7 @@ public class PlacesImportRunner implements ApplicationRunner {
                 importOne(slug, directory, dryRun);
             } catch (IOException | RuntimeException e) {
                 failures++;
-                log.error("Places import for {} failed: {}", slug, e.getClass().getSimpleName() + " " + e.getMessage());
+                log.error("Places import for {} failed", slug, e);
             }
         }
         log.info("Places import finished: {} city(ies), {} failed{}", slugs.size(), failures, dryRun ? " (dry run, nothing written)" : "");

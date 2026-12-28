@@ -84,7 +84,7 @@ public final class PlaceTypes {
         }
         String natural = tags.get("natural");
         if ("beach".equals(natural)) return single("beach");
-        if ("water".equals(natural) && Set.of("lake", "reservoir").contains(tags.get("water"))) return single("lake");
+        if ("water".equals(natural) && oneOf(tags.get("water"), "lake", "reservoir")) return single("lake");
         String tourism = tags.get("tourism");
         if (tourism != null) {
             switch (tourism) {
@@ -95,7 +95,7 @@ public final class PlaceTypes {
                 default: break;
             }
         }
-        if (Set.of("fort", "monument", "castle", "archaeological_site", "memorial").contains(tags.get("historic"))) return single("heritage");
+        if (oneOf(tags.get("historic"), "fort", "monument", "castle", "archaeological_site", "memorial")) return single("heritage");
         String shop = tags.get("shop");
         if (shop != null) {
             switch (shop) {
@@ -107,6 +107,10 @@ public final class PlaceTypes {
         }
         if ("attraction".equals(tourism)) return tags.get("historic") != null ? single("heritage") : single("other");
         return null;
+    }
+
+    private static boolean oneOf(String value, String... options) {
+        return value != null && Set.of(options).contains(value);
     }
 
     private static boolean streetFood(String cuisine) {

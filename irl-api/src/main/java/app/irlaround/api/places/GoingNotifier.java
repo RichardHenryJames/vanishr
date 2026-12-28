@@ -1,0 +1,64 @@
+package app.irlaround.api.places;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.UUID;
+import app.irlaround.api.common.Db;
+import app.irlaround.api.model.Dtos.TargetRef;
+import app.irlaround.api.notify.NotificationService;
+import app.irlaround.api.places.GoingService.VenueRef;
+import app.irlaround.api.users.Users;
+import org.springframework.stereotype.Component;
+
+/**
+ * Tells the followers of a person that they plan to go somewhere. Only entries that are visible to followers or the public are ever
+ * announced, never {@code private} ones. A follower who has an entry for the same place and date gets {@code going_match} instead of
+ * {@code going_friend}. Limits: at most 3 {@code going_friend} and 5 {@code going_match} per person per day (city time zone), the
+ * dedupe key {@code going:<visitor>:<venue>:<date>} stops repeats, and one entry reaches at most 500 followers.
+ */
+@Component
+public class GoingNotifier {
+    public static final int FRIEND_PER_DAY = 3;
+    public static final int MATCH_PER_DAY = 5;
+    public static final int MAX_RECIPIENTS = 500;
+
+    private record Recipient(UUID id, String locale, int friendToday, int matchToday, boolean hasEntry) { }
+
+    private final Db db;
+    private final NotificationService notifications;
+
+    public GoingNotifier(Db db, NotificationService notifications) {
+        this.db = db;
+        this.notifications = notifications;
+    }
+
+    public void entryShared(UUID visitor, VenueRef venue, LocalDate date, LocalDate today) {
+        String name = db.one("SELECT display_name FROM irl.users WHERE id = :u", Db.p("u", visitor), (rs, i) -> rs.getString("display_name")).orElse(null);
+        if (name == null) return;
+        Instant dayStart = today.atStartOfDay(venue.zone()).toInstant();
+        List<Recipient> recipients = db.list("SELECT f.follower_id, u.locale, "
+                        + "(SELECT count(*) FROM irl.notifications n WHERE n.user_id = f.follower_id AND n.type = 'going_friend' AND n.created_at >= :dayStart) AS friend_today, "
+                        + "(SELECT count(*) FROM irl.notifications n WHERE n.user_id = f.follower_id AND n.type = 'going_match' AND n.created_at >= :dayStart) AS match_today, "
+                        + "EXISTS (SELECT 1 FROM irl.venue_visits mv WHERE mv.venue_id = :venue AND mv.user_id = f.follower_id AND mv.visit_date = :date) AS has_entry "
+                        + "FROM irl.follows f JOIN irl.users u ON u.id = f.follower_id AND u.status = 'active' "
+                        + "WHERE f.followee_id = :viewer AND f.status = 'accepted' AND " + Users.notBlocked("f.follower_id", visitor)
+                        + " ORDER BY f.created_at DESC LIMIT " + MAX_RECIPIENTS,
+                Db.p("dayStart", dayStart, "venue", venue.id(), "date", date, "viewer", visitor),
+                (rs, i) -> new Recipient(Db.uuid(rs, "follower_id"), rs.getString("locale"), rs.getInt("friend_today"), rs.getInt("match_today"),
+                        rs.getBoolean("has_entry")));
+        TargetRef target = new TargetRef("venue", venue.id(), venue.citySlug(), venue.slug(), null);
+        String key = "going:" + visitor + ":" + venue.id() + ":" + date;
+        for (Recipient r : recipients) {
+            String lang = r.locale() != null && r.locale().startsWith("hi") ? "hi" : "en";
+            String when = GoingTexts.when(lang, date, today);
+            if (r.hasEntry()) {
+                if (r.matchToday() < MATCH_PER_DAY) {
+                    notifications.create(r.id(), "going_match", GoingTexts.matchTitle(lang, name, venue.name(), when), GoingTexts.matchBody(lang), visitor, target, key);
+                }
+            } else if (r.friendToday() < FRIEND_PER_DAY) {
+                notifications.create(r.id(), "going_friend", GoingTexts.friendTitle(lang, name, venue.name(), when), GoingTexts.friendBody(lang), visitor, target, key);
+            }
+        }
+    }
+}
