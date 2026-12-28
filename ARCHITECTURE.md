@@ -28,7 +28,7 @@ A **modular monolith**: one deployable JVM, one database, strong package boundar
 | Authorisation | Application-level checks in services; a dedicated least-privilege DB role for the API. RLS not used because no client talks to the database directly | RLS protects direct-to-DB clients (Supabase style); here the API is the only client | Half-implemented RLS |
 | Web | **Next.js** (App Router, TypeScript) in `apps/web`: SSR and ISR for public pages, client app for signed-in screens, `/admin` | One codebase for SEO pages, desktop product and admin | Separate Vite SPA plus templated HTML |
 | Web hosting | Builds as a standalone Node server (verified locally). Recommended host: Cloudflare Workers (OpenNext), about USD 5 per month. Vercel Hobby is not allowed (commercial use and ads) | Cost, see docs/irl/COSTS.md | Vercel Hobby, Vercel Pro (USD 20 per seat) unless simplicity is preferred |
-| Mobile | **Expo (React Native)**, Expo Router, TypeScript, `apps/mobile`, same `applicationId app.vanishr.android` | One codebase for Android and iOS, shares types and client with web, native modules for push, location, haptics, share, deep links, maps. Keeps the existing Play listing (a new listing on a personal account needs 12 testers for 14 days before production) | Extending the 6,000-line programmatic-View Java app (no iOS, slow to make visually rich); Capacitor WebView (weak native feel, store rejection risk) |
+| Mobile | **Expo (React Native)**, Expo Router, TypeScript, `apps/mobile`, same `applicationId app.vanishr.android`. **OTA-first**: `expo-updates` with `runtimeVersion: { policy: 'fingerprint' }` and EAS Update on the owner's existing Expo account (`richardhenryjames`, the same one RefOpen publishes from). Channels `production-play` (Play bundle), `production` (direct APK), `preview`, `development`. See section 3a | One codebase for Android and iOS, shares types and client with web, native modules for push, location, haptics, share, deep links, maps. Every JS, UI, logic and asset change reaches installed apps over the air with no store release or reinstall, exactly as RefOpen does today. Keeps the existing Play listing (a new listing on a personal account needs 12 testers for 14 days before production) | Extending the 6,000-line programmatic-View Java app (no iOS, no OTA, slow to make visually rich); Capacitor WebView (weak native feel, store rejection risk); self-hosted update server now (extra service to run; documented as the exit if EAS limits bite) |
 | Legacy Android | Kept untouched in `android/` as the last native release, still buildable | Preserves old clients and history | Deleting it |
 | Maps | MapLibre GL (web and `@maplibre/maplibre-react-native`) with OpenFreeMap vector tiles (no key, commercial use allowed, attribution required). OSM public tile servers are not used | OSM tile policy forbids app-scale use | Google Maps, Mapbox (per-load billing) |
 | Images | Client resizes, API validates (magic bytes, size, pixel limits), re-encodes three JPEG variants, stores in object storage (Cloudflare R2: 10 GB free, free egress) behind a CDN domain. Local dev uses the filesystem | Cheap, bounded memory, safe | Presigned direct upload (no validation or thumbnails) |
@@ -36,7 +36,7 @@ A **modular monolith**: one deployable JVM, one database, strong package boundar
 | Feed ranking | Rule-based SQL candidate set (bounded) scored in Java; the response carries `reasons[]` | Explainable, no per-request AI cost | ML ranking |
 | Realtime | None. Messages and notifications are polled by cursor and announced by push | No always-on connections, cheap | WebSocket fan-out |
 | Jobs | Spring `@Scheduled` plus Postgres `FOR UPDATE SKIP LOCKED` (reminders, expiry, rollups) | One instance today; correct if scaled to more | Queue brokers |
-| Analytics | First-party `analytics_events` table, anonymous install id, no third-party SDK, no IP stored, 180-day raw retention | Privacy and cost | Third-party analytics SDKs |
+| Analytics | First-party `analytics_events` table, anonymous install id, no third-party SDK, no IP stored, 60-day raw retention (daily roll-ups kept) | Privacy and cost | Third-party analytics SDKs |
 | Email | Brevo HTTP API (300 per day free) behind a `MailSender` interface; console sender for dev | Cheapest working option | Resend free (100 per day) |
 | Push | FCM HTTP v1 through the existing `GenericNotifier` credentials; Expo gives the native FCM/APNs token | Free | Expo push relay (extra hop) |
 
@@ -53,6 +53,31 @@ brand/                     NEW logo, icons, splash, generation script
 docs/irl/                  NEW platform docs (API, costs, security, store listings ...)
 infra/postgres-postgis/    NEW PostGIS image for production
 ```
+
+## 3a. Over-the-air updates (the owner's rule: users must not reinstall to get a new version)
+
+Every platform of the product updates without a store release for the vast majority of changes:
+
+| Surface | How it updates | Needs a new store build? |
+|---|---|---|
+| Web (Next.js) | Deploy the container image; instant for everyone | No |
+| Backend API | Deploy the relay jar to the VM; `/v1` is versioned, old apps keep working | No |
+| Server-driven content | Home sections, ranking, categories, feature flags and `minAppVersion` come from `/v1/meta` and `/v1/cities/{slug}/home` | No |
+| Mobile JS, UI, navigation, strings, images, logic | **EAS Update (OTA)** through `expo-updates`, same as RefOpen | **No** |
+| Mobile native code: a new or upgraded native module, SDK upgrade, permissions, app icon/splash, `app.config` plugins | Play or App Store release | Yes (rare, planned) |
+
+How it works and the rules that keep it safe (modelled on RefOpen's `ota-update.ps1`, `ota-gate.cjs` and its android-release runbook):
+
+* **Runtime version is the native fingerprint** (`runtimeVersion: { policy: "fingerprint" }`). An OTA only reaches binaries whose native layer is identical to the one it was built against, so JS can never run on a native layer it does not match. Any change to a native dependency, plugin or permission changes the fingerprint and therefore needs a new binary; `scripts/ota-gate.cjs fingerprint` must be run before every publish, and a publish to a runtime no shipped build has is refused.
+* **Channels** are embedded in each build: `production-play` (Play bundle), `production` (direct APK), `preview` (internal), `development`. An OTA is published to one channel at a time.
+* **Check, download, apply:** `fallbackToCacheTimeout: 0` (the app starts at once from the cached or embedded bundle); the app checks on launch and when it returns to the foreground (at most every 30 minutes), downloads in the background, and shows an unobtrusive "Update ready, restart" banner. Otherwise it applies on the next cold start. expo-updates falls back to the embedded bundle if a new bundle fails to launch.
+* **Native freeze discipline:** the first store build ships every native module the roadmap needs (maps, location, notifications, image picker, calendar, share, haptics, secure store, Google and Apple sign-in, localisation), so future features are OTA-only.
+* **Force-update escape hatch:** `/v1/meta.minAppVersion` compared with the version of the installed binary (read with `expo-application`, never from `expoConfig`, which an OTA changes) shows a blocking "Update required" screen that opens the store only when an OTA cannot fix a problem.
+* **Gate every OTA on a real native launch:** export the bundle, run it on the Android emulator against the real native build, and check the first screens before publishing (RefOpen published six OTAs that rendered a blank page on Android while every unit test was green; the gate exists because of that).
+* **Safety rules:** publish only from a clean tree on the release branch after tests pass; read the publish back from the Expo endpoint; keep the previous update ID so `eas update:republish` can roll back in one command; production publishes need an explicit confirmation.
+* **Cost:** EAS Update's free plan covers 1,000 monthly active updated users **for the whole Expo account, shared with RefOpen**. Above that the Starter plan is USD 19 per month. Watch the figure in the Expo dashboard. The exit is a self-hosted update server speaking the open Expo Updates protocol (a few hundred lines, hosted for about nothing); because the update URL is baked into the binary, switching needs one store release, so decide before the install base is large.
+
+Full runbook: [docs/irl/OTA.md](docs/irl/OTA.md).
 
 ## 4. Multi-country design
 

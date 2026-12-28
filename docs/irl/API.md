@@ -235,7 +235,7 @@ Push: FCM data message `{ type, title, body, target }`. Pushes honour `Preferenc
 
 ## Jobs (inside the JVM, `@Scheduled`, safe to run on more than one instance)
 
-Every minute: due reminders and plan voting deadlines. Every 15 minutes: mark ended events `completed`. Hourly: purge expired email codes, refresh-token families, idempotency keys (24 h). Nightly: analytics rollup into `analytics_daily`, delete raw `analytics_events` older than 180 days, hard-delete accounts anonymised more than 30 days ago.
+Every minute: due reminders and plan voting deadlines. Every 15 minutes: mark ended events `completed`. Hourly: purge expired email codes, refresh-token families, idempotency keys (24 h). Nightly: analytics rollup into `analytics_daily`, delete raw `analytics_events` older than `irl.analytics.raw-retention-days` (default 60; raw rows dominate database size at scale, see docs/irl/COSTS.md), hard-delete accounts anonymised more than 30 days ago.
 
 ## Demo and curated data
 

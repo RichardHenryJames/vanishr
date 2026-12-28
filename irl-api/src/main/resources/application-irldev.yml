@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: irl-api-dev
+  main:
+    banner-mode: off
+  datasource:
+    url: ${IRL_DATABASE_URL:jdbc:postgresql://localhost:55432/irl}
+    username: ${IRL_DATABASE_USER:irl}
+    password: ${IRL_DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: 6
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    default-property-inclusion: always
+  servlet:
+    multipart:
+      enabled: false
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+irl:
+  enabled: true
+  web-base-url: ${IRL_WEB_BASE_URL:http://localhost:3000}
+  api-base-url: ${IRL_API_BASE_URL:http://localhost:8080}
+  cors:
+    allowed-origins: ${IRL_CORS_ORIGINS:http://localhost:3000,http://localhost:8081,http://localhost:19006}
+  jwt:
+    secret: ${IRL_JWT_SECRET:}
+  mail:
+    provider: ${IRL_MAIL_PROVIDER:console}
+  media:
+    directory: ${IRL_MEDIA_DIR:.irl-local/media}
+  demo-data:
+    enabled: ${IRL_DEMO_DATA:true}
+logging:
+  level:
+    root: INFO
+    org.springframework.web: WARN
+    org.springframework.security: WARN

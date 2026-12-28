@@ -21,3 +21,17 @@
 - Cloud changes are restricted to vanishr-dev-rg in the approved Visual Studio subscription. Never modify, reuse, stop or delete resources in other groups. Keep the subscription spending limit on.
 - The approved Azure dev/test planning budget is INR 1,200/month (not a hard cap); the current fixed baseline is about INR 901/month. Do not enlarge the VM or enable paid add-ons without approval. Shared credit exhaustion can affect other groups.
 - Vercel hosting is static-only on the Vanishr Hobby team. Upload only the audited distribution folder, never the repository root, .secrets, signing keys or server configuration.
+## IRL Around platform (irl-api, apps/web, apps/mobile, packages/shared, brand)
+
+The project rules above were written for the private-chat product and still apply to the legacy relay routes, `android/` and `client-core/`.
+The new public event-discovery platform is described in ARCHITECTURE.md and docs/irl/API.md and follows these rules instead:
+
+- Read ARCHITECTURE.md, IMPLEMENTATION_PLAN.md and BUILD_PROGRESS.md before changes; keep BUILD_PROGRESS.md current.
+- `/v1/**` is the platform API (module `irl-api`, schema `irl`, Flyway V1000 and up). Never change legacy routes or migrations V1..V16 for platform work.
+- JSON shapes live in packages/shared/src/types.ts and endpoints in docs/irl/API.md; change both together.
+- Never log request bodies, tokens, codes, emails or coordinates. Never store user coordinates. Never commit secrets (use the variables in docs/irl/ENVIRONMENT.md).
+- Product analytics are allowed only through the first-party `analytics_events` pipeline (anonymous id, no IP, no third-party SDK).
+- No fabricated production content: sample data is `confidence='demo'` and loaded only when `irl.demo-data.enabled=true`; curated ideas are `suggestion`.
+- No claims of end-to-end encryption for the new messaging. Do not describe anything as done unless a test or command in BUILD_PROGRESS.md shows it.
+- Hosting: web must not use Vercel Hobby (commercial use, ads). Any change to Azure resources, DNS, store consoles or accounts needs the owner's approval first.
+- Run `mvn -pl irl-api -am test` (JDK 21 in `.tools/jdk21`) for backend changes and `npm run typecheck && npm test` in the app you touched.

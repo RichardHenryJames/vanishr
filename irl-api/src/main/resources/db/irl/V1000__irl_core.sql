@@ -2,10 +2,11 @@
 -- All platform tables live in schema "irl". Legacy relay tables stay in "public" and are never touched.
 -- Versions from V1000 belong to the platform; the legacy relay keeps V1..V999.
 
-CREATE EXTENSION IF NOT EXISTS postgis;
-CREATE EXTENSION IF NOT EXISTS pg_trgm;
-CREATE EXTENSION IF NOT EXISTS citext;
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- Extensions live in "public" so their types and functions resolve on every connection's default search_path.
+CREATE EXTENSION IF NOT EXISTS postgis SCHEMA public;
+CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA public;
+CREATE EXTENSION IF NOT EXISTS citext SCHEMA public;
+CREATE EXTENSION IF NOT EXISTS pgcrypto SCHEMA public;
 
 CREATE SCHEMA IF NOT EXISTS irl;
 
