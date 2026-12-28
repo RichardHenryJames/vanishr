@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "note": "Maintained by scripts/build-aab-local.cjs after every successful build that can receive OTAs. ota-gate.cjs publish refuses a runtime that is not listed for the target channel. Do not edit by hand.",
+  "runtimes": []
+}
