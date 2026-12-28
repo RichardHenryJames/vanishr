@@ -30,6 +30,7 @@ import app.irlaround.api.model.Dtos.MapPin;
 import app.irlaround.api.model.Dtos.MapResponse;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 /** GET /v1/events (every EventQuery filter, four sort orders) and GET /v1/events/map. */
 @Component
@@ -106,7 +107,7 @@ public class EventQueryService {
         }
         QueryText text = QueryText.parse(q);
         if (!text.isEmpty()) {
-            where.add(QueryText.matches("e.search", "e.title"));
+            where.add(text.matches("e.search", "e.title"));
             p.addValue("tsq", text.tsQuery()).addValue("phrase", text.phrase());
         }
         if (venueId != null) {
@@ -141,7 +142,9 @@ public class EventQueryService {
 
     // ------------------------------------------------------------------ list
 
+    @Transactional(readOnly = true)
     public Cursors.Page<EventCard> list(Caller caller, Query query) {
+        QueryText.useTypoThreshold(db);
         int limit = Cursors.limit(query.limit());
         String lang = Viewer.lang();
         String sort = query.sort();
@@ -234,7 +237,9 @@ public class EventQueryService {
 
     // ------------------------------------------------------------------ map
 
+    @Transactional(readOnly = true)
     public MapResponse map(Caller caller, String city, String bboxText, String category, String when, Boolean free, String q) {
+        QueryText.useTypoThreshold(db);
         Bbox bbox = Bbox.parse(bboxText);
         if (bbox == null) throw ApiException.invalid("bbox", "Send the map area as bbox=west,south,east,north.");
         Filter f = filter(caller, city, q, category, when, null, null, free, null, null, null, null, null, null, null, false);

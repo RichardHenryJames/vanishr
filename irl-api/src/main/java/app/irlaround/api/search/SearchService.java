@@ -68,6 +68,7 @@ public class SearchService {
 
     // ------------------------------------------------------------------ search
 
+    @Transactional
     public SearchResults search(Caller caller, String rawQuery, String city, String types, Double lat, Double lng, Integer limit, String lang) {
         QueryText text = QueryText.parse(rawQuery);
         LatLng near = Geo.optional("lat", lat, lng);
@@ -76,12 +77,13 @@ public class SearchService {
         UUID cityId = city == null || city.isBlank() ? null : cities.requireBrowsable(city).id();
         String shown = text.phrase();
         if (text.isEmpty()) return new SearchResults(shown, List.of(), List.of(), List.of(), List.of(), List.of(), List.of());
+        QueryText.useTypoThreshold(db);
         MapSqlParameterSource p = EventAccess.bind(Db.p("tsq", text.tsQuery(), "phrase", text.phrase(), "like", "%" + text.phrase() + "%", "n", n, "city", cityId), caller);
-        List<EventCard> events = wanted.contains("events") ? events(caller, p, cityId, near, lang) : List.of();
-        List<VenueSummary> venues = wanted.contains("venues") ? venues(caller, p, cityId, near) : List.of();
-        List<CommunitySummary> communities = wanted.contains("communities") ? communities(caller, p) : List.of();
+        List<EventCard> events = wanted.contains("events") ? events(caller, p, text, cityId, near, lang) : List.of();
+        List<VenueSummary> venues = wanted.contains("venues") ? venues(caller, p, text, cityId, near) : List.of();
+        List<CommunitySummary> communities = wanted.contains("communities") ? communities(caller, p, text) : List.of();
         List<UserSummary> people = wanted.contains("users") ? people(caller, p, text) : List.of();
-        List<OrganizerSummary> organizers = wanted.contains("organizers") ? organizers(p) : List.of();
+        List<OrganizerSummary> organizers = wanted.contains("organizers") ? organizers(p, text) : List.of();
         List<Location> locations = wanted.contains("locations") ? locations(p, text, cityId, n) : List.of();
         if (caller.signedIn() && text.phrase().length() >= 2) remember(caller.id(), text.phrase());
         return new SearchResults(shown, events, venues, communities, people, organizers, locations);
@@ -99,28 +101,28 @@ public class SearchService {
         return out.isEmpty() ? TYPES : out;
     }
 
-    private List<EventCard> events(Caller caller, MapSqlParameterSource p, UUID cityId, LatLng near, String lang) {
+    private List<EventCard> events(Caller caller, MapSqlParameterSource p, QueryText text, UUID cityId, LatLng near, String lang) {
         MapSqlParameterSource q = copy(p);
         Db.add(q, "now", clock.instant());
         List<UUID> ids = db.column("SELECT e.id FROM irl.events e WHERE " + EventAccess.listed("e", caller) + " AND (e.starts_at IS NULL OR coalesce(e.ends_at, e.starts_at + interval '6 hours') >= :now) "
-                + (cityId == null ? "" : "AND e.city_id = :city ") + "AND " + QueryText.matches("e.search", "e.title") + " ORDER BY " + QueryText.score("e.search", "e.title")
+                + (cityId == null ? "" : "AND e.city_id = :city ") + "AND " + text.matches("e.search", "e.title") + " ORDER BY " + QueryText.score("e.search", "e.title")
                 + " DESC, e.starts_at NULLS LAST, e.id LIMIT :n", q, UUID.class);
         return eventCards.load(ids, caller, near, lang);
     }
 
-    private List<VenueSummary> venues(Caller caller, MapSqlParameterSource p, UUID cityId, LatLng near) {
+    private List<VenueSummary> venues(Caller caller, MapSqlParameterSource p, QueryText text, UUID cityId, LatLng near) {
         // candidates are bounded by popularity first so a very common word never scores thousands of rows
         List<UUID> ids = db.column("SELECT m.id FROM (SELECT v.id, v.search, v.name, v.popularity FROM irl.venues v WHERE v.status = 'active' "
-                + (cityId == null ? "" : "AND v.city_id = :city ") + "AND " + QueryText.matches("v.search", "v.name") + " ORDER BY v.popularity DESC, v.id LIMIT 200) m "
+                + (cityId == null ? "" : "AND v.city_id = :city ") + "AND " + text.matches("v.search", "v.name") + " ORDER BY v.popularity DESC, v.id LIMIT 200) m "
                 + "ORDER BY " + QueryText.score("m.search", "m.name") + " DESC, m.popularity DESC, m.id LIMIT :n", p, UUID.class);
         return venueCards.load(ids, near, caller);
     }
 
-    private List<CommunitySummary> communities(Caller caller, MapSqlParameterSource p) {
+    private List<CommunitySummary> communities(Caller caller, MapSqlParameterSource p, QueryText text) {
         Spi.CommunityCards provider = communityCards.getIfAvailable();
         if (provider == null) return List.of();
         List<UUID> ids = db.column("SELECT c.id FROM irl.communities c WHERE c.status = 'active' AND c.visibility = 'public' AND "
-                + QueryText.matches("c.search", "c.name") + " AND (c.owner_id IS NULL OR " + Users.notBlocked("c.owner_id", caller.id()) + ") "
+                + text.matches("c.search", "c.name") + " AND (c.owner_id IS NULL OR " + Users.notBlocked("c.owner_id", caller.id()) + ") "
                 + (p.hasValue("city") && p.getValue("city") != null ? "AND c.city_id = :city " : "") + "ORDER BY " + QueryText.score("c.search", "c.name")
                 + " DESC, c.member_count DESC, c.id LIMIT :n", p, UUID.class);
         return ids.isEmpty() ? List.of() : provider.load(ids, caller.id());
@@ -135,9 +137,9 @@ public class SearchService {
         return users.inOrder(ids);
     }
 
-    private List<OrganizerSummary> organizers(MapSqlParameterSource p) {
+    private List<OrganizerSummary> organizers(MapSqlParameterSource p, QueryText text) {
         return db.list("SELECT o.id, o.slug, o.name, (o.verification_status = 'verified') AS verified, " + Images.columns("lm", "logo") + " FROM irl.organizers o "
-                        + "LEFT JOIN irl.media_assets lm ON lm.id = o.logo_media_id AND lm.status = 'ready' WHERE o.status = 'active' AND (o.name % :phrase OR o.name ILIKE :like) "
+                        + "LEFT JOIN irl.media_assets lm ON lm.id = o.logo_media_id AND lm.status = 'ready' WHERE o.status = 'active' AND (" + text.similarTo("o.name") + " OR o.name ILIKE :like) "
                         + "ORDER BY (o.verification_status = 'verified') DESC, similarity(o.name, :phrase) DESC, o.id LIMIT :n", p,
                 (rs, i) -> new OrganizerSummary(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("name"), images.read(rs, "logo"), rs.getBoolean("verified")));
     }
@@ -145,7 +147,7 @@ public class SearchService {
     private List<Location> locations(MapSqlParameterSource p, QueryText text, UUID cityId, int n) {
         if (text.phrase().length() < 3) return List.of();
         List<Location> out = new ArrayList<>(db.list("SELECT v.locality, c.slug, avg(ST_Y(v.location::geometry)) AS lat, avg(ST_X(v.location::geometry)) AS lng, count(*) AS n "
-                        + "FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id WHERE v.status = 'active' AND v.locality IS NOT NULL AND (v.locality ILIKE :like OR v.locality % :phrase) "
+                        + "FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id WHERE v.status = 'active' AND v.locality IS NOT NULL AND (v.locality ILIKE :like OR " + text.similarTo("v.locality") + ") "
                         + (cityId == null ? "" : "AND v.city_id = :city ") + "GROUP BY v.locality, c.slug ORDER BY count(*) DESC, v.locality LIMIT :n", p,
                 (rs, i) -> new Location(rs.getString("locality"), rs.getString("slug"), new LatLng(Geo.round(rs.getDouble("lat")), Geo.round(rs.getDouble("lng"))), rs.getLong("n"))));
         if (out.size() < n) {
@@ -166,9 +168,11 @@ public class SearchService {
 
     // ------------------------------------------------------------------ suggest
 
+    @Transactional(readOnly = true)
     public List<Suggestion> suggest(Caller caller, String rawQuery, String city, String lang) {
         QueryText text = QueryText.parse(rawQuery);
         if (text.isEmpty()) return List.of();
+        QueryText.useTypoThreshold(db);
         UUID cityId = city == null || city.isBlank() ? null : cities.requireBrowsable(city).id();
         MapSqlParameterSource p = EventAccess.bind(Db.p("tsq", text.tsQuery(), "phrase", text.phrase(), "like", "%" + text.phrase() + "%", "prefix", text.phrase() + "%", "city", cityId,
                 "now", java.time.OffsetDateTime.ofInstant(clock.instant(), java.time.ZoneOffset.UTC)), caller);
@@ -189,14 +193,14 @@ public class SearchService {
                             "/" + rs.getString("slug") + "/venues?q=" + encode(rs.getString("locality")))).forEach(out::add);
         }
         db.list("SELECT v.name, v.slug, c.slug AS city_slug, v.locality FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id WHERE v.status = 'active' " + String.format(cityScope, "v")
-                        + "AND " + QueryText.matches("v.search", "v.name") + " ORDER BY " + QueryText.score("v.search", "v.name") + " DESC, v.popularity DESC, v.id LIMIT 3", p,
+                        + "AND " + text.matches("v.search", "v.name") + " ORDER BY " + QueryText.score("v.search", "v.name") + " DESC, v.popularity DESC, v.id LIMIT 3", p,
                 (rs, i) -> new Suggestion("venue", rs.getString("name"), rs.getString("locality"), "/" + rs.getString("city_slug") + "/venues/" + rs.getString("slug"))).forEach(out::add);
         db.list("SELECT e.title, e.slug, c.slug AS city_slug, c.name AS city_name FROM irl.events e JOIN irl.cities c ON c.id = e.city_id WHERE " + EventAccess.listed("e", caller)
                         + " AND (e.starts_at IS NULL OR coalesce(e.ends_at, e.starts_at + interval '6 hours') >= :now) " + String.format(cityScope, "e") + "AND "
-                        + QueryText.matches("e.search", "e.title") + " ORDER BY " + QueryText.score("e.search", "e.title") + " DESC, e.starts_at NULLS LAST, e.id LIMIT 3", p,
+                        + text.matches("e.search", "e.title") + " ORDER BY " + QueryText.score("e.search", "e.title") + " DESC, e.starts_at NULLS LAST, e.id LIMIT 3", p,
                 (rs, i) -> new Suggestion("event", rs.getString("title"), rs.getString("city_name"), "/" + rs.getString("city_slug") + "/events/" + rs.getString("slug"))).forEach(out::add);
         db.list("SELECT m.name, m.slug, c.slug AS city_slug, c.name AS city_name FROM irl.communities m JOIN irl.cities c ON c.id = m.city_id WHERE m.status = 'active' AND m.visibility = 'public' "
-                        + String.format(cityScope, "m") + "AND " + QueryText.matches("m.search", "m.name") + " ORDER BY " + QueryText.score("m.search", "m.name") + " DESC, m.member_count DESC, m.id LIMIT 2", p,
+                        + String.format(cityScope, "m") + "AND " + text.matches("m.search", "m.name") + " ORDER BY " + QueryText.score("m.search", "m.name") + " DESC, m.member_count DESC, m.id LIMIT 2", p,
                 (rs, i) -> new Suggestion("community", rs.getString("name"), rs.getString("city_name"), "/" + rs.getString("city_slug") + "/communities/" + rs.getString("slug"))).forEach(out::add);
         Map<String, Suggestion> unique = new LinkedHashMap<>();
         for (Suggestion s : out) unique.putIfAbsent(s.type() + "|" + s.label().toLowerCase(Locale.ROOT), s);

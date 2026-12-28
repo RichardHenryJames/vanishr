@@ -4,6 +4,7 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Text;
 
 /**
@@ -66,13 +67,27 @@ public final class QueryText {
         return out.toString();
     }
 
-    /** Matches when a word hits the weighted tsvector or the name is similar enough (typo tolerance, pg_trgm threshold 0.3). */
-    public static String matches(String searchColumn, String nameColumn) {
-        return "(" + searchColumn + " @@ to_tsquery('simple', :tsq) OR " + nameColumn + " % :phrase)";
+    /**
+     * Typo tolerance on a trigram-indexed column: the whole name is similar (pg_trgm threshold 0.3), or, from four characters,
+     * some stretch of words inside it is close ("comdy" in "Standup Comedy Night"). Call {@link #useTypoThreshold} in the same transaction.
+     */
+    public String similarTo(String column) {
+        String whole = column + " % :phrase";
+        return phrase().length() < 4 ? whole : whole + " OR :phrase <% " + column;
     }
 
-    /** Text rank plus name similarity: a higher number is a better match. */
+    /** Matches when a word hits the weighted tsvector or the name is similar enough. */
+    public String matches(String searchColumn, String nameColumn) {
+        return "(" + searchColumn + " @@ to_tsquery('simple', :tsq) OR " + similarTo(nameColumn) + ")";
+    }
+
+    /** Text rank plus name similarity (whole and best stretch): a higher number is a better match. */
     public static String score(String searchColumn, String nameColumn) {
-        return "(ts_rank(" + searchColumn + ", to_tsquery('simple', :tsq)) + similarity(" + nameColumn + ", :phrase))";
+        return "(ts_rank(" + searchColumn + ", to_tsquery('simple', :tsq)) + similarity(" + nameColumn + ", :phrase) + word_similarity(:phrase, " + nameColumn + "))";
+    }
+
+    /** For the current transaction only: PostgreSQL's default of 0.6 misses ordinary typos. */
+    public static void useTypoThreshold(Db db) {
+        db.column("SELECT set_config('pg_trgm.word_similarity_threshold', '0.45', true)", Db.p(), String.class);
     }
 }

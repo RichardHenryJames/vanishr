@@ -39,6 +39,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /** Venue lists (popularity, distance, text relevance), detail, creation and edits. */
@@ -86,7 +87,9 @@ public class VenueService {
 
     // ------------------------------------------------------------------ list
 
+    @Transactional(readOnly = true)
     public Cursors.Page<VenueSummary> list(Caller caller, Query query) {
+        QueryText.useTypoThreshold(db);
         int limit = Cursors.limit(query.limit());
         MapSqlParameterSource p = Db.p("limit", limit + 1);
         List<String> where = new ArrayList<>(List.of("v.status = 'active'"));
@@ -106,7 +109,7 @@ public class VenueService {
         QueryText text = QueryText.parse(query.q());
         boolean searching = !text.isEmpty();
         if (searching) {
-            where.add(QueryText.matches("v.search", "v.name"));
+            where.add(text.matches("v.search", "v.name"));
             p.addValue("tsq", text.tsQuery()).addValue("phrase", text.phrase());
         }
         Bbox bbox = Bbox.parse(query.bbox());
