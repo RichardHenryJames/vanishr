@@ -1,0 +1,53 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "development",
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "development",
+        "IRL_BUILD_PROFILE": "development",
+        "IRL_UPDATES_CHANNEL": "development"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "preview",
+        "IRL_BUILD_PROFILE": "preview",
+        "IRL_UPDATES_CHANNEL": "preview"
+      }
+    },
+    "production-play": {
+      "channel": "production-play",
+      "environment": "production",
+      "android": { "autoIncrement": true, "buildType": "app-bundle" },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "production",
+        "IRL_BUILD_PROFILE": "production-play",
+        "IRL_UPDATES_CHANNEL": "production-play"
+      }
+    },
+    "production-apk": {
+      "channel": "production",
+      "environment": "production",
+      "distribution": "internal",
+      "android": { "autoIncrement": true, "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "production",
+        "IRL_BUILD_PROFILE": "production-apk",
+        "IRL_UPDATES_CHANNEL": "production"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
