@@ -17,10 +17,10 @@ Resume rule: read this file, `git log`, `git status`, then continue at the first
 - [x] 1. Fix compile: VenueCardsService (venueType, attribution, goingThisWeek)
 - [x] 2. Event jobs (EventJobs: completeEnded, sendReminders; compiled, untested)
 - [x] 3. Venues API (VenueService/Controller) + organizers API (OrganizerService/Controller): written and compiled, NOT yet tested
-- [ ] 4. Events list + map + search/events (keyset/offset, filters)
-- [ ] 5. Home feed (`Ranker` + unit tests, `HomeFeedService`, providers merge)
-- [ ] 6. Search (`/v1/search`, suggest, history)
-- [ ] 7. SEO API
+- [x] 4. Events list + map + search/events (search/EventQueryService, EventListController): written, compiled, NOT yet tested
+- [x] 5. Home feed: feed/Ranker (pure), FeedData, HomeFeedService, FeedController written + compiled; Ranker unit tests and feed tests TODO
+- [x] 6. Search (SearchService/Controller: /v1/search, suggest, history) written + compiled, NOT yet tested
+- [x] 7. SEO API (seo/SeoService, SeoController) written + compiled, NOT yet tested
 - [ ] 8. Ingestion + curated loader
 - [ ] 9. Demo seeders + `DemoLoadGenerator`
 - [ ] 10. Erasure/export contributors
