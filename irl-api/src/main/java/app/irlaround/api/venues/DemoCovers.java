@@ -28,7 +28,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * Cover images for demo content: real photos from data/photos/manifest.json when it exists (stored with their attribution through
+ * Cover images for demo content: the category photos listed in data/photos/manifest.json when it exists (stored with their attribution through
  * {@link MediaController#store}), otherwise neutral generated covers in the category colour. Nothing here is stock photography.
  */
 @Component
@@ -78,8 +78,10 @@ public class DemoCovers {
             JsonNode list = root.isArray() ? root : root.path("photos").isArray() ? root.path("photos") : root.path("items").isArray() ? root.path("items") : root.path("images");
             Path base = manifest.toAbsolutePath().getParent();
             for (JsonNode item : list) {
+                // a photo of one real place must never illustrate an invented venue or event
+                if ("place".equals(item.path("kind").asText())) continue;
                 String file = first(item, "file", "path", "filename");
-                String credit = first(item, "attribution", "credit");
+                String credit = first(item, "attributionText", "attribution", "credit");
                 if (file == null || credit == null) continue;
                 Path path = base.resolve(file).normalize();
                 if (!path.startsWith(base) || !Files.isRegularFile(path) || Files.size(path) > 5L * 1024 * 1024) continue;
