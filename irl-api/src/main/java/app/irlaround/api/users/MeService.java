@@ -29,8 +29,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 public class MeService {
     static final Set<String> PATCHABLE = Set.of("displayName", "username", "avatarImageId", "cityId", "locale", "bio", "website",
-            "instagramHandle", "visibility", "activityVisibility", "showAttended", "onboardingDone");
-    static final Set<String> PREFERENCE_KEYS = Set.of("follows", "invites", "plans", "reminders", "community", "organizer", "messages", "email");
+            "instagramHandle", "visibility", "activityVisibility", "goingVisibility", "showAttended", "onboardingDone");
+    static final Set<String> PREFERENCE_KEYS = Set.of("follows", "invites", "plans", "reminders", "community", "organizer", "messages", "going", "email");
     private static final Set<String> VISIBILITY = Set.of("public", "followers", "private");
     private static final int MAX_PUSH_TOKENS = 10;
 
@@ -169,11 +169,12 @@ public class MeService {
                 }
             }
         }
-        for (String field : List.of("visibility", "activityVisibility")) {
+        for (String field : List.of("visibility", "activityVisibility", "goingVisibility")) {
             if (!body.has(field)) continue;
             String value = text(body, field, errors);
             if (value == null) continue;
-            if (VISIBILITY.contains(value)) profile.put(field.equals("visibility") ? "visibility" : "activity_visibility", value);
+            String column = field.equals("visibility") ? "visibility" : field.equals("activityVisibility") ? "activity_visibility" : "going_visibility";
+            if (VISIBILITY.contains(value)) profile.put(column, value);
             else errors.put(field, "Choose public, followers or private.");
         }
         if (body.has("showAttended")) {

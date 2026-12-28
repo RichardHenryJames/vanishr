@@ -24,8 +24,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Fourteen clearly fake people for development and demos (usernames demo.*, addresses at demo.irlaround.invalid), living in
- * Bengaluru, including an admin and a moderator. They sign in through the normal email flow because the console mail sender is
+ * Thirty-odd clearly fake people for development and demos (usernames demo.*, addresses at demo.irlaround.invalid), spread over the
+ * eight launch metros, including an admin and a moderator. They sign in through the normal email flow because the console mail sender is
  * active in development. Avatars are drawn here (initials on a brand-coloured square): no photographs, nothing to attribute.
  * Safe to run on every start: existing people are left as they are.
  */
@@ -33,24 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class DemoUserSeeder implements Spi.DemoSeeder {
     private static final Logger log = LoggerFactory.getLogger(DemoUserSeeder.class);
 
-    record Person(String username, String name, String bio, String instagram, String role, String locale, String visibility,
-                  String activity, boolean showAttended, String color, List<String> interests) { }
-
-    static final List<Person> PEOPLE = List.of(
-            new Person("demo.aanya", "Aanya Sharma", "Sample profile, not a real person. Gigs, filter coffee and weekend plans.", "irlaround_demo_aanya", "user", "en", "public", "public", true, "#8D75FF", List.of("live-music", "indie-gigs", "specialty-coffee", "street-food")),
-            new Person("demo.rohan", "Rohan Iyer", "Sample profile, not a real person. Early runs and long rides.", null, "user", "en", "public", "public", true, "#22A06B", List.of("running", "cycling", "trekking", "day-trips")),
-            new Person("demo.meera", "Meera Nair", "सैंपल प्रोफ़ाइल, कोई असली व्यक्ति नहीं। नाटक, किताबें और पुरानी फ़िल्में।", null, "user", "hi", "public", "public", false, "#D946A8", List.of("theatre", "museums", "film", "book-clubs")),
-            new Person("demo.kabir", "Kabir Singh", "Sample profile, not a real person. Front row at every open mic.", null, "user", "en", "public", "followers", false, "#EF6F6C", List.of("standup", "improv", "open-mic", "pubs-taprooms")),
-            new Person("demo.ishita", "Ishita Rao", "Sample profile, not a real person. Building things at meetups.", null, "user", "en", "public", "public", false, "#3B82F6", List.of("startups", "ai-ml", "product-design", "open-source")),
-            new Person("demo.arjun", "Arjun Mehta", "Sample profile, not a real person. Always organising the next match.", null, "user", "en", "public", "public", true, "#0E9F8E", List.of("football", "badminton", "bowling", "running")),
-            new Person("demo.zara", "Zara Khan", "Sample profile, not a real person. Brunch first, plans later.", "irlaround_demo_zara", "user", "en", "public", "public", true, "#F59E0B", List.of("brunch", "food-trails", "street-food", "photography")),
-            new Person("demo.neil", "Neil D'Souza", "Sample profile, not a real person. Rooftops and bass.", "irlaround_demo_neil", "user", "en", "public", "followers", false, "#202337", List.of("clubbing", "electronic", "rooftop-bars")),
-            new Person("demo.sofia", "Sofia Alvarez", "Sample profile, not a real person. Sunrise treks and slow mornings.", null, "user", "en", "public", "public", true, "#84CC16", List.of("yoga", "trekking", "camping", "birdwatching")),
-            new Person("demo.liam", "Liam O'Connor", "Sample profile, not a real person. Board games and a good pint.", null, "user", "en", "public", "followers", false, "#6366F1", List.of("pubs-taprooms", "board-games", "live-music")),
-            new Person("demo.mei", "Mei Tanaka", "Sample profile, not a real person. Clay, cameras and coffee.", "irlaround_demo_mei", "user", "en", "followers", "followers", false, "#B45309", List.of("pottery-crafts", "photography", "museums", "specialty-coffee")),
-            new Person("demo.omar", "Omar Haddad", "Sample profile, not a real person. Private on purpose.", null, "user", "hi", "private", "private", false, "#0EA5E9", List.of("classical-music", "film", "book-clubs")),
-            new Person("demo.admin", "Demo Admin", "Sample admin account for development. Not a real person.", null, "admin", "en", "public", "private", false, "#171A2C", List.of("startups", "live-music", "street-food")),
-            new Person("demo.mod", "Demo Moderator", "Sample moderator account for development. Not a real person.", null, "moderator", "en", "public", "private", false, "#8D75FF", List.of("board-games", "film", "brunch")));
+    static final List<DemoPeople.Person> PEOPLE = DemoPeople.ALL;
 
     private final Db db;
     private final MediaController media;
@@ -76,17 +59,17 @@ public class DemoUserSeeder implements Spi.DemoSeeder {
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Default preferences could not be written");
         }
-        for (Person person : PEOPLE) {
+        for (DemoPeople.Person person : PEOPLE) {
             UUID id = idOf(person.username());
             db.update("INSERT INTO irl.users (id, email, email_verified_at, username, display_name, role, locale, city_id, referral_code, "
                             + "adult_confirmed_at, onboarding_done_at) VALUES (:id, CAST(:email AS citext), now(), CAST(:username AS citext), :name, :role, :locale, "
-                            + "(SELECT id FROM irl.cities WHERE slug = 'blr'), :code, now(), now()) ON CONFLICT DO NOTHING",
+                            + "(SELECT id FROM irl.cities WHERE slug = :city), :code, now(), now()) ON CONFLICT DO NOTHING",
                     Db.p("id", id, "email", person.username() + "@demo.irlaround.invalid", "username", person.username(), "name", person.name(),
-                            "role", person.role(), "locale", person.locale(), "code", Text.code(8)));
-            db.update("INSERT INTO irl.user_profiles (user_id, bio, instagram_handle, visibility, activity_visibility, show_attended) "
-                            + "VALUES (:id, :bio, :ig, :vis, :act, :show) ON CONFLICT (user_id) DO NOTHING",
+                            "role", person.role(), "locale", person.locale(), "city", person.city(), "code", Text.code(8)));
+            db.update("INSERT INTO irl.user_profiles (user_id, bio, instagram_handle, visibility, activity_visibility, going_visibility, show_attended) "
+                            + "VALUES (:id, :bio, :ig, :vis, :act, :going, :show) ON CONFLICT (user_id) DO NOTHING",
                     Db.p("id", id, "bio", person.bio(), "ig", person.instagram(), "vis", person.visibility(), "act", person.activity(),
-                            "show", person.showAttended()));
+                            "going", person.going(), "show", person.showAttended()));
             db.update("INSERT INTO irl.user_preferences (user_id, notifications) VALUES (:id, CAST(:n AS jsonb)) ON CONFLICT (user_id) DO NOTHING",
                     Db.p("id", id, "n", preferences));
             if (db.count("SELECT count(*) FROM irl.user_interests WHERE user_id = :id", Db.p("id", id)) == 0) {
@@ -103,7 +86,7 @@ public class DemoUserSeeder implements Spi.DemoSeeder {
         return UUID.nameUUIDFromBytes(("irl-demo-user:" + username).getBytes(StandardCharsets.UTF_8));
     }
 
-    private void avatar(UUID id, Person person) {
+    private void avatar(UUID id, DemoPeople.Person person) {
         if (db.exists("SELECT 1 FROM irl.users WHERE id = :id AND avatar_media_id IS NOT NULL", Db.p("id", id))) return;
         try {
             byte[] png = Avatars.png(person.name(), Color.decode(person.color()));

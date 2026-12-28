@@ -79,7 +79,7 @@ public class MeExport {
     }
 
     private Map<String, Object> profile(UUID userId) {
-        return db.one("SELECT bio, website, instagram_handle, visibility, activity_visibility, show_attended FROM irl.user_profiles WHERE user_id = :u",
+        return db.one("SELECT bio, website, instagram_handle, visibility, activity_visibility, going_visibility, show_attended FROM irl.user_profiles WHERE user_id = :u",
                 Db.p("u", userId), (rs, n) -> {
                     Map<String, Object> row = new LinkedHashMap<>();
                     row.put("bio", rs.getString("bio"));
@@ -87,6 +87,7 @@ public class MeExport {
                     row.put("instagramHandle", rs.getString("instagram_handle"));
                     row.put("visibility", rs.getString("visibility"));
                     row.put("activityVisibility", rs.getString("activity_visibility"));
+                    row.put("goingVisibility", rs.getString("going_visibility"));
                     row.put("showAttended", rs.getBoolean("show_attended"));
                     return row;
                 }).orElseGet(LinkedHashMap::new);
