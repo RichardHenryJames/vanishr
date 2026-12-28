@@ -1,0 +1,1553 @@
+{
+  "generatedBy": "brand/build.mjs",
+  "count": 166,
+  "files": [
+    {
+      "path": "android/adaptive-background-432.png",
+      "bytes": 5548,
+      "format": "png",
+      "use": "Android adaptive icon background layer 432 x 432, opaque midnight field.",
+      "group": "android",
+      "width": 432,
+      "height": 432,
+      "alpha": false
+    },
+    {
+      "path": "android/adaptive-background.svg",
+      "bytes": 411,
+      "format": "svg",
+      "use": "Vector source of the adaptive background (108 x 108 dp viewBox).",
+      "group": "android",
+      "width": 108,
+      "height": 108
+    },
+    {
+      "path": "android/adaptive-foreground-432.png",
+      "bytes": 4905,
+      "format": "png",
+      "use": "Android adaptive icon foreground, 432 x 432 on the 108 dp grid, symbol inside the 66 dp safe circle, transparent.",
+      "group": "android",
+      "width": 432,
+      "height": 432,
+      "alpha": true
+    },
+    {
+      "path": "android/adaptive-foreground.svg",
+      "bytes": 509,
+      "format": "svg",
+      "use": "Vector source of the adaptive foreground (108 x 108 dp viewBox).",
+      "group": "android",
+      "width": 108,
+      "height": 108
+    },
+    {
+      "path": "android/adaptive-monochrome-432.png",
+      "bytes": 4725,
+      "format": "png",
+      "use": "Android 13+ themed icon layer 432 x 432: single colour on transparent (the system tints it from the alpha channel).",
+      "group": "android",
+      "width": 432,
+      "height": 432,
+      "alpha": true
+    },
+    {
+      "path": "android/adaptive-monochrome.svg",
+      "bytes": 521,
+      "format": "svg",
+      "use": "Vector source of the monochrome layer (108 x 108 dp viewBox).",
+      "group": "android",
+      "width": 108,
+      "height": 108
+    },
+    {
+      "path": "android/notification-icon-96.png",
+      "bytes": 1243,
+      "format": "png",
+      "use": "Android small notification icon 96 x 96: white on transparent (alpha only, the system colours it). Uses the small optical cut.",
+      "group": "android",
+      "width": 96,
+      "height": 96,
+      "alpha": true
+    },
+    {
+      "path": "app/app-icon.svg",
+      "bytes": 674,
+      "format": "svg",
+      "use": "Vector master of the app icon (full bleed midnight), for re-exports at other sizes.",
+      "group": "app",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "app/ios-app-icon-1024.png",
+      "bytes": 28145,
+      "format": "png",
+      "use": "iOS App Store / Expo `icon`: opaque RGB (no alpha), full bleed, no pre-rounded corners (iOS rounds it).",
+      "group": "app",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "path": "app/play-store-icon-512.png",
+      "bytes": 12910,
+      "format": "png",
+      "use": "Google Play listing icon 512 x 512, opaque, full bleed (Play applies the corner mask).",
+      "group": "app",
+      "width": 512,
+      "height": 512,
+      "alpha": false
+    },
+    {
+      "path": "empty-states/error-dark.svg",
+      "bytes": 885,
+      "format": "svg",
+      "use": "Empty-state illustration, dark theme. Something went wrong: the ring is there, a spark slipped off it. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/error.svg",
+      "bytes": 885,
+      "format": "svg",
+      "use": "Empty-state illustration, light theme. Something went wrong: the ring is there, a spark slipped off it. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-activity-dark.svg",
+      "bytes": 1021,
+      "format": "svg",
+      "use": "Empty-state illustration, dark theme. No activity yet: a quiet bell. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-activity.svg",
+      "bytes": 1021,
+      "format": "svg",
+      "use": "Empty-state illustration, light theme. No activity yet: a quiet bell. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-communities-dark.svg",
+      "bytes": 1162,
+      "format": "svg",
+      "use": "Empty-state illustration, dark theme. No communities yet: three people and a way to add one more. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-communities.svg",
+      "bytes": 1162,
+      "format": "svg",
+      "use": "Empty-state illustration, light theme. No communities yet: three people and a way to add one more. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-events-dark.svg",
+      "bytes": 1610,
+      "format": "svg",
+      "use": "Empty-state illustration, dark theme. No events yet: a calendar with one open day. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-events.svg",
+      "bytes": 1610,
+      "format": "svg",
+      "use": "Empty-state illustration, light theme. No events yet: a calendar with one open day. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-plans-dark.svg",
+      "bytes": 1172,
+      "format": "svg",
+      "use": "Empty-state illustration, dark theme. No plans yet: a route to a place worth going. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-plans.svg",
+      "bytes": 1172,
+      "format": "svg",
+      "use": "Empty-state illustration, light theme. No plans yet: a route to a place worth going. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-results-dark.svg",
+      "bytes": 1050,
+      "format": "svg",
+      "use": "Empty-state illustration, dark theme. No search results: a magnifier over an empty list. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/no-results.svg",
+      "bytes": 1050,
+      "format": "svg",
+      "use": "Empty-state illustration, light theme. No search results: a magnifier over an empty list. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/nobody-going-dark.svg",
+      "bytes": 1244,
+      "format": "svg",
+      "use": "Empty-state illustration, dark theme. Nobody is going yet: be the first. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/nobody-going.svg",
+      "bytes": 1244,
+      "format": "svg",
+      "use": "Empty-state illustration, light theme. Nobody is going yet: be the first. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/offline-dark.svg",
+      "bytes": 963,
+      "format": "svg",
+      "use": "Empty-state illustration, dark theme. Offline: a cloud with the connection cut. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/offline.svg",
+      "bytes": 963,
+      "format": "svg",
+      "use": "Empty-state illustration, light theme. Offline: a cloud with the connection cut. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/sign-in-required-dark.svg",
+      "bytes": 870,
+      "format": "svg",
+      "use": "Empty-state illustration, dark theme. Sign-in required: a lock with a lime keyhole. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "empty-states/sign-in-required.svg",
+      "bytes": 870,
+      "format": "svg",
+      "use": "Empty-state illustration, light theme. Sign-in required: a lock with a lime keyhole. Decorative (aria-hidden): the screen carries the localised sentence and the action.",
+      "group": "empty-states",
+      "width": 320,
+      "height": 240
+    },
+    {
+      "path": "expo/adaptive-icon-background.png",
+      "bytes": 17712,
+      "format": "png",
+      "use": "Expo `android.adaptiveIcon.backgroundImage` (1024 x 1024). Or use backgroundColor #171A2C.",
+      "group": "expo",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "path": "expo/adaptive-icon-foreground.png",
+      "bytes": 14816,
+      "format": "png",
+      "use": "Expo `android.adaptiveIcon.foregroundImage` (1024 x 1024, same 108 dp grid, transparent).",
+      "group": "expo",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "path": "expo/adaptive-icon-monochrome.png",
+      "bytes": 14565,
+      "format": "png",
+      "use": "Expo `android.adaptiveIcon.monochromeImage` (1024 x 1024, single colour on transparent).",
+      "group": "expo",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "path": "expo/icon.png",
+      "bytes": 28145,
+      "format": "png",
+      "use": "Expo `icon` (1024, opaque). Identical to app/ios-app-icon-1024.png.",
+      "group": "expo",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "path": "expo/notification-icon.png",
+      "bytes": 1243,
+      "format": "png",
+      "use": "Expo `expo-notifications` plugin `icon`: 96 x 96 white on transparent (small optical cut).",
+      "group": "expo",
+      "width": 96,
+      "height": 96,
+      "alpha": true
+    },
+    {
+      "path": "logo/layers/irl-symbol-ring-dark-bg.svg",
+      "bytes": 288,
+      "format": "svg",
+      "use": "Symbol layer \"ring\" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 120,
+      "height": 120
+    },
+    {
+      "path": "logo/layers/irl-symbol-ring-light-bg.svg",
+      "bytes": 288,
+      "format": "svg",
+      "use": "Symbol layer \"ring\" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 120,
+      "height": 120
+    },
+    {
+      "path": "logo/layers/irl-symbol-spark-dark-bg.svg",
+      "bytes": 196,
+      "format": "svg",
+      "use": "Symbol layer \"spark\" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 120,
+      "height": 120
+    },
+    {
+      "path": "logo/layers/irl-symbol-spark-light-bg.svg",
+      "bytes": 196,
+      "format": "svg",
+      "use": "Symbol layer \"spark\" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 120,
+      "height": 120
+    },
+    {
+      "path": "logo/layers/irl-symbol-you-dark-bg.svg",
+      "bytes": 188,
+      "format": "svg",
+      "use": "Symbol layer \"you\" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 120,
+      "height": 120
+    },
+    {
+      "path": "logo/layers/irl-symbol-you-light-bg.svg",
+      "bytes": 188,
+      "format": "svg",
+      "use": "Symbol layer \"you\" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 120,
+      "height": 120
+    },
+    {
+      "path": "logo/png/irl-around-horizontal-dark-bg.png",
+      "bytes": 19895,
+      "format": "png",
+      "use": "Primary horizontal logo, transparent PNG, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 1600,
+      "height": 378,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-around-horizontal-light-bg.png",
+      "bytes": 20035,
+      "format": "png",
+      "use": "Primary horizontal logo, transparent PNG, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 1600,
+      "height": 378,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-around-horizontal-mono-midnight.png",
+      "bytes": 19600,
+      "format": "png",
+      "use": "Primary horizontal logo, transparent PNG, one colour (midnight), for print, stamps, emboss and single colour placements.",
+      "group": "logo",
+      "width": 1600,
+      "height": 378,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-around-horizontal-mono-white.png",
+      "bytes": 18066,
+      "format": "png",
+      "use": "Primary horizontal logo, transparent PNG, one colour (white), for photography, video and single colour placements.",
+      "group": "logo",
+      "width": 1600,
+      "height": 378,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-around-stacked-dark-bg.png",
+      "bytes": 32518,
+      "format": "png",
+      "use": "Stacked logo, transparent PNG, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 1200,
+      "height": 1158,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-around-stacked-light-bg.png",
+      "bytes": 32826,
+      "format": "png",
+      "use": "Stacked logo, transparent PNG, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 1200,
+      "height": 1158,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-around-stacked-mono-midnight.png",
+      "bytes": 32095,
+      "format": "png",
+      "use": "Stacked logo, transparent PNG, one colour (midnight), for print, stamps, emboss and single colour placements.",
+      "group": "logo",
+      "width": 1200,
+      "height": 1158,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-around-stacked-mono-white.png",
+      "bytes": 28672,
+      "format": "png",
+      "use": "Stacked logo, transparent PNG, one colour (white), for photography, video and single colour placements.",
+      "group": "logo",
+      "width": 1200,
+      "height": 1158,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-symbol-dark-bg.png",
+      "bytes": 25097,
+      "format": "png",
+      "use": "Symbol alone, transparent PNG 1024, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-symbol-light-bg.png",
+      "bytes": 25527,
+      "format": "png",
+      "use": "Symbol alone, transparent PNG 1024, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-symbol-mono-midnight.png",
+      "bytes": 24646,
+      "format": "png",
+      "use": "Symbol alone, transparent PNG 1024, one colour (midnight), for print, stamps, emboss and single colour placements.",
+      "group": "logo",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-symbol-mono-white.png",
+      "bytes": 21302,
+      "format": "png",
+      "use": "Symbol alone, transparent PNG 1024, one colour (white), for photography, video and single colour placements.",
+      "group": "logo",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-symbol-small-dark-bg.png",
+      "bytes": 4455,
+      "format": "png",
+      "use": "Symbol, small optical cut, transparent PNG 256, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-symbol-small-light-bg.png",
+      "bytes": 4497,
+      "format": "png",
+      "use": "Symbol, small optical cut, transparent PNG 256, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-symbol-small-mono-midnight.png",
+      "bytes": 4297,
+      "format": "png",
+      "use": "Symbol, small optical cut, transparent PNG 256, one colour (midnight), for print, stamps, emboss and single colour placements.",
+      "group": "logo",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-symbol-small-mono-white.png",
+      "bytes": 3868,
+      "format": "png",
+      "use": "Symbol, small optical cut, transparent PNG 256, one colour (white), for photography, video and single colour placements.",
+      "group": "logo",
+      "width": 256,
+      "height": 256,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-wordmark-dark-bg.png",
+      "bytes": 7702,
+      "format": "png",
+      "use": "Compact \"IRL\" wordmark, transparent PNG, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 800,
+      "height": 420,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-wordmark-light-bg.png",
+      "bytes": 7750,
+      "format": "png",
+      "use": "Compact \"IRL\" wordmark, transparent PNG, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 800,
+      "height": 420,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-wordmark-mono-midnight.png",
+      "bytes": 7750,
+      "format": "png",
+      "use": "Compact \"IRL\" wordmark, transparent PNG, one colour (midnight), for print, stamps, emboss and single colour placements.",
+      "group": "logo",
+      "width": 800,
+      "height": 420,
+      "alpha": true
+    },
+    {
+      "path": "logo/png/irl-wordmark-mono-white.png",
+      "bytes": 7049,
+      "format": "png",
+      "use": "Compact \"IRL\" wordmark, transparent PNG, one colour (white), for photography, video and single colour placements.",
+      "group": "logo",
+      "width": 800,
+      "height": 420,
+      "alpha": true
+    },
+    {
+      "path": "logo/svg/irl-around-horizontal-dark-bg.svg",
+      "bytes": 4181,
+      "format": "svg",
+      "use": "Primary horizontal logo, on midnight and other dark backgrounds (ivory ring, lime spark). Tight artwork bounds, add clear space in layout.",
+      "group": "logo",
+      "width": 846.98,
+      "height": 200
+    },
+    {
+      "path": "logo/svg/irl-around-horizontal-light-bg.svg",
+      "bytes": 4181,
+      "format": "svg",
+      "use": "Primary horizontal logo, on ivory, white and other light backgrounds (midnight ring, lime spark). Tight artwork bounds, add clear space in layout.",
+      "group": "logo",
+      "width": 846.98,
+      "height": 200
+    },
+    {
+      "path": "logo/svg/irl-around-horizontal-mono-midnight.svg",
+      "bytes": 4181,
+      "format": "svg",
+      "use": "Primary horizontal logo, one colour (midnight), for print, stamps, emboss and single colour placements. Tight artwork bounds, add clear space in layout.",
+      "group": "logo",
+      "width": 846.98,
+      "height": 200
+    },
+    {
+      "path": "logo/svg/irl-around-horizontal-mono-white.svg",
+      "bytes": 4181,
+      "format": "svg",
+      "use": "Primary horizontal logo, one colour (white), for photography, video and single colour placements. Tight artwork bounds, add clear space in layout.",
+      "group": "logo",
+      "width": 846.98,
+      "height": 200
+    },
+    {
+      "path": "logo/svg/irl-around-stacked-dark-bg.svg",
+      "bytes": 4296,
+      "format": "svg",
+      "use": "Stacked logo (symbol above name), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 293.49,
+      "height": 283.2
+    },
+    {
+      "path": "logo/svg/irl-around-stacked-light-bg.svg",
+      "bytes": 4296,
+      "format": "svg",
+      "use": "Stacked logo (symbol above name), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 293.49,
+      "height": 283.2
+    },
+    {
+      "path": "logo/svg/irl-around-stacked-mono-midnight.svg",
+      "bytes": 4296,
+      "format": "svg",
+      "use": "Stacked logo (symbol above name), one colour (midnight), for print, stamps, emboss and single colour placements.",
+      "group": "logo",
+      "width": 293.49,
+      "height": 283.2
+    },
+    {
+      "path": "logo/svg/irl-around-stacked-mono-white.svg",
+      "bytes": 4296,
+      "format": "svg",
+      "use": "Stacked logo (symbol above name), one colour (white), for photography, video and single colour placements.",
+      "group": "logo",
+      "width": 293.49,
+      "height": 283.2
+    },
+    {
+      "path": "logo/svg/irl-symbol-dark-bg.svg",
+      "bytes": 475,
+      "format": "svg",
+      "use": "Symbol alone (the Orbit), on midnight and other dark backgrounds (ivory ring, lime spark). Square, tight artwork bounds.",
+      "group": "logo",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "path": "logo/svg/irl-symbol-light-bg.svg",
+      "bytes": 475,
+      "format": "svg",
+      "use": "Symbol alone (the Orbit), on ivory, white and other light backgrounds (midnight ring, lime spark). Square, tight artwork bounds.",
+      "group": "logo",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "path": "logo/svg/irl-symbol-mono-midnight.svg",
+      "bytes": 475,
+      "format": "svg",
+      "use": "Symbol alone (the Orbit), one colour (midnight), for print, stamps, emboss and single colour placements. Square, tight artwork bounds.",
+      "group": "logo",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "path": "logo/svg/irl-symbol-mono-white.svg",
+      "bytes": 475,
+      "format": "svg",
+      "use": "Symbol alone (the Orbit), one colour (white), for photography, video and single colour placements. Square, tight artwork bounds.",
+      "group": "logo",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "path": "logo/svg/irl-symbol-small-dark-bg.svg",
+      "bytes": 375,
+      "format": "svg",
+      "use": "Symbol, small optical cut (heavier ring, bigger spark) for sizes of 16 to 48 px, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "path": "logo/svg/irl-symbol-small-light-bg.svg",
+      "bytes": 375,
+      "format": "svg",
+      "use": "Symbol, small optical cut (heavier ring, bigger spark) for sizes of 16 to 48 px, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "path": "logo/svg/irl-symbol-small-mono-midnight.svg",
+      "bytes": 375,
+      "format": "svg",
+      "use": "Symbol, small optical cut (heavier ring, bigger spark) for sizes of 16 to 48 px, one colour (midnight), for print, stamps, emboss and single colour placements.",
+      "group": "logo",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "path": "logo/svg/irl-symbol-small-mono-white.svg",
+      "bytes": 375,
+      "format": "svg",
+      "use": "Symbol, small optical cut (heavier ring, bigger spark) for sizes of 16 to 48 px, one colour (white), for photography, video and single colour placements.",
+      "group": "logo",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "path": "logo/svg/irl-wordmark-dark-bg.svg",
+      "bytes": 746,
+      "format": "svg",
+      "use": "Compact \"IRL\" wordmark for tight horizontal spaces (headers under 120 px wide), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "group": "logo",
+      "width": 274.4,
+      "height": 144
+    },
+    {
+      "path": "logo/svg/irl-wordmark-light-bg.svg",
+      "bytes": 746,
+      "format": "svg",
+      "use": "Compact \"IRL\" wordmark for tight horizontal spaces (headers under 120 px wide), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "group": "logo",
+      "width": 274.4,
+      "height": 144
+    },
+    {
+      "path": "logo/svg/irl-wordmark-mono-midnight.svg",
+      "bytes": 746,
+      "format": "svg",
+      "use": "Compact \"IRL\" wordmark for tight horizontal spaces (headers under 120 px wide), one colour (midnight), for print, stamps, emboss and single colour placements.",
+      "group": "logo",
+      "width": 274.4,
+      "height": 144
+    },
+    {
+      "path": "logo/svg/irl-wordmark-mono-white.svg",
+      "bytes": 746,
+      "format": "svg",
+      "use": "Compact \"IRL\" wordmark for tight horizontal spaces (headers under 120 px wide), one colour (white), for photography, video and single colour placements.",
+      "group": "logo",
+      "width": 274.4,
+      "height": 144
+    },
+    {
+      "path": "social/avatar-400.png",
+      "bytes": 9923,
+      "format": "png",
+      "use": "Profile picture 400 x 400 for circular crops (X, Facebook, YouTube, Google, GitHub): symbol inside the central circle.",
+      "group": "social",
+      "width": 400,
+      "height": 400,
+      "alpha": false
+    },
+    {
+      "path": "social/instagram-avatar-320.png",
+      "bytes": 7797,
+      "format": "png",
+      "use": "Instagram profile picture 320 x 320 (circular crop), symbol inside the central circle.",
+      "group": "social",
+      "width": 320,
+      "height": 320,
+      "alpha": false
+    },
+    {
+      "path": "social/instagram-story-template-ivory-1080x1920.png",
+      "bytes": 60313,
+      "format": "png",
+      "use": "Instagram story template 1080 x 1920 (ivory): lock-up and tagline only inside the safe area, add your own sticker or text on top. No event content.",
+      "group": "social",
+      "width": 1080,
+      "height": 1920,
+      "alpha": false
+    },
+    {
+      "path": "social/instagram-story-template-midnight-1080x1920.png",
+      "bytes": 99436,
+      "format": "png",
+      "use": "Instagram story template 1080 x 1920 (midnight): lock-up and tagline only inside the safe area, add your own sticker or text on top. No event content.",
+      "group": "social",
+      "width": 1080,
+      "height": 1920,
+      "alpha": false
+    },
+    {
+      "path": "social/linkedin-avatar-400.png",
+      "bytes": 10230,
+      "format": "png",
+      "use": "LinkedIn company logo 400 x 400 (square / lightly rounded crop): symbol fills 70 percent.",
+      "group": "social",
+      "width": 400,
+      "height": 400,
+      "alpha": false
+    },
+    {
+      "path": "social/linkedin-banner-1584x396.png",
+      "bytes": 28520,
+      "format": "png",
+      "use": "LinkedIn company banner 1584 x 396 (ivory). Content sits right of the logo overlap area.",
+      "group": "social",
+      "width": 1584,
+      "height": 396,
+      "alpha": false
+    },
+    {
+      "path": "social/og-default-ivory-1200x630.png",
+      "bytes": 40229,
+      "format": "png",
+      "use": "Open Graph / link preview default 1200 x 630 (ivory background, tagline). Use as og:image and twitter:image when a page has no event cover.",
+      "group": "social",
+      "width": 1200,
+      "height": 630,
+      "alpha": false
+    },
+    {
+      "path": "social/og-default-ivory.svg",
+      "bytes": 26259,
+      "format": "svg",
+      "use": "Vector master of the ivory Open Graph image.",
+      "group": "social",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "path": "social/og-default-midnight-1200x630.png",
+      "bytes": 53530,
+      "format": "png",
+      "use": "Open Graph / link preview default 1200 x 630 (midnight background, tagline). Use as og:image and twitter:image when a page has no event cover.",
+      "group": "social",
+      "width": 1200,
+      "height": 630,
+      "alpha": false
+    },
+    {
+      "path": "social/play-feature-graphic-1024x500.png",
+      "bytes": 43240,
+      "format": "png",
+      "use": "Google Play feature graphic 1024 x 500 (midnight, ring and tagline; nothing important near the edges).",
+      "group": "social",
+      "width": 1024,
+      "height": 500,
+      "alpha": false
+    },
+    {
+      "path": "social/x-header-1500x500.png",
+      "bytes": 45944,
+      "format": "png",
+      "use": "X (Twitter) header 1500 x 500. Content sits right of centre so the profile photo does not cover it.",
+      "group": "social",
+      "width": 1500,
+      "height": 500,
+      "alpha": false
+    },
+    {
+      "path": "splash/splash-icon-on-ivory.png",
+      "bytes": 16078,
+      "format": "png",
+      "use": "Expo splash `image` for the ivory (light) splash (backgroundColor #F4F1EA): transparent 1024 x 1024, midnight ring and lime spark.",
+      "group": "splash",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "path": "splash/splash-icon-on-midnight.png",
+      "bytes": 15845,
+      "format": "png",
+      "use": "Expo splash `image` for the midnight splash (backgroundColor #171A2C): transparent 1024 x 1024, ivory ring and lime spark.",
+      "group": "splash",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "path": "splash/splash-preview-ivory-1284x2778.png",
+      "bytes": 20535,
+      "format": "png",
+      "use": "Full-screen preview of the ivory splash for design review; not an app asset.",
+      "group": "splash",
+      "width": 1284,
+      "height": 2778,
+      "alpha": false
+    },
+    {
+      "path": "splash/splash-preview-midnight-1284x2778.png",
+      "bytes": 20551,
+      "format": "png",
+      "use": "Full-screen preview of the midnight splash (iPhone 14 Pro Max size) for design review; not an app asset.",
+      "group": "splash",
+      "width": 1284,
+      "height": 2778,
+      "alpha": false
+    },
+    {
+      "path": "venue-art/activity_centre-dark.svg",
+      "bytes": 2363,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a activity centre with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/activity_centre.svg",
+      "bytes": 2365,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a activity centre with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/amusement-dark.svg",
+      "bytes": 2615,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a amusement with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/amusement.svg",
+      "bytes": 2617,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a amusement with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/arcade-dark.svg",
+      "bytes": 2147,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a arcade with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/arcade.svg",
+      "bytes": 2149,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a arcade with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/art_gallery-dark.svg",
+      "bytes": 2031,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a art gallery with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/art_gallery.svg",
+      "bytes": 2033,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a art gallery with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/bar-dark.svg",
+      "bytes": 1966,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a bar with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/bar.svg",
+      "bytes": 1968,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a bar with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/beach-dark.svg",
+      "bytes": 1991,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a beach with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/beach.svg",
+      "bytes": 1993,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a beach with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/bookstore-dark.svg",
+      "bytes": 2103,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a bookstore with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/bookstore.svg",
+      "bytes": 2105,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a bookstore with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/bowling-dark.svg",
+      "bytes": 1980,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a bowling with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/bowling.svg",
+      "bytes": 1982,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a bowling with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/brewery-dark.svg",
+      "bytes": 2218,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a brewery with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/brewery.svg",
+      "bytes": 2220,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a brewery with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/cafe-dark.svg",
+      "bytes": 2001,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a cafe with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/cafe.svg",
+      "bytes": 2003,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a cafe with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/cinema-dark.svg",
+      "bytes": 1960,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a cinema with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/cinema.svg",
+      "bytes": 1962,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a cinema with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/coworking-dark.svg",
+      "bytes": 2042,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a coworking with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/coworking.svg",
+      "bytes": 2044,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a coworking with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/dessert-dark.svg",
+      "bytes": 2182,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a dessert with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/dessert.svg",
+      "bytes": 2184,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a dessert with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/fast_food-dark.svg",
+      "bytes": 2159,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a fast food with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/fast_food.svg",
+      "bytes": 2161,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a fast food with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/food_court-dark.svg",
+      "bytes": 2201,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a food court with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/food_court.svg",
+      "bytes": 2203,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a food court with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/garden-dark.svg",
+      "bytes": 2107,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a garden with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/garden.svg",
+      "bytes": 2109,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a garden with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/heritage-dark.svg",
+      "bytes": 2141,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a heritage with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/heritage.svg",
+      "bytes": 2143,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a heritage with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/lake-dark.svg",
+      "bytes": 1974,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a lake with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/lake.svg",
+      "bytes": 1976,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a lake with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/mall-dark.svg",
+      "bytes": 2059,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a mall with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/mall.svg",
+      "bytes": 2061,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a mall with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/market-dark.svg",
+      "bytes": 2035,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a market with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/market.svg",
+      "bytes": 2037,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a market with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/museum-dark.svg",
+      "bytes": 2186,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a museum with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/museum.svg",
+      "bytes": 2188,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a museum with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/nightclub-dark.svg",
+      "bytes": 2699,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a nightclub with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/nightclub.svg",
+      "bytes": 2701,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a nightclub with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/other-dark.svg",
+      "bytes": 1800,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a other with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/other.svg",
+      "bytes": 1802,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a other with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/park-dark.svg",
+      "bytes": 2004,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a park with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/park.svg",
+      "bytes": 2006,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a park with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/pub-dark.svg",
+      "bytes": 2052,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a pub with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/pub.svg",
+      "bytes": 2054,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a pub with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/restaurant-dark.svg",
+      "bytes": 2085,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a restaurant with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/restaurant.svg",
+      "bytes": 2087,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a restaurant with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/sports_venue-dark.svg",
+      "bytes": 2198,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a sports venue with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/sports_venue.svg",
+      "bytes": 2200,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a sports venue with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/street_food-dark.svg",
+      "bytes": 2364,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a street food with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/street_food.svg",
+      "bytes": 2366,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a street food with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/theatre-dark.svg",
+      "bytes": 2710,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a theatre with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/theatre.svg",
+      "bytes": 2712,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a theatre with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/trail-dark.svg",
+      "bytes": 2040,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a trail with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/trail.svg",
+      "bytes": 2042,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a trail with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/venue-art.json",
+      "bytes": 20992,
+      "format": "json",
+      "use": "Venue art index: per venue type the category, V1004 icon name, gradient and glyph colours (light and dark), caption contrast and file names.",
+      "group": "venue-art"
+    },
+    {
+      "path": "venue-art/viewpoint-dark.svg",
+      "bytes": 1994,
+      "format": "svg",
+      "use": "Venue art card, 4:3, dark variant, for a viewpoint with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "venue-art/viewpoint.svg",
+      "bytes": 1996,
+      "format": "svg",
+      "use": "Venue art card, 4:3, light variant, for a viewpoint with no photo.",
+      "group": "venue-art",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "path": "web/apple-touch-icon-180.png",
+      "bytes": 4406,
+      "format": "png",
+      "use": "apple-touch-icon 180 x 180, opaque full bleed (iOS rounds it).",
+      "group": "web",
+      "width": 180,
+      "height": 180,
+      "alpha": false
+    },
+    {
+      "path": "web/favicon-16.png",
+      "bytes": 594,
+      "format": "png",
+      "use": "Favicon 16 x 16.",
+      "group": "web",
+      "width": 16,
+      "height": 16,
+      "alpha": true
+    },
+    {
+      "path": "web/favicon-32.png",
+      "bytes": 1110,
+      "format": "png",
+      "use": "Favicon 32 x 32.",
+      "group": "web",
+      "width": 32,
+      "height": 32,
+      "alpha": true
+    },
+    {
+      "path": "web/favicon-48.png",
+      "bytes": 1603,
+      "format": "png",
+      "use": "Favicon 48 x 48.",
+      "group": "web",
+      "width": 48,
+      "height": 48,
+      "alpha": true
+    },
+    {
+      "path": "web/favicon.ico",
+      "bytes": 3361,
+      "format": "ico",
+      "use": "favicon.ico with 16, 32 and 48 px images (PNG-compressed).",
+      "group": "web",
+      "sizes": [
+        16,
+        32,
+        48
+      ]
+    },
+    {
+      "path": "web/favicon.svg",
+      "bytes": 657,
+      "format": "svg",
+      "use": "Favicon (SVG): midnight rounded tile with the small optical cut of the symbol; reads on light and dark browser chrome.",
+      "group": "web",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "web/icon-192.png",
+      "bytes": 5774,
+      "format": "png",
+      "use": "PWA / Android Chrome icon 192 x 192 (purpose \"any\", rounded tile).",
+      "group": "web",
+      "width": 192,
+      "height": 192,
+      "alpha": true
+    },
+    {
+      "path": "web/icon-512.png",
+      "bytes": 16245,
+      "format": "png",
+      "use": "PWA icon 512 x 512 (purpose \"any\", rounded tile).",
+      "group": "web",
+      "width": 512,
+      "height": 512,
+      "alpha": true
+    },
+    {
+      "path": "web/icon-maskable-512.png",
+      "bytes": 13184,
+      "format": "png",
+      "use": "PWA maskable icon 512 x 512 (purpose \"maskable\"): full bleed, symbol inside the 80 percent safe circle.",
+      "group": "web",
+      "width": 512,
+      "height": 512,
+      "alpha": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@irl/brand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IRL Around brand assets: SVG sources in src/, reproducible PNG/ICO/SVG exports in dist/.",
+  "type": "module",
+  "scripts": {
+    "tokens": "node scripts/sync-tokens.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "explore": "node scripts/explorations.mjs",
+    "build": "node scripts/check-tokens.mjs && node build.mjs",
+    "verify": "node scripts/check-tokens.mjs && node verify.mjs",
+    "review": "node scripts/review.mjs",
+    "docs-art": "node scripts/docs-art.mjs",
+    "docs": "node scripts/update-docs.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "fontkit": "^2.0.4"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
