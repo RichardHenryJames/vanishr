@@ -17,6 +17,7 @@ class AdminContentTest extends AdminTestSupport {
     void overviewCountsTheOpenQueues() throws Exception {
         TestUser mod = moderator(), owner = newUser("owner"), reporter = newUser("rep");
         JsonNode before = get("/v1/admin/overview", mod).json();
+        newUser("late");
         newEvent(owner.id(), "pending_review");
         newVenue(owner.id(), "pending_review");
         newCommunity(owner.id(), "pending_review");
