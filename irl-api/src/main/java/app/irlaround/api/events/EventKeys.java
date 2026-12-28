@@ -27,6 +27,15 @@ public final class EventKeys {
         return slugBase(title) + "-" + Text.slugSuffix();
     }
 
+    /** A slug unused in the city: base plus four random base36 characters, retried, then a UUID fragment. */
+    public static String uniqueSlug(app.irlaround.api.common.Db db, UUID cityId, String title) {
+        for (int attempt = 0; attempt < 8; attempt++) {
+            String slug = slugCandidate(title);
+            if (!db.exists("SELECT 1 FROM irl.events WHERE city_id = :c AND slug = :s", app.irlaround.api.common.Db.p("c", cityId, "s", slug))) return slug;
+        }
+        return slugBase(title) + "-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
     /** Lower-cased title without punctuation and extra spaces (letters in any script are kept). */
     public static String normaliseTitle(String title) {
         String folded = Normalizer.normalize(title == null ? "" : title, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);

@@ -21,9 +21,9 @@ Resume rule: read this file, `git log`, `git status`, then continue at the first
 - [x] 5. Home feed: feed/Ranker (pure), FeedData, HomeFeedService, FeedController written + compiled; Ranker unit tests and feed tests TODO
 - [x] 6. Search (SearchService/Controller: /v1/search, suggest, history) written + compiled, NOT yet tested
 - [x] 7. SEO API (seo/SeoService, SeoController) written + compiled, NOT yet tested
-- [ ] 8. Ingestion + curated loader
-- [ ] 9. Demo seeders + `DemoLoadGenerator`
-- [ ] 10. Erasure/export contributors
+- [x] 8. Ingestion (ingest/EventIngestionService, Csv, CuratedSuggestionLoader, CuratedAutoload): written + compiled, NOT yet tested
+- [x] 9a. Demo seeders (venues/DemoVenueSeeder order 20, events/DemoEventSeeder order 30, venues/DemoCovers): written + compiled, NOT yet tested; DemoLoadGenerator (test) TODO
+- [x] 10. Erasure/export (events/DiscoveryDataContributor): written + compiled, NOT yet tested
 - [ ] 11. Tests for everything (integration + unit)
 - [ ] 12. Performance proof (5,000 events / 25,000 venues, EXPLAIN) + V11xx migration if needed
 - [ ] 13. Notes for lead (`docs/irl/notes/discovery.md`) and final report

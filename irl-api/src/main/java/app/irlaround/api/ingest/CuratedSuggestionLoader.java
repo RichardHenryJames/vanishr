@@ -1,0 +1,260 @@
+package app.irlaround.api.ingest;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Stream;
+import app.irlaround.api.common.Db;
+import app.irlaround.api.common.Geo;
+import app.irlaround.api.common.Text;
+import app.irlaround.api.events.Cities;
+import app.irlaround.api.media.MediaController;
+import app.irlaround.api.model.Dtos.ImageRef;
+import app.irlaround.api.venues.VenueService;
+import org.springframework.stereotype.Component;
+
+/**
+ * Loads the curated suggestions in {@code data/curated/*.csv} (public landmarks, outdoor places and ideas: no dates, no prices). Columns:
+ * title, description, category, venue, address, locality, lat, lng, kind, image_file, attribution, source_note and an optional city (default blr).
+ * Each row becomes a venue (confidence suggestion, source curated) and an undated suggestion event at it. Safe to run again: rows are matched
+ * by a stable external id and by place name, never duplicated.
+ */
+@Component
+public class CuratedSuggestionLoader {
+    private static final String SOURCE_NAME = "IRL Around curated suggestions";
+    private static final Set<String> KINDS = Set.of("venue", "landmark", "outdoor");
+    private static final long MAX_IMAGE_BYTES = 5L * 1024 * 1024;
+
+    public record Result(int venuesCreated, int eventsCreated, int updated, int skipped, List<String> errors) { }
+
+    private final Db db;
+    private final Cities cities;
+    private final EventIngestionService ingestion;
+    private final MediaController media;
+
+    public CuratedSuggestionLoader(Db db, Cities cities, EventIngestionService ingestion, MediaController media) {
+        this.db = db;
+        this.cities = cities;
+        this.ingestion = ingestion;
+        this.media = media;
+    }
+
+    /** Every *.csv in the directory, in name order. A missing directory loads nothing. Photos are read from {@code images} (default: the directory). */
+    public Result loadDirectory(Path dir) {
+        return loadDirectory(dir, dir);
+    }
+
+    public Result loadDirectory(Path dir, Path images) {
+        Counts total = new Counts();
+        if (dir == null || !Files.isDirectory(dir)) return total.result();
+        List<Path> files;
+        try (Stream<Path> stream = Files.list(dir)) {
+            files = stream.filter(f -> f.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".csv")).sorted().toList();
+        } catch (IOException e) {
+            total.errors.add(dir.getFileName() + ": the directory could not be read");
+            return total.result();
+        }
+        for (Path file : files) {
+            try {
+                load(Files.readString(file, StandardCharsets.UTF_8), file.getFileName().toString(), images, total);
+            } catch (IOException e) {
+                total.errors.add(file.getFileName() + ": the file could not be read");
+            }
+        }
+        return total.result();
+    }
+
+    public Result loadCsv(String csv, String label, Path images) {
+        Counts total = new Counts();
+        load(csv, label, images, total);
+        return total.result();
+    }
+
+    private static final class Counts {
+        int venues, events, updated, skipped;
+        final List<String> errors = new ArrayList<>();
+
+        Result result() {
+            return new Result(venues, events, updated, skipped, List.copyOf(errors));
+        }
+    }
+
+    private void load(String csv, String label, Path images, Counts out) {
+        List<List<String>> rows = Csv.parse(csv);
+        if (rows.isEmpty()) return;
+        Map<String, Integer> col = new HashMap<>();
+        List<String> header = rows.get(0);
+        for (int i = 0; i < header.size(); i++) col.put(header.get(i).strip().toLowerCase(Locale.ROOT), i);
+        for (String required : List.of("title", "category", "lat", "lng")) {
+            if (!col.containsKey(required)) {
+                out.errors.add(label + ": missing column " + required);
+                return;
+            }
+        }
+        UUID source = ensureSource();
+        Map<String, String> categories = categories();
+        for (int r = 1; r < rows.size(); r++) {
+            List<String> row = rows.get(r);
+            String at = label + ":" + (r + 1);
+            try {
+                String message = importRow(source, categories, row, col, images, out);
+                if (message != null) {
+                    out.skipped++;
+                    out.errors.add(at + ": " + message);
+                }
+            } catch (RuntimeException e) {
+                out.skipped++;
+                out.errors.add(at + ": " + (e.getMessage() == null ? "the row could not be loaded" : e.getMessage()));
+            }
+        }
+    }
+
+    private UUID ensureSource() {
+        return db.one("INSERT INTO irl.event_sources (kind, name, permission_status, enabled, license_note) VALUES ('editorial', :n, 'permitted', true, "
+                        + "'Curated by the IRL Around team from public places; no third-party event data.') ON CONFLICT (kind, name) DO UPDATE SET enabled = true "
+                        + "RETURNING id", Db.p("n", SOURCE_NAME), (rs, i) -> Db.uuid(rs, "id")).orElseThrow();
+    }
+
+    private Map<String, String> categories() {
+        Map<String, String> map = new HashMap<>();
+        db.list("SELECT id, name_en, name_hi FROM irl.categories", Db.p(), (rs, i) -> new String[]{rs.getString("id"), rs.getString("name_en"), rs.getString("name_hi")}).forEach(c -> {
+            map.put(c[0].toLowerCase(Locale.ROOT), c[0]);
+            map.put(c[1].toLowerCase(Locale.ROOT), c[0]);
+            map.put(c[2].toLowerCase(Locale.ROOT), c[0]);
+        });
+        return map;
+    }
+
+    private static String cell(List<String> row, Map<String, Integer> col, String name) {
+        Integer i = col.get(name);
+        return i == null || i >= row.size() ? null : Text.clean(row.get(i));
+    }
+
+    /** @return null when the row was loaded, else why it was skipped */
+    private String importRow(UUID source, Map<String, String> categories, List<String> row, Map<String, Integer> col, Path images, Counts out) {
+        String title = cell(row, col, "title");
+        if (title == null) return "missing title";
+        String citySlug = cell(row, col, "city");
+        Cities.Info city = cities.bySlug(citySlug == null ? "blr" : citySlug).filter(c -> !"hidden".equals(c.status())).orElse(null);
+        if (city == null) return "unknown city";
+        String category = categories.get(String.valueOf(cell(row, col, "category")).toLowerCase(Locale.ROOT));
+        if (category == null) return "unknown category";
+        double lat, lng;
+        try {
+            lat = Double.parseDouble(String.valueOf(cell(row, col, "lat")));
+            lng = Double.parseDouble(String.valueOf(cell(row, col, "lng")));
+        } catch (NumberFormatException e) {
+            return "invalid coordinates";
+        }
+        if (Double.isNaN(lat) || Double.isNaN(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return "invalid coordinates";
+        if (!cities.contains(city.id(), lat, lng)) return "the place is outside " + city.name();
+        String kind = String.valueOf(cell(row, col, "kind")).toLowerCase(Locale.ROOT);
+        if (!KINDS.contains(kind)) kind = "venue";
+        String venueName = cell(row, col, "venue");
+        if (venueName == null) venueName = title;
+        String description = cell(row, col, "description");
+        String address = cell(row, col, "address");
+        String locality = cell(row, col, "locality");
+        String attribution = cell(row, col, "attribution");
+        String sourceNote = cell(row, col, "source_note");
+        lat = Geo.round(lat);
+        lng = Geo.round(lng);
+
+        boolean[] created = {false};
+        UUID venueId = venue(city, venueName, description, address, locality, lat, lng, kind, category, attribution, cell(row, col, "image_file"), images, created, out);
+        if (created[0]) out.venues++;
+        String external = "curated:" + sha1(city.slug() + "|" + venueName.toLowerCase(Locale.ROOT) + "|" + title.toLowerCase(Locale.ROOT));
+        var result = ingestion.upsert(source, new EventIngestionService.Item(external, city.id(), title, description, category, venueId, lat, lng, venueName, address, null, null,
+                null, null, null, null, null, sourceNote != null && sourceNote.startsWith("https://") ? sourceNote : null, null, true));
+        switch (result.outcome()) {
+            case CREATED -> out.events++;
+            case UPDATED -> out.updated++;
+            case UNCHANGED -> { }
+            default -> {
+                return result.message();
+            }
+        }
+        return null;
+    }
+
+    private UUID venue(Cities.Info city, String name, String description, String address, String locality, double lat, double lng, String kind, String category, String attribution,
+                       String imageFile, Path images, boolean[] created, Counts out) {
+        var existing = db.one("SELECT id, cover_media_id FROM irl.venues WHERE city_id = :c AND status <> 'hidden' AND lower(name) = lower(:n) "
+                        + "AND ST_DWithin(location, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, 250) ORDER BY (source = 'curated') DESC, created_at LIMIT 1",
+                Db.p("c", city.id(), "n", name, "lat", lat, "lng", lng), (rs, i) -> new UUID[]{Db.uuid(rs, "id"), Db.uuid(rs, "cover_media_id")}).orElse(null);
+        UUID cover = existing == null ? null : existing[1];
+        if (cover == null && imageFile != null) cover = image(imageFile, images, name, attribution, out);
+        if (existing != null) {
+            if (cover != null && existing[1] == null)
+                db.update("UPDATE irl.venues SET cover_media_id = :cover, updated_at = now() WHERE id = :id", Db.p("cover", cover, "id", existing[0]));
+            return existing[0];
+        }
+        UUID id = UUID.randomUUID();
+        String type = venueType(kind, category);
+        db.update("INSERT INTO irl.venues (id, city_id, slug, name, description, address, locality, location, category_ids, kind, cover_media_id, status, confidence, venue_type, source, attribution) "
+                        + "VALUES (:id, :city, :slug, :name, :description, :address, :locality, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, cast(:cats AS text[]), :kind, :cover, "
+                        + "'active', 'suggestion', :type, 'curated', :attribution)",
+                Db.p("id", id, "city", city.id(), "slug", uniqueSlug(city.id(), name), "name", truncate(name, 120), "description", truncate(description, 3000),
+                        "address", truncate(address, 300), "locality", truncate(locality, 80), "lat", lat, "lng", lng, "cats", "{\"" + category + "\"}", "kind", kind,
+                        "cover", cover, "type", type, "attribution", truncate(attribution, 200)));
+        created[0] = true;
+        return id;
+    }
+
+    private String venueType(String kind, String category) {
+        if (kind.equals("outdoor")) return "park";
+        if (kind.equals("landmark")) return "heritage";
+        return db.one("SELECT id FROM irl.venue_types WHERE category_id = :c ORDER BY sort_order LIMIT 1", Db.p("c", category), (rs, i) -> rs.getString("id")).orElse("other");
+    }
+
+    private UUID image(String file, Path base, String alt, String attribution, Counts out) {
+        if (base == null) return null;
+        try {
+            Path root = base.toAbsolutePath().normalize();
+            Path path = root.resolve(file).normalize();
+            if (!path.startsWith(root) || !Files.isRegularFile(path) || Files.size(path) > MAX_IMAGE_BYTES) {
+                out.errors.add(file + ": the photo was not found or is too large");
+                return null;
+            }
+            byte[] data = Files.readAllBytes(path);
+            ImageRef ref = media.store(null, data, HexFormat.of().formatHex(app.irlaround.api.security.Tokens.sha256(data)), alt, attribution);
+            return ref.id();
+        } catch (IOException | RuntimeException e) {
+            out.errors.add(file + ": the photo could not be used");
+            return null;
+        }
+    }
+
+    private String uniqueSlug(UUID cityId, String name) {
+        String base = VenueService.slugBase(name);
+        if (!db.exists("SELECT 1 FROM irl.venues WHERE city_id = :c AND slug = :s", Db.p("c", cityId, "s", base))) return base;
+        for (int attempt = 0; attempt < 8; attempt++) {
+            String slug = base + "-" + Text.slugSuffix();
+            if (!db.exists("SELECT 1 FROM irl.venues WHERE city_id = :c AND slug = :s", Db.p("c", cityId, "s", slug))) return slug;
+        }
+        return base + "-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    private static String truncate(String value, int max) {
+        return value == null ? null : value.length() <= max ? value : value.substring(0, max);
+    }
+
+    private static String sha1(String value) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(value.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+}
