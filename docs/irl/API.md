@@ -25,7 +25,7 @@ Base URL in development: `http://localhost:8080` (profile `irl`, TLS off in dev)
 
 | Method | Path | Auth | Notes |
 |---|---|---|---|
-| GET | `/v1/meta` | public | `MetaResponse`: live and coming-soon cities, categories, interests, feature flags. Cache 5 min. |
+| GET | `/v1/meta` | public | `MetaResponse`: live and coming-soon cities, categories, interests, **venue types**, feature flags. Cache 5 min. |
 | GET | `/v1/cities` | public | `City[]` (status live or coming_soon). |
 | GET | `/v1/cities/{slug}` | public | `City`. |
 | POST | `/v1/cities/{slug}/waitlist` | public | `{ email }` for coming-soon cities. 204. |
@@ -51,7 +51,7 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 | GET | `/v1/me` | user | `Me`. |
 | PATCH | `/v1/me` | user | Any of `displayName, username, avatarImageId, cityId, locale, bio, website, instagramHandle, visibility, activityVisibility, showAttended, onboardingDone`. Username unique, 3 to 30 of `a-z0-9_.`. |
 | PUT | `/v1/me/interests` | user | `{ interestIds: string[] }` (max 20), replaces the set. |
-| GET/PUT | `/v1/me/preferences` | user | `Preferences`. |
+| GET/PUT | `/v1/me/preferences` | user | `Preferences` (notification keys: follows, invites, plans, reminders, community, organizer, messages, **going**, email). Also `PATCH /v1/me` accepts `goingVisibility` (`public\|followers\|private`, default followers). |
 | DELETE | `/v1/me` | user | Account deletion: anonymises the user row (`Deleted user`, email and username freed), deletes identities, tokens, push tokens, interests, follows, blocks, attendance, saves, plan memberships, community memberships, notifications, search history, DM conversations; keeps public content only as anonymous. 204. Requires `{ confirm: "DELETE" }`. |
 | GET | `/v1/me/export` | user | JSON export of everything stored about the user. |
 | POST | `/v1/me/push-tokens` | user | `{ token, platform, deviceLabel? }`. |
@@ -109,6 +109,32 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 | GET | `/v1/search?q&city&types=events,venues,...&lat&lng&limit` | public | `SearchResults` (limit applies per type, default 5). Full text on `tsvector`, typo tolerance through `pg_trgm` similarity >= 0.3. Records search history for signed-in users (not for empty or 1-character queries). |
 | GET | `/v1/search/suggest?q&city` | public | `Suggestion[]` (max 8), prefix and trigram match over events, venues, communities, categories, localities. |
 | GET | `/v1/search/events?q&...` | public | Same as `GET /v1/events` with `q` required (kept for client clarity). |
+
+## Places, hangouts and "I'm going"
+
+Every live city starts with real places (restaurants, cafes, bars, parks, lakes, museums, cinemas, markets, malls, viewpoints ...) imported from OpenStreetMap (ODbL; attribution `© OpenStreetMap contributors` is stored in `venues.attribution` and **must be displayed** wherever the place appears), plus curated landmarks and organizer-created venues. Venue types come from `MetaResponse.venueTypes` (localised names and icons). Place photos are not available for most places: clients render a deterministic branded card (type colour, large icon, distance chip), never a misleading stock photo.
+
+People can say **"I'm going to this place on this date"** and see who else is going. This reveals a person's future whereabouts, so it is built to be safe by default:
+
+* Each entry has a `visibility`: `followers` (default, from `user_profiles.going_visibility`), `public` (explicit opt-in) or `private` (counted in totals, never listed). Identities are listed only as far as each entry's visibility allows; blocked pairs never see each other.
+* Places only (public venues, never a home address), dates from today to +60 days in the venue's city time zone, max 10 entries per user per day, 30 per rolling 30 days of future plans.
+* Totals (`count`) include every visibility; very small totals are shown as is (never "someone you know is here" for a stranger).
+* 18+ only (already enforced at sign-up). Reports on any person work from these lists.
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| PUT | `/v1/venues/{id}/going` | user | `{ date, window?, visibility?, note? }` upserts the caller's entry for that date; returns `VenueGoing`. Sets `Growth.firstAction('going')`. Notifies people who **follow the caller** and qualify (visibility followers/public): `going_friend` ("Aanya is going to Toit on Saturday"), at most 3 such notifications per recipient per day, deduplicated per (person, venue, date), never for `private`. If the recipient already has an entry for the same venue and date: `going_match` ("You and Aanya are both going to Toit on Saturday. Make it a plan?"), target = the venue. Rate limit 60 writes/hour. |
+| DELETE | `/v1/venues/{id}/going?date=` | user | Clears that entry; returns `VenueGoing`. |
+| GET | `/v1/venues/{id}/going?from=&days=14` | public | `VenueGoing`: for each day `count`, `friends` (people the viewer follows who are going; empty when anonymous), `people` (others visible to the viewer), and the caller's own `mine`. Anonymous viewers get counts and public people only. Cacheable only without `Authorization`. |
+| GET | `/v1/me/going?when=upcoming\|past` | user | `Page<GoingPlan>` (venue summary, my entry, `overlap` = people I follow going to the same place that day), soonest first. |
+| GET | `/v1/hangouts?city&type&category&q&lat&lng&radiusKm&date&sort=popular\|distance\|going&cursor&limit` | public | `Page<HangoutCard>`: places ranked by `popular` (default: popularity score + going counts), `distance` (needs `lat,lng`; ST_DWithin first) or `going` (most people going on `date`, default today). `date` defaults to today in the city time zone. `going.friends` lists followed people going on that date. Keyset/offset cursors as elsewhere. |
+| POST | `/v1/plans` | user | unchanged; `PlanInput.options[].venueId` lets a "going" overlap become a Squad Plan (`plan_from_going` analytics). |
+
+Home feed additions (provided to the feed through `Spi.HomeSectionProvider`, kind `hangouts` or `going`): `going-this-weekend` (places with the most people going Friday to Sunday), `friends-going-out` (signed in: places where people the viewer follows are going in the next 7 days), `your-plans-out` (signed in: the viewer's own upcoming entries with overlap), and `popular-hangouts`, `cafes-near-you`, `restaurants-near-you`, `parks-and-outdoors`, `nightlife-spots` (by popularity, or distance when coordinates are sent). These keep every city's home feed full on day one, before any organizer has listed an event.
+
+## Over-the-air updates (self-hosted update server)
+
+The app's update URL points at this API (`GET /v1/ota/manifest`), so updates need neither a store release nor an Expo plan. Implemented by the `ota` stream per the open Expo Updates protocol (v1/v0 manifest, code signing, rollback and "no update" directives); details and the publish tool are in `docs/irl/OTA.md` and `docs/irl/notes/ota.md`. Public GET `/v1/ota/manifest` and `/v1/ota/assets/{hash}`, authenticated admin POST `/v1/admin/ota/releases` (publishing), `GET /v1/admin/ota/releases`, `POST /v1/admin/ota/releases/{id}/rollback`.
 
 ### Home feed (`GET /v1/cities/{slug}/home`)
 

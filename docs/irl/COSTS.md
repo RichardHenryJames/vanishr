@@ -1,71 +1,78 @@
 # IRL Around: infrastructure cost estimate
 
-Date of estimate: 2026-12-27. Currency: USD per month unless stated (1 USD is about 85 INR; the owner's existing planning budget is INR 1,200 per month).
-**Verified prices:** Azure VM prices were read from the public Azure Retail Prices API (Central India, Linux, pay-as-you-go) on 2026-12-27.
-**Other prices** come from the vendors' pricing pages as found on 2026-12-27 (links at the end); they change, re-check before committing. Nothing here has been purchased.
-Treat every figure as plus or minus 40 percent: the usage assumptions below are guesses until real traffic exists.
+Date: 2026-12-28 (supersedes the 2026-12-27 draft, which assumed Cloudflare Workers and R2). Currency: USD per month unless stated (85 INR per USD).
+**Verified prices:** Azure VM prices come from the public Azure Retail Prices API (Central India, Linux, pay-as-you-go), read on 2026-12-27. Azure Container Apps,
+Static Web Apps, App Service, Vercel and Expo prices come from the vendors' pages as found on 2026-12-27/28. **The owner's actual bill** (the Visual Studio subscription, INR 5,729
+for 14 Nov to 13 Dec) is analysed in [AZURE.md](AZURE.md); that file is the one to read for "what does IRL add to my Azure bill today": **INR 0 to about 100 a month**.
+Nothing has been purchased. Treat every figure as plus or minus 40 percent: usage assumptions are guesses until real traffic exists.
 
-## Assumptions (stated so they can be changed)
+## Assumptions (change them here, the rest follows)
 
 | Item | Assumption |
 |---|---|
 | Active users | DAU = 10% of registered, MAU = 30% (an optimistic engagement ratio, so costs are not understated) |
-| Behaviour per DAU | 2 sessions a day, 25 API calls per session = 50 calls a day |
+| Behaviour per DAU | 2 sessions a day, 25 API calls per session = 50 calls a day; 30% of sessions on the web |
 | API response size | 15 KB average (JSON, gzip) |
-| Images | 30 images per session at about 65 KB (480 px and 960 px JPEG variants), so about 120 MB a month per DAU, served by R2 behind a CDN |
-| Image storage | 3 variants of about 260 KB per uploaded image; 1 uploaded image per 10 registered users per month at first (organizers, covers, avatars) |
+| Images | 30 images per session at about 65 KB (480 px and 960 px JPEG variants), about 120 MB a month per DAU, cached by a free CDN proxy at roughly 90% once traffic justifies it |
+| Image storage | 3 variants of about 260 KB per uploaded image; 1 uploaded image per 10 registered users per month at first |
 | Analytics | 40 events per DAU per day, about 150 bytes each with index, raw retention 60 days, daily roll-ups kept |
-| Push | FCM, free. Reminders and social notifications are small |
-| Email | One-time sign-in codes only: about 2 per registered user per month |
-| Origin cache | Public anonymous GETs cached by the CDN: 0% at 1k and 10k, 40% at 100k, 60% at 1M |
+| Push | FCM and Expo push, free |
+| Email | One-time sign-in codes only, about 2 per registered user per month, half of users choosing email over Google/Apple |
+| Mobile updates | OTA through EAS Update; updated MAU = 30% of registered |
 
 ## Derived load
 
-| Registered users | DAU | API calls per month | Image egress per month | JSON egress from origin | Postgres size | R2 storage |
+| Registered users | DAU | API calls per month | Image egress per month | JSON egress from origin | Postgres size | Image storage |
 |---|---|---|---|---|---|---|
 | 1,000 | 100 | 0.15 M | 12 GB | 2 GB | under 1 GB | 2 GB |
 | 10,000 | 1,000 | 1.5 M | 120 GB | 22 GB | about 3 GB | 15 GB |
-| 100,000 | 10,000 | 15 M (9 M after cache) | 1.2 TB | 135 GB | about 25 GB | 120 GB |
-| 1,000,000 | 100,000 | 150 M (60 M after cache) | 12 TB | 900 GB | about 200 GB | 1.2 TB |
+| 100,000 | 10,000 | 15 M | 1.2 TB | 135 GB | about 25 GB | 120 GB |
+| 1,000,000 | 100,000 | 150 M | 12 TB | 900 GB | about 200 GB | 1.2 TB |
 
-Peak load is about 10 times the average. At 100,000 registered users the average is about 3.5 requests per second, at 1 million about 23; a single modest server handles the first, the second needs several nodes and a database replica.
+Peak load is about 10 times the average: about 6 requests per second at 10,000 registered users, 35 at 100,000, 230 at 1 million.
 
-## Monthly estimate by scale
+## Monthly estimate by scale (USD)
 
 | Component | 1,000 | 10,000 | 100,000 | 1,000,000 |
 |---|---|---|---|---|
-| API and database compute | Existing VM `Standard_B2pts_v2` (USD 4.09 compute) | `Standard_B2ps_v2`, 2 vCPU 4 GiB (USD 32.70) | App VM `Standard_B2ps_v2` x2 (65.40) plus database VM `Standard_D4ps_v6`, 16 GiB (67.45) | 4 app nodes `D4ps_v6` (270) plus primary and replica database `D8ps_v6` class (about 270) |
-| Disks, IP, backups to R2 | 7 (the repo's current baseline is INR 901 in total, about USD 10.60 with compute) | 10 | 30 | 90 |
-| Web hosting (Next.js SSR) | Cloudflare Workers Free (0) until the daily cap, plan for 5 | Workers Paid 5 | Workers Paid 5 to 8 | Workers Paid about 30 (60 M requests) |
-| Object storage and image delivery (R2, free egress) | 0 (under 10 GB) | 0.1 | 2 plus operations 3 | 18 plus operations 40 |
-| API egress (Azure, first 100 GB free, then 0.12 per GB) | 0 | 0 | 5 | 96 |
-| Email sign-in codes (Brevo free is 300 a day) | 0 | 9 (Starter) | 25 | 150 (prefer Google and Apple sign-in) |
-| Maps (OpenFreeMap, MapLibre) | 0 (donation encouraged) | 0 | 0 | 0 to self-host tiles |
-| Push (FCM), Google sign-in, Apple sign-in | 0 | 0 | 0 | 0 |
-| Monitoring, logs | 0 | 0 | 10 | 50 |
+| API and database compute | **0** (existing Vanishr VM, already paid) | `Standard_B2ps_v2`, 2 vCPU 4 GiB: 32.70 | 2 app VMs `B2ps_v2` 65.40 + database VM `D4ps_v6` 67.45 | 4 app nodes `D4ps_v6` 270 + primary and replica database ~270 |
+| Disks, public IP, backups | 0 (existing) | 6 | 25 | 80 |
+| Web app (Container Apps, scale to zero) | 0 (free grant) | 0 (free grant) | 25 | 120 |
+| Images: storage and delivery | 0 (VM disk) | 0 (VM disk, free CDN proxy) | 4 (Blob 120 GB) | 35 |
+| API egress (Azure: first 100 GB free, then 0.12 per GB) | 0 | 0 | 5 | 96 |
+| Email sign-in codes (Brevo free is 300 a day) | 0 | 9 | 25 | 150 |
+| Mobile OTA (EAS Update) | 0 (while the Expo account stays under 1,000 MAU, shared with RefOpen) | 19 (Starter) | 199 (Production) or self-host: 0 | self-host (0) |
+| Monitoring | 0 | 0 | 10 | 50 |
 | Domain | 1 | 1 | 1 | 1 |
-| **Approximate total** | **about 17 (INR 1,450)** | **about 58 (INR 4,900)** | **about 205 (INR 17,400)** | **about 1,000 (INR 85,000)** |
+| **Approximate total** | **about 1 (INR 100)** | **about 68 (INR 5,800)** | **about 427, or 228 with a self-hosted update server (INR 36,000 / 19,400)** | **about 1,070 (INR 91,000)** |
 
-Managed database alternative at 10,000 users: Neon Launch is usage based (USD 0.106 per compute-hour, 0.35 per GB-month); a 0.5 CU database running all month is about 40, more than the self-hosted VM and not needed until backup, failover or operations time becomes the constraint. At 100,000 and above it is worth pricing again against the self-managed pair.
+What this means for the owner's subscription: today's bill is about INR 5,700 and the monthly credit is about INR 12,750. **IRL fits at the 1,000-user stage; at 10,000 registered users the combined bill is about INR 11,500, close to the credit cap, so the production resources must move to a pay-as-you-go subscription before that point** (the credit is also dev/test only; see AZURE.md section 3).
 
-## What the owner's current plan already covers
+Managed database alternative: Neon Launch is usage based (USD 0.106 per compute-hour, 0.35 per GB-month); a 0.5 CU database running all month is about 40, more than the self-hosted VM, and only worth it when backups, failover or operations time become the constraint.
 
-* The 1,000-user column needs no change to the existing Azure VM except swapping the Postgres image for the PostGIS image (see docs/irl/DEPLOYMENT.md). The only new recurring cost is web hosting.
-* Free tiers that matter: Cloudflare R2 (10 GB storage, 1 M writes, 10 M reads, free egress), Cloudflare Workers Free (100,000 requests a day, 10 ms CPU), Brevo (300 emails a day), FCM, OpenFreeMap (no keys, no limits, commercial use allowed), EAS (15 Android and 15 iOS cloud builds a month in the low-priority queue; local Android builds are free).
+## Free-tier facts that matter
+
+* Azure Container Apps consumption: the first 180,000 vCPU-seconds, 360,000 GiB-seconds and 2 million requests a month per subscription are free; scale to zero. Create the environment with logs destination `none`, otherwise a Log Analytics workspace is created and billed.
+* Azure outbound data: first 100 GB a month free (subscription wide), then USD 0.12 per GB.
+* Brevo: 300 emails a day free. Resend free is only 100 a day.
+* FCM: free. Expo push service: free. OpenFreeMap: no key, no limits, commercial use allowed (attribution required).
+* EAS Update (OTA): free plan 1,000 monthly active updated users per Expo account (shared with RefOpen); Starter USD 19 (3,000), Production USD 199 (50,000). Local Gradle builds cost nothing.
+* Azure Static Web Apps Free (100 GB bandwidth) and App Service Free F1 (60 CPU minutes a day, no custom-domain TLS, no SLA) exist but were rejected for the web app: hybrid Next.js on SWA is a preview feature with a 250 MB limit, and F1 throttles SSR.
 
 ## Unexpected-cost checklist
 
-0. **EAS Update (OTA for the mobile app) is free up to 1,000 monthly active updated users per Expo account, and the account is shared with RefOpen.** Beyond that: Starter USD 19 per month. Local Gradle builds (no EAS cloud builds) cost nothing. Plan the self-hosted update server (see ARCHITECTURE.md section 3a) before the combined audience nears 1,000.
-1. **Vercel Hobby is not allowed**: its fair-use policy restricts it to personal non-commercial use and lists ads as commercial. The Android app already shows AdMob ads, so the product is commercial. Do not host IRL Around on Hobby; Vercel Pro is USD 20 per seat.
-2. Workers Free stops serving at 100,000 requests a day (error 1027) and gives 10 ms CPU per request, which Next.js SSR can exceed: use the USD 5 paid plan from the first public launch.
-3. Resend free allows only 100 emails a day, so a launch spike breaks sign-in; Brevo's 300 a day is safer.
-4. Azure outbound data is free for the first 100 GB a month and USD 0.12 per GB after; keep images on R2 (free egress), never on the VM.
-5. R2 write operations beyond 1 million a month cost USD 4.50 per million: batch analytics and never write a file per event.
-6. Raw analytics rows are the largest table; keep the 60-day retention (or sample impressions) or database size triples.
-7. Apple Developer Program USD 99 per year (required for iOS), Google Play one-time USD 25 (already paid), a domain about USD 10 to 15 per year.
-8. Phone OTP is not offered: in India SMS needs DLT registration and costs per message.
-9. A second environment (staging) doubles the 1,000-user column; the Azure budget alert is INR 1,200 and is not a hard cap.
+0. **EAS Update free allowance is shared with RefOpen** (1,000 MAU). Plan the self-hosted update server (ARCHITECTURE.md 3a) before the combined audience nears it; the update URL is baked into the binary, so switching needs one store release.
+1. **Vercel Hobby is not allowed:** its fair-use policy restricts it to personal non-commercial use and lists ads as commercial; the Android app already shows AdMob ads. Not used.
+2. **Container Apps logs destination must be `none`** (see above); the default adds a Log Analytics bill like RefOpen's INR 705 a month.
+3. **Per-operation storage charges:** RefOpen's two storage accounts cost INR 1,576 a month almost entirely in read and write operations. IRL therefore keeps images on the VM disk and does one backup upload a day. Never poll a storage account.
+4. **Azure outbound data** beyond 100 GB a month costs USD 0.12 per GB: put a free CDN proxy (Cloudflare, DNS only) in front of `/v1/media/*` (immutable, cacheable for a year) before image traffic grows past about 5,000 DAU.
+5. **Raw analytics rows** are the largest table: keep the 60-day retention or the database triples.
+6. **The VM has 950 MB and no swap.** At about 1,000 DAU it will need the B2ps_v2 resize (+USD 28.6 a month). The Azure budget alert is not a cap; the subscription spending limit is, and it would take RefOpen production down with it.
+7. Apple Developer Program USD 99 a year (iOS, owner's account), Google Play USD 25 once (already paid), a domain about USD 14 a year.
+8. Phone OTP is not offered: SMS in India needs DLT registration and costs per message.
+9. A staging environment would double the 1,000-user column.
 
-## Sources checked on 2026-12-27
+## Sources checked on 2026-12-27/28
 
-Cloudflare R2 pricing (developers.cloudflare.com/r2/pricing), Cloudflare Workers pricing (developers.cloudflare.com/workers/platform/pricing), Vercel fair use guidelines (vercel.com/docs/limits/fair-use-guidelines), Neon plans (neon.com/docs/introduction/plans), Brevo and Resend free tiers (vendor pricing pages, comparison summaries), Expo EAS pricing, OpenFreeMap (openfreemap.org), OpenStreetMap tile usage policy (operations.osmfoundation.org/policies/tiles), Azure Retail Prices API (prices.azure.com).
+Azure Retail Prices API (prices.azure.com), Azure Container Apps pricing and billing pages (learn.microsoft.com), Azure Static Web Apps quotas and Next.js hybrid support (learn.microsoft.com), Azure App Service free tier,
+Visual Studio subscriber credit terms (azure.microsoft.com member offers; learn.microsoft.com Visual Studio FAQ), Cloudflare R2 and Workers pricing (considered, not used), Vercel fair use guidelines, Neon plans, Brevo and Resend free tiers, Expo EAS pricing, OpenFreeMap (openfreemap.org), OpenStreetMap tile usage policy (operations.osmfoundation.org/policies/tiles).

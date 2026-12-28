@@ -79,6 +79,16 @@ How it works and the rules that keep it safe (modelled on RefOpen's `ota-update.
 
 Full runbook: [docs/irl/OTA.md](docs/irl/OTA.md).
 
+## 3b. Product additions decided on 28 Dec 2026
+
+* **All Indian metros live** (V1005): Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata, Ahmedabad. Cities remain data; any country is added without code.
+* **Hangout places pre-loaded:** an importer (`places` stream) fills every city with restaurants, cafes, bars, parks, lakes, museums, cinemas, markets, malls and viewpoints from OpenStreetMap (ODbL, attribution displayed, popularity heuristic from tag richness) so no home feed is empty. Events come from organizers and permitted sources.
+* **"I'm going to a place or event on a date, see who else is going"** (`venue_visits`, events attendance): followers-only by default, public by explicit choice, never a home address, 60-day horizon, notifications `going_friend` and `going_match`, one-tap "make it a plan". Details in API.md and `docs/irl/PLACES.md`.
+* **Ads on mobile only** (AdMob, UMP consent first, never in chat, sign-in, age, safety, report or going screens); no ads on the web.
+* **OTA primary provider is our own update server** inside the API (`ota` stream, Expo Updates protocol with code signing), so there is no per-user cost ever; EAS Update stays as a build-time alternative (`IRL_UPDATES_PROVIDER=self|eas`). Because the update URL and code-signing certificate are baked into the binary, they are fixed before the first store build.
+* **Web host:** Azure Container Apps default hostname (no domain purchase now). Android App Links and iOS associated domains reference it, so the hostname is fixed before the first store build.
+* **Quality bar:** [docs/irl/UX-BAR.md](docs/irl/UX-BAR.md).
+
 ## 4. Multi-country design
 
 * `cities` rows carry `country_code`, `timezone`, `currency`, `locale`, centre point and radius; a city is live when `status='live'`.

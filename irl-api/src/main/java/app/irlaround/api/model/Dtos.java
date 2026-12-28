@@ -25,13 +25,15 @@ public final class Dtos {
 
     public record Interest(String id, String categoryId, Map<String, String> names) { }
 
-    public record Meta(List<City> cities, List<Category> categories, List<Interest> interests, Map<String, String> minAppVersion,
-                       Map<String, Boolean> features, String webBaseUrl, String googleClientId) { }
+    public record VenueType(String id, String categoryId, Map<String, String> names, String icon) { }
+
+    public record Meta(List<City> cities, List<Category> categories, List<Interest> interests, List<VenueType> venueTypes,
+                       Map<String, String> minAppVersion, Map<String, Boolean> features, String webBaseUrl, String googleClientId) { }
 
     public record UserSummary(UUID id, String username, String displayName, ImageRef avatar) { }
 
     public record ProfileSettings(String bio, String website, String instagramHandle, String visibility, String activityVisibility,
-                                  boolean showAttended) { }
+                                  String goingVisibility, boolean showAttended) { }
 
     public record FollowCounts(int followers, int following) { }
 
@@ -82,7 +84,7 @@ public final class Dtos {
 
     public record VenueSummary(UUID id, String slug, String citySlug, String name, String locality, String address, LatLng location,
                                ImageRef cover, List<String> categoryIds, String kind, Double distanceKm, String confidence,
-                               int upcomingCount) { }
+                               int upcomingCount, String venueType, String attribution, int goingThisWeek) { }
 
     public record VenueDetail(@JsonUnwrapped VenueSummary venue, String description, List<ImageRef> images, String website,
                               String instagramHandle, Map<String, String> openingHours, List<OrganizerSummary> organizers,

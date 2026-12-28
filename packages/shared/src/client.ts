@@ -130,7 +130,7 @@ export function createApiClient(config: ApiClientConfig) {
     },
     me: {
       get: () => get<T.Me>('/v1/me'),
-      update: (b: Partial<{ displayName: string; username: string; avatarImageId: string | null; cityId: string | null; locale: T.Lang; bio: string | null; website: string | null; instagramHandle: string | null; visibility: T.Visibility3; activityVisibility: T.Visibility3; showAttended: boolean; onboardingDone: boolean }>) => patch<T.Me>('/v1/me', b),
+      update: (b: Partial<{ displayName: string; username: string; avatarImageId: string | null; cityId: string | null; locale: T.Lang; bio: string | null; website: string | null; instagramHandle: string | null; visibility: T.Visibility3; activityVisibility: T.Visibility3; goingVisibility: T.Visibility3; showAttended: boolean; onboardingDone: boolean }>) => patch<T.Me>('/v1/me', b),
       setInterests: (interestIds: string[]) => put<T.Me>('/v1/me/interests', { interestIds }),
       preferences: () => get<T.Preferences>('/v1/me/preferences'),
       setPreferences: (p: T.Preferences) => put<T.Preferences>('/v1/me/preferences', p),
@@ -140,6 +140,7 @@ export function createApiClient(config: ApiClientConfig) {
       removePushToken: (token: string) => del<void>(`/v1/me/push-tokens/${enc(token)}`),
       saved: (cursor?: string) => get<T.Page<T.EventCard>>('/v1/me/saved', { cursor }),
       events: (q: { status?: 'going' | 'interested'; when?: 'upcoming' | 'past'; cursor?: string }) => get<T.Page<T.EventCard>>('/v1/me/events', q),
+      going: (q: { when?: 'upcoming' | 'past'; cursor?: string } = {}) => get<T.Page<T.GoingPlan>>('/v1/me/going', q),
       plans: (cursor?: string) => get<T.Page<T.PlanSummary>>('/v1/me/plans', { cursor }),
       communities: () => get<T.CommunitySummary[]>('/v1/me/communities'),
       organizers: () => get<T.OrganizerDetail[]>('/v1/me/organizers'),
@@ -190,6 +191,12 @@ export function createApiClient(config: ApiClientConfig) {
       bySlug: (citySlug: string, slug: string) => get<T.VenueDetail>(`/v1/cities/${enc(citySlug)}/venues/${enc(slug)}`),
       create: (b: Record<string, unknown>) => post<T.VenueDetail>('/v1/venues', b, { idempotencyKey: newIdempotencyKey() }),
       update: (id: string, b: Record<string, unknown>) => patch<T.VenueDetail>(`/v1/venues/${enc(id)}`, b),
+      going: (id: string, q: { from?: string; days?: number } = {}) => get<T.VenueGoing>(`/v1/venues/${enc(id)}/going`, q),
+      setGoing: (id: string, b: { date: string; window?: T.GoingWindow | null; visibility?: T.Visibility3; note?: string | null }) => put<T.VenueGoing>(`/v1/venues/${enc(id)}/going`, b),
+      clearGoing: (id: string, date: string) => del<T.VenueGoing>(`/v1/venues/${enc(id)}/going`, undefined, { query: { date } }),
+    },
+    hangouts: {
+      list: (q: { city: string; type?: string; category?: string; q?: string; lat?: number; lng?: number; radiusKm?: number; date?: string; sort?: 'popular' | 'distance' | 'going'; cursor?: string; limit?: number }) => get<T.Page<T.HangoutCard>>('/v1/hangouts', q),
     },
     organizers: {
       create: (b: { name: string; description?: string; cityId?: string; website?: string; instagramHandle?: string; logoImageId?: string }) => post<T.OrganizerDetail>('/v1/organizers', b, { idempotencyKey: newIdempotencyKey() }),
