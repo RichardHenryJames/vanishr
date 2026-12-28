@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Concept A "Orbit": a ring around a point, with a lime satellite that breaks the ring where plans happen. -->
+  <defs>
+    <mask id="knock" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <circle cx="93" cy="32" r="21" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="60" cy="60" r="43" fill="none" stroke="currentColor" stroke-width="13" mask="url(#knock)"/>
+  <circle cx="60" cy="60" r="11" fill="currentColor"/>
+  <circle cx="93" cy="32" r="15" fill="#B8F36B"/>
+</svg>
