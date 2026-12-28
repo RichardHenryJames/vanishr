@@ -1,0 +1,15 @@
+{
+  "name": "irl-content-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Content preparation and verification scripts for IRL Around (photos from Wikimedia Commons, curated Bengaluru suggestions).",
+  "type": "module",
+  "scripts": {
+    "verify:photos": "node verify-photos.mjs",
+    "verify:curated": "node verify-curated.mjs",
+    "verify": "node verify-photos.mjs && node verify-curated.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

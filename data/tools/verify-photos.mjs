@@ -1,0 +1,97 @@
+// Verify data/photos: every manifest entry has an existing file with the stated size, dimensions and sha256, an allowed licence and a display-ready attribution.
+// Usage: node verify-photos.mjs [--online]     (--online re-checks every licence against the Wikimedia Commons API, 1 request/second)
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import sharp from 'sharp';
+import { DATA_DIR, imageInfoForTitles, describePage, licenceAllowed } from './lib.mjs';
+import { CITIES, CATEGORIES } from './cities.mjs';
+
+const PHOTOS = path.join(DATA_DIR, 'photos');
+const MAX_BYTES = 450 * 1024;
+const MIN_EDGE = 1400;
+const online = process.argv.includes('--online');
+const errors = [];
+const fail = (m) => errors.push(m);
+
+const manifest = JSON.parse(fs.readFileSync(path.join(PHOTOS, 'manifest.json'), 'utf8'));
+if (!Array.isArray(manifest) || !manifest.length) throw new Error('manifest.json must be a non-empty array');
+const attribution = fs.existsSync(path.join(PHOTOS, 'ATTRIBUTION.md')) ? fs.readFileSync(path.join(PHOTOS, 'ATTRIBUTION.md'), 'utf8') : (fail('ATTRIBUTION.md missing'), '');
+
+const FIELDS = ['file', 'kind', 'category', 'place', 'city', 'subject', 'alt', 'width', 'height', 'dominantColor', 'sourceUrl', 'author', 'license', 'licenseUrl', 'attributionText', 'retrievedAt', 'sha256'];
+const seen = new Set();
+let total = 0;
+const perCategory = Object.fromEntries(CATEGORIES.map((c) => [c, 0]));
+const perCity = Object.fromEntries(Object.keys(CITIES).map((c) => [c, 0]));
+
+for (const m of manifest) {
+  const id = m.file ?? '(no file)';
+  for (const f of FIELDS) if (!(f in m)) fail(`${id}: missing field ${f}`);
+  if (seen.has(m.file)) fail(`${id}: duplicate file`);
+  seen.add(m.file);
+  if (!/^[a-z0-9-]+-\d\d\.jpg$/.test(m.file)) fail(`${id}: file name must be <slug>-<nn>.jpg`);
+  if (m.kind === 'category') {
+    if (!CATEGORIES.includes(m.category)) fail(`${id}: unknown category ${m.category}`);
+    else perCategory[m.category] += 1;
+    if (m.place !== null || m.city !== null) fail(`${id}: category images need place=null and city=null`);
+    if (!m.file.startsWith(`${m.category}-`)) fail(`${id}: name does not match category`);
+  } else if (m.kind === 'place') {
+    if (!m.place || m.category !== null) fail(`${id}: place images need a place slug and category=null`);
+    if (!CITIES[m.city]) fail(`${id}: unknown city ${m.city}`);
+    else perCity[m.city] += 1;
+    if (m.place && !m.file.startsWith(`${m.place}-`)) fail(`${id}: name does not match place`);
+  } else fail(`${id}: kind must be category or place`);
+  if (!m.alt || m.alt.length < 10) fail(`${id}: alt text too short`);
+  if (!/^#[0-9a-f]{6}$/.test(m.dominantColor ?? '')) fail(`${id}: bad dominantColor`);
+  if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(m.sourceUrl ?? '')) fail(`${id}: sourceUrl must be a Commons file page`);
+  if (!licenceAllowed(m.license)) fail(`${id}: licence "${m.license}" is not allowed`);
+  if (!/^https?:\/\/(creativecommons\.org|www\.wikimedia\.org|commons\.wikimedia\.org)\//.test(m.licenseUrl ?? '')) fail(`${id}: licenseUrl "${m.licenseUrl}" missing or unexpected`);
+  if (!m.author || m.author.length < 2 || /^(unknown|anonymous|n\/a)$/i.test(m.author)) fail(`${id}: author missing`);
+  if (!(m.attributionText ?? '').includes(m.author) || !m.attributionText.includes(m.license) || !m.attributionText.includes('Wikimedia Commons')) fail(`${id}: attributionText must name author, licence and Wikimedia Commons`);
+  if (!/^\d{4}-\d{2}-\d{2}/.test(m.retrievedAt ?? '')) fail(`${id}: retrievedAt must be an ISO date`);
+  if (!attribution.includes(`\`${m.file}\``)) fail(`${id}: not listed in ATTRIBUTION.md`);
+
+  const file = path.join(PHOTOS, m.file);
+  if (!fs.existsSync(file)) {
+    fail(`${id}: file does not exist`);
+    continue;
+  }
+  const buf = fs.readFileSync(file);
+  total += buf.length;
+  if (buf.length > MAX_BYTES) fail(`${id}: ${buf.length} bytes exceeds ${MAX_BYTES}`);
+  if (crypto.createHash('sha256').update(buf).digest('hex') !== m.sha256) fail(`${id}: sha256 mismatch`);
+  const meta = await sharp(buf).metadata();
+  if (meta.format !== 'jpeg') fail(`${id}: not a JPEG`);
+  if (meta.width !== m.width || meta.height !== m.height) fail(`${id}: dimensions ${meta.width}x${meta.height} differ from manifest ${m.width}x${m.height}`);
+  if (Math.max(meta.width, meta.height) < MIN_EDGE) fail(`${id}: long edge ${Math.max(meta.width, meta.height)} < ${MIN_EDGE}`);
+  if (meta.width < meta.height) fail(`${id}: portrait image (landscape expected)`);
+  if (meta.exif || meta.xmp || meta.iptc) fail(`${id}: still carries metadata`);
+}
+
+for (const f of fs.readdirSync(PHOTOS)) if (f.endsWith('.jpg') && !seen.has(f)) fail(`${f}: file is not in manifest.json`);
+for (const [c, n] of Object.entries(perCategory)) if (n < 3) fail(`category ${c} has ${n} images (need >= 3)`);
+for (const [c, n] of Object.entries(perCity)) if (n < 6) fail(`city ${c} has ${n} landmark images (need >= 6)`);
+
+if (online) {
+  const infos = new Map();
+  const titleOf = (m) => decodeURIComponent(m.sourceUrl.split('/wiki/')[1]).replace(/_/g, ' ');
+  for (const page of await imageInfoForTitles(manifest.map(titleOf))) {
+    const d = describePage(page);
+    if (d) infos.set(page.title, d);
+  }
+  for (const m of manifest) {
+    const d = infos.get(titleOf(m));
+    if (!d) fail(`${m.file}: Commons page not found (deleted?)`);
+    else if (d.license !== m.license) fail(`${m.file}: Commons now says "${d.license}", manifest says "${m.license}"`);
+  }
+  console.log(`online licence re-check done for ${manifest.length} files`);
+}
+
+console.log(`photos: ${manifest.length} files, ${(total / 1024 / 1024).toFixed(1)} MB`);
+console.log('per category:', Object.entries(perCategory).map(([k, v]) => `${k}=${v}`).join(' '));
+console.log('per city    :', Object.entries(perCity).map(([k, v]) => `${k}=${v}`).join(' '));
+if (errors.length) {
+  console.error(`\n${errors.length} problem(s):\n- ${errors.join('\n- ')}`);
+  process.exit(1);
+}
+console.log('verify-photos: OK');
