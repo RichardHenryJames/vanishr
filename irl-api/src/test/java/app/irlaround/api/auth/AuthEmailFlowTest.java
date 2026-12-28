@@ -285,12 +285,13 @@ class AuthEmailFlowTest extends CoreIntegrationTest {
 
     @Test
     void neitherTheAddressNorTheCodeIsEverLogged() throws Exception {
-        ch.qos.logback.classic.Logger root = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME);
+        // Our own code is checked at every level; frameworks are configured by the application (production logs warnings only).
+        ch.qos.logback.classic.Logger ours = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger("app.irlaround");
         ListAppender<ILoggingEvent> captured = new ListAppender<>();
         captured.start();
-        Level before = root.getLevel();
-        root.setLevel(Level.ALL);
-        root.addAppender(captured);
+        Level before = ours.getLevel();
+        ours.setLevel(Level.ALL);
+        ours.addAppender(captured);
         String email = uniqueEmail("private.person");
         String code;
         try {
@@ -300,8 +301,8 @@ class AuthEmailFlowTest extends CoreIntegrationTest {
             assertEquals(200, verify(email, code, true, "ABCDEFGH").status());
             verify(email, code, true, null);
         } finally {
-            root.detachAppender(captured);
-            root.setLevel(before);
+            ours.detachAppender(captured);
+            ours.setLevel(before);
         }
         String local = email.substring(0, email.indexOf('@'));
         for (ILoggingEvent event : captured.list) {

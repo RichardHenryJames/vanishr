@@ -185,6 +185,7 @@ class CatalogTest extends CoreIntegrationTest {
         assertEquals(404, join("no-such-city", uniqueEmail("a")).status());
         assertEquals(404, join(hidden, uniqueEmail("b")).status());
         assertEquals(409, join("blr", uniqueEmail("c")).status(), "Bengaluru is open, there is nothing to wait for");
+        rateLimits.reset();
         for (String bad : List.of("", "nope", "a@b", "x@@y.zz")) {
             Result result = join(soon, bad);
             assertEquals(400, result.status(), bad);

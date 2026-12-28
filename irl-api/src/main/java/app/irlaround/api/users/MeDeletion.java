@@ -49,11 +49,11 @@ public class MeDeletion {
 
     @Transactional
     public void delete(UUID userId) {
-        var avatar = db.one("SELECT avatar_media_id FROM irl.users WHERE id = :id AND status = 'active' FOR UPDATE", Db.p("id", userId),
-                (rs, i) -> Db.uuid(rs, "avatar_media_id"));
-        if (avatar.isEmpty()) throw ApiException.unauthorized();
+        var account = db.one("SELECT avatar_media_id FROM irl.users WHERE id = :id AND status = 'active' FOR UPDATE", Db.p("id", userId),
+                (rs, i) -> new Object[]{Db.uuid(rs, "avatar_media_id")});
+        if (account.isEmpty()) throw ApiException.unauthorized();
         for (Spi.ErasureContributor contributor : contributors) contributor.erase(userId);
-        List<Path> files = removeAvatar(avatar.get());
+        List<Path> files = removeAvatar((UUID) account.get()[0]);
         anonymise(userId);
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override public void afterCommit() {
