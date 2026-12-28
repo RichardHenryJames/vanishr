@@ -386,6 +386,36 @@ export interface EventSourceRow {
 }
 export interface ImportResult { created: number; updated: number; skipped: number; duplicates: number; errors: { row: number; message: string }[] }
 
+export interface AdminOverview {
+  generatedAt: IsoTime;
+  counts: { users: number; activeUsers: number; suspendedUsers: number; eventsPublished: number; upcomingEvents: number; venues: number;
+    communities: number; organizers: number; verifiedOrganizers: number; citiesLive: number; sourcesEnabled: number };
+  queues: { eventsPending: number; reportsOpen: number; organizerRequests: number; venuesPending: number; communitiesPending: number };
+}
+export interface AdminVenueRow {
+  id: Uuid; slug: string; citySlug: string; name: string; venueType: string; source: 'user' | 'admin' | 'osm' | 'curated' | 'demo';
+  status: 'active' | 'pending_review' | 'hidden'; locality: string | null; address: string | null; createdBy: UserSummary | null;
+  createdAt: IsoTime; reportCount: number;
+}
+export interface AdminCommunityRow {
+  id: Uuid; slug: string; citySlug: string; name: string; status: 'active' | 'pending_review' | 'hidden' | 'removed';
+  visibility: 'public' | 'private'; memberCount: number; owner: UserSummary | null; createdAt: IsoTime; reportCount: number;
+}
+export interface AdminCollection {
+  id: Uuid; cityId: Uuid; citySlug: string; slug: string; title: string; subtitle: string | null; coverImageId: Uuid | null;
+  position: number; status: 'draft' | 'published'; items: { type: 'event' | 'venue' | 'community'; id: Uuid; title: string | null }[]; createdAt: IsoTime;
+}
+export interface SourceRun {
+  id: Uuid; startedAt: IsoTime; finishedAt: IsoTime | null; created: number; updated: number; skipped: number; duplicates: number; errors: number; note: string | null;
+}
+export interface FeaturedSlot {
+  id: Uuid; cityId: Uuid; citySlug: string; event: { id: Uuid; slug: string; title: string; status: EventStatus };
+  position: number; startsAt: IsoTime; endsAt: IsoTime; active: boolean; createdAt: IsoTime;
+}
+export interface AuditEntry {
+  id: number; actor: UserSummary | null; action: string; targetType: string | null; targetId: string | null; createdAt: IsoTime; meta: Record<string, unknown> | null;
+}
+
 export interface AnalyticsSummary {
   range: { from: IsoTime; to: IsoTime };
   registeredUsers: number; newUsers: number; dau: number; wau: number; mau: number;

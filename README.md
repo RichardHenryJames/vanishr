@@ -1,3 +1,23 @@
+# IRL Around
+
+**Find your people. Discover your city. Make real plans.** A social discovery app for Indian cities (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata, Ahmedabad; more can be added without code):
+events and places on a feed and a map, "I'm going" and who else is going, Squad Plans with voting, communities and chat. In development; nothing described here is deployed yet.
+
+| Part | Where |
+|---|---|
+| Platform API (Java 21, Spring, PostgreSQL + PostGIS), hosted by the relay or standalone | [irl-api/](irl-api), contract in [docs/irl/API.md](docs/irl/API.md) |
+| Web app (Next.js) | [apps/web/](apps/web) |
+| Mobile app (Expo, iOS and Android, over-the-air updates) | [apps/mobile/](apps/mobile) |
+| Shared types, API client and design tokens | [packages/shared/](packages/shared) |
+| Brand assets | [brand/](brand), [docs/irl/BRAND.md](docs/irl/BRAND.md) |
+| Architecture, plan, status | [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [BUILD_PROGRESS.md](BUILD_PROGRESS.md) |
+| Costs and Azure | [docs/irl/COSTS.md](docs/irl/COSTS.md), [docs/irl/AZURE.md](docs/irl/AZURE.md) |
+| Legal drafts and store listings | [docs/irl/legal/](docs/irl/legal), [docs/irl/store/](docs/irl/store) |
+
+The private chat product below is the previous app and keeps working; its Android client ([android/](android)) is frozen.
+
+---
+
 # IRL: Random Chat Nearby (formerly Vanishr)
 
 Android-first random chat, friends nearby, and direct and private-group disappearing chat. The signed client encrypts text and

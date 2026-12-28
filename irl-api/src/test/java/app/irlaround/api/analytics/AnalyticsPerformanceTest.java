@@ -61,6 +61,8 @@ class AnalyticsPerformanceTest extends AdminTestSupport {
         assertThat(db.count("SELECT count(*) FROM irl.analytics_events WHERE city_id = :c", Db.p("c", city))).isEqualTo(ROWS);
 
         try {
+            // Rollups only build days that were never built. Other test classes sharing this database may have rolled days up already.
+            for (String table : new String[]{"analytics_daily", "analytics_actor_days", "analytics_entity_days"}) db.update("DELETE FROM irl." + table, Db.p());
             started = System.nanoTime();
             var rolled = rollups.rollupRecent();
             long rollupMillis = (System.nanoTime() - started) / 1_000_000;

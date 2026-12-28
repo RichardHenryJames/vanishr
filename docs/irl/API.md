@@ -259,9 +259,20 @@ Push: FCM data message `{ type, title, body, target }`. Pushes honour `Preferenc
 | GET | `/v1/admin/analytics?from&to&city` | `AnalyticsSummary`. |
 | GET | `/v1/admin/audit?limit` | Recent `audit_log` rows. |
 
+## Admin endpoint details (as implemented)
+
+* `GET /v1/admin/overview` returns `AdminOverview` (counts and open queues).
+* Extra endpoints: `PATCH /v1/admin/venues/{id}` (`{name?, venueType?}`), `PATCH /v1/admin/featured/{id}`, `GET|PATCH|DELETE /v1/admin/collections/{id}`, `GET|DELETE /v1/admin/sources/{id}`, `GET /v1/admin/sources/{id}/runs`. Lists are paginated (`Page<T>`), including cities, sources, featured, collections, duplicates and audit. `GET /v1/admin/audit` filters by `action` (exact, or a prefix ending in `.`), `actor`, `targetType`.
+* `POST /v1/admin/reports/{id}/resolve` takes `{action, note}`; for `warn` the note is the message the person receives (required), otherwise internal.
+* Sources whose `permissionStatus` is not `permitted` can never be enabled (409), whatever their kind.
+* CSV import: the header is row 1; non-fatal warnings start with `Warning:`; unknown or repeated columns are refused (400); `title`, `category`, `starts_at` are required; over the limits 413; only admins import past events; unknown venues with coordinates are created `pending_review`; `dryRun=true` runs everything and rolls back.
+* Analytics ingest keeps the first 50 events; only invalid JSON (400), bad bearer token (401) and the rate limit (429) fail. Summary and organizer days are UTC; the last 7 days come from raw rows, older ones from rollups. `range` is clamped to today, at most 366 days.
+* `GET /v1/organizers/{id}/analytics?days=30` (1 to 365) is for members of that organizer only.
+* Reports honour `Idempotency-Key`; 404 covers every target the reporter may not see.
+
 ## Jobs (inside the JVM, `@Scheduled`, safe to run on more than one instance)
 
-Every minute: due reminders and plan voting deadlines. Every 15 minutes: mark ended events `completed`. Hourly: purge expired email codes, refresh-token families, idempotency keys (24 h). Nightly: analytics rollup into `analytics_daily`, delete raw `analytics_events` older than `irl.analytics.raw-retention-days` (default 60; raw rows dominate database size at scale, see docs/irl/COSTS.md), hard-delete accounts anonymised more than 30 days ago.
+Every minute: due reminders and plan voting deadlines. Every 15 minutes: mark ended events `completed`. Hourly: purge expired email codes, refresh-token families, idempotency keys (24 h) and old notifications. Nightly (02:10 UTC): analytics rollup into `analytics_daily`, delete raw `analytics_events` older than `irl.analytics-retention-days` (default 60; raw rows dominate database size at scale, see docs/irl/COSTS.md), hard-delete accounts anonymised more than 30 days ago. `irl.jobs.enabled=false` switches the schedule off on an instance.
 
 ## Demo and curated data
 

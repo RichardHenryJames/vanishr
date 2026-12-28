@@ -2,13 +2,25 @@ package app.irlaround.api.admin;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import app.irlaround.api.common.Db;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 class AdminDemoSeederTest extends AdminTestSupport {
     @Autowired AdminDemoSeeder seeder;
+    private final List<UUID> flagged = new ArrayList<>();
+
+    /** Test classes share one database: fixtures flagged 'demo' here must not be counted by the demo-seeder tests elsewhere. */
+    @AfterEach
+    void unflagFixtures() {
+        if (flagged.isEmpty()) return;
+        db.update("UPDATE irl.events SET confidence = 'confirmed' WHERE id IN (:ids)", Db.p("ids", flagged));
+        db.update("UPDATE irl.communities SET confidence = 'confirmed' WHERE id IN (:ids)", Db.p("ids", flagged));
+    }
 
     @Test
     void seedsFlaggedSampleReportsAndAMonthOfAnalyticsAndIsSafeToRunTwice() throws Exception {
@@ -17,6 +29,7 @@ class AdminDemoSeederTest extends AdminTestSupport {
         db.update("UPDATE irl.events SET confidence = 'demo' WHERE id IN (:a, :b, :c)", Db.p("a", event1, "b", event2, "c", event3));
         UUID community = newCommunity(owner.id(), "active");
         db.update("UPDATE irl.communities SET confidence = 'demo' WHERE id = :c", Db.p("c", community));
+        flagged.addAll(List.of(event1, event2, event3, community));
 
         assertThat(seeder.order()).isEqualTo(70);
         seeder.seed();
