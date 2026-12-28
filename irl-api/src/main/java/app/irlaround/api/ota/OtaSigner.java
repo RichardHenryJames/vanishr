@@ -15,6 +15,7 @@ import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.RSAPublicKeySpec;
 import java.util.Base64;
 import app.irlaround.api.IrlProperties;
+import org.springframework.beans.factory.annotation.Autowired;
 
 /**
  * Signs manifests and directives for Expo code signing: RSASSA-PKCS1-v1_5 with SHA-256 over the exact bytes of the part body, returned in the
@@ -30,6 +31,7 @@ public class OtaSigner {
     private final String keyId;
     private final String publicKeySha256;
 
+    @Autowired
     public OtaSigner(OtaProperties properties, IrlProperties irl) {
         this(properties, irl.production());
     }

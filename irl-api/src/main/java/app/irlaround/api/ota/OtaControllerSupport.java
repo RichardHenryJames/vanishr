@@ -3,6 +3,7 @@ package app.irlaround.api.ota;
 import java.util.Map;
 import app.irlaround.api.common.ApiErrorHandler;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -13,7 +14,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 abstract class OtaControllerSupport {
     @ExceptionHandler(OtaException.class)
     ResponseEntity<Map<String, Object>> otaError(OtaException e) {
-        return ResponseEntity.status(e.status()).header(HttpHeaders.CACHE_CONTROL, "no-store")
+        return ResponseEntity.status(e.status()).header(HttpHeaders.CACHE_CONTROL, "no-store").contentType(MediaType.APPLICATION_JSON)
                 .body(ApiErrorHandler.body(e.code(), e.getMessage(), null));
     }
 }
