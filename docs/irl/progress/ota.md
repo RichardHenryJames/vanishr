@@ -53,7 +53,7 @@ Real `expo export` of the mobile app (SDK 59, `preview`, Android; 2.5 MB bundle,
 
 ## For the mobile engineer: exact commands
 
-Before the merge run parts 1 and 3 from this worktree; after it, from the repository root.
+Before the merge run parts 1 and 3 from this worktree. After it the code is also at the repository root, but the test keys stay here.
 
 ### 1. Start the server (keep it running in its own shell)
 
@@ -102,9 +102,9 @@ $env:IRL_UPDATES_CERT_PATH='./.irl-local/irl-ota.crt'
 npx expo export --platform android --output-dir dist
 $runtime = tar -xOf android\app\build\outputs\apk\release\app-release.apk assets/fingerprint
 $mobile = (Get-Location).Path
-cd C:\Users\parimalkumar\Desktop\Projects\vanishr-wt\ota      # after the merge: the repository root
+cd C:\Users\parimalkumar\Desktop\Projects\vanishr-wt\ota      # stay here even after the merge: the test keys are only in this worktree
 $env:IRL_OTA_PUBLISH_TOKEN=(Get-Content .irl-local\ota\publish-token.txt -Raw).Trim()
-node scripts\ota-self\publish.mjs --dir $mobile\dist --runtime $runtime --channel preview --platform android --api http://localhost:8095 --message "Emulator proof"
+node scripts\ota-self\publish.mjs --dir $mobile\dist --project $mobile --runtime $runtime --channel preview --platform android --api http://localhost:8095 --message "Emulator proof"
 node scripts\ota-self\verify-client.mjs --api http://localhost:8095 --runtime $runtime --channel preview --cert .irl-local\ota\irl-ota.crt --expect update
 ```
 
