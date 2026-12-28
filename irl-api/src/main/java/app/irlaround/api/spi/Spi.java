@@ -45,6 +45,18 @@ public final class Spi {
         void seed();
     }
 
+    /**
+     * Lets another module add sections to the home feed (for example "Where people are going this weekend" from the places module).
+     * Implemented by any module; the discovery module's home feed collects every bean and merges the sections by {@code position}
+     * (the feed places its own sections at 100, 200, 300 ...; return 150 to appear between the first two). Must be fast (indexed) and
+     * return an empty list when it has nothing to show. A section is a {@link app.irlaround.api.model.Dtos.HomeSection}.
+     */
+    public interface HomeSectionProvider {
+        record Positioned(int position, app.irlaround.api.model.Dtos.HomeSection section) { }
+
+        List<Positioned> sections(java.util.UUID cityId, String citySlug, UUID viewer, LatLng near);
+    }
+
     /** Deletes or anonymises a module's personal data when an account is deleted. Runs inside one transaction. */
     public interface ErasureContributor {
         void erase(UUID userId);

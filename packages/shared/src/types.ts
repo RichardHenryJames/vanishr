@@ -48,6 +48,7 @@ export interface MetaResponse {
   cities: City[];
   categories: Category[];
   interests: Interest[];
+  venueTypes: VenueType[];
   minAppVersion: { android: string; ios: string; web: string };
   features: Record<string, boolean>;
   /** Base URL used to build public share links, e.g. https://irlaround.app */
@@ -64,7 +65,7 @@ export type Visibility3 = 'public' | 'followers' | 'private';
 
 export interface MeProfileSettings {
   bio: string | null; website: string | null; instagramHandle: string | null;
-  visibility: Visibility3; activityVisibility: Visibility3; showAttended: boolean;
+  visibility: Visibility3; activityVisibility: Visibility3; goingVisibility: Visibility3; showAttended: boolean;
 }
 
 export interface Me extends UserSummary {
@@ -94,7 +95,7 @@ export interface UserProfile extends UserSummary {
   attended: EventCard[] | null;
 }
 
-export type NotificationPrefKey = 'follows' | 'invites' | 'plans' | 'reminders' | 'community' | 'organizer' | 'messages' | 'email';
+export type NotificationPrefKey = 'follows' | 'invites' | 'plans' | 'reminders' | 'community' | 'organizer' | 'messages' | 'going' | 'email';
 export interface Preferences { notifications: Record<NotificationPrefKey, boolean>; units: 'metric' | 'imperial' }
 
 export interface ReferralInfo {
@@ -112,10 +113,18 @@ export interface CategoryChip { id: string; name: string; color: string; icon: s
 
 export interface OrganizerSummary { id: Uuid; slug: string; name: string; logo: ImageRef | null; verified: boolean }
 
+export interface VenueType { id: string; categoryId: string | null; names: Record<Lang, string>; icon: string }
+
 export interface VenueSummary {
   id: Uuid; slug: string; citySlug: string; name: string; locality: string | null; address: string | null;
   location: LatLng; cover: ImageRef | null; categoryIds: string[]; kind: 'venue' | 'landmark' | 'outdoor';
   distanceKm: number | null; confidence: Confidence; upcomingCount: number;
+  /** Id from `MetaResponse.venueTypes` (restaurant, cafe, park ...). Clients show the localised name and icon. */
+  venueType: string;
+  /** Credit that must be shown with the place data, e.g. "© OpenStreetMap contributors". Null for user-created venues. */
+  attribution: string | null;
+  /** People (all visibilities) who plan to be here in the next 7 days. */
+  goingThisWeek: number;
 }
 
 export interface EventCard {
@@ -176,6 +185,37 @@ export interface VenueDetail extends VenueSummary {
   openingHours: Record<string, string> | null; organizers: OrganizerSummary[]; upcoming: EventCard[]; canEdit: boolean;
 }
 
+// ------------------------------------------------------------------ places and "I'm going"
+
+export type GoingWindow = 'morning' | 'afternoon' | 'evening' | 'late_night';
+
+/** "I'm going to this place on this date." `date` is the local date in the venue's city (YYYY-MM-DD). */
+export interface GoingEntry { date: string; window: GoingWindow | null; visibility: Visibility3; note: string | null }
+
+export interface GoingDay {
+  date: string;
+  /** Everyone planning to be there (all visibilities); identities are listed only as far as each person's visibility allows. */
+  count: number;
+  /** People the viewer follows who are going (up to 6). */
+  friends: UserSummary[];
+  /** Other people the viewer is allowed to see (public, or followers-visible and following the viewer), up to 12. */
+  people: UserSummary[];
+  mine: GoingEntry | null;
+}
+export interface VenueGoing { venueId: Uuid; timezone: string; days: GoingDay[] }
+
+export interface GoingPlan {
+  venue: VenueSummary; entry: GoingEntry;
+  /** People the viewer follows who are going to the same place on the same date. */
+  overlap: { count: number; sample: UserSummary[] };
+}
+
+/** A place card for the hangouts lists, ranked by popularity, distance and who is going. */
+export interface HangoutCard extends VenueSummary {
+  going: { date: string | null; count: number; friends: Friends };
+}
+export interface Friends { count: number; sample: UserSummary[] }
+
 // ------------------------------------------------------------------ home, search
 
 export interface CollectionRef { id: Uuid; slug: string; title: string; subtitle: string | null; cover: ImageRef | null }
@@ -184,6 +224,8 @@ export type HomeSection =
   | { id: string; kind: 'events'; layout: 'hero' | 'carousel' | 'list'; title: string; subtitle: string | null; seeAll: string | null; items: EventCard[] }
   | { id: string; kind: 'communities'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: CommunitySummary[] }
   | { id: string; kind: 'venues'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: VenueSummary[] }
+  | { id: string; kind: 'hangouts'; layout: 'carousel' | 'list'; title: string; subtitle: string | null; seeAll: string | null; items: HangoutCard[] }
+  | { id: string; kind: 'going'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: GoingPlan[] }
   | { id: string; kind: 'plans'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: PlanSummary[] }
   | { id: string; kind: 'categories'; layout: 'chips'; title: string; subtitle: string | null; seeAll: string | null; items: CategoryChip[] }
   | { id: string; kind: 'collections'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: CollectionRef[] };
@@ -281,7 +323,7 @@ export type NotificationType =
   | 'follow' | 'follow_request' | 'invitation' | 'plan_update' | 'plan_vote' | 'plan_finalized' | 'plan_cancelled'
   | 'event_reminder' | 'event_changed' | 'event_cancelled' | 'event_approved' | 'event_rejected'
   | 'community_update' | 'community_join_request' | 'organizer_announcement' | 'organizer_verified'
-  | 'organizer_rejected' | 'message' | 'moderation' | 'system';
+  | 'organizer_rejected' | 'message' | 'moderation' | 'system' | 'going_friend' | 'going_match';
 
 export interface TargetRef {
   kind: 'event' | 'plan' | 'community' | 'user' | 'conversation' | 'organizer' | 'venue' | 'none';
@@ -312,7 +354,7 @@ export type AnalyticsEventName =
   | 'app_open' | 'registration_completed' | 'onboarding_completed' | 'city_selected' | 'interests_selected'
   | 'event_impression' | 'event_click' | 'event_view' | 'event_save' | 'event_unsave' | 'event_interested' | 'event_going' | 'event_share'
   | 'invite_sent' | 'plan_created' | 'plan_joined' | 'plan_voted' | 'community_joined' | 'search_performed' | 'map_opened'
-  | 'venue_view' | 'community_view' | 'organizer_event_created';
+  | 'venue_view' | 'community_view' | 'organizer_event_created' | 'going_set' | 'going_cleared' | 'hangouts_view' | 'plan_from_going';
 export interface AnalyticsEventInput {
   name: AnalyticsEventName; occurredAt?: IsoTime; entityType?: 'event' | 'venue' | 'community' | 'plan' | 'organizer' | null;
   entityId?: Uuid | null; surface?: string | null; props?: Record<string, string | number | boolean>;

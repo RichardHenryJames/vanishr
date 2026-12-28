@@ -37,7 +37,8 @@ public class NotificationService {
             Map.entry("event_cancelled", "reminders"), Map.entry("event_approved", "organizer"), Map.entry("event_rejected", "organizer"),
             Map.entry("community_update", "community"), Map.entry("community_join_request", "community"),
             Map.entry("organizer_announcement", "organizer"), Map.entry("organizer_verified", "organizer"),
-            Map.entry("organizer_rejected", "organizer"), Map.entry("message", "messages"));
+            Map.entry("organizer_rejected", "organizer"), Map.entry("message", "messages"),
+            Map.entry("going_friend", "going"), Map.entry("going_match", "going"));
 
     private final Db db;
     private final Users users;
