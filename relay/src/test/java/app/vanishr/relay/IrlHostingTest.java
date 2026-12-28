@@ -37,7 +37,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
         "spring.data.redis.ssl.enabled=false", "IRL_PRODUCTION=false", "IRL_MAIL_PROVIDER=console", "IRL_JWT_SECRET=hosting-test-secret-hosting-test-secret",
         "IRL_CORS_ORIGINS=https://irl.example", "IRL_DEMO_DATA=false"})
 @AutoConfigureMockMvc(print = MockMvcPrint.NONE)
-@ActiveProfiles("irl")
+@ActiveProfiles({"test", "irl"}) // "test" only relaxes the relay's verified-TLS DeploymentGuard, as in RelayIntegrationTest
 class IrlHostingTest {
     private static final String DATABASE = HostingContainers.newDatabase("hosted");
     private static final Path MEDIA;

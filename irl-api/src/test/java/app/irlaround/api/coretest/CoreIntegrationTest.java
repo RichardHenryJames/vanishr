@@ -17,8 +17,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 @Import(CoreTestConfig.class)
 public abstract class CoreIntegrationTest extends IrlIntegrationTest {
+    protected static final String REVIEW_EMAIL = "store-review@test.invalid";
+    protected static final String REVIEW_CODE = "424242";
+
     @DynamicPropertySource
     static void coreProperties(DynamicPropertyRegistry registry) {
+        registry.add("irl.review.email", () -> REVIEW_EMAIL);
+        registry.add("irl.review.code", () -> REVIEW_CODE);
         registry.add("irl.google.client-ids", () -> CoreTestConfig.GOOGLE_WEB_CLIENT + "," + CoreTestConfig.GOOGLE_ANDROID_CLIENT);
         registry.add("irl.apple.client-id", () -> CoreTestConfig.APPLE_CLIENT);
         registry.add("irl.min-app-version.android", () -> "1.2.0");

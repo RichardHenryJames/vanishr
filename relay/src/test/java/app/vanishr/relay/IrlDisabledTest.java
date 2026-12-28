@@ -9,6 +9,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
@@ -28,6 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 @SpringBootTest(properties = {"server.ssl.enabled=false", "TLS_KEYSTORE_PASSWORD=test-only", "DATABASE_PASSWORD=hosting-test-password", "REDIS_PASSWORD=",
         "spring.data.redis.ssl.enabled=false"})
 @AutoConfigureMockMvc(print = MockMvcPrint.NONE)
+@ActiveProfiles("test") // the relay's DeploymentGuard demands verified TLS to real servers otherwise, as in RelayIntegrationTest
 class IrlDisabledTest {
     private static final String DATABASE = HostingContainers.newDatabase("legacyonly");
 

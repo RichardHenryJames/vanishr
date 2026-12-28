@@ -146,7 +146,38 @@ class IrlStartupGuardTest {
     }
 
     @Test
-    void nothingIsCheckedOutsideProduction() {
+    void storeReviewAccessNeedsBothSettingsAndASixDigitCodeInAnyMode() {
+        for (String production : List.of("true", "false")) {
+            Map<String, String> onlyEmail = with("irl.review.email", "reviewer@irl.example");
+            onlyEmail.put("irl.production", production);
+            assertOneProblem(onlyEmail, "irl.review.code");
+            Map<String, String> onlyCode = with("irl.review.code", "135790");
+            onlyCode.put("irl.production", production);
+            assertOneProblem(onlyCode, "irl.review.email");
+            for (String code : List.of("12345", "1234567", "12345a", "١٢٣٤٥٦")) {
+                Map<String, String> bad = with("irl.review.email", "reviewer@irl.example");
+                bad.put("irl.review.code", code);
+                bad.put("irl.production", production);
+                assertOneProblem(bad, "irl.review.code");
+            }
+        }
+        Map<String, String> notAnAddress = with("irl.review.email", "reviewer");
+        notAnAddress.put("irl.review.code", "135790");
+        assertOneProblem(notAnAddress, "irl.review.email");
+
+        Map<String, String> both = with("irl.review.email", "reviewer@irl.example");
+        both.put("irl.review.code", "135790");
+        assertEquals(List.of(), problems(both), "allowed in production while a review runs");
+
+        Map<String, String> half = with("irl.review.code", "135790");
+        half.put("irl.production", "false");
+        String message = assertThrows(IllegalStateException.class, () -> IrlStartupGuard.verify(bind(half))).getMessage();
+        assertTrue(message.startsWith("IRL Around refuses to start: "), message);
+        assertFalse(message.contains("135790"), message);
+    }
+
+    @Test
+    void nothingElseIsCheckedOutsideProduction() {
         Map<String, String> sloppy = new LinkedHashMap<>();
         sloppy.put("irl.production", "false");
         sloppy.put("irl.mail.provider", "console");

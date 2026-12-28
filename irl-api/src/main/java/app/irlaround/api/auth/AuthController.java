@@ -44,9 +44,11 @@ public class AuthController {
     private final GoogleTokenVerifier google;
     private final AppleTokenVerifier apple;
     private final RateLimits limits;
+    private final ReviewAccess review;
 
     public AuthController(AuthService auth, EmailOtps otps, RefreshTokens refreshTokens, MailSender mail, GoogleTokenVerifier google,
-                          AppleTokenVerifier apple, RateLimits limits) {
+                          AppleTokenVerifier apple, RateLimits limits, ReviewAccess review) {
+        this.review = review;
         this.auth = auth;
         this.otps = otps;
         this.refreshTokens = refreshTokens;
@@ -61,6 +63,7 @@ public class AuthController {
     ResponseEntity<Void> start(@RequestBody EmailStart body, HttpServletRequest request) {
         limits.require("otp-ip:" + IrlSecurity.clientKey(request), 10, 60);
         String email = Text.email(body.email());
+        if (review.covers(email)) return noContent();
         try {
             limits.require("otp-addr:" + java.util.HexFormat.of().formatHex(Tokens.sha256(email)), 3, 600);
         } catch (ApiException limited) {
@@ -81,9 +84,13 @@ public class AuthController {
         String email = Text.email(body.email());
         String code = body.code() == null ? "" : body.code().strip();
         if (!CODE.matcher(code).matches()) throw ApiException.invalid("code", "Enter the 6-digit code.");
+        var credential = new AuthService.Credential("email", email, email, true, null);
+        if (review.covers(email)) {
+            if (!review.accept(code)) throw ApiException.invalid("code", BAD_CODE);
+            return ok(auth.signInForReview(credential, signUp(body.referralCode(), true, request)));
+        }
         var otp = otps.check(email, code);
         if (otp == null) throw ApiException.invalid("code", BAD_CODE);
-        var credential = new AuthService.Credential("email", email, email, true, null);
         return ok(auth.signIn(credential, signUp(body.referralCode(), body.adultConfirmed(), request), otp));
     }
 

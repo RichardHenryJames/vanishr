@@ -19,6 +19,7 @@ public record IrlProperties(
         @DefaultValue Media media,
         @DefaultValue Push push,
         @DefaultValue DemoData demoData,
+        @DefaultValue Review review,
         @DefaultValue("60") int analyticsRetentionDays) {
 
     public record Jwt(@DefaultValue("") String secret) {
@@ -42,6 +43,11 @@ public record IrlProperties(
     public record Push(@DefaultValue("false") boolean enabled, @DefaultValue("") String fcmProjectId) { }
 
     public record DemoData(@DefaultValue("false") boolean enabled) { }
+
+    /** Store-review sign-in: both or neither. See {@code auth/ReviewAccess}. */
+    public record Review(@DefaultValue("") String email, @DefaultValue("") String code) {
+        @Override public String toString() { return "Review[redacted]"; }
+    }
 
     /** Public web origin without a trailing slash (share links, deep links). */
     public String baseUrl() {

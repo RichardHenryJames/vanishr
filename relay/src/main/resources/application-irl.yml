@@ -29,4 +29,8 @@ irl:
     fcm-project-id: ${IRL_FCM_PROJECT_ID:${FCM_PROJECT_ID:}}
   demo-data:
     enabled: ${IRL_DEMO_DATA:false}
+  review:
+    # Store reviewers cannot receive emailed codes. Set both only while Google or Apple is reviewing, then unset (ENVIRONMENT.md).
+    email: ${IRL_REVIEW_EMAIL:}
+    code: ${IRL_REVIEW_CODE:}
   analytics-retention-days: ${IRL_ANALYTICS_RETENTION_DAYS:60}

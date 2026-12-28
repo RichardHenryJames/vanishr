@@ -1,8 +1,10 @@
 package app.irlaround.api.auth;
 
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 import app.irlaround.api.common.ApiException;
+import app.irlaround.api.common.AuditLog;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Text;
 import app.irlaround.api.model.Dtos.AuthResult;
@@ -31,7 +33,7 @@ public class AuthService {
 
     private record Outcome(UUID userId, boolean created, RefreshTokens.Issued refresh) { }
 
-    private record Existing(UUID id, String email, boolean emailVerified, String status, boolean adult) { }
+    private record Existing(UUID id, String email, boolean emailVerified, String status, boolean adult, String role) { }
 
     private final Db db;
     private final Tokens tokens;
@@ -39,27 +41,38 @@ public class AuthService {
     private final EmailOtps otps;
     private final Users users;
     private final ObjectMapper json;
+    private final AuditLog audit;
     private final TransactionTemplate transaction;
 
     public AuthService(Db db, Tokens tokens, RefreshTokens refreshTokens, EmailOtps otps, Users users, ObjectMapper json,
-                       PlatformTransactionManager transactions) {
+                       AuditLog audit, PlatformTransactionManager transactions) {
         this.db = db;
         this.tokens = tokens;
         this.refreshTokens = refreshTokens;
         this.otps = otps;
         this.users = users;
         this.json = json;
+        this.audit = audit;
         this.transaction = new TransactionTemplate(transactions);
     }
 
     /** @param otpId the checked email code to consume with the sign-in, or null for Google and Apple */
     public AuthResult signIn(Credential credential, SignUp request, UUID otpId) {
+        return signIn(credential, request, otpId, false);
+    }
+
+    /** Sign-in with the store-review code: only ever an ordinary account (never staff), and every use is audited. */
+    public AuthResult signInForReview(Credential credential, SignUp request) {
+        return signIn(credential, request, null, true);
+    }
+
+    private AuthResult signIn(Credential credential, SignUp request, UUID otpId, boolean review) {
         Outcome outcome;
         try {
-            outcome = transaction.execute(status -> signInInTransaction(credential, request, otpId));
+            outcome = transaction.execute(status -> signInInTransaction(credential, request, otpId, review));
         } catch (DuplicateKeyException race) {
             // Two first sign-ins of the same person at once: the second finds the account the first created.
-            outcome = transaction.execute(status -> signInInTransaction(credential, request, otpId));
+            outcome = transaction.execute(status -> signInInTransaction(credential, request, otpId, review));
         }
         return result(outcome.userId(), outcome.refresh(), outcome.created());
     }
@@ -76,13 +89,14 @@ public class AuthService {
         return new AuthResult(access.token(), access.expiresAt(), refresh.token(), users.me(userId), created);
     }
 
-    private Outcome signInInTransaction(Credential credential, SignUp request, UUID otpId) {
+    private Outcome signInInTransaction(Credential credential, SignUp request, UUID otpId, boolean review) {
         Existing existing = findByIdentity(credential);
         if (existing == null && credential.emailVerified() && credential.email() != null) existing = findByEmail(credential.email());
         UUID userId;
         boolean created = false;
         if (existing != null) {
             requireActive(existing);
+            if (review && !"user".equals(existing.role())) throw ApiException.forbidden("This account can't be used for review access.");
             userId = existing.id();
             if (!hasIdentity(credential)) addIdentity(userId, credential);
             if (credential.emailVerified() && !existing.emailVerified() && credential.email() != null
@@ -98,23 +112,24 @@ public class AuthService {
         }
         if (otpId != null && !otps.consume(otpId)) throw ApiException.invalid("code", "That code is not right or has expired. Request a new one.");
         db.update("UPDATE irl.users SET last_seen_at = now() WHERE id = :id", Db.p("id", userId));
+        if (review) audit.record(userId, "auth.review_sign_in", "user", userId.toString(), Map.of("created", created));
         return new Outcome(userId, created, refreshTokens.start(userId, request.deviceLabel()));
     }
 
     private Existing findByIdentity(Credential c) {
-        return db.one("SELECT u.id, u.email, u.email_verified_at, u.status, u.adult_confirmed_at FROM irl.auth_identities i "
+        return db.one("SELECT u.id, u.email, u.email_verified_at, u.status, u.adult_confirmed_at, u.role FROM irl.auth_identities i "
                         + "JOIN irl.users u ON u.id = i.user_id WHERE i.provider = :p AND i.subject = :s",
                 Db.p("p", c.provider(), "s", c.subject()), (rs, i) -> existing(rs)).orElse(null);
     }
 
     private Existing findByEmail(String email) {
-        return db.one("SELECT id, email, email_verified_at, status, adult_confirmed_at FROM irl.users WHERE email = CAST(:e AS citext)",
+        return db.one("SELECT id, email, email_verified_at, status, adult_confirmed_at, role FROM irl.users WHERE email = CAST(:e AS citext)",
                 Db.p("e", email), (rs, i) -> existing(rs)).orElse(null);
     }
 
     private static Existing existing(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new Existing(Db.uuid(rs, "id"), rs.getString("email"), rs.getObject("email_verified_at") != null, rs.getString("status"),
-                rs.getObject("adult_confirmed_at") != null);
+                rs.getObject("adult_confirmed_at") != null, rs.getString("role"));
     }
 
     private static void requireActive(Existing user) {
