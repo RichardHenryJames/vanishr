@@ -11,14 +11,11 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Text;
-import app.irlaround.api.model.Dtos.CommunitySummary;
 import app.irlaround.api.model.Dtos.HomeSection;
-import app.irlaround.api.model.Dtos.PlanSummary;
 import app.irlaround.api.spi.Spi;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
@@ -53,16 +50,6 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
                 if (citySlug.equals(providerCity)) throw new IllegalStateException("broken on purpose");
                 return null;
             };
-        }
-
-        @Bean
-        Spi.CommunityCards testCommunityCards() {
-            return (Collection<UUID> ids, UUID viewer) -> ids.stream().map(id -> new CommunitySummary(id, "c", "c", "c", null, null, null, 0, "public", "open", "confirmed", null, List.of())).toList();
-        }
-
-        @Bean
-        Spi.PlanCards testPlanCards() {
-            return (Collection<UUID> ids, UUID viewer) -> ids.stream().map(id -> new PlanSummary(id, "p", null, null, "voting", 1, 1, null, null, null)).toList();
         }
     }
 
@@ -307,6 +294,7 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
         UUID id = UUID.randomUUID();
         db.update("INSERT INTO irl.squad_plans (id, creator_id, city_id, title, status, share_token) VALUES (:id, :u, :c, 'Some plan', :s, :t)",
                 Db.p("id", id, "u", creator.id(), "c", city.id(), "s", status, "t", Text.random("abcdefghjkmnpqrstuvwxyz", 24)));
+        db.update("INSERT INTO irl.squad_plan_members (plan_id, user_id, role, status) VALUES (:p, :u, 'host', 'joined')", Db.p("p", id, "u", creator.id()));
         return id;
     }
 

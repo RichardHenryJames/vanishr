@@ -25,6 +25,7 @@ import app.irlaround.api.model.Dtos.UserSummary;
 import app.irlaround.api.model.Dtos.VenueRef;
 import app.irlaround.api.spi.Spi;
 import app.irlaround.api.users.Users;
+import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Component;
 
@@ -32,6 +33,7 @@ import org.springframework.stereotype.Component;
  * Loads event cards for any number of ids in a fixed number of queries (cards, friends, friend summaries), never one per event.
  * Hidden ids (not visible to the viewer) are skipped; the order of the requested ids is kept.
  */
+@Primary // the canonical Spi.EventCards, so test doubles from before this module existed never make injection ambiguous
 @Component
 public class EventCardsService implements Spi.EventCards {
     private static final String CARD_SQL = "SELECT e.id, e.slug, c.slug AS city_slug, e.title, e.starts_at, e.ends_at, e.timezone, "
