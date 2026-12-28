@@ -77,7 +77,7 @@ public final class OsmCleaner {
     }
 
     static boolean closedOrPrivate(Map<String, String> tags) {
-        for (String key : List.of("disused", "abandoned", "demolished", "razed", "was:amenity")) {
+        for (String key : List.of("disused", "abandoned", "demolished", "razed")) {
             String value = tags.get(key);
             if (value != null && !value.equalsIgnoreCase("no")) return true;
         }

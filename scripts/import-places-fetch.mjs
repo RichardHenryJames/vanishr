@@ -55,7 +55,7 @@ const KEEP_TAGS = new Set([
   'cuisine', 'opening_hours', 'website', 'contact:website', 'brand', 'brand:wikidata', 'wikidata', 'wikipedia', 'stars', 'rating',
   'outdoor_seating', 'wheelchair', 'internet_access', 'reservation', 'microbrewery', 'garden:type', 'description', 'description:en',
   'addr:housenumber', 'addr:housename', 'addr:street', 'addr:suburb', 'addr:neighbourhood', 'addr:locality', 'addr:city',
-  'addr:postcode', 'addr:district', 'addr:place', 'disused', 'abandoned', 'demolished', 'access',
+  'addr:postcode', 'addr:district', 'addr:place', 'disused', 'abandoned', 'demolished', 'razed', 'access',
 ]);
 
 const options = parseArgs(process.argv.slice(2));
