@@ -1,0 +1,85 @@
+package app.irlaround.api;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import org.springframework.beans.factory.config.BeanFactoryPostProcessor;
+import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.context.EnvironmentAware;
+import org.springframework.core.Ordered;
+import org.springframework.core.PriorityOrdered;
+import org.springframework.core.env.Environment;
+import org.springframework.stereotype.Component;
+
+/**
+ * Refuses to start a production deployment (irl.production=true) that is misconfigured in a way that would be unsafe: a short JWT
+ * secret, the console or no mail sender, missing or non-https CORS origins and base URLs, demo data enabled, or an unwritable media
+ * directory. It runs before any other bean (so before the database migrations) and its message names settings, never values.
+ */
+@Component
+public class IrlStartupGuard implements BeanFactoryPostProcessor, EnvironmentAware, PriorityOrdered {
+    private Environment environment;
+
+    @Override
+    public void setEnvironment(Environment environment) {
+        this.environment = environment;
+    }
+
+    @Override
+    public int getOrder() {
+        return Ordered.HIGHEST_PRECEDENCE;
+    }
+
+    @Override
+    public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory) {
+        IrlProperties properties = Binder.get(environment).bind("irl", IrlProperties.class).orElse(null);
+        if (properties == null) return;
+        verify(properties);
+    }
+
+    /** @throws IllegalStateException listing every problem found when irl.production is true */
+    public static void verify(IrlProperties properties) {
+        List<String> problems = problems(properties);
+        if (!problems.isEmpty())
+            throw new IllegalStateException("IRL Around refuses to start in production: " + String.join("; ", problems) + ". See docs/irl/ENVIRONMENT.md.");
+    }
+
+    /** Empty when irl.production is false. Messages never contain configured values. */
+    public static List<String> problems(IrlProperties p) {
+        List<String> problems = new ArrayList<>();
+        if (!p.production()) return problems;
+        if (p.jwt().secret().getBytes(StandardCharsets.UTF_8).length < 32) problems.add("irl.jwt.secret (IRL_JWT_SECRET) must be at least 32 bytes");
+        String provider = p.mail().provider().strip().toLowerCase(Locale.ROOT);
+        if (provider.isEmpty() || provider.equals("none") || provider.equals("console"))
+            problems.add("irl.mail.provider (IRL_MAIL_PROVIDER) must be a real provider such as brevo, not console or none");
+        else if (!provider.equals("brevo")) problems.add("irl.mail.provider (IRL_MAIL_PROVIDER) is not a known provider");
+        else {
+            if (p.mail().brevoApiKey().isBlank()) problems.add("irl.mail.brevo-api-key (IRL_MAIL_BREVO_API_KEY) is required for brevo");
+            if (p.mail().from().isBlank()) problems.add("irl.mail.from (IRL_MAIL_FROM) is required for brevo");
+        }
+        List<String> origins = p.cors().allowedOrigins().stream().map(String::strip).filter(o -> !o.isEmpty()).toList();
+        if (origins.isEmpty()) problems.add("irl.cors.allowed-origins (IRL_CORS_ORIGINS) must list the web origins");
+        else if (origins.stream().anyMatch(o -> !o.startsWith("https://"))) problems.add("irl.cors.allowed-origins (IRL_CORS_ORIGINS) must all be https origins");
+        if (!p.webBaseUrl().startsWith("https://")) problems.add("irl.web-base-url (IRL_WEB_BASE_URL) must be https");
+        if (!p.apiBaseUrl().startsWith("https://")) problems.add("irl.api-base-url (IRL_API_BASE_URL) must be https");
+        if (p.demoData().enabled()) problems.add("irl.demo-data.enabled (IRL_DEMO_DATA) must be false");
+        if (!writable(Path.of(p.media().directory()))) problems.add("irl.media.directory (IRL_MEDIA_DIR) must be a writable directory");
+        return problems;
+    }
+
+    private static boolean writable(Path directory) {
+        try {
+            Files.createDirectories(directory);
+            Path probe = Files.createTempFile(directory, ".irl-write-check", ".tmp");
+            Files.delete(probe);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+}
