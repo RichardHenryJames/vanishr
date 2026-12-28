@@ -14,9 +14,9 @@ Resume rule: read this file, `git log`, `git status`, then continue at the first
 - merged `irl-around` (V1004 places, V1005 metros, Spi.HomeSectionProvider, VenueSummary with venueType/attribution/goingThisWeek).
 
 ## Plan / checklist (in order)
-- [ ] 1. Fix compile: `VenueCardsService` (venueType, attribution, goingThisWeek)
-- [ ] 2. Event jobs (complete ended, reminders)
-- [ ] 3. Venues API (list/detail/create/update) + organizers API (create/get/by-slug/patch/verification/announcements/me/organizers)
+- [x] 1. Fix compile: VenueCardsService (venueType, attribution, goingThisWeek)
+- [x] 2. Event jobs (EventJobs: completeEnded, sendReminders; compiled, untested)
+- [x] 3. Venues API (VenueService/Controller) + organizers API (OrganizerService/Controller): written and compiled, NOT yet tested
 - [ ] 4. Events list + map + search/events (keyset/offset, filters)
 - [ ] 5. Home feed (`Ranker` + unit tests, `HomeFeedService`, providers merge)
 - [ ] 6. Search (`/v1/search`, suggest, history)
