@@ -10,6 +10,7 @@ import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Text;
 import app.irlaround.api.testing.IrlIntegrationTest;
 import com.fasterxml.jackson.databind.JsonNode;
+import org.junit.jupiter.api.AfterEach;
 import org.springframework.beans.factory.annotation.Autowired;
 
 /** Fixtures for the discovery tests: cities, venues, organizers and events inserted straight into the database. */
@@ -21,6 +22,12 @@ public abstract class DiscoveryTestSupport extends IrlIntegrationTest {
 
     protected City newCity(String prefix) {
         return newCity(prefix, "Asia/Kolkata", 12.9716, 77.5946);
+    }
+
+    /** Test cities are hidden again after each test, so tests that count the live cities see only the real ones. */
+    @AfterEach
+    void hideTestCities() {
+        db.update("UPDATE irl.cities SET status = 'hidden' WHERE sort_order = 900", Db.p());
     }
 
     protected City newCity(String prefix, String timezone, double lat, double lng) {
