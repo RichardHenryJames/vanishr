@@ -52,20 +52,37 @@ public class VenueCardsService implements Spi.VenueCards {
             params.addValue("nlat", near.lat()).addValue("nlng", near.lng());
             distance = "ST_Distance(v.location, ST_SetSRID(ST_MakePoint(:nlng, :nlat), 4326)::geography)";
         }
-        Map<UUID, Integer> upcoming = upcomingCounts(wanted);
         Map<UUID, VenueSummary> found = new HashMap<>();
         db.list("SELECT v.id, v.slug, c.slug AS city_slug, v.name, v.locality, v.address, " + Geo.columns("v.location", "loc")
-                        + ", v.category_ids, v.kind, v.confidence, " + distance + " AS dist_m, " + Images.columns("cm", "cover")
+                        + ", v.category_ids, v.kind, v.confidence, v.venue_type, v.attribution, " + distance + " AS dist_m, " + Images.columns("cm", "cover")
                         + " FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id LEFT JOIN irl.media_assets cm ON cm.id = v.cover_media_id AND cm.status = 'ready' "
                         + "WHERE v.id IN (:ids) AND " + visible("v", caller), params,
                 (rs, i) -> {
-                    UUID id = Db.uuid(rs, "id");
                     ImageRef cover = images.read(rs, "cover");
-                    return new VenueSummary(id, rs.getString("slug"), rs.getString("city_slug"), rs.getString("name"), rs.getString("locality"),
+                    return new VenueSummary(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("city_slug"), rs.getString("name"), rs.getString("locality"),
                             rs.getString("address"), Geo.read(rs, "loc"), cover, Db.strings(rs, "category_ids"), rs.getString("kind"),
-                            Geo.km(Db.nullableDouble(rs, "dist_m")), rs.getString("confidence"), upcoming.getOrDefault(id, 0));
+                            Geo.km(Db.nullableDouble(rs, "dist_m")), rs.getString("confidence"), 0, rs.getString("venue_type"),
+                            rs.getString("attribution"), 0);
                 }).forEach(v -> found.put(v.id(), v));
-        return wanted.stream().map(found::get).filter(java.util.Objects::nonNull).toList();
+        if (found.isEmpty()) return List.of();
+        Map<UUID, Integer> upcoming = upcomingCounts(found.keySet());
+        Map<UUID, Integer> going = goingThisWeek(found.keySet());
+        return wanted.stream().map(found::get).filter(java.util.Objects::nonNull)
+                .map(v -> new VenueSummary(v.id(), v.slug(), v.citySlug(), v.name(), v.locality(), v.address(), v.location(), v.cover(), v.categoryIds(),
+                        v.kind(), v.distanceKm(), v.confidence(), upcoming.getOrDefault(v.id(), 0), v.venueType(), v.attribution(),
+                        going.getOrDefault(v.id(), 0)))
+                .toList();
+    }
+
+    /** People (every visibility) planning to be at each venue from today for seven days, in the venue city's time zone. */
+    public Map<UUID, Integer> goingThisWeek(Collection<UUID> venueIds) {
+        Map<UUID, Integer> counts = new HashMap<>();
+        if (venueIds.isEmpty()) return counts;
+        db.list("SELECT vv.venue_id, count(*) AS n FROM irl.venue_visits vv JOIN irl.venues v ON v.id = vv.venue_id JOIN irl.cities c ON c.id = v.city_id "
+                        + "WHERE vv.venue_id IN (:ids) AND vv.visit_date >= (now() AT TIME ZONE c.timezone)::date "
+                        + "AND vv.visit_date < (now() AT TIME ZONE c.timezone)::date + 7 GROUP BY vv.venue_id",
+                Db.p("ids", venueIds), (rs, i) -> Map.entry(Db.uuid(rs, "venue_id"), rs.getInt("n"))).forEach(en -> counts.put(en.getKey(), en.getValue()));
+        return counts;
     }
 
     /** Published public events that have not ended, per venue. */
