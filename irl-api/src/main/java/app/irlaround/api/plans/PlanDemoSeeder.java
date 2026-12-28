@@ -1,0 +1,111 @@
+package app.irlaround.api.plans;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.List;
+import java.util.UUID;
+import app.irlaround.api.common.Db;
+import app.irlaround.api.common.Text;
+import app.irlaround.api.spi.Spi;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * About eight sample plans in every state, hosted and joined by the demo users (usernames "demo.*"; nothing is added without them).
+ * Options use demo venues and events when the discovery seeders created some, plain suggestions otherwise. Safe to run repeatedly.
+ */
+@Component
+public class PlanDemoSeeder implements Spi.DemoSeeder {
+    private static final Logger log = LoggerFactory.getLogger(PlanDemoSeeder.class);
+
+    private record Sample(String title, String description, String timeLabel, String status, String policy, int max, int startsInHours, int votingHours, int members,
+                          List<String> options, int[] votes) { }
+
+    private static final List<Sample> SAMPLES = List.of(
+            new Sample("Saturday brunch and a walk", "Somewhere with good dosa, then a stroll.", "Saturday morning", "voting", "link", 8, 60, 40, 5,
+                    List.of("Filter coffee and dosa", "Brunch cafe", "Park walk first"), new int[]{3, 1, 2}),
+            new Sample("Friday night out", "Dinner, then see what is on.", "Friday evening", "voting", "link", 10, 34, 20, 4,
+                    List.of("Rooftop dinner", "Live music venue", "Board game cafe"), new int[]{2, 3, 0}),
+            new Sample("Birthday trek, invitation only", "Sunrise trek followed by breakfast.", "Next Sunday", "voting", "invited_only", 6, 120, 72, 3,
+                    List.of("Nandi Hills", "Savandurga"), new int[]{1, 1}),
+            new Sample("Comedy night crew", "Settled: we are going.", "Thursday 8pm", "finalized", "link", 12, 30, 0, 6,
+                    List.of("Stand-up at the club", "Open mic downtown"), new int[]{4, 2}),
+            new Sample("Weekend lake cycling", "Decided: Hesaraghatta lake loop.", "Sunday 6am", "finalized", "link", 8, 80, 0, 4,
+                    List.of("Lake loop", "Cubbon Park laps"), new int[]{3, 1}),
+            new Sample("Last month's street food walk", "It happened, and it was good.", "Last month", "completed", "link", 10, -400, 0, 5,
+                    List.of("Old city lanes"), new int[]{4}),
+            new Sample("Cancelled: rooftop movie", "Rain stopped play.", "Last Friday", "cancelled", "link", 10, -100, 0, 3,
+                    List.of("Rooftop screening", "Indoor movie"), new int[]{2, 1}),
+            new Sample("Small dinner for four", "Quiet dinner, four seats.", "Tuesday night", "voting", "link", 4, 100, 60, 2,
+                    List.of("Italian", "South Indian thali"), new int[]{0, 0}));
+
+    private final Db db;
+
+    public PlanDemoSeeder(Db db) {
+        this.db = db;
+    }
+
+    @Override
+    public int order() {
+        return 50;
+    }
+
+    @Override
+    @Transactional
+    public void seed() {
+        List<UUID> people = db.column("SELECT id FROM irl.users WHERE username LIKE 'demo.%' AND status = 'active' ORDER BY username LIMIT 200", Db.p(), UUID.class);
+        if (people.size() < 2) {
+            log.info("Demo plans skipped: no demo users");
+            return;
+        }
+        List<UUID> venues = db.column("SELECT id FROM irl.venues WHERE confidence = 'demo' AND status = 'active' ORDER BY created_at, id LIMIT 40", Db.p(), UUID.class);
+        List<UUID> events = db.column("SELECT id FROM irl.events WHERE confidence = 'demo' AND status = 'published' AND starts_at > now() ORDER BY starts_at, id LIMIT 40", Db.p(), UUID.class);
+        int created = 0;
+        for (int i = 0; i < SAMPLES.size(); i++) {
+            Sample s = SAMPLES.get(i);
+            UUID host = people.get(i % people.size());
+            if (db.exists("SELECT 1 FROM irl.squad_plans WHERE creator_id = :h AND title = :t", Db.p("h", host, "t", s.title()))) continue;
+            Instant now = Instant.now();
+            Instant starts = now.plus(Duration.ofHours(s.startsInHours()));
+            UUID plan = UUID.randomUUID();
+            db.update("INSERT INTO irl.squad_plans (id, creator_id, city_id, title, description, time_label, starts_at, status, share_token, join_policy, max_members, voting_closes_at, closed_at, created_at) "
+                            + "VALUES (:id, :h, (SELECT city_id FROM irl.users WHERE id = :h), :title, :d, :label, :starts, :status, :token, :policy, :max, :closes, :closed, :created)",
+                    Db.p("id", plan, "h", host, "title", s.title(), "d", s.description(), "label", s.timeLabel(), "starts", starts, "status", s.status(), "token", token(),
+                            "policy", s.policy(), "max", s.max(), "closes", s.votingHours() > 0 ? now.plus(Duration.ofHours(s.votingHours())) : null,
+                            "closed", s.status().equals("completed") || s.status().equals("cancelled") ? now.minus(Duration.ofDays(2)) : null, "created", now.minus(Duration.ofDays(1))));
+            db.update("INSERT INTO irl.squad_plan_members (plan_id, user_id, role, status) VALUES (:p, :u, 'host', 'joined')", Db.p("p", plan, "u", host));
+            List<UUID> joined = new ArrayList<>(List.of(host));
+            for (int m = 1; m < Math.min(s.members(), people.size()); m++) {
+                UUID person = people.get((i + m) % people.size());
+                if (person.equals(host)) continue;
+                db.update("INSERT INTO irl.squad_plan_members (plan_id, user_id, role, status) VALUES (:p, :u, 'member', 'joined') ON CONFLICT DO NOTHING", Db.p("p", plan, "u", person));
+                joined.add(person);
+            }
+            List<UUID> optionIds = new ArrayList<>();
+            for (int o = 0; o < s.options().size(); o++) {
+                UUID option = UUID.randomUUID();
+                optionIds.add(option);
+                UUID venue = o < venues.size() && (i + o) % 2 == 0 ? venues.get((i + o) % venues.size()) : null;
+                UUID event = venue == null && !events.isEmpty() && (i + o) % 3 == 0 ? events.get((i + o) % events.size()) : null;
+                db.update("INSERT INTO irl.squad_plan_options (id, plan_id, title, event_id, venue_id, position, created_by) VALUES (:id, :p, :t, :e, :v, :pos, :by)",
+                        Db.p("id", option, "p", plan, "t", s.options().get(o), "e", event, "v", venue, "pos", o, "by", host));
+                for (int v = 0; v < s.votes()[o] && v < joined.size(); v++) {
+                    db.update("INSERT INTO irl.squad_plan_votes (plan_id, option_id, user_id) VALUES (:p, :o, :u) ON CONFLICT DO NOTHING", Db.p("p", plan, "o", option, "u", joined.get(v)));
+                }
+            }
+            if (s.status().equals("finalized") || s.status().equals("completed")) {
+                db.update("UPDATE irl.squad_plans SET chosen_option_id = :o WHERE id = :p", Db.p("o", optionIds.get(0), "p", plan));
+            }
+            created++;
+        }
+        log.info("Demo plans ready ({} new)", created);
+    }
+
+    private static String token() {
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(Text.bytes(24));
+    }
+}
