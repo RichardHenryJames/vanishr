@@ -16,6 +16,7 @@ import app.irlaround.api.model.Dtos.City;
 import app.irlaround.api.model.Dtos.Interest;
 import app.irlaround.api.model.Dtos.LatLng;
 import app.irlaround.api.model.Dtos.Meta;
+import app.irlaround.api.model.Dtos.VenueType;
 import app.irlaround.api.security.Tokens;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -102,7 +103,10 @@ public class CatalogService {
                 (rs, i) -> new Category(rs.getString("id"), names(rs.getString("name_en"), rs.getString("name_hi")), rs.getString("icon"), rs.getString("color")));
         List<Interest> interests = db.list("SELECT id, category_id, name_en, name_hi FROM irl.interests ORDER BY sort_order, id", Db.p(),
                 (rs, i) -> new Interest(rs.getString("id"), rs.getString("category_id"), names(rs.getString("name_en"), rs.getString("name_hi"))));
-        Meta meta = new Meta(cities, categories, interests, minAppVersion(), features(), properties.baseUrl(), googleClientId());
+        List<VenueType> venueTypes = db.list("SELECT id, category_id, name_en, name_hi, icon FROM irl.venue_types ORDER BY sort_order, id", Db.p(),
+                (rs, i) -> new VenueType(rs.getString("id"), rs.getString("category_id"), names(rs.getString("name_en"), rs.getString("name_hi")),
+                        rs.getString("icon")));
+        Meta meta = new Meta(cities, categories, interests, venueTypes, minAppVersion(), features(), properties.baseUrl(), googleClientId());
         return new Snapshot(meta, etag(meta), cities, etag(cities));
     }
 
