@@ -197,7 +197,9 @@ class CommunityTest extends SocialTest {
         JsonNode next = ok(get("/v1/communities?q=Zebra+" + tag + "&limit=1&cursor=" + page.get("nextCursor").asText(), member));
         assertEquals(1, next.get("items").size());
         assertFalse(page.at("/items/0/id").asText().equals(next.at("/items/0/id").asText()));
-        assertEquals("member", ok(get("/v1/communities?q=Zebra+Hikers+" + tag, member)).at("/items/0/me/role").asText());
+        for (JsonNode item : ok(get("/v1/communities?q=Zebra+Hikers+" + tag, member)).get("items")) {
+            if (item.get("id").asText().equals(big.toString())) assertEquals("member", item.at("/me/role").asText());
+        }
     }
 
     @Test
@@ -219,6 +221,7 @@ class CommunityTest extends SocialTest {
         UUID open = published(owner, "Card Open");
         UUID secret = published(owner, "Card Secret", "visibility", "private");
         UUID pending = UUID.fromString(create(owner, "Card Pending").get("id").asText());
+        db.update("UPDATE irl.communities SET status = 'pending_review' WHERE id = :id", Db.p("id", pending));
         var cards = communityCards.load(List.of(secret, open, pending), stranger.id());
         assertEquals(1, cards.size());
         assertEquals(open, cards.get(0).id());

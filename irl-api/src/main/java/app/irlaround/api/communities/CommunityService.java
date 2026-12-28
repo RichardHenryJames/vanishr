@@ -94,16 +94,25 @@ public class CommunityService {
     }
 
     private Row row(UUID id, UUID viewer, boolean lock) {
+        if (lock) lock(id);
         boolean staff = viewer != null && accounts.isStaff(viewer);
         return db.one("SELECT c.id, c.owner_id, c.visibility, c.join_policy, c.status, c.city_id, ci.slug AS city_slug, c.slug, c.name, c.created_at, "
                         + "me.role AS me_role, me.status AS me_status FROM irl.communities c JOIN irl.cities ci ON ci.id = c.city_id "
                         + "LEFT JOIN irl.community_members me ON me.community_id = c.id AND me.user_id = :viewer WHERE c.id = :id AND "
-                        + CommunityCardsService.visible("c", "me", viewer) + (lock ? " FOR UPDATE OF c" : ""),
+                        + CommunityCardsService.visible("c", "me", viewer),
                 Db.p("id", id, "viewer", viewer, "staff", staff), (rs, i) -> new Row(Db.uuid(rs, "id"), Db.uuid(rs, "owner_id"),
                         rs.getString("visibility"), rs.getString("join_policy"), rs.getString("status"), Db.uuid(rs, "city_id"),
                         rs.getString("city_slug"), rs.getString("slug"), rs.getString("name"), Db.instant(rs, "created_at"),
                         rs.getString("me_role"), rs.getString("me_status")))
                 .orElseThrow(ApiException::notFound);
+    }
+
+    /**
+     * Takes the row lock in its own statement: in READ COMMITTED a statement that waits for a lock keeps the snapshot it started with,
+     * so the membership read that follows must be a new statement to see what the previous lock holder committed.
+     */
+    private void lock(UUID community) {
+        db.list("SELECT 1 FROM irl.communities WHERE id = :id FOR UPDATE", Db.p("id", community), (rs, i) -> 1);
     }
 
     private boolean staff(UUID viewer) {
@@ -314,7 +323,7 @@ public class CommunityService {
     /** Joins as an active member on behalf of an accepted invitation, whatever the join policy. */
     @Transactional
     public void joinByInvitation(UUID user, UUID id) {
-        db.update("SELECT id FROM irl.communities WHERE id = :id FOR UPDATE", Db.p("id", id));
+        lock(id);
         var current = db.one("SELECT status FROM irl.community_members WHERE community_id = :c AND user_id = :u", Db.p("c", id, "u", user),
                 (rs, i) -> rs.getString(1));
         if (current.isPresent() && current.get().equals("banned")) throw ApiException.forbidden("You can't join this community.");

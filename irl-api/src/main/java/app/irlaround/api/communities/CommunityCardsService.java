@@ -40,7 +40,8 @@ public class CommunityCardsService implements Spi.CommunityCards {
 
     /** SQL condition: may {@code :viewer} see community alias {@code c}, given the viewer's membership row alias {@code me}? Binds :viewer and :staff. */
     static String visible(String c, String me, UUID viewer) {
-        return "(:staff OR (" + c + ".status = 'active' AND (" + c + ".visibility = 'public' OR " + me + ".status = 'active') AND "
+        return "(:staff OR (" + c + ".status = 'active' AND (" + c + ".visibility = 'public' OR " + me + ".status = 'active' OR EXISTS (SELECT 1 FROM irl.invitations ci "
+                + "WHERE ci.community_id = " + c + ".id AND ci.invitee_id = :viewer AND ci.status = 'pending')) AND "
                 + Users.notBlocked(c + ".owner_id", viewer) + ") OR (" + c + ".owner_id = :viewer AND " + c + ".status IN ('active', 'pending_review')))";
     }
 
