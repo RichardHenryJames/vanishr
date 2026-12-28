@@ -13,7 +13,9 @@ mvn -q -B -pl irl-api test "-Dtest=SocialGraphTest,ProfileTest,NotificationsTest
 
 * Resume 1 (28 Dec 2026): the previous instance had produced nothing. `git merge irl-around` done at the start.
 * Order of work: V1200 schema -> notifications -> social graph + profile -> communities -> plans + invitations + jobs -> messaging -> seeders -> erasure/export -> notes.
-* Committed: schema, notifications, social graph, profile, communities (+ their tests).
+* Committed and green (98 tests): schema, notifications, social graph, profile, communities, plans, invitations, jobs, messaging (SocialGraphTest, ProfileTest, NotificationsTest, CommunityTest, PlanTest, MessagingTest).
+* Written, first run pending: `AccountLifecycleTest` (erasure + export), `DemoSeedersTest`; `*Erasure` contributors and the three demo seeders are in the tree.
+* Left: run the two new test classes, EXPLAIN findings for the hot paths (messages poll, conversation list, notifications), mutation spot checks, `docs/irl/notes/social.md`, full-module test run (`mvn -q -B -pl irl-api test`), final report.
 
 ## Done (code in tree)
 * `V1200__irl_social.sql`: plan job columns, follow/community/conversation indexes, `conversations.created_by/outreach`.

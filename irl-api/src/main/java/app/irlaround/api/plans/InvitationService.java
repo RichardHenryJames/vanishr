@@ -21,7 +21,8 @@ import app.irlaround.api.model.Dtos.UserSummary;
 import app.irlaround.api.social.Cards;
 import app.irlaround.api.users.Users;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /** The caller's invitations to plans, events and communities, and answering them. */
 @Service
@@ -34,9 +35,10 @@ public class InvitationService {
     private final PlanService plans;
     private final CommunityService communities;
     private final Growth growth;
+    private final TransactionTemplate transaction;
 
     public InvitationService(Db db, Users users, Cards cards, PlanCardsService planCards, CommunityCardsService communityCards, PlanService plans,
-                             CommunityService communities, Growth growth) {
+                             CommunityService communities, Growth growth, PlatformTransactionManager transactions) {
         this.db = db;
         this.users = users;
         this.cards = cards;
@@ -45,6 +47,7 @@ public class InvitationService {
         this.plans = plans;
         this.communities = communities;
         this.growth = growth;
+        this.transaction = new TransactionTemplate(transactions);
     }
 
     private record Row(UUID id, String kind, UUID inviter, String message, String status, Instant createdAt, UUID plan, UUID event, UUID community) {
@@ -92,49 +95,49 @@ public class InvitationService {
                 r.community() == null ? null : communityMap.get(r.community()))).toList();
     }
 
+    private record Target(String kind, String status, UUID plan, UUID event, UUID community) { }
+
     /**
-     * Accepting joins the plan, marks interest in the event, or joins the community. If the target is gone or closed the invitation
-     * is expired and the caller gets 409; those writes are kept (no rollback for the expected failures).
+     * Accepting joins the plan, marks interest in the event, or joins the community, together with the invitation update in one
+     * transaction. If the target is gone or closed the invitation is expired (committed on its own) and the caller gets 409; if the
+     * plan is full nothing changes and the invitation stays pending.
      */
-    @Transactional(noRollbackFor = ApiException.class)
     public void answer(UUID me, UUID id, boolean accept) {
-        var row = db.one("SELECT kind, status, plan_id, event_id, community_id FROM irl.invitations WHERE id = :id AND invitee_id = :me FOR UPDATE", Db.p("id", id, "me", me),
-                (rs, i) -> new String[]{rs.getString("kind"), rs.getString("status"), rs.getString("plan_id"), rs.getString("event_id"), rs.getString("community_id")})
+        Target target = db.one("SELECT kind, status, plan_id, event_id, community_id FROM irl.invitations WHERE id = :id AND invitee_id = :me", Db.p("id", id, "me", me),
+                (rs, i) -> new Target(rs.getString("kind"), rs.getString("status"), Db.uuid(rs, "plan_id"), Db.uuid(rs, "event_id"), Db.uuid(rs, "community_id")))
                 .orElseThrow(ApiException::notFound);
-        String kind = row[0];
-        String status = row[1];
-        if (accept && status.equals("accepted") || !accept && status.equals("declined")) return;
-        if (!status.equals("pending")) throw ApiException.conflict("This invitation is no longer open.");
-        UUID plan = row[2] == null ? null : UUID.fromString(row[2]);
-        UUID event = row[3] == null ? null : UUID.fromString(row[3]);
-        UUID community = row[4] == null ? null : UUID.fromString(row[4]);
+        if (accept && target.status().equals("accepted") || !accept && target.status().equals("declined")) return;
+        if (!target.status().equals("pending")) throw ApiException.conflict("This invitation is no longer open.");
+        if (accept && !stillAvailable(target)) {
+            transaction.executeWithoutResult(status -> close(id, "expired"));
+            throw ApiException.conflict("This invitation is no longer available.");
+        }
+        transaction.executeWithoutResult(status -> apply(me, id, accept));
+    }
+
+    private boolean stillAvailable(Target target) {
+        return switch (target.kind()) {
+            case "plan" -> plans.isOpen(target.plan());
+            case "event" -> db.exists("SELECT 1 FROM irl.events WHERE id = :e AND status = 'published'", Db.p("e", target.event()));
+            default -> db.exists("SELECT 1 FROM irl.communities WHERE id = :c AND status = 'active'", Db.p("c", target.community()));
+        };
+    }
+
+    private void apply(UUID me, UUID id, boolean accept) {
+        Target target = db.one("SELECT kind, status, plan_id, event_id, community_id FROM irl.invitations WHERE id = :id AND invitee_id = :me FOR UPDATE", Db.p("id", id, "me", me),
+                (rs, i) -> new Target(rs.getString("kind"), rs.getString("status"), Db.uuid(rs, "plan_id"), Db.uuid(rs, "event_id"), Db.uuid(rs, "community_id")))
+                .orElseThrow(ApiException::notFound);
+        if (accept && target.status().equals("accepted") || !accept && target.status().equals("declined")) return;
+        if (!target.status().equals("pending")) throw ApiException.conflict("This invitation is no longer open.");
         if (!accept) {
-            if (plan != null) plans.declineInvitation(me, plan);
+            if (target.plan() != null) plans.declineInvitation(me, target.plan());
             close(id, "declined");
             return;
         }
-        switch (kind) {
-            case "plan" -> {
-                if (!plans.isOpen(plan)) {
-                    close(id, "expired");
-                    throw ApiException.conflict("This plan is closed.");
-                }
-                plans.joinByInvitation(me, plan);
-            }
-            case "event" -> {
-                if (!db.exists("SELECT 1 FROM irl.events WHERE id = :e AND status = 'published'", Db.p("e", event))) {
-                    close(id, "expired");
-                    throw ApiException.conflict("This event is no longer available.");
-                }
-                markInterested(me, event);
-            }
-            default -> {
-                if (!db.exists("SELECT 1 FROM irl.communities WHERE id = :c AND status = 'active'", Db.p("c", community))) {
-                    close(id, "expired");
-                    throw ApiException.conflict("This community is no longer available.");
-                }
-                communities.joinByInvitation(me, community);
-            }
+        switch (target.kind()) {
+            case "plan" -> plans.joinByInvitation(me, target.plan());
+            case "event" -> markInterested(me, target.event());
+            default -> communities.joinByInvitation(me, target.community());
         }
         close(id, "accepted");
     }
