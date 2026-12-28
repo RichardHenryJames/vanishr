@@ -155,6 +155,17 @@ class OtaPublishTest extends OtaTestBase {
     }
 
     @Test
+    void acceptsTheBackslashPathsThatExpoExportWritesIntoMetadataOnWindows() throws Exception {
+        String runtime = newRuntime();
+        OtaTestExport export = OtaTestExport.of("windows", "android").windowsMetadata();
+        assertThat(new String(export.get("metadata.json"), StandardCharsets.UTF_8)).contains("assets\\\\");
+        publish(export, runtime, "android", null, null);
+        JsonNode manifest = client().fetch(new Request(runtime)).manifest();
+        assertThat(client().download(manifest.path("launchAsset")).getStatus()).isEqualTo(200);
+        assertThat(manifest.path("assets")).hasSize(2);
+    }
+
+    @Test
     void identicalFilesAreStoredOnceAcrossReleases() throws Exception {
         String runtime = newRuntime();
         OtaTestExport export = OtaTestExport.of("dedupe", "android");

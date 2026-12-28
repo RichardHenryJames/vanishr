@@ -27,7 +27,10 @@ public record OtaProperties(
         @DefaultValue("15MB") DataSize maxAssetSize,
         @DefaultValue("100MB") DataSize maxReleaseSize,
         @DefaultValue("2GB") DataSize minFreeSpace,
-        @DefaultValue("2GB") DataSize maxDirectorySize) {
+        @DefaultValue("2GB") DataSize maxDirectorySize,
+        // Per client address. Generous because mobile carriers put many phones behind one address.
+        @DefaultValue("600") int manifestRequestsPerMinute,
+        @DefaultValue("1500") int assetRequestsPerMinute) {
 
     public static final Pattern CHANNEL = Pattern.compile("[a-z0-9][a-z0-9._-]{0,63}");
     public static final Pattern RUNTIME = Pattern.compile("[A-Za-z0-9._+:-]{1,128}");

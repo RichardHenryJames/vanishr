@@ -7,13 +7,17 @@ Branch `irl-ota`, worktree `..\vanishr-wt\ota`. Brief: `docs/irl/briefs/ota.md`.
 | Step | State |
 |---|---|
 | 0. Study spec, reference server and expo-updates client source | done (findings below) |
-| 1. Migration V1500 (`ota_releases`, `ota_assets`) | todo |
-| 2. Properties, signer, tar/multipart readers, store | todo |
-| 3. Publish pipeline, release service, cache | todo |
-| 4. Controllers, own security chain, GC job | todo |
-| 5. Java tests (conformance client, auth, limits, GC, concurrency) | todo |
+| 1. Migration V1500 (`ota_releases`, `ota_assets`, `ota_release_assets`) | done |
+| 2. Properties, signer, tar/multipart readers, store | done |
+| 3. Publish pipeline, release service, cache | done |
+| 4. Controllers, own security chain, GC job | done |
+| 5. Java tests | 57 passing (`-Dtest=Ota*Test`, 28 Dec 21:30) |
+| 5b. Gaps: Windows backslashes in `metadata.json`, absolute directory in production, public request limits | in progress |
 | 6. Node CLI (`scripts/ota-self`: gen-signing-key, publish, rollback, list, verify-client) | todo |
-| 7. `docs/irl/OTA-SERVER.md`, notes for the lead | todo |
+| 7. Run a local server, publish a real Expo export, record the commands for mobile | todo |
+| 8. `docs/irl/OTA-SERVER.md`, notes for the lead | todo |
+
+`irl-around` was merged at the start of the 28 Dec evening session (web/mobile/brand files only, no `irl-api` change).
 
 ## Findings that shaped the design (verified against expo/expo `main` and expo/custom-expo-updates-server)
 

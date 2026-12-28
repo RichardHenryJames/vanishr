@@ -71,6 +71,12 @@ final class OtaTestExport {
         return out;
     }
 
+    /** The metadata.json that {@code expo export} writes on Windows: backslashes in the referenced paths, the files themselves unchanged. */
+    OtaTestExport windowsMetadata() {
+        String metadata = new String(files.get("metadata.json"), StandardCharsets.UTF_8);
+        return with("metadata.json", metadata.replace("/", "\\\\").getBytes(StandardCharsets.UTF_8));
+    }
+
     OtaTestExport without(String name) {
         files.remove(name);
         return this;

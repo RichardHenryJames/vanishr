@@ -12,8 +12,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 import app.irlaround.api.IrlProperties;
+import app.irlaround.api.common.RateLimits;
 import app.irlaround.api.ota.OtaManifests.Query;
 import app.irlaround.api.ota.OtaManifests.Response;
+import app.irlaround.api.security.IrlSecurity;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
@@ -40,8 +42,11 @@ public class OtaController extends OtaControllerSupport {
     private final OtaReleases releases;
     private final OtaStore store;
     private final OtaSigner signer;
+    private final RateLimits limits;
 
-    public OtaController(OtaProperties properties, IrlProperties irl, OtaManifests manifests, OtaReleases releases, OtaStore store, OtaSigner signer) {
+    public OtaController(OtaProperties properties, IrlProperties irl, OtaManifests manifests, OtaReleases releases, OtaStore store, OtaSigner signer,
+                         RateLimits limits) {
+        this.limits = limits;
         this.properties = properties;
         this.irl = irl;
         this.manifests = manifests;
@@ -52,6 +57,7 @@ public class OtaController extends OtaControllerSupport {
 
     @GetMapping("/v1/ota/manifest")
     public ResponseEntity<byte[]> manifest(HttpServletRequest request) {
+        limits.require("ota-manifest:" + IrlSecurity.clientKey(request), properties.manifestRequestsPerMinute(), 60);
         Response response = manifests.respond(query(request));
         HttpHeaders headers = new HttpHeaders();
         response.headers().forEach(headers::set);
@@ -60,6 +66,7 @@ public class OtaController extends OtaControllerSupport {
 
     @GetMapping("/v1/ota/assets/{hash}")
     public void asset(@PathVariable String hash, HttpServletRequest request, HttpServletResponse response) throws IOException {
+        limits.require("ota-asset:" + IrlSecurity.clientKey(request), properties.assetRequestsPerMinute(), 60);
         if (!OtaHashes.isSha256Base64Url(hash)) throw OtaException.notFound();
         var asset = releases.asset(hash).orElseThrow(OtaException::notFound);
         Path file = store.resolve(asset.path());

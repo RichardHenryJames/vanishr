@@ -156,7 +156,7 @@ public class OtaPublisher {
             JsonNode node = fileMetadata.path(platform);
             if (!node.isObject()) throw OtaException.badRequest("platform_missing", "The export has no " + platform + " bundle.");
             if (!node.path("bundle").isTextual()) throw OtaException.badRequest("invalid_metadata", "metadata.json has no bundle for " + platform + ".");
-            Staged bundle = referenced(files, normalize(node.path("bundle").asText()), declared);
+            Staged bundle = referenced(files, reference(node.path("bundle").asText()), declared);
             if (bundle.size() == 0) throw OtaException.badRequest("empty_bundle", "The " + platform + " bundle is empty.");
             if (bundle.size() > properties.maxBundleSize().toBytes())
                 throw OtaException.tooLarge("bundle_too_large", "The " + platform + " bundle is larger than " + properties.maxBundleSize() + ".");
@@ -170,7 +170,7 @@ public class OtaPublisher {
                 if (!item.path("path").isTextual()) throw OtaException.badRequest("invalid_metadata", "Every asset needs a path.");
                 String ext = item.path("ext").isTextual() ? item.path("ext").asText() : "";
                 if (!ext.isEmpty() && !EXTENSION.matcher(ext).matches()) throw OtaException.badRequest("invalid_metadata", "An asset has an invalid extension.");
-                Staged staged = referenced(files, normalize(item.path("path").asText()), declared);
+                Staged staged = referenced(files, reference(item.path("path").asText()), declared);
                 if (staged.size() > properties.maxAssetSize().toBytes())
                     throw OtaException.tooLarge("asset_too_large", "An asset is larger than " + properties.maxAssetSize() + ".");
                 if (!keys.add(staged.md5())) continue;
@@ -227,7 +227,7 @@ public class OtaPublisher {
         files.fields().forEachRemaining(e -> {
             if (!e.getValue().isTextual() || !OtaHashes.isSha256Base64Url(e.getValue().asText()))
                 throw OtaException.badRequest("invalid_hashes", HASHES + " holds a value that is not a base64url SHA-256.");
-            declared.put(normalize(e.getKey()), e.getValue().asText());
+            declared.put(reference(e.getKey()), e.getValue().asText());
         });
         return declared;
     }
@@ -273,6 +273,11 @@ public class OtaPublisher {
             }
         }
         return new Staged(file, size, OtaHashes.base64Url(sha.digest()), OtaHashes.hex(md5.digest()));
+    }
+
+    /** A path written by the exporter inside metadata.json; {@code expo export} on Windows writes backslashes there. */
+    private static String reference(String path) {
+        return normalize(path.replace('\\', '/'));
     }
 
     /** Names inside an upload are only ever map keys, never file names, but they are still restricted to plain relative paths. */

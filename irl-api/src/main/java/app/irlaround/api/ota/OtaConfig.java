@@ -1,5 +1,6 @@
 package app.irlaround.api.ota;
 
+import java.nio.file.Path;
 import app.irlaround.api.IrlProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,7 +35,11 @@ public class OtaConfig {
         if (p.retainReleases() < 2) throw new IllegalStateException("irl.ota.retain-releases must be at least 2.");
         if (p.publishesPerHour() < 1) throw new IllegalStateException("irl.ota.publishes-per-hour must be at least 1.");
         if (p.directory().isBlank()) throw new IllegalStateException("irl.ota.directory must be set.");
+        if (p.manifestRequestsPerMinute() < 1 || p.assetRequestsPerMinute() < 1)
+            throw new IllegalStateException("irl.ota.manifest-requests-per-minute and asset-requests-per-minute must be at least 1.");
         if (!production) return;
+        if (!Path.of(p.directory()).isAbsolute())
+            throw new IllegalStateException("Production needs irl.ota.directory (IRL_OTA_DIRECTORY) as an absolute path on persistent storage.");
         if (!signer.available()) throw new IllegalStateException("Production needs the OTA code-signing key (irl.ota.signing-key-path).");
         if (p.publishTokenSha256().isBlank())
             throw new IllegalStateException("Production needs irl.ota.publish-token-sha256 (SHA-256 of the publisher token) or irl.ota.enabled=false.");

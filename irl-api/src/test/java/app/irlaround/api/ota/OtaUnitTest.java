@@ -31,7 +31,7 @@ import org.springframework.util.unit.DataSize;
 class OtaUnitTest {
     private static OtaProperties properties(String directory, String token, String keyPath, String key, String baseUrl) {
         return new OtaProperties(true, directory, token, keyPath, key, "main", baseUrl, "production-play", "irl-around", "previous", 20, 20,
-                DataSize.ofMegabytes(30), DataSize.ofMegabytes(15), DataSize.ofMegabytes(100), DataSize.ofGigabytes(2), DataSize.ofGigabytes(2));
+                DataSize.ofMegabytes(30), DataSize.ofMegabytes(15), DataSize.ofMegabytes(100), DataSize.ofGigabytes(2), DataSize.ofGigabytes(2), 600, 1500);
     }
 
     private static String rsaPem(int bits) throws Exception {
@@ -214,17 +214,20 @@ class OtaUnitTest {
         OtaSigner keyed = new OtaSigner(properties("x", "", OtaTestKeys.INSTANCE.privateKeyPem.toString(), "", ""), false);
         OtaSigner keyless = new OtaSigner(properties("x", "", "", "", ""), false);
         String token = "a".repeat(64);
-        OtaConfig.check(properties("x", token, "", "", "https://api.example"), true, keyed);
-        assertThatThrownBy(() -> OtaConfig.check(properties("x", token, "", "", "https://api.example"), true, keyless))
+        String disk = Path.of("x").toAbsolutePath().toString();
+        OtaConfig.check(properties(disk, token, "", "", "https://api.example"), true, keyed);
+        assertThatThrownBy(() -> OtaConfig.check(properties(disk, token, "", "", "https://api.example"), true, keyless))
                 .hasMessageContaining("code-signing key");
-        assertThatThrownBy(() -> OtaConfig.check(properties("x", "", "", "", "https://api.example"), true, keyed)).hasMessageContaining("publish-token-sha256");
-        assertThatThrownBy(() -> OtaConfig.check(properties("x", token, "", "", "http://api.example"), true, keyed)).hasMessageContaining("https");
-        assertThatThrownBy(() -> OtaConfig.check(properties("x", token, "", "", ""), true, keyed)).hasMessageContaining("base-url");
+        assertThatThrownBy(() -> OtaConfig.check(properties(disk, "", "", "", "https://api.example"), true, keyed)).hasMessageContaining("publish-token-sha256");
+        assertThatThrownBy(() -> OtaConfig.check(properties(disk, token, "", "", "http://api.example"), true, keyed)).hasMessageContaining("https");
+        assertThatThrownBy(() -> OtaConfig.check(properties(disk, token, "", "", ""), true, keyed)).hasMessageContaining("base-url");
+        // A relative directory would put releases inside the container, where a redeploy loses them.
+        assertThatThrownBy(() -> OtaConfig.check(properties("x", token, "", "", "https://api.example"), true, keyed)).hasMessageContaining("absolute path");
         assertThatThrownBy(() -> OtaConfig.check(properties("x", "not-hex", "", "", ""), false, keyless)).hasMessageContaining("64 hex");
         // Development needs none of them.
         OtaConfig.check(properties("x", "", "", "", ""), false, keyless);
         OtaProperties badMode = new OtaProperties(true, "x", "", "", "", "main", "", "production-play", "s", "sideways", 20, 20,
-                DataSize.ofMegabytes(30), DataSize.ofMegabytes(15), DataSize.ofMegabytes(100), DataSize.ofGigabytes(2), DataSize.ofGigabytes(2));
+                DataSize.ofMegabytes(30), DataSize.ofMegabytes(15), DataSize.ofMegabytes(100), DataSize.ofGigabytes(2), DataSize.ofGigabytes(2), 600, 1500);
         assertThatThrownBy(() -> OtaConfig.check(badMode, false, keyless)).hasMessageContaining("rollback-mode");
     }
 
@@ -319,14 +322,14 @@ class OtaUnitTest {
         OtaReleases releases = Mockito.mock(OtaReleases.class);
         Mockito.when(releases.assetBytes()).thenReturn(1_000L);
         OtaProperties lowDisk = new OtaProperties(true, dir.toString(), "", "", "", "main", "", "production-play", "s", "previous", 20, 20,
-                DataSize.ofMegabytes(30), DataSize.ofMegabytes(15), DataSize.ofMegabytes(100), DataSize.ofTerabytes(1_000_000), DataSize.ofGigabytes(2));
+                DataSize.ofMegabytes(30), DataSize.ofMegabytes(15), DataSize.ofMegabytes(100), DataSize.ofTerabytes(1_000_000), DataSize.ofGigabytes(2), 600, 1500);
         assertThatThrownBy(() -> new OtaPublisher(lowDisk, new OtaStore(lowDisk), releases).checkQuota(1))
                 .isInstanceOfSatisfying(OtaException.class, e -> {
                     assertThat(e.status().value()).isEqualTo(507);
                     assertThat(e.code()).isEqualTo("disk_low");
                 });
         OtaProperties smallQuota = new OtaProperties(true, dir.toString(), "", "", "", "main", "", "production-play", "s", "previous", 20, 20,
-                DataSize.ofMegabytes(30), DataSize.ofMegabytes(15), DataSize.ofMegabytes(100), DataSize.ofBytes(0), DataSize.ofBytes(1_500));
+                DataSize.ofMegabytes(30), DataSize.ofMegabytes(15), DataSize.ofMegabytes(100), DataSize.ofBytes(0), DataSize.ofBytes(1_500), 600, 1500);
         OtaPublisher publisher = new OtaPublisher(smallQuota, new OtaStore(smallQuota), releases);
         publisher.checkQuota(500);
         assertThatThrownBy(() -> publisher.checkQuota(501)).isInstanceOfSatisfying(OtaException.class, e -> {
