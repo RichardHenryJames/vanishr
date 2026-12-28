@@ -133,6 +133,12 @@ public class AuthService {
                 Db.p("u", userId, "p", c.provider(), "s", c.subject(), "e", c.emailVerified() ? c.email() : null));
     }
 
+    /** No ON CONFLICT: if a concurrent first sign-in already claimed this identity the insert fails and the whole attempt is retried. */
+    private void addFirstIdentity(UUID userId, Credential c) {
+        db.update("INSERT INTO irl.auth_identities (user_id, provider, subject, email) VALUES (:u, :p, :s, CAST(:e AS citext))",
+                Db.p("u", userId, "p", c.provider(), "s", c.subject(), "e", c.emailVerified() ? c.email() : null));
+    }
+
     private UUID createUser(Credential credential, SignUp request) {
         UUID id = UUID.randomUUID();
         String email = credential.emailVerified() ? credential.email() : null;
@@ -152,7 +158,7 @@ public class AuthService {
         db.update("INSERT INTO irl.user_preferences (user_id, notifications) VALUES (:id, CAST(:n AS jsonb))",
                 Db.p("id", id, "n", preferencesJson()));
         db.update("INSERT INTO irl.user_profiles (user_id) VALUES (:id)", Db.p("id", id));
-        addIdentity(id, credential);
+        addFirstIdentity(id, credential);
         recordReferral(id, request.referralCode());
         return id;
     }

@@ -30,8 +30,8 @@ public class GoogleApiTokenVerifier implements GoogleTokenVerifier {
                 .setAudience(clientIds).setAcceptableTimeSkewSeconds(30).setClock(clock::millis).build();
     }
 
-    /** For tests that bring their own key source. */
-    GoogleApiTokenVerifier(GoogleIdTokenVerifier verifier) {
+    /** For tests that bring their own key source (see CoreTestConfig). */
+    public GoogleApiTokenVerifier(GoogleIdTokenVerifier verifier) {
         this.verifier = verifier;
     }
 
