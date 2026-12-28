@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <mask id="knock" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <circle cx="90" cy="90" r="26" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="58" cy="58" r="42" fill="none" stroke="currentColor" stroke-width="15" mask="url(#knock)"/>
+  <circle cx="90" cy="90" r="19" fill="#B8F36B"/>
+</svg>

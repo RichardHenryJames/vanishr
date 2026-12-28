@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Concept B "Meet": two overlapping rings (two people, two worlds); the lens where they overlap is the plan. -->
+  <path d="M60 33.45A31 31 0 0 1 60 86.55A31 31 0 0 1 60 33.45Z" fill="#B8F36B"/>
+  <circle cx="44" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="11"/>
+  <circle cx="76" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="11"/>
+</svg>

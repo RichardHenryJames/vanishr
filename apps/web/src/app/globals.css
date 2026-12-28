@@ -1,0 +1,528 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Manrope Ext';
+  src: url('../fonts/manrope-latin-ext-wght.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/*
+ * Design tokens come from @irl/shared (see src/lib/tokens-css.ts, inlined by the root layout as --irl-* custom properties).
+ * This block only gives Tailwind names for them, so utilities never carry a hard-coded colour or size.
+ */
+@theme inline {
+  --font-sans: var(--font-manrope), 'Manrope Ext', var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--irl-background);
+  --color-surface: var(--irl-surface);
+  --color-raised: var(--irl-surface-raised);
+  --color-sunken: var(--irl-surface-sunken);
+  --color-line: var(--irl-border);
+  --color-line-strong: var(--irl-border-strong);
+  --color-fg: var(--irl-text);
+  --color-fg-2: var(--irl-text-secondary);
+  --color-fg-3: var(--irl-text-tertiary);
+  --color-on-accent: var(--irl-text-on-accent);
+  --color-on-dark: var(--irl-text-on-dark);
+  --color-accent: var(--irl-accent);
+  --color-accent-press: var(--irl-accent-pressed);
+  --color-accent-soft: var(--irl-accent-soft);
+  --color-violet: var(--irl-violet);
+  --color-violet-soft: var(--irl-violet-soft);
+  --color-danger: var(--irl-danger);
+  --color-danger-soft: var(--irl-danger-soft);
+  --color-success: var(--irl-success);
+  --color-warning: var(--irl-warning);
+  --color-overlay: var(--irl-overlay);
+  --color-scrim: var(--irl-scrim);
+  --color-inverse: var(--irl-inverse);
+  --color-inverse-fg: var(--irl-inverse-text);
+
+  --radius-xs: var(--irl-radius-xs);
+  --radius-sm: var(--irl-radius-sm);
+  --radius-control: var(--irl-radius-md);
+  --radius-card: var(--irl-radius-card);
+  --radius-lg: var(--irl-radius-lg);
+  --radius-xl: var(--irl-radius-xl);
+
+  --shadow-card: var(--irl-shadow-card);
+  --shadow-raised: var(--irl-shadow-raised);
+
+  --text-display: var(--irl-text-display);
+  --text-display--line-height: var(--irl-text-display-lh);
+  --text-display--letter-spacing: var(--irl-text-display-ls);
+  --text-display--font-weight: var(--irl-text-display-fw);
+  --text-headline: var(--irl-text-headline);
+  --text-headline--line-height: var(--irl-text-headline-lh);
+  --text-headline--letter-spacing: var(--irl-text-headline-ls);
+  --text-headline--font-weight: var(--irl-text-headline-fw);
+  --text-section: var(--irl-text-section);
+  --text-section--line-height: var(--irl-text-section-lh);
+  --text-section--letter-spacing: var(--irl-text-section-ls);
+  --text-section--font-weight: var(--irl-text-section-fw);
+  --text-subsection: var(--irl-text-subsection);
+  --text-subsection--line-height: var(--irl-text-subsection-lh);
+  --text-subsection--letter-spacing: var(--irl-text-subsection-ls);
+  --text-subsection--font-weight: var(--irl-text-subsection-fw);
+  --text-event-title: var(--irl-text-event-title);
+  --text-event-title--line-height: var(--irl-text-event-title-lh);
+  --text-event-title--letter-spacing: var(--irl-text-event-title-ls);
+  --text-event-title--font-weight: var(--irl-text-event-title-fw);
+  --text-body: var(--irl-text-body);
+  --text-body--line-height: var(--irl-text-body-lh);
+  --text-body--font-weight: var(--irl-text-body-fw);
+  --text-secondary: var(--irl-text-secondary-size, 0.875rem);
+  --text-secondary--line-height: var(--irl-text-secondary-lh);
+  --text-secondary--font-weight: var(--irl-text-secondary-fw);
+  --text-meta: var(--irl-text-meta);
+  --text-meta--line-height: var(--irl-text-meta-lh);
+  --text-meta--font-weight: var(--irl-text-meta-fw);
+  --text-label: var(--irl-text-label);
+  --text-label--line-height: var(--irl-text-label-lh);
+  --text-label--letter-spacing: var(--irl-text-label-ls);
+  --text-label--font-weight: var(--irl-text-label-fw);
+  --text-button: var(--irl-text-button);
+  --text-button--line-height: var(--irl-text-button-lh);
+  --text-button--font-weight: var(--irl-text-button-fw);
+  --text-caption: var(--irl-text-caption);
+  --text-caption--line-height: var(--irl-text-caption-lh);
+  --text-caption--font-weight: var(--irl-text-caption-fw);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --breakpoint-xs: 23.75rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-manrope), 'Manrope Ext', var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: none;
+  }
+
+  /* Manrope has no Devanagari: Hindi text is set in Noto Sans Devanagari at the same weights, Manrope for the Latin brand names inside it.
+     Line heights come from tokensCss() (1.5x or more for Devanagari matras) and tracking is reset to zero there. */
+  html[lang='hi'] body {
+    font-family: var(--font-devanagari), var(--font-manrope), 'Manrope Ext', ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  /* One focus ring everywhere: text colour on the surface, never lime on ivory. */
+  :focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 2px;
+    border-radius: inherit;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button,
+  [role='button'],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  dialog {
+    color: inherit;
+  }
+}
+
+/* ---------------------------------------------------------------- motion tokens (UX-BAR section 2) */
+:root {
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+  --dur-hero: 520ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* spring.snappy and spring.bouncy sampled as CSS linear() easings; real springs run through `motion` where gestures need them. */
+  --ease-snappy: linear(0, 0.2 5%, 0.62 12%, 0.9 20%, 1.04 29%, 1.06 35%, 1.03 44%, 1 55%, 0.995 70%, 1);
+  --ease-bouncy: linear(0, 0.3 6%, 0.84 14%, 1.14 22%, 1.19 28%, 1.1 36%, 0.98 46%, 0.96 54%, 1.01 68%, 1);
+  --ease-gentle: linear(0, 0.12 6%, 0.45 14%, 0.78 24%, 0.97 34%, 1.03 44%, 1.01 58%, 1);
+  --shell-top: 0px;
+}
+
+/* ---------------------------------------------------------------- utilities */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility tap {
+  min-height: var(--irl-tap);
+  min-width: var(--irl-tap);
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- press feedback (PressableScale) */
+.press {
+  transition: transform var(--dur-base) var(--ease-bouncy);
+}
+.press:active {
+  transform: scale(var(--press, 0.97));
+  transition: transform var(--dur-fast) var(--ease-snappy);
+}
+
+/* Cards are stretched links with buttons on top: only a press on the link scales the card, not a press on Save. */
+.press-within {
+  transition: transform var(--dur-base) var(--ease-bouncy);
+}
+.press-within:has(a.stretched:active) {
+  transform: scale(var(--press, 0.97));
+  transition: transform var(--dur-fast) var(--ease-snappy);
+}
+a.stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* ---------------------------------------------------------------- skeletons */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-sunken);
+  border-radius: var(--radius-control);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-raised) 70%, transparent), transparent);
+  animation: shimmer 1.4s var(--ease-standard) infinite;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.reveal {
+  animation: reveal var(--dur-slow) var(--ease-standard) both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.fade-in {
+  animation: fade-in var(--dur-base) var(--ease-standard) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Staggered entrance: the first 8 children only (UX-BAR: 40 ms each, once per visit). */
+.stagger > * {
+  animation: reveal var(--dur-slow) var(--ease-standard) both;
+}
+.stagger > :nth-child(1) { animation-delay: 0ms; }
+.stagger > :nth-child(2) { animation-delay: 40ms; }
+.stagger > :nth-child(3) { animation-delay: 80ms; }
+.stagger > :nth-child(4) { animation-delay: 120ms; }
+.stagger > :nth-child(5) { animation-delay: 160ms; }
+.stagger > :nth-child(6) { animation-delay: 200ms; }
+.stagger > :nth-child(7) { animation-delay: 240ms; }
+.stagger > :nth-child(8) { animation-delay: 280ms; }
+
+/* ---------------------------------------------------------------- rails (CSS scroll-snap) */
+.rail-track {
+  display: flex;
+  gap: var(--rail-gap, 12px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--rail-inset, 16px);
+  padding-inline: var(--rail-inset, 16px);
+  padding-block: 4px 12px;
+  scrollbar-width: none;
+}
+.rail-track::-webkit-scrollbar {
+  display: none;
+}
+.rail-track > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+.rail-fade-start {
+  mask-image: linear-gradient(90deg, transparent 0, #000 28px);
+}
+.rail-fade-end {
+  mask-image: linear-gradient(270deg, transparent 0, #000 28px);
+}
+.rail-fade-start.rail-fade-end {
+  mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* ---------------------------------------------------------------- hero carousel */
+.hero-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.hero-track::-webkit-scrollbar {
+  display: none;
+}
+.hero-slide {
+  position: relative;
+  flex: none;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+.hero-parallax {
+  position: absolute;
+  inset: 0 -20%;
+  transform: translate3d(calc(var(--p, 0) * 20%), 0, 0);
+  will-change: transform;
+}
+@keyframes hero-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------------------------------------------------------------- save / going burst */
+.burst-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: var(--burst-color, var(--color-accent));
+  pointer-events: none;
+  animation: burst var(--dur-hero) var(--ease-standard) forwards;
+}
+@keyframes burst {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--bx), var(--by)) scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+.pop {
+  animation: pop var(--dur-slow) var(--ease-bouncy);
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 24);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-check path {
+  stroke-dasharray: var(--len, 24);
+  animation: draw var(--dur-slow) var(--ease-standard) 80ms both;
+}
+
+/* ---------------------------------------------------------------- sheets and dialogs (native <dialog>) */
+dialog.sheet {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  background: transparent;
+  overflow: hidden;
+}
+dialog.sheet[open] {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog.sheet::backdrop,
+dialog.modal::backdrop {
+  background: color-mix(in oklab, var(--color-overlay) calc(var(--dim, 1) * 100%), transparent);
+  backdrop-filter: blur(calc(var(--dim, 1) * 6px));
+  -webkit-backdrop-filter: blur(calc(var(--dim, 1) * 6px));
+  transition: background var(--dur-base) var(--ease-standard);
+}
+dialog.modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(32rem, calc(100vw - 2rem));
+  width: 100%;
+  overflow: visible;
+}
+dialog.modal[open] .modal-panel {
+  animation: modal-in var(--dur-slow) var(--ease-gentle) both;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+/* ---------------------------------------------------------------- toasts */
+.toast-in {
+  animation: toast-in var(--dur-slow) var(--ease-bouncy) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+/* ---------------------------------------------------------------- ticker (odometer) */
+.ticker-digit {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2em;
+  vertical-align: bottom;
+}
+.ticker-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--dur-slow) var(--ease-bouncy);
+}
+
+/* ---------------------------------------------------------------- theme-specific brand images (venue art, logos, empty states) */
+.art-dark {
+  display: none;
+}
+:root[data-theme='dark'] .art-light {
+  display: none;
+}
+:root[data-theme='dark'] .art-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .art-light {
+    display: none;
+  }
+  :root:not([data-theme]) .art-dark {
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------- brand moments */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+.float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -4%, 0) scale(1.08); }
+}
+
+/* ---------------------------------------------------------------- view transitions (shared element + theme) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-standard);
+}
+::view-transition-group(*) {
+  animation-duration: var(--dur-hero);
+  animation-timing-function: var(--ease-standard);
+}
+html.vt-theme::view-transition-old(root),
+html.vt-theme::view-transition-new(root) {
+  animation-duration: var(--dur-slow);
+}
+
+/* ---------------------------------------------------------------- reduced motion: every movement becomes a fade or disappears */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton::after {
+    display: none;
+  }
+  .hero-parallax {
+    transform: none;
+  }
+  .burst-particle {
+    display: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+}
