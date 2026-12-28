@@ -93,7 +93,7 @@ public class Users {
         return db.one("SELECT u.id, u.username, u.display_name, u.email, u.email_verified_at, u.role, u.locale, u.city_id, c.slug AS city_slug, "
                         + "u.referral_code, u.onboarding_done_at, u.adult_confirmed_at, p.bio, p.website, p.instagram_handle, "
                         + "coalesce(p.visibility, 'public') AS visibility, coalesce(p.activity_visibility, 'followers') AS activity, "
-                        + "coalesce(p.show_attended, false) AS show_attended, " + Images.columns("m", "avatar")
+                        + "coalesce(p.show_attended, false) AS show_attended, coalesce(p.going_visibility, 'followers') AS going, " + Images.columns("m", "avatar")
                         + " FROM irl.users u LEFT JOIN irl.cities c ON c.id = u.city_id LEFT JOIN irl.user_profiles p ON p.user_id = u.id "
                         + "LEFT JOIN irl.media_assets m ON m.id = u.avatar_media_id WHERE u.id = :id AND u.status = 'active'", Db.p("id", id),
                 (rs, i) -> new Me(
@@ -101,14 +101,14 @@ public class Users {
                         rs.getString("email"), rs.getObject("email_verified_at") != null, rs.getString("role"), rs.getString("locale"),
                         Db.uuid(rs, "city_id"), rs.getString("city_slug"), rs.getString("referral_code"), interests,
                         new ProfileSettings(rs.getString("bio"), rs.getString("website"), rs.getString("instagram_handle"),
-                                rs.getString("visibility"), rs.getString("activity"), rs.getBoolean("show_attended")),
+                                rs.getString("visibility"), rs.getString("activity"), rs.getString("going"), rs.getBoolean("show_attended")),
                         rs.getObject("onboarding_done_at") != null, rs.getObject("adult_confirmed_at") != null, counts, organizers))
                 .orElseThrow(ApiException::unauthorized);
     }
 
     public static Map<String, Boolean> defaultNotificationPreferences() {
         Map<String, Boolean> prefs = new LinkedHashMap<>();
-        for (String key : List.of("follows", "invites", "plans", "reminders", "community", "organizer", "messages")) prefs.put(key, true);
+        for (String key : List.of("follows", "invites", "plans", "reminders", "community", "organizer", "messages", "going")) prefs.put(key, true);
         prefs.put("email", false);
         return prefs;
     }

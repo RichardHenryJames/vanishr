@@ -13,6 +13,8 @@ Streams work in parallel, so each owns directories. **Do not edit files you do n
 | discovery | `irl-api/.../events`, `.../venues`, `.../organizers`, `.../feed`, `.../search`, `.../seo`, `.../ingest` (curated import), their demo seeders and tests | worktree `..\vanishr-wt\discovery`, branch `irl-discovery` |
 | social | `irl-api/.../social` (follows, blocks, profiles, communities, plans, invitations), `.../messaging`, `.../notifications` (API + jobs) | worktree `..\vanishr-wt\social`, branch `irl-social` |
 | admin | `irl-api/.../admin`, `.../safety` (reports), `.../analytics`, `.../jobs` (retention, rollups), `.../importer` (CSV) | worktree `..\vanishr-wt\admin`, branch `irl-admin` |
+| places | `irl-api/.../places` (hangouts, "I'm going" visits, OSM importer, home-section provider, demo going data), `scripts/import-places.ps1`, `data/places/**` (generated datasets, only if small), `docs/irl/PLACES.md` | worktree `..\vanishr-wt\places`, branch `irl-places` |
+| ota | `irl-api/.../ota` (self-hosted Expo Updates server), `scripts/ota-self/**`, `docs/irl/OTA-SERVER.md` | worktree `..\vanishr-wt\ota`, branch `irl-ota` |
 | web | `apps/web/**` | main working tree |
 | mobile | `apps/mobile/**`, `scripts/ota-*`, `docs/irl/OTA.md` | main working tree |
 | brand | `brand/**`, `docs/irl/BRAND.md` | main working tree |
@@ -21,6 +23,22 @@ Streams work in parallel, so each owns directories. **Do not edit files you do n
 
 Backend streams add new DTOs and response records **inside their own package** (not in `Dtos.java`) when the contract lacks them. Frontends use
 `packages/shared` as is; propose additions in your notes file.
+
+## 1a. Product bar and decisions (owner, 28 Dec 2026)
+
+* **Quality:** a big-brand, Meta-level product. Read and meet [UX-BAR.md](UX-BAR.md): animation, sliders/carousels, shared-element transitions, haptics, measured smoothness. Screenshots and recordings are part of "done".
+* **Scope:** launch in **all Indian metros** (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata, Ahmedabad are `live` in V1005), scalable to the world (cities are data).
+* **Hangout places pre-loaded** in every city (OpenStreetMap import) and **"I'm going to <place or event> on <date>, see who else is going"** as a core social loop. See API.md "Places, hangouts and I'm going". Safety defaults (followers-only visibility) are mandatory.
+* **Ads:** the mobile app keeps Google AdMob (as the legacy app did): banner/native units between feed sections and an interstitial rule, never in chat, sign-in, age, safety, report or going/visibility screens, consent (UMP) first. No ads on the web. Test ad units in every non-production build.
+* **Listing:** the Expo app replaces the existing Play listing (`app.vanishr.android`).
+* **Web host:** the free Azure Container Apps hostname for now (baked into Android App Links, so it cannot change without a store build).
+* **OTA:** self-hosted update server (the `ota` stream) is the primary provider; EAS Update remains a build-time switch.
+* **Credits:** stay on the Visual Studio credit; revisit at about 1,000 daily users.
+* **Lead changes to shared contracts** (`packages/shared`, `Dtos.java`, `V1004+` migrations, `Spi`, API.md) arrive on branch `irl-around`. Merge them into your branch with `git merge irl-around` (clean, disjoint files) at a quiet moment and at the start of every session.
+
+## 1b. If you are restarted
+
+Agents can be cancelled at any time. Before doing anything else read your `docs/irl/progress/<stream>.md` and `git status`/`git log` of your tree, then **continue from where the files show you stopped** instead of restarting. Commit early and often (backend streams commit to their branch; frontend streams leave work in the tree and keep the progress note current).
 
 ## 2. Hard rules
 
