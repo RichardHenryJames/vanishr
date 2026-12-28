@@ -159,8 +159,8 @@ public class MessagingService {
             + "AND om.user_id = :me) OR :staff)) END";
 
     private static final String SELECT_ROWS = "SELECT c.id, c.kind, c.event_id, c.plan_id, c.community_id, c.dm_key, cm.muted, coalesce(c.last_message_at, c.created_at) AS sort_at, "
-            + "(SELECT count(*) FROM (SELECT 1 FROM irl.messages m WHERE m.conversation_id = c.id AND m.id > cm.last_read_message_id AND m.sender_id IS DISTINCT FROM :me "
-            + "AND m.deleted_at IS NULL LIMIT 100) u) AS unread, " + ALLOWED + " AS allowed FROM irl.conversation_members cm JOIN irl.conversations c ON c.id = cm.conversation_id "
+            + "(SELECT count(*) FROM (SELECT 1 FROM irl.messages m WHERE " + MessageSql.inConversation("c.id") + " AND m.id > cm.last_read_message_id AND m.sender_id IS DISTINCT FROM :me "
+            + "AND m.deleted_at IS NULL" + MessageSql.OLDEST_FIRST + " LIMIT 100) u) AS unread, " + ALLOWED + " AS allowed FROM irl.conversation_members cm JOIN irl.conversations c ON c.id = cm.conversation_id "
             + "WHERE cm.user_id = :me AND cm.left_at IS NULL";
 
     private Row rowMapper(java.sql.ResultSet rs) throws java.sql.SQLException {
@@ -266,7 +266,8 @@ public class MessagingService {
     private Map<UUID, Message> lastMessages(UUID me, List<UUID> conversationIds) {
         Map<UUID, Message> last = new HashMap<>();
         List<RawMessage> raws = db.list("SELECT m.id, m.conversation_id, m.sender_id, m.kind, m.body, m.reply_to_id, m.created_at, m.deleted_at, m.client_msg_id FROM irl.conversations c "
-                        + "CROSS JOIN LATERAL (SELECT * FROM irl.messages m WHERE m.conversation_id = c.id AND " + Users.notBlocked("m.sender_id", me) + " ORDER BY m.id DESC LIMIT 1) m "
+                        + "CROSS JOIN LATERAL (SELECT * FROM irl.messages m WHERE " + MessageSql.inConversation("c.id") + " AND " + Users.notBlocked("m.sender_id", me)
+                        + MessageSql.NEWEST_FIRST + " LIMIT 1) m "
                         + "WHERE c.id IN (:ids)", Db.p("ids", conversationIds, "viewer", me), (rs, i) -> raw(rs));
         map(raws).forEach(m -> last.put(m.conversationId(), m));
         return last;
@@ -340,10 +341,11 @@ public class MessagingService {
         int limit = requested == null ? PAGE_DEFAULT : Math.max(1, Math.min(PAGE_MAX, requested));
         if (before != null && after != null) throw ApiException.invalid("after", "Use either before or after.");
         var params = Db.p("c", conversation, "viewer", me, "limit", limit + 1);
-        String filter = "m.conversation_id = :c AND " + Users.notBlocked("m.sender_id", me);
+        String filter = MessageSql.inConversation(":c") + " AND " + Users.notBlocked("m.sender_id", me);
         if (after != null) {
             Db.add(params, "after", after);
-            List<RawMessage> rows = db.list("SELECT " + MESSAGE_COLUMNS + " FROM irl.messages m WHERE " + filter + " AND m.id > :after ORDER BY m.id ASC LIMIT :limit", params, (rs, i) -> raw(rs));
+            List<RawMessage> rows = db.list("SELECT " + MESSAGE_COLUMNS + " FROM irl.messages m WHERE " + filter + " AND m.id > :after" + MessageSql.OLDEST_FIRST + " LIMIT :limit",
+                    params, (rs, i) -> raw(rs));
             boolean more = rows.size() > limit;
             return new Messages(map(more ? rows.subList(0, limit) : rows), more);
         }
@@ -352,7 +354,8 @@ public class MessagingService {
             older = " AND m.id < :before";
             Db.add(params, "before", before);
         }
-        List<RawMessage> rows = new ArrayList<>(db.list("SELECT " + MESSAGE_COLUMNS + " FROM irl.messages m WHERE " + filter + older + " ORDER BY m.id DESC LIMIT :limit", params, (rs, i) -> raw(rs)));
+        List<RawMessage> rows = new ArrayList<>(db.list("SELECT " + MESSAGE_COLUMNS + " FROM irl.messages m WHERE " + filter + older + MessageSql.NEWEST_FIRST + " LIMIT :limit",
+                params, (rs, i) -> raw(rs)));
         boolean more = rows.size() > limit;
         if (more) rows.remove(rows.size() - 1);
         java.util.Collections.reverse(rows);
@@ -378,7 +381,7 @@ public class MessagingService {
         if (input.replyToId() != null && !db.exists("SELECT 1 FROM irl.messages WHERE id = :r AND conversation_id = :c", Db.p("r", input.replyToId(), "c", conversation)))
             throw ApiException.invalid("replyToId", "You can only reply to a message in this chat.");
         limits.require("msg:" + me, SEND_PER_MINUTE, 60);
-        long previous = db.value("SELECT coalesce(max(id), 0) FROM irl.messages WHERE conversation_id = :c AND deleted_at IS NULL", Db.p("c", conversation), Long.class);
+        long previous = db.value("SELECT " + MessageSql.newestId(MessageSql.inConversation(":c") + " AND m.deleted_at IS NULL"), Db.p("c", conversation), Long.class);
         var inserted = db.one("INSERT INTO irl.messages (conversation_id, sender_id, body, reply_to_id, client_msg_id) VALUES (:c, :u, :b, :r, :k) "
                         + "ON CONFLICT (conversation_id, sender_id, client_msg_id) WHERE client_msg_id IS NOT NULL DO NOTHING RETURNING " + MESSAGE_COLUMNS.replace("m.", ""),
                 Db.p("c", conversation, "u", me, "b", body, "r", input.replyToId(), "k", clientId), (rs, i) -> raw(rs));
@@ -446,7 +449,7 @@ public class MessagingService {
         readable(me, conversation);
         if (lastMessageId == null || lastMessageId < 0) throw ApiException.invalid("lastMessageId", "Say which message you read last.");
         conversations.enter(conversation, me);
-        db.update("UPDATE irl.conversation_members SET last_read_message_id = GREATEST(last_read_message_id, LEAST(:m, (SELECT coalesce(max(id), 0) FROM irl.messages WHERE conversation_id = :c))) "
+        db.update("UPDATE irl.conversation_members SET last_read_message_id = GREATEST(last_read_message_id, LEAST(:m, " + MessageSql.newestId(MessageSql.inConversation(":c")) + ")) "
                 + "WHERE conversation_id = :c AND user_id = :u", Db.p("m", lastMessageId, "c", conversation, "u", me));
         db.update("UPDATE irl.notifications SET read_at = now() WHERE user_id = :u AND type = 'message' AND read_at IS NULL AND target ->> 'id' = cast(:c AS text)",
                 Db.p("u", me, "c", conversation));

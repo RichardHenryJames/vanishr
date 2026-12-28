@@ -53,11 +53,11 @@ public class ConversationService {
     /** Creates or reopens the member row. A new member starts with everything so far counted as read. */
     @Transactional
     public void enter(UUID conversation, UUID user) {
-        int reopened = db.update("UPDATE irl.conversation_members SET left_at = NULL, last_read_message_id = "
-                        + "(SELECT coalesce(max(id), 0) FROM irl.messages WHERE conversation_id = :c) WHERE conversation_id = :c AND user_id = :u AND left_at IS NOT NULL",
-                Db.p("c", conversation, "u", user));
+        String newest = MessageSql.newestId(MessageSql.inConversation(":c"));
+        int reopened = db.update("UPDATE irl.conversation_members SET left_at = NULL, last_read_message_id = " + newest
+                        + " WHERE conversation_id = :c AND user_id = :u AND left_at IS NOT NULL", Db.p("c", conversation, "u", user));
         if (reopened > 0) return;
-        db.update("INSERT INTO irl.conversation_members (conversation_id, user_id, last_read_message_id) VALUES (:c, :u, "
-                + "(SELECT coalesce(max(id), 0) FROM irl.messages WHERE conversation_id = :c)) ON CONFLICT DO NOTHING", Db.p("c", conversation, "u", user));
+        db.update("INSERT INTO irl.conversation_members (conversation_id, user_id, last_read_message_id) VALUES (:c, :u, " + newest + ") ON CONFLICT DO NOTHING",
+                Db.p("c", conversation, "u", user));
     }
 }

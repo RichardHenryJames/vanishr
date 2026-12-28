@@ -52,11 +52,12 @@ class AccountLifecycleTest extends SocialTest {
         var friend = newUser("friend");
         var heir = newUser("heir");
         var member = newUser("member");
+        var pest = newUser("pest");
 
         // social graph
         ok(put("/v1/users/" + friend.id() + "/follow", leaver, null));
         ok(put("/v1/users/" + leaver.id() + "/follow", friend, null));
-        ok(put("/v1/users/" + member.id() + "/block", leaver, null));
+        ok(put("/v1/users/" + pest.id() + "/block", leaver, null));
         // communities: one with an heir, one with nobody else, one where the leaver is a plain member
         UUID shared = publishedCommunity(leaver, "Shared Club");
         ok(put("/v1/communities/" + shared + "/membership", heir, null));

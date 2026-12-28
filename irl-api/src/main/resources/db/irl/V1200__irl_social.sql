@@ -35,4 +35,5 @@ CREATE INDEX conversations_dm_outreach_idx ON irl.conversations (created_by, cre
 
 -- ---------------------------------------------------------------- notifications
 
-CREATE INDEX notifications_created_idx ON irl.notifications (created_at);
+-- BRIN on purpose: it serves the nightly purge, but unlike a btree it cannot tempt the per-user list into walking everyone's rows by time.
+CREATE INDEX notifications_created_idx ON irl.notifications USING brin (created_at);
