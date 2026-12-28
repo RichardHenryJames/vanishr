@@ -25,8 +25,16 @@ Resume rule: read this file, `git log`, `git status`, then continue at the first
 - [x] 9a. Demo seeders (venues/DemoVenueSeeder order 20, events/DemoEventSeeder order 30, venues/DemoCovers): written + compiled, NOT yet tested; DemoLoadGenerator (test) TODO
 - [x] 10. Erasure/export (events/DiscoveryDataContributor): written + compiled, NOT yet tested
 - [ ] 11. Tests for everything (integration + unit)
+  - done and passing: EventsApiTest, EngagementApiTest, EventJobsTest, VenuesApiTest, OrganizersApiTest, EventListApiTest, HomeFeedApiTest, RankerTest, unit tests
+  - todo: search/suggest/history, SEO, ingestion + curated loader, demo seeders, erasure/export
 - [ ] 12. Performance proof (5,000 events / 25,000 venues, EXPLAIN) + V11xx migration if needed
 - [ ] 13. Notes for lead (`docs/irl/notes/discovery.md`) and final report
+
+## Session 3
+- Run everything: `mvn -q -B -pl irl-api test` (JAVA_HOME = vanishr\.tools\jdk21). One Maven invocation for several classes: `-Dtest=A,B`.
+- MockMvc percent-encodes the URI itself: pass raw (Hindi) text in test URLs, never URLEncoder output.
+- Test cities (sort_order 900) are set to `hidden` after each test so FoundationTest's "8 live cities" holds.
+- Home hero shows the single top ranked event when no featured slot is active (API.md wording).
 
 ## Decisions and gotchas
 - Idempotency stores only `Created(id)` for event creation (EventDetail has `@JsonUnwrapped` and cannot be read back); the detail is re-read.

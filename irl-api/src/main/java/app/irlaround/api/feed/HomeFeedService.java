@@ -100,7 +100,7 @@ public class HomeFeedService {
         List<Pending> events = new ArrayList<>();
         // 1 featured
         List<UUID> featured = featuredIds(city, caller, now);
-        if (featured.isEmpty()) featured = ranked.stream().filter(s -> s.candidate().startsAt() != null).limit(3).map(s -> s.candidate().id()).toList();
+        if (featured.isEmpty()) featured = ranked.stream().filter(s -> s.candidate().startsAt() != null).limit(1).map(s -> s.candidate().id()).toList();
         events.add(new Pending(100, "featured", "hero", t(hi, "Featured", "ख़ास चुनिंदा"), null, "/" + slug + "/events", limit(featured, MAX_HERO)));
         // 3 today
         Windows.Window today = Windows.today(now, zone);
