@@ -1,0 +1,63 @@
+-- IRL Around platform: part 4 of 4. Reference data only (cities, categories, interests). No events, venues, users or communities.
+-- Real content enters through organizers, admins, CSV imports or permitted feeds; demo content is loaded separately and flagged.
+
+INSERT INTO irl.cities (slug, name, name_local, country_code, timezone, currency, locale, center, radius_km, status, sort_order) VALUES
+ ('blr', 'Bengaluru',   'ಬೆಂಗಳೂರು', 'IN', 'Asia/Kolkata', 'INR', 'en', ST_SetSRID(ST_MakePoint(77.5946, 12.9716), 4326)::geography, 40, 'live',        1),
+ ('bom', 'Mumbai',      'मुंबई',     'IN', 'Asia/Kolkata', 'INR', 'en', ST_SetSRID(ST_MakePoint(72.8777, 19.0760), 4326)::geography, 40, 'coming_soon', 2),
+ ('del', 'Delhi NCR',   'दिल्ली',    'IN', 'Asia/Kolkata', 'INR', 'en', ST_SetSRID(ST_MakePoint(77.2090, 28.6139), 4326)::geography, 50, 'coming_soon', 3),
+ ('hyd', 'Hyderabad',   'హైదరాబాద్', 'IN', 'Asia/Kolkata', 'INR', 'en', ST_SetSRID(ST_MakePoint(78.4867, 17.3850), 4326)::geography, 40, 'coming_soon', 4),
+ ('pnq', 'Pune',        'पुणे',      'IN', 'Asia/Kolkata', 'INR', 'en', ST_SetSRID(ST_MakePoint(73.8567, 18.5204), 4326)::geography, 35, 'coming_soon', 5),
+ ('maa', 'Chennai',     'சென்னை',    'IN', 'Asia/Kolkata', 'INR', 'en', ST_SetSRID(ST_MakePoint(80.2707, 13.0827), 4326)::geography, 40, 'coming_soon', 6),
+ ('ccu', 'Kolkata',     'কলকাতা',    'IN', 'Asia/Kolkata', 'INR', 'en', ST_SetSRID(ST_MakePoint(88.3639, 22.5726), 4326)::geography, 40, 'coming_soon', 7);
+
+INSERT INTO irl.categories (id, name_en, name_hi, icon, color, sort_order) VALUES
+ ('music-concerts',  'Music & Concerts',        'संगीत और कॉन्सर्ट',      'music',        '#8D75FF', 1),
+ ('nightlife',       'Nightlife',               'नाइटलाइफ़',             'moon-star',    '#202337', 2),
+ ('food-cafes',      'Food & Cafes',            'खाना और कैफ़े',          'coffee',       '#F59E0B', 3),
+ ('comedy',          'Comedy',                  'कॉमेडी',                'mic',          '#EF6F6C', 4),
+ ('sports-fitness',  'Sports & Fitness',        'खेल और फ़िटनेस',         'dumbbell',     '#22A06B', 5),
+ ('tech-startups',   'Technology & Startups',   'टेक और स्टार्टअप',       'cpu',          '#3B82F6', 6),
+ ('art-culture',     'Art & Culture',           'कला और संस्कृति',        'palette',      '#D946A8', 7),
+ ('travel-outdoors', 'Travel & Outdoors',       'यात्रा और आउटडोर',       'mountain',     '#0E9F8E', 8),
+ ('workshops',       'Workshops',               'वर्कशॉप',               'hammer',       '#B45309', 9),
+ ('networking',      'Networking',              'नेटवर्किंग',            'handshake',    '#6366F1', 10),
+ ('college-events',  'College Events',          'कॉलेज इवेंट',            'graduation-cap','#0EA5E9', 11),
+ ('free-activities', 'Free Activities',         'मुफ़्त गतिविधियाँ',       'gift',         '#84CC16', 12);
+
+INSERT INTO irl.interests (id, category_id, name_en, name_hi, sort_order) VALUES
+ ('live-music',       'music-concerts',  'Live music',          'लाइव म्यूज़िक',       1),
+ ('indie-gigs',       'music-concerts',  'Indie gigs',          'इंडी गिग',            2),
+ ('electronic',       'music-concerts',  'Electronic',          'इलेक्ट्रॉनिक',        3),
+ ('classical-music',  'music-concerts',  'Classical music',     'शास्त्रीय संगीत',     4),
+ ('clubbing',         'nightlife',       'Clubbing',            'क्लबिंग',             5),
+ ('rooftop-bars',     'nightlife',       'Rooftop bars',        'रूफ़टॉप बार',         6),
+ ('pubs-taprooms',    'nightlife',       'Pubs & taprooms',     'पब और टैपरूम',        7),
+ ('street-food',      'food-cafes',      'Street food',         'स्ट्रीट फ़ूड',        8),
+ ('specialty-coffee', 'food-cafes',      'Specialty coffee',    'स्पेशलिटी कॉफ़ी',     9),
+ ('brunch',           'food-cafes',      'Brunch',              'ब्रंच',               10),
+ ('food-trails',      'food-cafes',      'Food trails',         'फ़ूड ट्रेल',          11),
+ ('standup',          'comedy',          'Stand-up',            'स्टैंड-अप',           12),
+ ('improv',           'comedy',          'Improv',              'इम्प्रोव',            13),
+ ('open-mic',         'comedy',          'Open mics',           'ओपन माइक',            14),
+ ('running',          'sports-fitness',  'Running',             'दौड़',                15),
+ ('cycling',          'sports-fitness',  'Cycling',             'साइक्लिंग',           16),
+ ('badminton',        'sports-fitness',  'Badminton',           'बैडमिंटन',            17),
+ ('football',         'sports-fitness',  'Football',            'फ़ुटबॉल',             18),
+ ('yoga',             'sports-fitness',  'Yoga',                'योग',                 19),
+ ('bowling',          'sports-fitness',  'Bowling',             'बॉलिंग',              20),
+ ('startups',         'tech-startups',   'Startups',            'स्टार्टअप',           21),
+ ('ai-ml',            'tech-startups',   'AI & ML',             'एआई और एमएल',         22),
+ ('open-source',      'tech-startups',   'Open source',         'ओपन सोर्स',           23),
+ ('product-design',   'tech-startups',   'Product & design',    'प्रोडक्ट और डिज़ाइन', 24),
+ ('museums',          'art-culture',     'Museums & galleries', 'संग्रहालय और गैलरी',  25),
+ ('theatre',          'art-culture',     'Theatre',             'थिएटर',               26),
+ ('photography',      'art-culture',     'Photography',         'फ़ोटोग्राफ़ी',        27),
+ ('film',             'art-culture',     'Film',                'फ़िल्म',              28),
+ ('trekking',         'travel-outdoors', 'Trekking',            'ट्रेकिंग',            29),
+ ('day-trips',        'travel-outdoors', 'Day trips',           'डे ट्रिप',            30),
+ ('camping',          'travel-outdoors', 'Camping',             'कैंपिंग',             31),
+ ('birdwatching',     'travel-outdoors', 'Birdwatching',        'पक्षी दर्शन',         32),
+ ('pottery-crafts',   'workshops',       'Pottery & crafts',    'मिट्टी के बर्तन और शिल्प', 33),
+ ('board-games',      'networking',      'Board games',         'बोर्ड गेम',           34),
+ ('book-clubs',       'networking',      'Book clubs',          'बुक क्लब',            35),
+ ('language-exchange','networking',      'Language exchange',   'भाषा विनिमय',         36);

@@ -1,0 +1,358 @@
+/**
+ * IRL Around API contract: JSON shapes for /v1.
+ * Source of truth for web, mobile and the Java records in irl-api. Semantics and rules: docs/irl/API.md.
+ * Rules: camelCase, ISO-8601 UTC timestamps, UUID ids, no nulls omitted (absent optional values are null).
+ */
+
+export type Uuid = string;
+export type IsoTime = string;
+export type Lang = 'en' | 'hi';
+
+export interface LatLng { lat: number; lng: number }
+
+export interface Page<T> { items: T[]; nextCursor: string | null }
+
+export type ApiErrorCode =
+  | 'validation_failed' | 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'rate_limited'
+  | 'too_large' | 'unsupported_media' | 'blocked' | 'duplicate' | 'gone' | 'internal';
+
+export interface ApiErrorBody {
+  error: { code: ApiErrorCode; message: string; fields?: Record<string, string> };
+}
+
+// ------------------------------------------------------------------ reference
+
+export interface ImageRef {
+  id: Uuid;
+  /** sm = 480 px, md = 960 px, lg = 1600 px on the long edge. Absolute URLs served by the CDN. */
+  urls: { sm: string; md: string; lg: string };
+  width: number;
+  height: number;
+  /** Dominant colour for the loading placeholder, e.g. "#3A4B6C". */
+  color: string | null;
+  alt: string | null;
+  /** Required credit for third-party licensed photos. Clients must display it when present. */
+  attribution: string | null;
+}
+
+export type CityStatus = 'live' | 'coming_soon' | 'hidden';
+export interface City {
+  id: Uuid; slug: string; name: string; nameLocal: string | null; countryCode: string;
+  timezone: string; currency: string; locale: string; center: LatLng; radiusKm: number; status: CityStatus;
+}
+
+export interface Category { id: string; names: Record<Lang, string>; icon: string; color: string }
+export interface Interest { id: string; categoryId: string | null; names: Record<Lang, string> }
+
+export interface MetaResponse {
+  cities: City[];
+  categories: Category[];
+  interests: Interest[];
+  minAppVersion: { android: string; ios: string; web: string };
+  features: Record<string, boolean>;
+  /** Base URL used to build public share links, e.g. https://irlaround.app */
+  webBaseUrl: string;
+}
+
+// ------------------------------------------------------------------ users
+
+export interface UserSummary {
+  id: Uuid; username: string; displayName: string; avatar: ImageRef | null;
+}
+
+export type Visibility3 = 'public' | 'followers' | 'private';
+
+export interface MeProfileSettings {
+  bio: string | null; website: string | null; instagramHandle: string | null;
+  visibility: Visibility3; activityVisibility: Visibility3; showAttended: boolean;
+}
+
+export interface Me extends UserSummary {
+  email: string | null; emailVerified: boolean; role: 'user' | 'moderator' | 'admin';
+  locale: Lang; cityId: Uuid | null; citySlug: string | null;
+  referralCode: string; interestIds: string[]; profile: MeProfileSettings;
+  onboardingDone: boolean; adultConfirmed: boolean;
+  counts: { followers: number; following: number };
+  organizerIds: Uuid[];
+}
+
+export interface AuthResult {
+  accessToken: string; accessTokenExpiresAt: IsoTime; refreshToken: string; user: Me; isNewUser: boolean;
+}
+
+export type FollowState = 'none' | 'accepted' | 'pending';
+export interface UserProfile extends UserSummary {
+  bio: string | null; website: string | null; instagramHandle: string | null;
+  city: { slug: string; name: string } | null;
+  interests: Interest[];
+  counts: { followers: number; following: number; communities: number };
+  relationship: { following: FollowState; followedBy: boolean; blocked: boolean; isSelf: boolean };
+  /** True when privacy settings hide the details below from this viewer. */
+  restricted: boolean;
+  communities: CommunitySummary[];
+  upcoming: EventCard[];
+  attended: EventCard[] | null;
+}
+
+export type NotificationPrefKey = 'follows' | 'invites' | 'plans' | 'reminders' | 'community' | 'organizer' | 'messages' | 'email';
+export interface Preferences { notifications: Record<NotificationPrefKey, boolean>; units: 'metric' | 'imperial' }
+
+export interface ReferralInfo {
+  code: string; link: string; signups: number; activated: number;
+}
+
+// ------------------------------------------------------------------ events and venues
+
+export interface Price { isFree: boolean; min: number | null; max: number | null; currency: string; label: string }
+export type Confidence = 'confirmed' | 'suggestion' | 'demo';
+export type EventStatus = 'draft' | 'pending_review' | 'published' | 'cancelled' | 'rejected' | 'removed' | 'completed';
+export type AttendanceStatus = 'interested' | 'going';
+
+export interface CategoryChip { id: string; name: string; color: string; icon: string }
+
+export interface OrganizerSummary { id: Uuid; slug: string; name: string; logo: ImageRef | null; verified: boolean }
+
+export interface VenueSummary {
+  id: Uuid; slug: string; citySlug: string; name: string; locality: string | null; address: string | null;
+  location: LatLng; cover: ImageRef | null; categoryIds: string[]; kind: 'venue' | 'landmark' | 'outdoor';
+  distanceKm: number | null; confidence: Confidence; upcomingCount: number;
+}
+
+export interface EventCard {
+  id: Uuid; slug: string; citySlug: string; title: string; category: CategoryChip;
+  startsAt: IsoTime | null; endsAt: IsoTime | null; timezone: string;
+  venue: { id: Uuid; slug: string; name: string } | null; locationName: string | null; location: LatLng | null;
+  /** Present only when the request carried lat and lng. */
+  distanceKm: number | null;
+  price: Price; cover: ImageRef | null; organizer: OrganizerSummary | null;
+  interestedCount: number; goingCount: number; saveCount: number;
+  friendsGoing: { count: number; sample: UserSummary[] };
+  confidence: Confidence; status: EventStatus;
+  /** Explainable ranking reasons, only on ranked feeds. e.g. "Matches your interest in Stand-up". */
+  reasons: string[];
+  me: { saved: boolean; attendance: AttendanceStatus | null } | null;
+}
+
+export interface EventDetail extends EventCard {
+  description: string | null; address: string | null; images: ImageRef[];
+  categories: CategoryChip[]; bookingUrl: string | null; visibility: 'public' | 'unlisted';
+  venueDetail: VenueSummary | null; commentCount: number; shareCount: number;
+  source: { name: string; url: string | null } | null; lastVerifiedAt: IsoTime | null;
+  cancelledReason: string | null; shareUrl: string; canEdit: boolean; createdAt: IsoTime; updatedAt: IsoTime;
+  conversationId: Uuid | null;
+}
+
+export interface EventInput {
+  title: string; description?: string | null; categoryId: string; extraCategoryIds?: string[];
+  venueId?: Uuid | null; organizerId?: Uuid | null; cityId: Uuid;
+  location?: LatLng | null; locationName?: string | null; address?: string | null;
+  startsAt: IsoTime; endsAt?: IsoTime | null; timezone?: string;
+  priceMin?: number | null; priceMax?: number | null; currency?: string; isFree?: boolean;
+  bookingUrl?: string | null; coverImageId?: Uuid | null; imageIds?: Uuid[]; visibility?: 'public' | 'unlisted';
+}
+
+export interface MapPin {
+  id: Uuid; slug: string; citySlug: string; title: string; categoryId: string; color: string;
+  location: LatLng; startsAt: IsoTime | null; priceLabel: string; isFree: boolean; coverUrl: string | null;
+}
+export interface MapResponse { pins: MapPin[]; total: number; truncated: boolean }
+
+export interface Comment { id: Uuid; user: UserSummary; body: string; createdAt: IsoTime; parentId: Uuid | null; canDelete: boolean }
+
+export interface OrganizerDetail extends OrganizerSummary {
+  description: string | null; website: string | null; instagramHandle: string | null;
+  city: { slug: string; name: string } | null; upcoming: EventCard[]; venues: VenueSummary[];
+  verificationStatus: 'none' | 'pending' | 'verified' | 'rejected'; canEdit: boolean; createdAt: IsoTime;
+}
+
+export interface OrganizerEventStats {
+  eventId: Uuid; title: string; startsAt: IsoTime | null; status: EventStatus;
+  impressions: number; views: number; saves: number; interested: number; going: number; shares: number;
+}
+export interface OrganizerAnalytics { totals: Omit<OrganizerEventStats, 'eventId' | 'title' | 'startsAt' | 'status'>; events: OrganizerEventStats[] }
+
+export interface VenueDetail extends VenueSummary {
+  description: string | null; images: ImageRef[]; website: string | null; instagramHandle: string | null;
+  openingHours: Record<string, string> | null; organizers: OrganizerSummary[]; upcoming: EventCard[]; canEdit: boolean;
+}
+
+// ------------------------------------------------------------------ home, search
+
+export interface CollectionRef { id: Uuid; slug: string; title: string; subtitle: string | null; cover: ImageRef | null }
+
+export type HomeSection =
+  | { id: string; kind: 'events'; layout: 'hero' | 'carousel' | 'list'; title: string; subtitle: string | null; seeAll: string | null; items: EventCard[] }
+  | { id: string; kind: 'communities'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: CommunitySummary[] }
+  | { id: string; kind: 'venues'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: VenueSummary[] }
+  | { id: string; kind: 'plans'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: PlanSummary[] }
+  | { id: string; kind: 'categories'; layout: 'chips'; title: string; subtitle: string | null; seeAll: string | null; items: CategoryChip[] }
+  | { id: string; kind: 'collections'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: CollectionRef[] };
+
+export interface HomeFeed {
+  city: City; generatedAt: IsoTime; sections: HomeSection[];
+  /** True when the city has no confirmed events yet; the feed then shows curated suggestions and says so. */
+  curatedOnly: boolean;
+}
+
+export interface SearchResults {
+  query: string;
+  events: EventCard[]; venues: VenueSummary[]; communities: CommunitySummary[];
+  users: UserSummary[]; organizers: OrganizerSummary[];
+  locations: { name: string; citySlug: string; center: LatLng; venueCount: number }[];
+}
+export type SearchType = 'events' | 'venues' | 'communities' | 'users' | 'organizers' | 'locations';
+
+export interface Suggestion {
+  type: 'event' | 'venue' | 'community' | 'category' | 'location' | 'query';
+  label: string; sublabel: string | null; path: string | null;
+}
+
+export interface EventQuery {
+  city?: string; q?: string; category?: string; when?: 'today' | 'tomorrow' | 'weekend' | 'week';
+  from?: IsoTime; to?: IsoTime; free?: boolean; priceMax?: number;
+  sort?: 'relevance' | 'date' | 'popular' | 'distance'; lat?: number; lng?: number; radiusKm?: number;
+  venueId?: Uuid; organizerId?: Uuid; communityId?: Uuid; cursor?: string; limit?: number;
+}
+
+// ------------------------------------------------------------------ communities
+
+export interface CommunitySummary {
+  id: Uuid; slug: string; citySlug: string; name: string; description: string | null;
+  cover: ImageRef | null; category: CategoryChip | null; memberCount: number;
+  visibility: 'public' | 'private'; joinPolicy: 'open' | 'approval'; confidence: 'confirmed' | 'demo';
+  me: { role: 'owner' | 'moderator' | 'member'; status: 'active' | 'pending' | 'banned' } | null;
+  memberSample: UserSummary[];
+}
+export interface CommunityDetail extends CommunitySummary {
+  owner: UserSummary | null; moderators: UserSummary[]; upcoming: EventCard[]; shareUrl: string;
+  canEdit: boolean; canModerate: boolean; conversationId: Uuid | null; createdAt: IsoTime;
+}
+export interface CommunityMember { user: UserSummary; role: 'owner' | 'moderator' | 'member'; status: 'active' | 'pending' | 'banned'; joinedAt: IsoTime }
+export interface CommunityPost {
+  id: Uuid; author: UserSummary; body: string; image: ImageRef | null; event: EventCard | null;
+  pinned: boolean; createdAt: IsoTime; canDelete: boolean;
+}
+export interface CommunityInput {
+  name: string; description?: string | null; categoryId?: string | null; cityId: Uuid;
+  coverImageId?: Uuid | null; visibility?: 'public' | 'private'; joinPolicy?: 'open' | 'approval';
+}
+
+// ------------------------------------------------------------------ squad plans
+
+export type PlanStatus = 'voting' | 'finalized' | 'cancelled' | 'completed';
+export interface PlanSummary {
+  id: Uuid; title: string; timeLabel: string | null; startsAt: IsoTime | null; status: PlanStatus;
+  memberCount: number; optionCount: number; host: UserSummary; cover: ImageRef | null;
+  me: { role: 'host' | 'member'; status: 'invited' | 'joined' | 'declined' | 'left' } | null;
+}
+export interface PlanOption {
+  id: Uuid; title: string; note: string | null; event: EventCard | null; venue: VenueSummary | null;
+  position: number; votes: number; voters: UserSummary[]; votedByMe: boolean;
+}
+export interface PlanMember { user: UserSummary; role: 'host' | 'member'; status: 'invited' | 'joined' | 'declined' | 'left'; joinedAt: IsoTime }
+export interface PlanDetail extends PlanSummary {
+  description: string | null; city: { slug: string; name: string } | null; endsAt: IsoTime | null;
+  options: PlanOption[]; members: PlanMember[]; chosenOptionId: Uuid | null;
+  joinPolicy: 'link' | 'invited_only'; maxMembers: number; votingClosesAt: IsoTime | null;
+  /** Public invitation link. Only returned to members. */
+  shareUrl: string | null; conversationId: Uuid | null; createdAt: IsoTime;
+}
+/** Public preview of a plan reached through a share link. Reveals no member list. */
+export interface PlanPreview {
+  title: string; timeLabel: string | null; startsAt: IsoTime | null; status: PlanStatus; host: UserSummary;
+  memberCount: number; maxMembers: number; options: { title: string; coverUrl: string | null }[]; joinable: boolean;
+}
+export interface PlanInput {
+  title: string; description?: string | null; timeLabel?: string | null; startsAt?: IsoTime | null; endsAt?: IsoTime | null;
+  cityId?: Uuid | null; joinPolicy?: 'link' | 'invited_only'; maxMembers?: number; votingClosesAt?: IsoTime | null;
+  options?: PlanOptionInput[];
+}
+export interface PlanOptionInput { title: string; note?: string | null; eventId?: Uuid | null; venueId?: Uuid | null }
+
+export interface Invitation {
+  id: Uuid; kind: 'plan' | 'event' | 'community'; inviter: UserSummary; message: string | null; createdAt: IsoTime;
+  status: 'pending' | 'accepted' | 'declined' | 'revoked' | 'expired';
+  plan: PlanSummary | null; event: EventCard | null; community: CommunitySummary | null;
+}
+
+// ------------------------------------------------------------------ activity and messaging
+
+export type NotificationType =
+  | 'follow' | 'follow_request' | 'invitation' | 'plan_update' | 'plan_vote' | 'plan_finalized' | 'plan_cancelled'
+  | 'event_reminder' | 'event_changed' | 'event_cancelled' | 'event_approved' | 'event_rejected'
+  | 'community_update' | 'community_join_request' | 'organizer_announcement' | 'organizer_verified'
+  | 'organizer_rejected' | 'message' | 'moderation' | 'system';
+
+export interface TargetRef {
+  kind: 'event' | 'plan' | 'community' | 'user' | 'conversation' | 'organizer' | 'venue' | 'none';
+  id: Uuid | null; citySlug: string | null; slug: string | null; username: string | null;
+}
+export interface AppNotification {
+  id: Uuid; type: NotificationType; title: string; body: string | null; actor: UserSummary | null;
+  target: TargetRef; readAt: IsoTime | null; createdAt: IsoTime;
+}
+
+export interface Message {
+  id: number; conversationId: Uuid; sender: UserSummary | null; kind: 'text' | 'system'; body: string;
+  replyToId: number | null; createdAt: IsoTime; deleted: boolean; clientMsgId: Uuid | null;
+}
+export interface Conversation {
+  id: Uuid; kind: 'event' | 'plan' | 'community' | 'dm'; title: string; subtitle: string | null;
+  avatar: ImageRef | null; participants: UserSummary[]; lastMessage: Message | null; unreadCount: number;
+  muted: boolean; target: TargetRef;
+}
+
+// ------------------------------------------------------------------ safety, uploads, analytics
+
+export type ReportTargetType = 'user' | 'event' | 'venue' | 'community' | 'community_post' | 'comment' | 'message' | 'plan' | 'organizer';
+export type ReportReason = 'spam' | 'harassment' | 'hate' | 'sexual' | 'violence' | 'scam' | 'misleading' | 'illegal' | 'underage' | 'duplicate' | 'other';
+export interface ReportInput { targetType: ReportTargetType; targetId: string; reason: ReportReason; details?: string | null }
+
+export type AnalyticsEventName =
+  | 'app_open' | 'registration_completed' | 'onboarding_completed' | 'city_selected' | 'interests_selected'
+  | 'event_impression' | 'event_click' | 'event_view' | 'event_save' | 'event_unsave' | 'event_interested' | 'event_going' | 'event_share'
+  | 'invite_sent' | 'plan_created' | 'plan_joined' | 'plan_voted' | 'community_joined' | 'search_performed' | 'map_opened'
+  | 'venue_view' | 'community_view' | 'organizer_event_created';
+export interface AnalyticsEventInput {
+  name: AnalyticsEventName; occurredAt?: IsoTime; entityType?: 'event' | 'venue' | 'community' | 'plan' | 'organizer' | null;
+  entityId?: Uuid | null; surface?: string | null; props?: Record<string, string | number | boolean>;
+}
+export interface AnalyticsBatch { anonId: Uuid; platform: 'android' | 'ios' | 'web'; citySlug?: string | null; events: AnalyticsEventInput[] }
+
+// ------------------------------------------------------------------ admin
+
+export interface AdminUserRow extends UserSummary {
+  email: string | null; role: 'user' | 'moderator' | 'admin'; status: 'active' | 'suspended' | 'deleted';
+  citySlug: string | null; createdAt: IsoTime; lastSeenAt: IsoTime | null; reportCount: number;
+}
+export interface AdminEventRow extends EventCard {
+  createdBy: UserSummary | null; createdAt: IsoTime; sourceName: string | null; duplicateOf: Uuid | null; reportCount: number;
+}
+export interface AdminOrganizerRow extends OrganizerSummary {
+  owner: UserSummary; verificationStatus: 'none' | 'pending' | 'verified' | 'rejected';
+  evidence: string | null; requestId: Uuid | null; requestedAt: IsoTime | null; eventCount: number;
+}
+export interface AdminReport {
+  id: Uuid; reporter: UserSummary; targetType: ReportTargetType; targetId: string; reason: ReportReason; details: string | null;
+  status: 'open' | 'reviewing' | 'actioned' | 'dismissed'; createdAt: IsoTime; targetPreview: { title: string; path: string | null } | null;
+  openReportsOnTarget: number;
+}
+export interface DuplicateGroup { key: string; events: AdminEventRow[] }
+export interface EventSourceRow {
+  id: Uuid; kind: string; name: string; baseUrl: string | null; permissionStatus: 'permitted' | 'pending' | 'unknown';
+  enabled: boolean; lastSyncedAt: IsoTime | null; eventCount: number; licenseNote: string | null;
+}
+export interface ImportResult { created: number; updated: number; skipped: number; duplicates: number; errors: { row: number; message: string }[] }
+
+export interface AnalyticsSummary {
+  range: { from: IsoTime; to: IsoTime };
+  registeredUsers: number; newUsers: number; dau: number; wau: number; mau: number;
+  /** Distinct users in the last 7 days who saved, marked interest/going, shared, created or joined a plan, or joined a community. */
+  weeklyMeaningfulUsers: number;
+  eventsPublished: number; impressions: number; clicks: number; saves: number; shares: number; interested: number; going: number;
+  newUsersByCity: { citySlug: string; users: number }[];
+  daily: { day: string; users: number; impressions: number; saves: number; interested: number; shares: number; registrations: number }[];
+  retention: { cohortWeek: string; size: number; week1: number; week2: number; week4: number }[];
+  topEvents: { eventId: Uuid; title: string; impressions: number; saves: number; interested: number }[];
+  organizerActivity: { organizerId: Uuid; name: string; eventsPublished: number; interested: number; saves: number }[];
+}

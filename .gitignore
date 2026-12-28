@@ -26,3 +26,23 @@ vanishr-b7616-*.json
 download/ota/*.new
 *.hprof
 *.dump
+
+# IRL Around platform (web, mobile, shared)
+node_modules/
+.next/
+.expo/
+.turbo/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+apps/mobile/android/
+apps/mobile/ios/
+apps/mobile/.gradle/
+.wrangler/
+.open-next/
+irl-media/
+.irl-local/

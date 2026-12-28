@@ -1,0 +1,243 @@
+# IRL Around API (`/v1`)
+
+JSON shapes: [packages/shared/src/types.ts](../../packages/shared/src/types.ts) (authoritative). This file lists endpoints and the rules behind them.
+Base URL in development: `http://localhost:8080` (profile `irl`, TLS off in dev). Production: `https://<api-host>/v1`.
+
+## Conventions
+
+* **Auth levels:** `public` (works anonymously, personalised if a token is sent), `user`, `org` (member of the organizer in question), `mod` (moderator or admin), `admin`.
+  Token: `Authorization: Bearer <jwt>`. Access token 15 minutes; refresh token 60 days, rotated on every use; reuse of a rotated token revokes its whole family.
+* **Errors:** `{ "error": { "code", "message", "fields"? } }`. 400 `validation_failed` (with `fields`), 401 `unauthorized`, 403 `forbidden`, 404 `not_found`
+  (also used for content the viewer may not see, so existence is not leaked), 409 `conflict`/`duplicate`, 410 `gone`, 413 `too_large`, 415 `unsupported_media`, 429 `rate_limited` (with `Retry-After`).
+  Messages never echo request bodies.
+* **Pagination:** `?limit=` (default 20, max 50) and `?cursor=` (opaque). Response `{ items, nextCursor }`. Keyset based; never offset.
+* **Idempotency:** `POST` creates for events, plans, communities, posts, messages and reports accept `Idempotency-Key` (8 to 80 chars). A repeat with the same key and user returns the first result.
+  Without a key, an identical create by the same user within 60 seconds returns 409 `duplicate`.
+* **Time:** UTC ISO-8601. Clients display in the city's `timezone`. "Today", "tomorrow" and "weekend" are evaluated in the city's time zone (weekend = Friday 17:00 to Sunday 23:59).
+* **Distance:** only returned when the request has `lat` and `lng`. The server never stores them and never logs them. Ordering by distance uses `ST_Distance` on `geography` with the GiST index (`ST_DWithin` first).
+* **Blocks:** content authored by users who blocked the viewer, or whom the viewer blocked, is excluded from every list and 404s on direct access (messages, comments, posts, profiles, plans).
+* **Caching:** anonymous requests without `lat`/`lng` get `Cache-Control: public, max-age=30, stale-while-revalidate=120` and a strong `ETag` on detail endpoints; any request with `Authorization` or coordinates gets `private, no-store`. Always `Vary: Authorization, Accept-Language`.
+* **Language:** `Accept-Language` (`en`, `hi`) only affects server-generated strings (ranking reasons, push text). Entity names come in `names` maps.
+* **Rate limits** (per user, or per IP-hash when anonymous; fixed windows in Redis): auth 10/min/IP, email code 3/10 min/address, search 60/min, writes 60/min, event create 10/day (non-organizers 3/day), messages 30/min, reports 10/day, uploads 20/hour, analytics 30 batches/min.
+* **Privacy:** user coordinates are never persisted. Email addresses are never returned to anyone except their owner and admins.
+
+## Public and meta
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| GET | `/v1/meta` | public | `MetaResponse`: live and coming-soon cities, categories, interests, feature flags. Cache 5 min. |
+| GET | `/v1/cities` | public | `City[]` (status live or coming_soon). |
+| GET | `/v1/cities/{slug}` | public | `City`. |
+| POST | `/v1/cities/{slug}/waitlist` | public | `{ email }` for coming-soon cities. 204. |
+| GET | `/v1/seo/sitemap?type=events\|venues\|communities\|cities&page=1` | public | `{ urls: {path, lastModified}[], hasMore }`, 5000 per page, published public content only. |
+
+## Auth
+
+| Method | Path | Body | Result |
+|---|---|---|---|
+| POST | `/v1/auth/email/start` | `{ email }` | 204. Sends a 6-digit code (10 min, 5 attempts). Always 204 so addresses cannot be probed. |
+| POST | `/v1/auth/email/verify` | `{ email, code, referralCode?, adultConfirmed? }` | `AuthResult`. Creates the user on first use. |
+| POST | `/v1/auth/google` | `{ idToken, referralCode?, adultConfirmed? }` | `AuthResult`. Verifies audience (web and Android client ids from config), signature, expiry. |
+| POST | `/v1/auth/apple` | `{ identityToken, fullName?, referralCode?, adultConfirmed? }` | `AuthResult`. Verifies against Apple JWKS, audience = bundle id. |
+| POST | `/v1/auth/refresh` | `{ refreshToken }` | `AuthResult` (new pair). |
+| POST | `/v1/auth/logout` | `{ refreshToken }` | 204. Revokes the family. |
+
+New accounts are created with a generated username (`name` plus digits) and `displayName` from the provider; the user finishes it in onboarding. `adultConfirmed` is required (true) for new accounts: the product is 18+.
+
+## Me
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| GET | `/v1/me` | user | `Me`. |
+| PATCH | `/v1/me` | user | Any of `displayName, username, avatarImageId, cityId, locale, bio, website, instagramHandle, visibility, activityVisibility, showAttended, onboardingDone`. Username unique, 3 to 30 of `a-z0-9_.`. |
+| PUT | `/v1/me/interests` | user | `{ interestIds: string[] }` (max 20), replaces the set. |
+| GET/PUT | `/v1/me/preferences` | user | `Preferences`. |
+| DELETE | `/v1/me` | user | Account deletion: anonymises the user row (`Deleted user`, email and username freed), deletes identities, tokens, push tokens, interests, follows, blocks, attendance, saves, plan memberships, community memberships, notifications, search history, DM conversations; keeps public content only as anonymous. 204. Requires `{ confirm: "DELETE" }`. |
+| GET | `/v1/me/export` | user | JSON export of everything stored about the user. |
+| POST | `/v1/me/push-tokens` | user | `{ token, platform, deviceLabel? }`. |
+| DELETE | `/v1/me/push-tokens/{token}` | user | |
+| GET | `/v1/me/saved` | user | `Page<EventCard>` newest save first. |
+| GET | `/v1/me/events?status=going\|interested&when=upcoming\|past` | user | `Page<EventCard>`. |
+| GET | `/v1/me/plans` | user | `Page<PlanSummary>` (joined or invited). |
+| GET | `/v1/me/communities` | user | `CommunitySummary[]`. |
+| GET | `/v1/me/organizers` | user | `OrganizerDetail[]` the user belongs to. |
+| GET | `/v1/me/referral` | user | `ReferralInfo`. |
+| GET | `/v1/me/blocks` | user | `UserSummary[]`. |
+| GET/DELETE | `/v1/me/search-history` | user | `string[]` newest first (max 20) / clear all. `DELETE /v1/me/search-history/{query}` removes one. |
+| GET | `/v1/me/invitations` | user | `Page<Invitation>` (pending first). |
+
+## Users and social graph
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| GET | `/v1/users/{usernameOrId}` | public | `UserProfile`. Honours `visibility` (`private` and not self: `restricted=true`, no lists) and `activityVisibility` for `upcoming`/`attended`. |
+| GET | `/v1/users/{id}/followers`, `/following` | public | `Page<UserSummary>`. Hidden when the profile is private to the viewer. |
+| PUT/DELETE | `/v1/users/{id}/follow` | user | Private profiles create a `pending` follow. |
+| GET | `/v1/me/follow-requests` | user | `UserSummary[]`; `POST /v1/me/follow-requests/{userId}/accept\|decline`. |
+| PUT/DELETE | `/v1/users/{id}/block` | user | Block also removes follows both ways. |
+| POST | `/v1/events/{id}/invite` | user | `{ userIds: Uuid[] }` (max 20, only followers/following). Sends `invitation` notifications. |
+
+## Discovery
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| GET | `/v1/cities/{slug}/home?lat&lng` | public | `HomeFeed`. See "Home feed". |
+| GET | `/v1/events` | public | `Page<EventCard>` filtered by `EventQuery`. Default sort `relevance` (ranking below) when `city` is given. |
+| GET | `/v1/events/map?city&bbox=west,south,east,north&category&when&free&q` | public | `MapResponse`, at most 300 pins, ordered by ranking; `truncated` when more exist. Uses `&&` on the GiST index. |
+| GET | `/v1/events/{id}` and `/v1/cities/{city}/events/{slug}` | public | `EventDetail`. Draft, pending, rejected, removed: only creator, organizer members, mods. `unlisted`: anyone with the link. Records nothing; clients send `event_view`. |
+| GET | `/v1/events/{id}/similar` | public | `EventCard[]` (same category and nearby dates, then same venue), max 12. |
+| GET | `/v1/events/{id}/attendees?status=going\|interested` | public | `Page<UserSummary>`; people the viewer follows first; honours `activityVisibility` (hidden users are counted but not listed). |
+| GET | `/v1/events/{id}/comments` | public | `Page<Comment>`. |
+| POST | `/v1/events/{id}/comments` | user | `{ body, parentId? }`. |
+| DELETE | `/v1/events/{id}/comments/{commentId}` | user/mod | Author, event organizer members, mods. |
+| POST | `/v1/events` | user | `EventInput`. See "Event creation". Returns `EventDetail`. |
+| PATCH | `/v1/events/{id}` | org/creator | Same fields. Changes to time, venue or location notify attendees (`event_changed`). |
+| POST | `/v1/events/{id}/cancel` | org/creator | `{ reason }`. Notifies attendees (`event_cancelled`). |
+| DELETE | `/v1/events/{id}` | org/creator | Soft remove (status `removed`). |
+| PUT/DELETE | `/v1/events/{id}/save` | user | Idempotent. |
+| PUT/DELETE | `/v1/events/{id}/attendance` | user | PUT `{ status: 'interested' \| 'going' }`. Going or interested joins the event conversation. |
+| POST | `/v1/events/{id}/share` | public | `{ channel }`. Counts a share; returns `{ url }`. |
+| GET | `/v1/events/{id}/conversation` | user | `Conversation` (created on demand). Only attendees may read or post. |
+| GET | `/v1/venues` | public | `Page<VenueSummary>` (`city, q, category, lat, lng, radiusKm, bbox`). |
+| GET | `/v1/venues/{id}` and `/v1/cities/{city}/venues/{slug}` | public | `VenueDetail`. |
+| POST | `/v1/venues` | org | `{ name, description, cityId, address, locality, location, categoryIds, kind, coverImageId, website, instagramHandle, organizerId }`; non-verified organizers: `pending_review`. PATCH `/v1/venues/{id}`. |
+| POST | `/v1/organizers` | user | `{ name, description, cityId, website, instagramHandle, logoImageId }`. Creator becomes owner. |
+| GET/PATCH | `/v1/organizers/{id}` and `/v1/organizers/by-slug/{slug}` | public/org | `OrganizerDetail`. |
+| POST | `/v1/organizers/{id}/verification-request` | org | `{ evidence }`. |
+| GET | `/v1/organizers/{id}/analytics?days=30` | org | `OrganizerAnalytics`. |
+| POST | `/v1/organizers/{id}/announcements` | org | `{ eventId, message }`. Notifies attendees of that event (`organizer_announcement`), max 3 per event per day. |
+| GET | `/v1/search?q&city&types=events,venues,...&lat&lng&limit` | public | `SearchResults` (limit applies per type, default 5). Full text on `tsvector`, typo tolerance through `pg_trgm` similarity >= 0.3. Records search history for signed-in users (not for empty or 1-character queries). |
+| GET | `/v1/search/suggest?q&city` | public | `Suggestion[]` (max 8), prefix and trigram match over events, venues, communities, categories, localities. |
+| GET | `/v1/search/events?q&...` | public | Same as `GET /v1/events` with `q` required (kept for client clarity). |
+
+### Home feed (`GET /v1/cities/{slug}/home`)
+
+Anonymous works. Sections are omitted when empty; each holds at most 12 items (hero: 5). Order and ids:
+
+1. `featured` (hero): active `featured_slots` for the city, else the top ranked upcoming event.
+2. `categories` (chips): all categories.
+3. `happening-today`: starts today (city time zone), ordered by start time, then ranking.
+4. `friends-interested` (signed in): events where people the viewer follows are going or interested.
+5. `this-weekend`.
+6. `popular-near-you`: popularity within `radiusKm` of `lat,lng` if given, else city-wide.
+7. `trending`: highest saves + interested + shares in the last 72 hours.
+8. `by-interest` (signed in): one `events` section per top 2 user interests (id `interest-<id>`).
+9. `collections`: published curated collections.
+10. `communities`: by member count, interest overlap boosted.
+11. `plans` (signed in): `spontaneous-plans`: open `voting` plans in the city from people the viewer follows, or the viewer's own.
+12. `venues`: recommended venues by upcoming count and proximity.
+
+`curatedOnly=true` and `suggestion` items fill the feed when the city has fewer than 3 confirmed upcoming events, and the client says "Curated suggestions".
+
+### Ranking (rule based, explainable)
+
+Candidates: published, public, not completed, `starts_at` within the next 60 days (or `suggestion`), same city, not from blocked users; at most 300 rows pulled with indexes, scored in Java.
+
+```
+score = 0.30 * interest   + 0.25 * proximity + 0.20 * timing + 0.15 * popularity + 0.10 * freshness
+interest   = 1 if event category or an extra category is the category of one of the user's interests (else 0.4 if user saved/attended that category in the last 60 days, else 0)
+proximity  = exp(-distanceKm / 15)            (0.5 when no coordinates)
+timing     = 1 for today, 0.85 within 48 h, 0.7 this weekend, then exp(-daysAway / 14)
+popularity = min(1, ln(1 + saves + 2*interested + 3*going + 2*shares) / ln(1 + 200))
+freshness  = 1 for published < 3 days ago, decaying linearly to 0 over 30 days
+```
+
+`reasons` carries the top two contributors in the request language, for example "Matches your interest in Stand-up", "2.1 km away", "Happening today", "12 people are going", "3 people you follow are interested". Anonymous users get weights `0.35 proximity, 0.30 timing, 0.25 popularity, 0.10 freshness`.
+
+### Event creation rules
+
+* `confirmed` events require a start time in the future (past times only for admins importing history).
+* Admin, moderator, and members of a **verified** organizer: published immediately. Everyone else: `visibility='public'` goes to `pending_review` (moderation queue); `visibility='unlisted'` publishes immediately but is not in feeds, search or sitemaps (link only).
+* Slug: kebab-case title plus `-` plus 4 random base36 characters, unique per city, immutable.
+* Duplicate detection: `dedupe_key = sha1(lower(title without punctuation) | date(starts_at in city tz) | venue_id or rounded location)`. A matching key in the same city blocks the create with 409 `duplicate` for non-admins; imports record `duplicate_count` and keep the first event.
+* Location: from `venueId`, else `location` (required for non-venue events unless `suggestion`). Cities limit: the point must be within 3 x `radiusKm` of the city centre.
+* Text is stored as plain text; clients render it as text (no HTML). URLs must be `https`.
+* Counters (`interested_count`, `going_count`, `save_count`, `share_count`, `comment_count`) are maintained in the same transaction as the change.
+* Status flow: `draft`/`pending_review` -> `published` -> `completed` (job, after `ends_at`, or 6 h after `starts_at` when no end) ; `published` -> `cancelled`; any -> `removed`; `pending_review` -> `rejected`.
+
+## Communities
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| GET | `/v1/communities?city&q&category` | public | `Page<CommunitySummary>`; private ones only for members. |
+| GET | `/v1/communities/{id}` and `/v1/cities/{city}/communities/{slug}` | public | `CommunityDetail`. Private: members only (others 404). |
+| POST | `/v1/communities` | user | `CommunityInput`. Creator is owner. Verified organizers and admins publish immediately; others `pending_review` for the first community, later ones publish (max 3 communities per user). |
+| PATCH | `/v1/communities/{id}` | owner/mod | |
+| PUT | `/v1/communities/{id}/membership` | user | Join. `join_policy=approval` creates `pending`. DELETE leaves (the owner cannot leave without transferring). |
+| GET | `/v1/communities/{id}/members?status=pending` | member/mod | `Page<CommunityMember>`; pending only for mods. |
+| PUT | `/v1/communities/{id}/members/{userId}` | mod | `{ role?, status? }` approve, promote, demote, ban (owner only changes roles). |
+| GET/POST | `/v1/communities/{id}/posts` | member | `Page<CommunityPost>`; POST `{ body, imageId?, eventId? }`. |
+| DELETE | `/v1/communities/{id}/posts/{postId}` | author/mod | Soft remove. `PUT .../pin` mod. |
+| GET | `/v1/communities/{id}/events` | public | `Page<EventCard>`. `POST /v1/communities/{id}/events {eventId}` (mod) attaches an event. |
+| GET | `/v1/communities/{id}/conversation` | member | `Conversation`. |
+
+## Squad Plans
+
+Voting is **approval voting**: each member can vote for any number of options; the most votes wins (ties resolved by the host when finalising).
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| POST | `/v1/plans` | user | `PlanInput` (options optional). Creator is host and member. Returns `PlanDetail`. Max 10 open plans per user. |
+| GET | `/v1/plans/{id}` | member | `PlanDetail`. Non-members (including invitees) get the same for `invited`, else 404. |
+| PATCH | `/v1/plans/{id}` | host | Title, description, time, joinPolicy, maxMembers, votingClosesAt (only while `voting`). |
+| POST | `/v1/plans/{id}/options` | member | `PlanOptionInput`; max 8 options; members may add if the plan is `voting`. |
+| DELETE | `/v1/plans/{id}/options/{optionId}` | host / option creator | Removes votes for it. |
+| PUT | `/v1/plans/{id}/votes` | member | `{ optionIds: Uuid[] }` replaces the caller's votes. Notifies the host once per voter per day (`plan_vote`). |
+| POST | `/v1/plans/{id}/finalize` | host | `{ optionId }`; status `finalized`; copies option time to the plan if set; notifies members (`plan_finalized`); posts a system message. |
+| POST | `/v1/plans/{id}/cancel` | host | Notifies members (`plan_cancelled`). |
+| POST | `/v1/plans/{id}/complete` | host or job | After `starts_at`. |
+| DELETE | `/v1/plans/{id}/membership` | member | Leave (host cannot leave a plan that has other members: cancel or hand over by finalising). |
+| POST | `/v1/plans/{id}/invitations` | member | `{ userIds, message? }` (max 20, `invited_only` plans: host only). Creates `Invitation`s. |
+| POST | `/v1/invitations/{id}/accept` and `/decline` | invitee | Accept joins the plan, event interest, or community. |
+| GET | `/v1/plans/shared/{token}` | public | `PlanPreview`. |
+| POST | `/v1/plans/shared/{token}/join` | user | Joins when `joinable`; returns `PlanDetail`. |
+| GET | `/v1/plans/{id}/conversation` | member | `Conversation`. |
+
+## Activity, messaging, safety
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| GET | `/v1/notifications?unread=true` | user | `Page<AppNotification>` plus header `X-Unread-Count`. |
+| GET | `/v1/notifications/unread-count` | user | `{ count }`. |
+| POST | `/v1/notifications/read` | user | `{ ids?: Uuid[], all?: boolean }`. |
+| GET | `/v1/conversations` | user | `Page<Conversation>` by last message. |
+| POST | `/v1/conversations/dm` | user | `{ userId }`. Allowed unless blocked either way. Non-followers: max 5 new threads per day. |
+| GET | `/v1/conversations/{id}/messages?before=<id>&after=<id>&limit` | member | `{ items: Message[], hasMore }` ascending; clients poll with `after`. |
+| POST | `/v1/conversations/{id}/messages` | member | `{ body, replyToId?, clientMsgId }` (idempotent on `clientMsgId`). |
+| POST | `/v1/conversations/{id}/read` | member | `{ lastMessageId }`. |
+| PUT | `/v1/conversations/{id}/mute` | member | `{ muted }`. |
+| DELETE | `/v1/conversations/{id}/messages/{messageId}` | sender/mod | Soft delete. |
+| POST | `/v1/reports` | user | `ReportInput`. Same target twice while open: 409 `duplicate`. 204 otherwise. |
+| PUT | `/v1/uploads/images` | user | Raw body, `Content-Type: image/jpeg` or `image/png`, at most 5 MB and 12 megapixels; magic bytes are checked, metadata (EXIF, GPS) stripped, re-encoded to three JPEG variants. Optional `?alt=`. Returns `ImageRef`. |
+| POST | `/v1/analytics/events` | public | `AnalyticsBatch` (max 50 events). Unknown names ignored. 202. |
+
+Push: FCM data message `{ type, title, body, target }`. Pushes honour `Preferences.notifications`; one push per conversation per 5 minutes; no push for an action the recipient caused; reminders at 24 h and 2 h before (`day_before`, `two_hours`) for `going` (and `interested` at 24 h only).
+
+## Admin (`/v1/admin/**`, role `mod` or `admin`; marked A when admin only)
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/v1/admin/overview` | counts and the open queues (events pending, reports open, organizer requests). |
+| GET | `/v1/admin/users?q&status&role` | `Page<AdminUserRow>`. `POST /v1/admin/users/{id}/suspend\|restore` (`{reason}`), `PUT /v1/admin/users/{id}/role` **A**. |
+| GET | `/v1/admin/events?status&q&city&source` | `Page<AdminEventRow>`. `POST /v1/admin/events/{id}/approve\|reject\|remove\|restore` (`{reason}`), `PATCH /v1/admin/events/{id}`. |
+| POST/GET/DELETE | `/v1/admin/featured` | `{ cityId, eventId, startsAt, endsAt, position }`. |
+| GET | `/v1/admin/duplicates?city` | `DuplicateGroup[]`; `POST /v1/admin/events/{id}/merge {intoId}` moves attendees/saves/comments, marks `duplicate_of`, removes. |
+| GET | `/v1/admin/venues?status`, `POST /v1/admin/venues/{id}/approve\|hide` | |
+| GET | `/v1/admin/organizers?status=pending` | `Page<AdminOrganizerRow>`; `POST /v1/admin/organizers/{id}/verify\|reject` (`{note}`) updates notification `organizer_verified` / `organizer_rejected`. |
+| GET | `/v1/admin/communities?status`, `POST /v1/admin/communities/{id}/approve\|hide\|remove` | |
+| GET | `/v1/admin/reports?status=open&targetType` | `Page<AdminReport>`. `POST /v1/admin/reports/{id}/resolve` `{ action: 'dismiss' \| 'hide' \| 'remove' \| 'warn' \| 'suspend', note }` records a `moderation_actions` row and an `audit_log` entry. |
+| GET/POST/PATCH | `/v1/admin/cities` | **A**. Status, centre, radius, time zone, currency. A city goes live by `status='live'`. |
+| GET/POST/PATCH | `/v1/admin/sources` | `EventSourceRow`; a source with `permission_status != 'permitted'` cannot be enabled (database constraint). |
+| POST | `/v1/admin/imports/csv?sourceId&cityId&dryRun=true` | Body `text/csv`; header columns: `title,description,category,starts_at,ends_at,venue,address,lat,lng,price_min,price_max,currency,booking_url,organizer,external_id,image_url`. Dry run reports without writing. Returns `ImportResult`. Imported rows publish only when the source is `permitted` and `kind` is csv/partner/editorial; `image_url` is ignored (images are uploaded separately so licences are clear). |
+| GET/POST | `/v1/admin/collections` | Curated collections of events/venues/communities. |
+| GET | `/v1/admin/analytics?from&to&city` | `AnalyticsSummary`. |
+| GET | `/v1/admin/audit?limit` | Recent `audit_log` rows. |
+
+## Jobs (inside the JVM, `@Scheduled`, safe to run on more than one instance)
+
+Every minute: due reminders and plan voting deadlines. Every 15 minutes: mark ended events `completed`. Hourly: purge expired email codes, refresh-token families, idempotency keys (24 h). Nightly: analytics rollup into `analytics_daily`, delete raw `analytics_events` older than 180 days, hard-delete accounts anonymised more than 30 days ago.
+
+## Demo and curated data
+
+* `irl.demo-data.enabled=true` (default **false**, true in the `dev` and e2e profiles) inserts clearly named sample users, venues, events, communities and plans with `confidence='demo'` and `event_sources.kind='demo'`. Clients show a "Sample" label and never present them as real events.
+* `data/curated/` holds the production-safe curated suggestions (public landmarks and outdoor places, no dates, no prices) that an admin imports with the CSV tool.
