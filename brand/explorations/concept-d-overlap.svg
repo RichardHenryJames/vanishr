@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Concept D "Overlap": a ring (the city around you) slides over a lime disc (the spark); a clear gap keeps both readable in one colour. -->
+  <defs>
+    <mask id="halo" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <circle cx="46" cy="60" r="33" fill="none" stroke="#000" stroke-width="25"/>
+    </mask>
+  </defs>
+  <circle cx="76" cy="60" r="31" fill="#B8F36B" mask="url(#halo)"/>
+  <circle cx="46" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="13"/>
+</svg>

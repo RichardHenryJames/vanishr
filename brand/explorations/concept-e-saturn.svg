@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Concept E "Saturn": a tilted ring orbits a lime point and passes in front of it. -->
+  <defs>
+    <mask id="planet-halo" maskUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="160">
+      <rect x="-20" y="-20" width="160" height="160" fill="#fff"/>
+      <ellipse cx="60" cy="60" rx="48" ry="17" fill="none" stroke="#000" stroke-width="22" transform="rotate(-24 60 60)"/>
+    </mask>
+    <clipPath id="back-half"><rect x="-20" y="-20" width="160" height="80" transform="rotate(-24 60 60)"/></clipPath>
+    <clipPath id="front-half"><rect x="-20" y="60" width="160" height="80" transform="rotate(-24 60 60)"/></clipPath>
+  </defs>
+  <ellipse cx="60" cy="60" rx="48" ry="17" fill="none" stroke="currentColor" stroke-width="9" clip-path="url(#back-half)"/>
+  <circle cx="60" cy="60" r="25" fill="#B8F36B"/>
+  <ellipse cx="60" cy="60" rx="48" ry="17" fill="none" stroke="currentColor" stroke-width="9" clip-path="url(#front-half)"/>
+</svg>
