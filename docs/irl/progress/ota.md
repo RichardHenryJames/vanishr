@@ -14,8 +14,8 @@ Branch `irl-ota`, worktree `..\vanishr-wt\ota`. Brief: `docs/irl/briefs/ota.md`.
 | 5. Java tests | 57 passing (`-Dtest=Ota*Test`, 28 Dec 21:30) |
 | 5b. Gaps: Windows backslashes in `metadata.json`, absolute directory in production, public request limits | done (59 tests) |
 | 6. Node CLI (`scripts/ota-self`: gen-signing-key, publish, rollback, list, verify-client) | done, `node --test scripts/ota-self/` 5/5 (commit 866e6b7) |
-| 7. Run a local server, publish a real Expo export, record the commands for mobile | in progress (DB container `irl-ota-pg` on 55440, keys in `.irl-local/ota/`) |
-| 8. `docs/irl/OTA-SERVER.md`, `docs/irl/notes/ota.md` (notes for the lead) | todo |
+| 7. Run a local server, publish a real Expo export, record the commands for mobile | in progress (DB container `irl-ota-pg` on 55440, keys in `.irl-local/ota/`, server on **8095**: 8080 is used by the core stream) |
+| 8. `docs/irl/OTA-SERVER.md`, `docs/irl/notes/ota.md` (notes for the lead) | done (commit 210a190) |
 
 `irl-around` was merged at the start of the 28 Dec evening session (web/mobile/brand files only, no `irl-api` change).
 
