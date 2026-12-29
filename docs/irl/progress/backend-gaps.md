@@ -19,3 +19,17 @@ Source: `mobile-social.md` contract gaps plus lead additions. Verify: `mvn -q -B
 - [x] 12. Shared client: admin saves no longer send `id`; `admin.removeSource`, community `invite`/`pinPost`/`unpinPost`/`attachEvent`/`detachEvent`, `plans.rotateShareToken`, `setMember` role `owner`, typed `follow`/`join`/`announce`/`plans.invite`. Test in `packages/shared/test`. Web and mobile typecheck.
 - [x] 13. `EventSourceRow.cityId`, `termsUrl`, `refreshIntervalMinutes`. Test in `AdminSourcesTest`.
 - [x] 14. `GET /v1/conversations/unread-count` (`api.conversations.unreadCount`; blocked senders no longer count in the list either); `slug`/`citySlug` on analytics event rows. Tests in `MessagingTest`, `OrganizerAnalyticsTest`.
+
+## Verified (final)
+
+`mvn clean test-compile` of `irl-api`, `packages/shared` typecheck and 7 tests, `apps/web` and `apps/mobile` typecheck: all pass.
+Not verified: no integration test or SQL has run (Docker was down). Run `mvn -q -B -pl irl-api test` first.
+
+## For the apps (nothing has to change to compile)
+
+- Web and mobile: decline/remove members with `communities.removeMember` instead of banning; use `conversations.get` and
+  `conversations.unreadCount` (web `components/shell/Inbox.tsx` sums one page); show plan times in `timeZone`; offer "remove option"
+  to `createdBy`; offer message removal when `canModerate`; show `CommunityDetail.status`; add `/collections/{id}` screens.
+- Optional cleanup of workarounds: web `features/social/lib/api.ts` and raw `request()` calls in `features/admin/{Cities,Sources,Collections}.tsx`;
+  web admin source form can prefill `cityId`/`termsUrl`/`refreshIntervalMinutes`; web `Members.tsx` cast on `setMember`;
+  mobile casts in `FollowButton.tsx`, `app/plan/[id].tsx` and raw community requests in `app/community/[city]/[slug].tsx`.
