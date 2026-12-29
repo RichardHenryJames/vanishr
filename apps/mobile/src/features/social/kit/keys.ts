@@ -13,8 +13,9 @@ export const keys = {
   planPreview: (token: string) => ['planPreview', token] as const,
   invitations: ['invitations'] as const,
   followRequests: ['followRequests'] as const,
-  notifications: ['notifications'] as const,
-  unread: ['unread'] as const,
+  notifications: ['notifications', 'list'] as const,
+  /** Shared with the tab bar badge. */
+  unread: ['notifications', 'unread-count'] as const,
   conversations: ['conversations'] as const,
   conversation: (id: string) => ['conversation', id] as const,
   communities: (city: string | null, q: string, category: string | null) => ['communities', city, q, category] as const,
