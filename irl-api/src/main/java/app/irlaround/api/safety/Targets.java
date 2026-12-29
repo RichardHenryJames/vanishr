@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 /** What can be reported, whether a viewer may see it, who is accountable for it, and how staff see it. */
 @Component
 public class Targets {
-    public static final List<String> TYPES = List.of("user", "event", "venue", "community", "community_post", "comment", "message", "plan", "organizer");
+    public static final List<String> TYPES = List.of("user", "event", "venue", "venue_photo", "community", "community_post", "comment", "message", "plan", "organizer");
     public static final List<String> REASONS = List.of("spam", "harassment", "hate", "sexual", "violence", "scam", "misleading", "illegal",
             "underage", "duplicate", "other");
     private static final String PUBLIC_EVENT = "('published', 'completed', 'cancelled')";
@@ -41,6 +41,8 @@ public class Targets {
             case "venue" -> "SELECT v.created_by AS owner, coalesce(v.created_by = :v OR EXISTS (SELECT 1 FROM irl.venue_organizers vo "
                     + "JOIN irl.organizer_members om ON om.organizer_id = vo.organizer_id WHERE vo.venue_id = v.id AND om.user_id = :v), false) AS own "
                     + "FROM irl.venues v WHERE v.id = :id AND v.status = 'active'";
+            case "venue_photo" -> "SELECT p.user_id AS owner, (p.user_id = :v) AS own FROM irl.venue_photos p JOIN irl.venues x ON x.id = p.venue_id "
+                    + "WHERE p.media_id = :id AND p.status = 'visible' AND x.status = 'active'";
             case "community" -> "SELECT c.owner_id AS owner, coalesce(c.owner_id = :v, false) AS own FROM irl.communities c "
                     + "WHERE c.id = :id AND c.status = 'active' AND (c.visibility = 'public' OR EXISTS (SELECT 1 FROM irl.community_members m "
                     + "WHERE m.community_id = c.id AND m.user_id = :v AND m.status = 'active'))";
@@ -79,6 +81,10 @@ public class Targets {
             case "venue" -> db.one("SELECT v.created_by, v.name, v.slug, v.status, c.slug AS city FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id "
                     + "WHERE v.id = :id", p, (rs, i) -> new Info(type, id, Db.uuid(rs, "created_by"), rs.getString("name"),
                     "/" + rs.getString("city") + "/venues/" + rs.getString("slug"), rs.getString("status")));
+            case "venue_photo" -> db.one("SELECT ph.user_id, ph.status, v.name, v.slug, c.slug AS city FROM irl.venue_photos ph "
+                    + "JOIN irl.venues v ON v.id = ph.venue_id JOIN irl.cities c ON c.id = v.city_id WHERE ph.media_id = :id", p,
+                    (rs, i) -> new Info(type, id, Db.uuid(rs, "user_id"), "Photo of " + rs.getString("name"),
+                            "/" + rs.getString("city") + "/venues/" + rs.getString("slug"), rs.getString("status")));
             case "community" -> db.one("SELECT x.owner_id, x.name, x.slug, x.status, c.slug AS city FROM irl.communities x JOIN irl.cities c ON c.id = x.city_id "
                     + "WHERE x.id = :id", p, (rs, i) -> new Info(type, id, Db.uuid(rs, "owner_id"), rs.getString("name"),
                     "/" + rs.getString("city") + "/communities/" + rs.getString("slug"), rs.getString("status")));

@@ -22,6 +22,7 @@ const TYPES = {
   user: 'admin.reports.typeUser',
   event: 'admin.reports.typeEvent',
   venue: 'admin.reports.typeVenue',
+  venue_photo: 'admin.reports.typeVenuePhoto',
   community: 'admin.reports.typeCommunity',
   community_post: 'admin.reports.typePost',
   comment: 'admin.reports.typeComment',

@@ -7,7 +7,7 @@ import { TOOLS_DIR, CACHE_DIR } from './lib.mjs';
 import { CITIES } from './cities.mjs';
 
 const [slotId, idxArg, ...alts] = process.argv.slice(2);
-const slots = JSON.parse(fs.readFileSync(path.join(TOOLS_DIR, 'slots.json'), 'utf8'));
+const slots = ['slots.json', 'slots-types.json'].flatMap((f) => JSON.parse(fs.readFileSync(path.join(TOOLS_DIR, f), 'utf8')));
 const slot = slots.find((s) => s.id === slotId);
 if (!slot) throw new Error(`unknown slot ${slotId}`);
 const file = path.join(TOOLS_DIR, 'selection.json');

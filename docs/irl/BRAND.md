@@ -168,7 +168,7 @@ Rules that follow from the table: lime is never text or an icon on ivory (it is 
 | Photography | `*-mono-white` over a darkened area or the app scrim (`rgba(23,26,44,0.72)`) | If the area is light, use `*-mono-midnight`. Never place the two-colour logo on a busy photo. |
 | Print, stamps, emboss | `*-mono-midnight` or `*-mono-white` | |
 
-Photography itself: edge-to-edge, one considered scrim (bottom, midnight), white text on the scrim; places without a photo use the venue art, never a stock image (UX-BAR section 5).
+Photography itself: edge-to-edge, one considered scrim (bottom, midnight), white text on the scrim; a stand-in photo of the venue type is labelled "Representative image"; the venue art is the fallback (UX-BAR section 5).
 
 ## 6. App icon, splash and store art
 
@@ -180,7 +180,7 @@ Photography itself: edge-to-edge, one considered scrim (bottom, midnight), white
 
 ## 7. Venue art kit
 
-For a place with no photo, the apps show a designed 4:3 card instead of a stock image or a grey box. One per venue type of `irl.venue_types` (V1004), in a light and a dark variant: `brand/dist/venue-art/<id>.svg` and `<id>-dark.svg`, indexed by `venue-art.json`.
+When there is no image at all (or it fails to load), the apps show a designed 4:3 card instead of a grey box. One per venue type of `irl.venue_types` (V1004), in a light and a dark variant: `brand/dist/venue-art/<id>.svg` and `<id>-dark.svg`, indexed by `venue-art.json`.
 
 **Anatomy:** a gradient from the category colour (V1003) to a deep tone of it; a faint pattern that differs per type (dots, scallops, waves, chevrons, rays, grid, stripes, squares, confetti, plus, lines); a soft glow; the brand ring with its lime spark biting the notch (the spark turns ivory on green and yellow cards where lime would vanish); a large hand-drawn geometric glyph; and a bottom shade, so the lower 228 px (`textZone.top` 372 of 600) is calm space for white captions. The dark variant keeps the hue but goes deep, with a tinted-ivory glyph, so it does not glare in dark mode.
 

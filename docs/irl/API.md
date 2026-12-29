@@ -102,6 +102,7 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 | GET | `/v1/venues` | public | `Page<VenueSummary>` (`city, q, category, lat, lng, radiusKm, bbox`). |
 | GET | `/v1/venues/{id}` and `/v1/cities/{city}/venues/{slug}` | public | `VenueDetail`. |
 | POST | `/v1/venues` | org | `{ name, description, cityId, address, locality, location, categoryIds, kind, coverImageId, website, instagramHandle, organizerId }`; non-verified organizers: `pending_review`. PATCH `/v1/venues/{id}`. |
+| POST | `/v1/venues/{id}/photos` | user | `{ imageId }` of the caller's own upload; returns `VenueDetail` (201). The oldest visible visitor photo becomes the cover of a place without its own. 409 if already added; 30 per place, 10 per person a day. Reported with target type `venue_photo` and hidden automatically like other content; `VenueDetail.visitorPhotoIds` says which gallery images can be reported. |
 | POST | `/v1/organizers` | user | `{ name, description, cityId, website, instagramHandle, logoImageId }`. Creator becomes owner. |
 | GET/PATCH | `/v1/organizers/{id}` and `/v1/organizers/by-slug/{slug}` | public/org | `OrganizerDetail`. |
 | GET | `/v1/organizers/{id}/events?status=&cursor&limit` | org | `Page<OrganizerEvent>`: the team's events in any state (including `pending_review`, `rejected`, `cancelled`), latest start first. `removed` ones only with `status=removed`. `reviewStatus` is `pending`, `approved` or `rejected`; `rejectionReason` is the moderator's note. Others 403. |
@@ -114,7 +115,7 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 
 ## Places, hangouts and "I'm going"
 
-Every live city starts with real places (restaurants, cafes, bars, parks, lakes, museums, cinemas, markets, malls, viewpoints ...) imported from OpenStreetMap (ODbL; attribution `© OpenStreetMap contributors` is stored in `venues.attribution` and **must be displayed** wherever the place appears), plus curated landmarks and organizer-created venues. Venue types come from `MetaResponse.venueTypes` (localised names and icons). Place photos are not available for most places: clients render a deterministic branded card (type colour, large icon, distance chip), never a misleading stock photo.
+Every live city starts with real places (restaurants, cafes, bars, parks, lakes, museums, cinemas, markets, malls, viewpoints ...) imported from OpenStreetMap (ODbL; attribution `© OpenStreetMap contributors` is stored in `venues.attribution` and **must be displayed** wherever the place appears), plus curated landmarks and organizer-created venues. Venue types come from `MetaResponse.venueTypes` (localised names and icons). Most places have no photo of their own, so the API serves a representative photo of the venue type with `ImageRef.representative = true`; clients label it "Representative image" and never save it as anyone's own picture (see CONTENT.md). The type-coloured card remains the fallback if an image fails to load.
 
 People can say **"I'm going to this place on this date"** and see who else is going. This reveals a person's future whereabouts, so it is built to be safe by default:
 

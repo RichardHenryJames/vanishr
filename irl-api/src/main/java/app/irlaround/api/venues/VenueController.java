@@ -24,15 +24,28 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class VenueController {
     private final VenueService venues;
+    private final VenuePhotos photos;
     private final EventAccess access;
     private final PublicCache cache;
     private final RateLimits limits;
 
-    public VenueController(VenueService venues, EventAccess access, PublicCache cache, RateLimits limits) {
+    public VenueController(VenueService venues, VenuePhotos photos, EventAccess access, PublicCache cache, RateLimits limits) {
         this.venues = venues;
+        this.photos = photos;
         this.access = access;
         this.cache = cache;
         this.limits = limits;
+    }
+
+    public record PhotoInput(UUID imageId) { }
+
+    /** A visitor adds their own (already uploaded) photo of the place. */
+    @PostMapping("/v1/venues/{id}/photos")
+    @ResponseStatus(HttpStatus.CREATED)
+    public VenueDetail addPhoto(@PathVariable UUID id, @RequestBody PhotoInput body) {
+        UUID user = Viewer.require();
+        photos.add(user, id, body == null ? null : body.imageId());
+        return venues.detail(id, access.caller(user), null);
     }
 
     @GetMapping("/v1/venues")

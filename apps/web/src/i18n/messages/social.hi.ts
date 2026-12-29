@@ -64,6 +64,7 @@ export const socialHi: typeof socialEn = {
       user: 'इस व्यक्ति',
       event: 'इस इवेंट',
       venue: 'इस जगह',
+      venue_photo: 'इस फ़ोटो',
       community: 'इस कम्युनिटी',
       community_post: 'इस पोस्ट',
       comment: 'इस टिप्पणी',

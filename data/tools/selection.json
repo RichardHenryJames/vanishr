@@ -27,8 +27,8 @@
    "alt": "A rooftop terrace restaurant glowing with string lights and coloured windows at night"
   },
   {
-   "title": "File:DSC 6751 A blue-and-white billiard ball sits on a red felt pool table soft bar lights and a TV blurred in the background.jpg",
-   "alt": "A billiard ball on a red pool table with soft lounge lights behind"
+   "title": "File:Wiki Loves Cocktails 2017, Berlin, 20170716 (DSC06538).jpg",
+   "alt": "Two people at a dim bar counter under warm filament bulbs"
   }
  ],
  "food-cafes": [
@@ -59,8 +59,8 @@
    "alt": "A lone performer with a stool on a large theatre stage lit in blue"
   },
   {
-   "title": "File:Festiwal Słowa im. Jerzego Pilcha Granatowe Góry 2025, Wisła, Scenna Biblio, Teatr Klancyk, KsP 8203.jpg",
-   "alt": "An audience watching an improv comedy troupe on a small library stage"
+   "title": "File:Jimmy Cliff - Festival du Bout du Monde 2012 - 001.jpg",
+   "alt": "A microphone on a stand lit by a spotlight on a dark stage"
   }
  ],
  "sports-fitness": [
@@ -69,8 +69,8 @@
    "alt": "Friends playing cricket on a beach at sunset"
   },
   {
-   "title": "File:Sabarmati marathon 2011-1.JPG",
-   "alt": "Marathon runners on a road in the early morning haze"
+   "title": "File:Badminton Chiasma 5.0.jpg",
+   "alt": "A badminton player lunging for a shot on an indoor court"
   },
   {
    "title": "File:Cricket & Nature.jpg",
@@ -141,8 +141,8 @@
    "alt": "A handloom weaving a red floral pattern, with the weaver's hand on the cloth"
   },
   {
-   "title": "File:Andretta pottery at Dastkar Bazaar, Delhi.jpg",
-   "alt": "Glazed pottery bowls, jugs and teapots laid out on a table"
+   "title": "File:Finishing Touch- Hand Painting.jpg",
+   "alt": "An artisan hand-painting clay idols in a craft workshop"
   }
  ],
  "networking": [
@@ -159,22 +159,22 @@
    "alt": "An audience listening to two speakers in a bright loft space"
   },
   {
-   "title": "File:Arvuutin.jpg",
-   "alt": "Players gathered around a strategy board game"
+   "title": "File:22-Kaffeepause - Strommarkt im Umbruch (9355721325).jpg",
+   "alt": "People chatting at standing tables during a conference coffee break"
   }
  ],
  "college-events": [
   {
-   "title": "File:IIT Delhi administrative building.jpg",
-   "alt": "A modern campus building behind a wide green lawn under a cloudy sky"
+   "title": "File:Technoholix Crowd at Techfest, IIT Bombay.jpg",
+   "alt": "A huge student crowd under stage lights at a college tech festival"
   },
   {
-   "title": "File:Ashoka University Campus.jpg",
-   "alt": "A university campus courtyard with garden beds and brick buildings at sunset"
+   "title": "File:Queue for exhibitions at Techfest IIT Bombay, Mumbai, India.JPG",
+   "alt": "Students queuing outside exhibition tents at a college festival"
   },
   {
-   "title": "File:Maharani's College for Women, Mysore.jpg",
-   "alt": "Students walking across a courtyard of a yellow colonial college building"
+   "title": "File:The Feelers.jpg",
+   "alt": "A band playing on stage at a college festival"
   }
  ],
  "free-activities": [
@@ -191,8 +191,8 @@
    "alt": "A long string of colourful kites flying against a blue sky"
   },
   {
-   "title": "File:Indian spices for sale at the Anjuna flea-market, Anjuna Beach, Goa.jpg",
-   "alt": "Sacks of bright spices lined up at an open-air market stall"
+   "title": "File:Marine Drive Promenade (409747671).jpg",
+   "alt": "People sitting along the sea wall of a city promenade in the evening"
   }
  ],
  "cubbon-park": [
@@ -276,12 +276,6 @@
    "alt": "Gateway of India, Mumbai"
   }
  ],
- "juhu-beach": [
-  {
-   "title": "File:Juhu Beach Mumbai (165105147).jpeg",
-   "alt": "Sunset reflected on the wet sand of Juhu Beach, Mumbai"
-  }
- ],
  "marine-drive": [
   {
    "title": "File:Marine Lines Mumbai 2021.jpg",
@@ -310,6 +304,12 @@
   {
    "title": "File:Elephanta caves3.jpg",
    "alt": "Elephanta Caves, Mumbai"
+  }
+ ],
+ "juhu-beach": [
+  {
+   "title": "File:Juhu Beach Mumbai (165105147).jpeg",
+   "alt": "Sunset reflected on the wet sand of Juhu Beach, Mumbai"
   }
  ],
  "rajabai-clock-tower": [
@@ -763,6 +763,461 @@
   {
    "title": "File:Mukhvas at Manek Chowk.jpg",
    "alt": "Ahmedabad old city"
+  }
+ ],
+ "type-restaurant": [
+  {
+   "title": "File:\"A\" Lodi Garden restaurant, New Delhi India 2012.jpg",
+   "alt": "Dining tables by a large window hung with white curtains"
+  },
+  {
+   "title": "File:Row of round tables and doors in restaurant of Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+   "alt": "A bright restaurant veranda with a row of round tables"
+  },
+  {
+   "title": "File:Chutney's Deluxe Thali.jpg",
+   "alt": "An Indian thali with rice, curries and flatbread"
+  },
+  {
+   "title": "File:Restaurant at Rococco Ashwem Goa India 2012.jpg",
+   "alt": "A restaurant terrace among palm trees near the beach"
+  }
+ ],
+ "type-cafe": [
+  {
+   "title": "File:Pondicherry, Cafe, India.jpg",
+   "alt": "A warm cafe interior with wooden tables"
+  },
+  {
+   "title": "File:18.9301546, 72.8262523, Cuisine of Mumbai; Latte art; India photographs taken on 2025-11-19.jpg",
+   "alt": "A cup of cappuccino with latte art on a cafe table"
+  },
+  {
+   "title": "File:Cute cafe (8314434643).jpg",
+   "alt": "A cosy cafe interior with small tables and warm lamps"
+  }
+ ],
+ "type-bar": [
+  {
+   "title": "File:Velvet Bar, Berlin.jpg",
+   "alt": "A dimly lit bar counter with stools and backlit bottles"
+  },
+  {
+   "title": "File:Colorful cocktails with fresh ingredients displayed on a bar counter.jpg",
+   "alt": "Colourful cocktails with fresh mint and fruit on a bar"
+  },
+  {
+   "title": "File:British Airways Heathrow Concorde First Lounge.jpg",
+   "alt": "A long modern bar counter with stools and glass shelves"
+  }
+ ],
+ "type-pub": [
+  {
+   "title": "File:The Viaduct Tavern bar interior, Newgate St, St Paul's, London 02.jpg",
+   "alt": "A classic pub counter with rows of taps"
+  },
+  {
+   "title": "File:Black Horse Inn bar, Nuthurst West Sussex England.jpg",
+   "alt": "A cosy wood panelled pub interior"
+  },
+  {
+   "title": "File:Dvě piva Štěpán (Pivovarský klub).JPG",
+   "alt": "Two mugs of beer on a pub table"
+  }
+ ],
+ "type-brewery": [
+  {
+   "title": "File:Craft Beer at the Taedonggang Microbrewery No. 3 (12329931855).jpg",
+   "alt": "Three glasses of craft beer"
+  },
+  {
+   "title": "File:Browary - panoramio.jpg",
+   "alt": "Copper brewing kettles in a brewhouse"
+  },
+  {
+   "title": "File:Craft Brewery.jpg",
+   "alt": "Steel fermentation tanks in a brewery"
+  }
+ ],
+ "type-nightclub": [
+  {
+   "title": "File:Bangkok, Thailand, Party, Lights and sounds, Electronic music.jpg",
+   "alt": "A club crowd with raised hands facing colourful light beams"
+  },
+  {
+   "title": "File:Blue lights, dancing, night party, Koh Chang, Thailand.jpg",
+   "alt": "Silhouettes of people dancing under blue club lights"
+  }
+ ],
+ "type-fast-food": [
+  {
+   "title": "File:Indian Food snacks prasad-101.jpg",
+   "alt": "A hand holding a vada pav"
+  },
+  {
+   "title": "File:Pani puri Gol Gappa, Foods of India.jpg",
+   "alt": "Pani puri with spiced water and chutneys"
+  },
+  {
+   "title": "File:Burger and fries on a wooden plate.jpg",
+   "alt": "A burger served with fries on a wooden board"
+  },
+  {
+   "title": "File:Burger + Fries Daily Special, South Bird Hot Chicken, 2026 (01).jpg",
+   "alt": "A burger and fries in a red basket"
+  }
+ ],
+ "type-street-food": [
+  {
+   "title": "File:\"Aesthetic Groundnut stall\".jpg",
+   "alt": "Bowls of chaat ingredients at a street stall"
+  },
+  {
+   "title": "File:Egg roll with chowmein filling.JPG",
+   "alt": "A cook tossing noodles on a hot griddle"
+  },
+  {
+   "title": "File:Assorted bhujiyas.JPG",
+   "alt": "A street stall stacked with snacks"
+  },
+  {
+   "title": "File:Dripping in oil.JPG",
+   "alt": "Fritters frying in a large pan"
+  }
+ ],
+ "type-dessert": [
+  {
+   "title": "File:Strawberry Ice Cream Sundae (26853326174).jpg",
+   "alt": "An ice cream sundae with whipped cream and a cherry"
+  },
+  {
+   "title": "File:Strawberry Sundae 02.jpg",
+   "alt": "Strawberry ice cream with a wafer"
+  },
+  {
+   "title": "File:Strawberry Ice Cream Sundae (TheatreCafé C's).jpg",
+   "alt": "A soft serve sundae with berry sauce"
+  },
+  {
+   "title": "File:Bruges miscellany - IMG 4937.JPG",
+   "alt": "Tiered stands of frosted cupcakes on a bakery counter"
+  },
+  {
+   "title": "File:Andhra Telangana Sweet Shop.jpg",
+   "alt": "Rows of Indian sweets in a sweet shop display case"
+  }
+ ],
+ "type-food-court": [
+  {
+   "title": "File:Mirrabooka Square food court seating.jpg",
+   "alt": "A bright food court with wooden seating"
+  },
+  {
+   "title": "File:Carillon 2022-02 food court seating.jpg",
+   "alt": "An empty food court counter and tables"
+  }
+ ],
+ "type-park": [
+  {
+   "title": "File:Shiwarkar Park Wanwadi Pune.jpg",
+   "alt": "Morning sun over a park lawn"
+  },
+  {
+   "title": "File:Moon & Nature.jpg",
+   "alt": "A park lawn lit at dusk"
+  },
+  {
+   "title": "File:Children's park at Guindy National Park.jpg",
+   "alt": "A lush green lawn shaded by trees in a city park"
+  },
+  {
+   "title": "File:Trees in a Mysore city park.jpg",
+   "alt": "A red path curving under large shady trees in a city park"
+  }
+ ],
+ "type-garden": [
+  {
+   "title": "File:Garden Of Fragrance - panoramio.jpg",
+   "alt": "A wide garden lawn bordered with red flower beds"
+  },
+  {
+   "title": "File:AVS Park 1.jpg",
+   "alt": "A paved garden path between palms and clipped hedges"
+  },
+  {
+   "title": "File:Bonsai Park in Lalbagh 1.jpg",
+   "alt": "Flowering arches over a lawn in a botanical garden"
+  },
+  {
+   "title": "File:A a b c d e (16).JPG",
+   "alt": "A shaped tree on a garden lawn"
+  }
+ ],
+ "type-lake": [
+  {
+   "title": "File:Sunrise on Ulsoor Lake 4.jpg",
+   "alt": "A still lake reflecting the sky at sunrise"
+  },
+  {
+   "title": "File:Sukhna Lake Chandigarh Evening.jpg",
+   "alt": "Boats moored on a calm lake in the evening"
+  },
+  {
+   "title": "File:Ulsoor Lake in the Evening.jpg",
+   "alt": "A city lake under a glowing evening sky"
+  },
+  {
+   "title": "File:Allalasandra Lake.jpg",
+   "alt": "A blue lake with city buildings behind"
+  }
+ ],
+ "type-beach": [
+  {
+   "title": "File:Harnai Bullock cart.jpg",
+   "alt": "Carts and people on a wide beach"
+  },
+  {
+   "title": "File:Anjengo Kerala1.jpg",
+   "alt": "Fishing boats on a long sandy beach under a blue sky"
+  },
+  {
+   "title": "File:Fisherman at Muzhappilangad Beach.jpg",
+   "alt": "A fisherman in a boat by the beach under an orange sunset"
+  }
+ ],
+ "type-viewpoint": [
+  {
+   "title": "File:Srinagar pano.jpg",
+   "alt": "A city and lake seen from a hilltop"
+  },
+  {
+   "title": "File:Bharachukki Falls - panoramio.jpg",
+   "alt": "Waterfalls seen from a viewpoint"
+  },
+  {
+   "title": "File:View point of Gandipet lake.jpg",
+   "alt": "A stone lookout on a rocky hill"
+  },
+  {
+   "title": "File:Srinagar to Pahalgam - vrvvkbjk2k23iph (409).jpg",
+   "alt": "A mountain valley seen from above"
+  }
+ ],
+ "type-trail": [
+  {
+   "title": "File:Trekking trail of Netravati peak from the summit (Zoomed in).jpg",
+   "alt": "Walkers on a dirt trail over a grassy hill"
+  },
+  {
+   "title": "File:BabenuMiskas002.JPG",
+   "alt": "A narrow forest path through tall green trees"
+  },
+  {
+   "title": "File:Srinagar to Gulmarg - vrvvkbjk2k23iph (442).jpg",
+   "alt": "A forest trail between tall pines"
+  },
+  {
+   "title": "File:Footpath Dog Sasatgre West Garo Oct24 A7CR 03885.jpg",
+   "alt": "A shaded path through green trees"
+  }
+ ],
+ "type-museum": [
+  {
+   "title": "File:AP State Museum.jpg",
+   "alt": "A museum gallery lined with lit display cases"
+  },
+  {
+   "title": "File:Manjusha Museum.JPG",
+   "alt": "Rows of glass cases filled with sculptures in a museum hall"
+  },
+  {
+   "title": "File:001 General View of the Bharhut Room.jpg",
+   "alt": "Visitors in a museum gallery with carved stone railings"
+  }
+ ],
+ "type-art-gallery": [
+  {
+   "title": "File:Christchurch art gallery interior 002.jpg",
+   "alt": "Paintings on the walls of a gallery room"
+  },
+  {
+   "title": "File:Jehangir Nicholson Gallery View.jpg",
+   "alt": "A white-walled gallery with framed photographs"
+  }
+ ],
+ "type-theatre": [
+  {
+   "title": "File:Cornerstone Playhouse.jpg",
+   "alt": "Rows of seats facing a lit stage curtain in a small playhouse"
+  },
+  {
+   "title": "File:Bharatanatyam Dance at Kamani Auditorium 2025 05.jpg",
+   "alt": "Classical dancers performing on stage"
+  }
+ ],
+ "type-cinema": [
+  {
+   "title": "File:Jilemnice Kino70 format2,35.JPG",
+   "alt": "A cinema hall with rows of seats facing a large screen"
+  },
+  {
+   "title": "File:STAR Cinema, PopCorn (Hong Kong).jpg",
+   "alt": "A bright cinema lobby with screens"
+  }
+ ],
+ "type-heritage": [
+  {
+   "title": "File:Fort Side - panoramio.jpg",
+   "alt": "Old fort walls around a garden"
+  },
+  {
+   "title": "File:A long straight way within the fort - panoramio.jpg",
+   "alt": "A stone corridor between fort walls"
+  },
+  {
+   "title": "File:Adalaj Step well.jpg",
+   "alt": "Carved sandstone pillars and arches inside a stepwell"
+  },
+  {
+   "title": "File:Bastian 2.jpg",
+   "alt": "A weathered stone doorway among ruins"
+  }
+ ],
+ "type-market": [
+  {
+   "title": "File:Mallick Ghat Flower Market, Kolkata 03.jpg",
+   "alt": "Baskets of marigolds at a flower market"
+  },
+  {
+   "title": "File:Aizawl Bazar.JPG",
+   "alt": "A busy market lane"
+  },
+  {
+   "title": "File:Bazar in india.jpg",
+   "alt": "Umbrellas over a crowded open market"
+  },
+  {
+   "title": "File:Colourful spices in Bangalore.jpg",
+   "alt": "Bowls of brightly coloured powders at a market stall",
+   "author": "Matt Logelin"
+  }
+ ],
+ "type-mall": [
+  {
+   "title": "File:City centre mall Guwahati 02.jpg",
+   "alt": "A mall atrium with several floors"
+  },
+  {
+   "title": "File:SC Mall atrium view.jpg",
+   "alt": "Shoppers walking through a bright mall atrium with escalators"
+  },
+  {
+   "title": "File:DFC 2457 Interior view of a multi-level shopping mall with escalators glass railings and shoppers moving between floors under bright overhead lighting.jpg",
+   "alt": "Several floors of shops and escalators around a mall atrium"
+  }
+ ],
+ "type-bowling": [
+  {
+   "title": "File:FAFB officially opens new bowling alley inside Red Morgan Center (1).jpg",
+   "alt": "Colourful bowling lanes with seating"
+  },
+  {
+   "title": "File:Candlepin-bowling-usa-lanes-rs.jpg",
+   "alt": "Bowling lanes with pins"
+  }
+ ],
+ "type-arcade": [
+  {
+   "title": "File:Arcade Centre of Mongolian National Amusement Park.JPG",
+   "alt": "Neon lit games in an arcade"
+  },
+  {
+   "title": "File:Budapest, Gozsdu játékterem, 2.jpg",
+   "alt": "Racing and prize machines glowing in a games arcade"
+  },
+  {
+   "title": "File:Aracde Machines, Anata No Warehouse, Kawasaki (40550950601).jpg",
+   "alt": "Arcade cabinets along an aisle"
+  }
+ ],
+ "type-sports-venue": [
+  {
+   "title": "File:Marina Ground 2.jpg",
+   "alt": "A cricket match on a green ground"
+  },
+  {
+   "title": "File:Lalbhai Contractor Stadium Wide view.jpg",
+   "alt": "A stadium pitch and stands"
+  },
+  {
+   "title": "File:Badminton Court at IITD.jpg",
+   "alt": "Indoor badminton courts with nets in a sports hall"
+  }
+ ],
+ "type-amusement": [
+  {
+   "title": "File:Inside Anandi Water Park.jpg",
+   "alt": "Pools and slides at a water park"
+  },
+  {
+   "title": "File:The Magic Circle - Vintage Carousel at VR Bengaluru.jpg",
+   "alt": "A lit vintage carousel in an amusement area at night"
+  }
+ ],
+ "type-bookstore": [
+  {
+   "title": "File:BooK Fare.JPG",
+   "alt": "Stacks of books arranged in spirals"
+  },
+  {
+   "title": "File:Bookshop Interior - Subarnarekha - Hirabai Panthasala - Santiniketan 2014-06-28 5206.JPG",
+   "alt": "A bookshop lined with shelves"
+  },
+  {
+   "title": "File:Bookshop Interior - Subarnarekha - Hirabai Panthasala - Santiniketan 2014-06-28 5214.JPG",
+   "alt": "Shelves of old books in a small shop"
+  }
+ ],
+ "type-coworking": [
+  {
+   "title": "File:Praha Letna Expo 58 i10.jpg",
+   "alt": "Desks under a round skylight in a shared office"
+  },
+  {
+   "title": "File:Une salle de coding de l'école 1337 Khouribga.jpg",
+   "alt": "A busy open office with desks"
+  },
+  {
+   "title": "File:DSCN9051 Simpson & Brown architect's offices, Exchange Buildings, Leith.jpg",
+   "alt": "Desks with monitors in a shared workspace"
+  }
+ ],
+ "type-activity-centre": [
+  {
+   "title": "File:Culture transceding.jpg",
+   "alt": "A person shaping a clay pot on a wheel in a pottery studio"
+  },
+  {
+   "title": "File:Indoor climbing at the UBC Student Union Building.jpg",
+   "alt": "A bouldering hall with coloured holds"
+  },
+  {
+   "title": "File:Climbing wall 20211103 145408.jpg",
+   "alt": "Climbing walls with colourful holds"
+  }
+ ],
+ "type-other": [
+  {
+   "title": "File:KPHB and Hi-Tech city during a downpour.jpg",
+   "alt": "A city skyline at dusk"
+  },
+  {
+   "title": "File:Jaipur evening 2011 (cropped).jpg",
+   "alt": "A city seen from a hill in the evening"
+  },
+  {
+   "title": "File:Jaipur, India (21002705280).jpg",
+   "alt": "An auto-rickshaw and scooters on a sunny city street"
   }
  ]
 }

@@ -65,7 +65,7 @@ Mobile: Reanimated worklets on the UI thread and Gesture Handler for anything dr
 
 * An 8 pt grid; type scale from `tokens.ts` only; large display titles with tight tracking; consistent corner radii (cards 16, controls 12).
 * Elevation by tonal change and soft shadows, not borders; hairlines only where needed.
-* Photography is edge to edge with a considered scrim; places without photos get the type-coloured art card (gradient, big icon, subtle pattern), never a stock photo.
+* Photography is edge to edge with a considered scrim; places without their own photo show a representative one of their type, labelled as such; the type-coloured art card (gradient, big icon, subtle pattern) covers load failures.
 * Real micro-copy in English and Hindi (natural, warm, short); numbers localised; dates relative (Today, Tomorrow, Saturday).
 * Haptics map: light (tap, snap), medium (toggle), success (commit), warning/error (rejected). Respect the system setting.
 * A recognisable brand moment: the splash ring animation, the pull-to-refresh ring, the Create button's lime bloom.

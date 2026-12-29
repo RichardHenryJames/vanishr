@@ -457,6 +457,7 @@ export function createFixtures({ imageUrl, now = new Date() }: FixtureOptions) {
     organizers: [],
     upcoming: events.filter((e) => e.venue?.id === v.id && e.status === 'published'),
     canEdit: false,
+    visitorPhotoIds: [],
   });
 
   const home = (citySlug: string, signedIn: boolean): HomeFeed => {

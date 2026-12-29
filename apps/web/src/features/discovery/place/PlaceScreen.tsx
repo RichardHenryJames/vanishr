@@ -3,7 +3,7 @@
 import { formatDistance, type HangoutCard as HangoutData, type VenueDetail, type VenueGoing } from '@irl/shared';
 import { AtSign, BadgeCheck, CalendarDays, Clock, ExternalLink, Globe, Navigation, Users } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { EventCard } from '@/components/cards/EventCard';
 import { GoingPanel } from '@/components/cards/GoingPanel';
 import { HangoutCard, useVenueTypeInfo } from '@/components/cards/PlaceCards';
@@ -26,6 +26,7 @@ import { Gallery, galleryImages } from '../shared/Gallery';
 import { ReadMore } from '../shared/ReadMore';
 import { ReportButton } from '../shared/ReportButton';
 import { ShareButton } from '../shared/ShareButton';
+import { AddPhoto } from './AddPhoto';
 import { formatOpeningHours } from './hours';
 
 const INSTAGRAM = /^[A-Za-z0-9_.]{1,30}$/;
@@ -39,8 +40,9 @@ export interface PlaceScreenProps {
   breadcrumbs: Crumb[];
 }
 
-export function PlaceScreen({ venue, timezone, cityName, going, nearby, breadcrumbs }: PlaceScreenProps) {
+export function PlaceScreen({ venue: initial, timezone, cityName, going, nearby, breadcrumbs }: PlaceScreenProps) {
   const { t, tn, locale } = useI18n();
+  const [venue, setVenue] = useState(initial);
   const info = useVenueTypeInfo(venue.venueType);
   const website = safeExternalUrl(venue.website);
   const instagram = venue.instagramHandle && INSTAGRAM.test(venue.instagramHandle.replace(/^@/, '')) ? venue.instagramHandle.replace(/^@/, '') : null;
@@ -63,7 +65,18 @@ export function PlaceScreen({ venue, timezone, cityName, going, nearby, breadcru
     <article className="mx-auto max-w-5xl">
       <Breadcrumbs items={breadcrumbs} label={t('discovery.city.breadcrumbs')} />
       <div className="relative -mx-4 overflow-hidden bg-sunken md:mx-0 md:rounded-xl">
-        <Gallery sharedId={venue.id} title={venue.name} images={galleryImages(venue.cover, venue.images)} art={art} ratio="aspect-[4/3] md:aspect-[21/9]" />
+        <Gallery
+          sharedId={venue.id}
+          title={venue.name}
+          images={galleryImages(venue.cover, venue.images)}
+          art={art}
+          ratio="aspect-[4/3] md:aspect-[21/9]"
+          action={(image) =>
+            venue.visitorPhotoIds.includes(image.id) ? (
+              <ReportButton compact key={image.id} targetType="venue_photo" targetId={image.id} name={t('discovery.place.thisPhoto')} label={t('discovery.place.reportPhoto')} className="bg-scrim text-on-dark hover:bg-scrim hover:text-on-dark" />
+            ) : null
+          }
+        />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-scrim/60 to-transparent" aria-hidden="true" />
         <div className="absolute start-3 top-3">
           <BackButton fallback={`/${venue.citySlug}/places`} />
@@ -125,6 +138,8 @@ export function PlaceScreen({ venue, timezone, cityName, going, nearby, breadcru
               ) : null}
             </div>
           </header>
+
+          <AddPhoto venueId={venue.id} onAdded={setVenue} />
 
           <GoingPanel venueId={venue.id} timezone={timezone} initial={going} />
 

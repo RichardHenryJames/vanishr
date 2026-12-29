@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { TOOLS_DIR, CACHE_DIR, commonsUrl, getJson, imageInfoForTitles, describePage, licenceAllowed, qualityScore } from './lib.mjs';
 
-const slots = JSON.parse(fs.readFileSync(path.join(TOOLS_DIR, 'slots.json'), 'utf8'));
+const slots = ['slots.json', 'slots-types.json'].flatMap((f) => JSON.parse(fs.readFileSync(path.join(TOOLS_DIR, f), 'utf8')));
 const wikipedia = JSON.parse(fs.readFileSync(path.join(TOOLS_DIR, 'slots-wp.json'), 'utf8'));
 const flags = process.argv.slice(2).filter((a) => a.startsWith('--'));
 const wanted = process.argv.slice(2).filter((a) => !a.startsWith('--'));

@@ -194,6 +194,7 @@ export function createApiClient(config: ApiClientConfig) {
       bySlug: (citySlug: string, slug: string) => get<T.VenueDetail>(`/v1/cities/${enc(citySlug)}/venues/${enc(slug)}`),
       create: (b: Record<string, unknown>) => post<T.VenueDetail>('/v1/venues', b, { idempotencyKey: newIdempotencyKey() }),
       update: (id: string, b: Record<string, unknown>) => patch<T.VenueDetail>(`/v1/venues/${enc(id)}`, b),
+      addPhoto: (id: string, imageId: string) => post<T.VenueDetail>(`/v1/venues/${enc(id)}/photos`, { imageId }),
       going: (id: string, q: { from?: string; days?: number } = {}) => get<T.VenueGoing>(`/v1/venues/${enc(id)}/going`, q),
       setGoing: (id: string, b: { date: string; window?: T.GoingWindow | null; visibility?: T.Visibility3; note?: string | null }) => put<T.VenueGoing>(`/v1/venues/${enc(id)}/going`, b),
       clearGoing: (id: string, date: string) => del<T.VenueGoing>(`/v1/venues/${enc(id)}/going`, undefined, { query: { date } }),

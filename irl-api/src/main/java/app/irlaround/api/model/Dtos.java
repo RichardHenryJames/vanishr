@@ -89,7 +89,7 @@ public final class Dtos {
 
     public record VenueDetail(@JsonUnwrapped VenueSummary venue, String description, List<ImageRef> images, String website,
                               String instagramHandle, Map<String, String> openingHours, List<OrganizerSummary> organizers,
-                              List<EventCard> upcoming, boolean canEdit) { }
+                              List<EventCard> upcoming, boolean canEdit, List<UUID> visitorPhotoIds) { }
 
     public record MapPin(UUID id, String slug, String citySlug, String title, String categoryId, String color, LatLng location,
                          Instant startsAt, String priceLabel, boolean isFree, String coverUrl) { }

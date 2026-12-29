@@ -110,7 +110,8 @@ public class StockPhotoLoader implements ApplicationRunner {
         if (existing.isPresent()) return existing.get();
         Path file = base.resolve(item.path("file").asText()).normalize();
         String credit = item.path("attributionText").asText(null);
-        if (credit == null || !file.startsWith(base) || !Files.isRegularFile(file) || Files.size(file) > MAX_BYTES) return null;
+        boolean ours = item.path("ai").asBoolean(); // generated pictures have nobody to credit; third-party photos always do
+        if ((credit == null && !ours) || !file.startsWith(base) || !Files.isRegularFile(file) || Files.size(file) > MAX_BYTES) return null;
         return media.store(null, Files.readAllBytes(file), sha, item.path("alt").asText(null), credit).id();
     }
 }

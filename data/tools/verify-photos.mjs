@@ -1,4 +1,5 @@
 // Verify data/photos: every manifest entry has an existing file with the stated size, dimensions and sha256, an allowed licence and a display-ready attribution.
+// Entries marked "ai" are our own generated category/type pictures: no source page and no credit, but the model and prompt are recorded.
 // Usage: node verify-photos.mjs [--online]     (--online re-checks every licence against the Wikimedia Commons API, 1 request/second)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,8 +9,9 @@ import { DATA_DIR, imageInfoForTitles, describePage, licenceAllowed } from './li
 import { CITIES, CATEGORIES } from './cities.mjs';
 
 const PHOTOS = path.join(DATA_DIR, 'photos');
-const MAX_BYTES = 450 * 1024;
-const MIN_EDGE = 1400;
+const MAX_BYTES = 200 * 1024;
+const OSM_MAX_BYTES = 450 * 1024;
+const MIN_EDGE = { category: 1200, type: 1200, place: 1400 }; // exact place photos keep their own, sometimes smaller, resolution
 const online = process.argv.includes('--online');
 const errors = [];
 const fail = (m) => errors.push(m);
@@ -40,14 +42,25 @@ for (const m of manifest) {
     if (!CITIES[m.city]) fail(`${id}: unknown city ${m.city}`);
     else perCity[m.city] += 1;
     if (m.place && !m.file.startsWith(`${m.place}-`)) fail(`${id}: name does not match place`);
-  } else fail(`${id}: kind must be category or place`);
+  } else if (m.kind === 'type') {
+    if (!m.type || m.category !== null || m.place !== null) fail(`${id}: type images need a venue type, category=null and place=null`);
+    if (m.type && !m.file.startsWith(`type-${m.type.replace(/_/g, '-')}-`)) fail(`${id}: name does not match type`);
+  } else if (m.kind === 'place-osm') {
+    if (!/^(node|way|relation)\/\d+$/.test(m.osmRef ?? '')) fail(`${id}: place-osm images need an osmRef like node/123`);
+  } else fail(`${id}: kind must be category, type, place or place-osm`);
   if (!m.alt || m.alt.length < 10) fail(`${id}: alt text too short`);
   if (!/^#[0-9a-f]{6}$/.test(m.dominantColor ?? '')) fail(`${id}: bad dominantColor`);
-  if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(m.sourceUrl ?? '')) fail(`${id}: sourceUrl must be a Commons file page`);
-  if (!licenceAllowed(m.license)) fail(`${id}: licence "${m.license}" is not allowed`);
-  if (!/^https?:\/\/(creativecommons\.org|www\.wikimedia\.org|commons\.wikimedia\.org)\//.test(m.licenseUrl ?? '')) fail(`${id}: licenseUrl "${m.licenseUrl}" missing or unexpected`);
-  if (!m.author || m.author.length < 2 || /^(unknown|anonymous|n\/a)$/i.test(m.author)) fail(`${id}: author missing`);
-  if (!(m.attributionText ?? '').includes(m.author) || !m.attributionText.includes(m.license) || !m.attributionText.includes('Wikimedia Commons')) fail(`${id}: attributionText must name author, licence and Wikimedia Commons`);
+  if (m.ai) {
+    if (m.kind !== 'category' && m.kind !== 'type') fail(`${id}: generated pictures may only be category or type images, never a named place`);
+    if (m.sourceUrl !== null || m.attributionText !== null || m.license !== 'own' || m.author !== 'IRL Around') fail(`${id}: ai entries need sourceUrl=null, attributionText=null, license "own" and author "IRL Around"`);
+    if (!m.model || !m.prompt) fail(`${id}: ai entries need model and prompt`);
+  } else {
+    if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(m.sourceUrl ?? '')) fail(`${id}: sourceUrl must be a Commons file page`);
+    if (!licenceAllowed(m.license)) fail(`${id}: licence "${m.license}" is not allowed`);
+    if (!/^https?:\/\/(creativecommons\.org|www\.wikimedia\.org|commons\.wikimedia\.org)\//.test(m.licenseUrl ?? '')) fail(`${id}: licenseUrl "${m.licenseUrl}" missing or unexpected`);
+    if (!m.author || m.author.length < 2 || /^(unknown|anonymous|n\/a)$/i.test(m.author)) fail(`${id}: author missing`);
+    if (!(m.attributionText ?? '').includes(m.author) || !m.attributionText.includes(m.license) || !m.attributionText.includes('Wikimedia Commons')) fail(`${id}: attributionText must name author, licence and Wikimedia Commons`);
+  }
   if (!/^\d{4}-\d{2}-\d{2}/.test(m.retrievedAt ?? '')) fail(`${id}: retrievedAt must be an ISO date`);
   if (!attribution.includes(`\`${m.file}\``)) fail(`${id}: not listed in ATTRIBUTION.md`);
 
@@ -58,12 +71,12 @@ for (const m of manifest) {
   }
   const buf = fs.readFileSync(file);
   total += buf.length;
-  if (buf.length > MAX_BYTES) fail(`${id}: ${buf.length} bytes exceeds ${MAX_BYTES}`);
+  if (buf.length > (m.kind === 'place-osm' ? OSM_MAX_BYTES : MAX_BYTES)) fail(`${id}: ${buf.length} bytes is too large`);
   if (crypto.createHash('sha256').update(buf).digest('hex') !== m.sha256) fail(`${id}: sha256 mismatch`);
   const meta = await sharp(buf).metadata();
   if (meta.format !== 'jpeg') fail(`${id}: not a JPEG`);
   if (meta.width !== m.width || meta.height !== m.height) fail(`${id}: dimensions ${meta.width}x${meta.height} differ from manifest ${m.width}x${m.height}`);
-  if (Math.max(meta.width, meta.height) < MIN_EDGE) fail(`${id}: long edge ${Math.max(meta.width, meta.height)} < ${MIN_EDGE}`);
+  if (Math.max(meta.width, meta.height) < MIN_EDGE[m.kind]) fail(`${id}: long edge ${Math.max(meta.width, meta.height)} < ${MIN_EDGE[m.kind]}`);
   if (meta.width < meta.height) fail(`${id}: portrait image (landscape expected)`);
   if (meta.exif || meta.xmp || meta.iptc) fail(`${id}: still carries metadata`);
 }

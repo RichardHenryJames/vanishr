@@ -10,8 +10,8 @@ import { Img } from '@/ui/Img';
 import { Text } from '@/ui/Text';
 import { IconButton } from '@/ui/IconButton';
 
-/** Extra photos: a snapping strip that opens a full-screen pager. */
-export function Gallery({ images }: { images: ImageRef[] }) {
+/** Extra photos: a snapping strip that opens a full-screen pager. Photos listed in `reportable` can be reported there. */
+export function Gallery({ images, reportable, onReport }: { images: ImageRef[]; reportable?: string[]; onReport?: (id: string) => void }) {
   const { t } = useT();
   const { width } = useWindowDimensions();
   const [open, setOpen] = useState<number | null>(null);
@@ -32,16 +32,28 @@ export function Gallery({ images }: { images: ImageRef[] }) {
           </PressableScale>
         )}
       />
-      {open !== null ? <Viewer images={images} start={open} onClose={() => setOpen(null)} /> : null}
+      {open !== null ? (
+        <Viewer
+          images={images}
+          start={open}
+          onClose={() => setOpen(null)}
+          reportable={reportable}
+          onReport={(id) => {
+            setOpen(null);
+            onReport?.(id);
+          }}
+        />
+      ) : null}
     </View>
   );
 }
 
-function Viewer({ images, start, onClose }: { images: ImageRef[]; start: number; onClose: () => void }) {
+function Viewer({ images, start, onClose, reportable, onReport }: { images: ImageRef[]; start: number; onClose: () => void; reportable?: string[]; onReport: (id: string) => void }) {
   const { t } = useT();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [index, setIndex] = useState(start);
+  const shown = images[index];
   return (
     <Portal onRequestClose={onClose}>
       <Animated.View entering={FadeIn.duration(220)} exiting={FadeOut.duration(160)} style={styles.viewer}>
@@ -65,7 +77,11 @@ function Viewer({ images, start, onClose }: { images: ImageRef[]; start: number;
           <Text variant="meta" tone="onDark" style={styles.counter} accessibilityLiveRegion="polite">
             {t('discovery.event.photo', { index: index + 1, total: images.length })}
           </Text>
-          <View style={styles.spacer} />
+          {shown && reportable?.includes(shown.id) ? (
+            <IconButton icon="flag-outline" color="#FFFFFF" label={t('discovery.venue.reportPhoto')} onPress={() => onReport(shown.id)} background="rgba(255,255,255,0.16)" />
+          ) : (
+            <View style={styles.spacer} />
+          )}
         </View>
       </Animated.View>
     </Portal>

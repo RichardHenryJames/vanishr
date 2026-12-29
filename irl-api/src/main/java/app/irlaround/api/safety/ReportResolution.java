@@ -73,6 +73,12 @@ public class ReportResolution {
             throw ApiException.badRequest("Use warn or suspend for a person.");
 
         UUID owner = info == null ? null : info.owner();
+        // Dismissing a report about something hidden automatically puts it back.
+        if (dismiss && db.exists("SELECT 1 FROM irl.moderation_actions a WHERE a.target_type = :t AND a.target_id = :i AND a.action = 'hide' "
+                + "AND a.moderator_id IS NULL AND NOT EXISTS (SELECT 1 FROM irl.moderation_actions b WHERE b.target_type = a.target_type "
+                + "AND b.target_id = a.target_id AND b.created_at > a.created_at)", Db.p("t", type, "i", targetId)) && content.restore(type, targetId)) {
+            moderation.record(actor, "restore", type, targetId, reportId, note);
+        }
         switch (action) {
             case "hide", "remove" -> {
                 content.apply(type, targetId, action.equals("remove"));

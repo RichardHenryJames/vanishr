@@ -23,6 +23,8 @@ public class PlacesData implements Spi.ErasureContributor, Spi.ExportContributor
     public void erase(UUID userId) {
         db.update("DELETE FROM irl.venue_visits WHERE user_id = :u", Db.p("u", userId));
         db.update("DELETE FROM irl.notifications WHERE actor_id = :u AND type IN ('going_friend', 'going_match')", Db.p("u", userId));
+        db.update("UPDATE irl.media_assets SET status = 'removed' WHERE id IN (SELECT media_id FROM irl.venue_photos WHERE user_id = :u)", Db.p("u", userId));
+        db.update("DELETE FROM irl.venue_photos WHERE user_id = :u", Db.p("u", userId));
     }
 
     @Override
@@ -43,6 +45,9 @@ public class PlacesData implements Spi.ErasureContributor, Spi.ExportContributor
         });
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("going", rows);
+        out.put("placePhotos", db.list("SELECT v.name, p.created_at, p.status FROM irl.venue_photos p JOIN irl.venues v ON v.id = p.venue_id WHERE p.user_id = :u "
+                + "ORDER BY p.created_at", Db.p("u", userId), (rs, i) -> Map.of("venue", rs.getString("name"), "addedAt", Db.instant(rs, "created_at"),
+                "status", rs.getString("status"))));
         return out;
     }
 }

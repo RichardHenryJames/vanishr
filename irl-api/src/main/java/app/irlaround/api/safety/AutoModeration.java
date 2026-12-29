@@ -32,10 +32,16 @@ public class AutoModeration {
 
     /** May this account's new content go live without review? */
     public boolean publishes(UUID user) {
-        return settings.autoPublish() && !db.exists("SELECT 1 FROM irl.moderation_actions a WHERE a.created_at > now() - interval '90 days' "
+        return settings.autoPublish() && inGoodStanding(user);
+    }
+
+    /** Nothing of this account's was taken down, and it was not warned or suspended, in the last 90 days. */
+    public boolean inGoodStanding(UUID user) {
+        return !db.exists("SELECT 1 FROM irl.moderation_actions a WHERE a.created_at > now() - interval '90 days' "
                 + "AND a.action IN " + TAKEN_DOWN + " AND ((a.target_type = 'user' AND a.target_id = :id) "
                 + "OR (a.target_type = 'event' AND EXISTS (SELECT 1 FROM irl.events e WHERE e.id::text = a.target_id AND e.created_by = :u)) "
                 + "OR (a.target_type = 'venue' AND EXISTS (SELECT 1 FROM irl.venues v WHERE v.id::text = a.target_id AND v.created_by = :u)) "
+                + "OR (a.target_type = 'venue_photo' AND EXISTS (SELECT 1 FROM irl.venue_photos p WHERE p.media_id::text = a.target_id AND p.user_id = :u)) "
                 + "OR (a.target_type = 'community' AND EXISTS (SELECT 1 FROM irl.communities c WHERE c.id::text = a.target_id AND c.owner_id = :u)))",
                 Db.p("id", user.toString(), "u", user));
     }
@@ -52,8 +58,8 @@ public class AutoModeration {
                 + "WHERE r.target_type = :t AND r.target_id = :i AND r.status IN ('open', 'reviewing') AND u.created_at < now() - interval '1 day'",
                 Db.p("t", type, "i", id));
         boolean hidden = false;
-        // People are never suspended automatically, and messages are deleted for good when hidden, so both wait for a person.
-        if (reporters >= needed && !type.equals("user") && !type.equals("message") && content.apply(type, id, false)) {
+        // People are never suspended automatically; plans would be cancelled and messages deleted for good, so those wait too.
+        if (reporters >= needed && !List.of("user", "message", "plan").contains(type) && content.apply(type, id, false)) {
             hidden = true;
             log.record(null, "hide", type, id, null, "hidden automatically after " + reporters + " reports");
             notices.send(owner, "moderation", "content_hidden", null, null, null, "auto-hide:" + type + ":" + id);

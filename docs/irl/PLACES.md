@@ -187,7 +187,7 @@ At most 12 items each; empty sections are left out. Titles are written separatel
 ## 9. What clients must do
 
 1. Show the OSM credit (section 1) wherever a place with `attribution` appears.
-2. Draw places without a photo as a branded card (type colour and icon). Never use a stock photo that looks like the place.
+2. Label `representative` pictures "Representative image"; draw the branded card (type colour and icon) only when there is no image.
 3. Show the visibility of a plan before it is saved, with "Followers" preselected (or the person's own default), and explain
    "Private" (counted, never named) and "Public" (strangers can see you).
 4. Show dates in the city's time zone (`VenueGoing.timezone`).

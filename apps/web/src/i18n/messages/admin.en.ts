@@ -246,6 +246,7 @@ export const adminEn = {
     typeUser: 'Person',
     typeEvent: 'Event',
     typeVenue: 'Place',
+    typeVenuePhoto: 'Place photo',
     typeCommunity: 'Community',
     typePost: 'Community post',
     typeComment: 'Comment',

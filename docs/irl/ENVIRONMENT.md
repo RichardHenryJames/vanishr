@@ -15,10 +15,14 @@ Secrets come from the environment only. Never commit values.
 | `irl.cors.allowed-origins` | `IRL_CORS_ORIGINS` | empty | Comma-separated browser origins for `/v1/**` | **required**, all https |
 | `irl.jwt.secret` | `IRL_JWT_SECRET` | empty | HMAC key for access tokens and code hashes | **required**, at least 32 bytes |
 | `irl.proxy.secret` | `IRL_PROXY_SECRET` (web: `API_PROXY_SECRET`) | empty | With it, the visitor address the web server forwards is trusted for rate limits; ignored below 32 characters | **required** by `compose.irl.yml` |
-| `irl.mail.provider` | `IRL_MAIL_PROVIDER` | `none` | `brevo`, `console` (dev only) or `none` | **required**: `brevo` |
-| `irl.mail.from` | `IRL_MAIL_FROM` | empty | Sender, `Name <address>` | **required** |
-| `irl.mail.brevo-api-key` | `IRL_MAIL_BREVO_API_KEY` | empty | Brevo API key (secret) | **required** |
-| `irl.mail.acs-endpoint`, `irl.mail.acs-access-key` | none | empty | Reserved; no sender uses them | leave unset |
+| `irl.mail.provider` | `IRL_MAIL_PROVIDER` | `none` (`acs` in compose) | `acs`, `brevo`, `console` (dev only) or `none` | **required**: `acs` or `brevo` |
+| `irl.mail.from` | `IRL_MAIL_FROM` | empty | Sender, `Name <address>` (with `acs`, an address of the verified or Azure-managed domain) | **required** |
+| `irl.mail.acs-endpoint`, `irl.mail.acs-access-key` | `IRL_MAIL_ACS_ENDPOINT`, `IRL_MAIL_ACS_ACCESS_KEY` | empty | Azure Communication Services email (key is secret) | **required** with `acs` |
+| `irl.mail.brevo-api-key` | `IRL_MAIL_BREVO_API_KEY` | empty | Brevo API key (secret) | **required** with `brevo` |
+| `irl.admin-emails` | `IRL_ADMIN_EMAILS` | empty | Comma-separated; these accounts become admins when they sign in | recommended (the owner) |
+| `irl.moderation.auto-publish` | `IRL_AUTO_PUBLISH` | `true` | Members' content goes live without review | keep on |
+| `irl.moderation.hide-after-reports` | `IRL_HIDE_AFTER_REPORTS` | `3` | Reports from established accounts that hide content (2 for sexual or underage) and alert admins | optional |
+| `irl.stock-photos.manifest` | `IRL_STOCKPHOTOS_MANIFEST` | `data/photos/manifest.json` | Photos loaded at startup (CONTENT.md) | keep |
 | `irl.google.client-ids` | `IRL_GOOGLE_CLIENT_IDS`, else `GOOGLE_WEB_CLIENT_ID` + `GOOGLE_ANDROID_CLIENT_IDS` | empty | Accepted Google audiences; **the first is the web client id** published in `/v1/meta` | needed for Google sign-in |
 | `irl.apple.client-id` | `IRL_APPLE_CLIENT_ID` | empty | Apple audience (bundle or services id) | needed for Apple sign-in |
 | `irl.media.directory` | `IRL_MEDIA_DIR` | `/data/irl-media` | Uploaded images; must be a persistent writable volume | **required** (guard checks it) |
@@ -38,7 +42,7 @@ Other streams document their own settings: places import (`irl.places.*`) in `PL
 ## The production guard
 
 With `irl.production=true` the application refuses to start, before any migration runs, when: the JWT secret is shorter than 32 bytes; the mail
-provider is not `brevo` or its key or sender is missing; CORS origins are empty or not https; a base URL is not https or points at the local
+provider is not `acs` or `brevo`, or its settings or sender are missing; CORS origins are empty or not https; a base URL is not https or points at the local
 machine; demo data is on; or the media directory is not writable. The message names settings, never values.
 
 ## Store-review sign-in
@@ -58,7 +62,7 @@ relay's `DataSource`, so the database at `DATABASE_URL` must have PostGIS.
 
 Set in the host's private env file (`/opt/vanishr/.secrets/local.env`): `VANISHR_HOSTNAME`, `VANISHR_CERT_EMAIL`, `DATABASE_PASSWORD`,
 `REDIS_PASSWORD`, `TLS_KEYSTORE_PASSWORD`, plus for the platform (`infra/compose.irl.yml`): `IRL_JWT_SECRET`, `IRL_PROXY_SECRET`, `IRL_WEB_BASE_URL`,
-`IRL_CORS_ORIGINS`, `IRL_MAIL_FROM`, `IRL_MAIL_BREVO_API_KEY`, `IRL_OTA_PUBLISH_TOKEN_SHA256`, and optionally `IRL_API_BASE_URL` (default
+`IRL_CORS_ORIGINS`, `IRL_MAIL_FROM`, `IRL_MAIL_ACS_ENDPOINT` and `IRL_MAIL_ACS_ACCESS_KEY` (or `IRL_MAIL_PROVIDER=brevo` with `IRL_MAIL_BREVO_API_KEY`), `IRL_OTA_PUBLISH_TOKEN_SHA256`, and optionally `IRL_ADMIN_EMAILS`, `IRL_API_BASE_URL` (default
 `https://$VANISHR_HOSTNAME`), `IRL_GOOGLE_CLIENT_IDS`, `IRL_APPLE_CLIENT_ID`, `IRL_REVIEW_EMAIL`, `IRL_REVIEW_CODE`. The OTA signing key is a
 file, `/opt/vanishr/.secrets/ota/private-key.pem` (readable by UID 10001), see OTA-SERVER.md section 6.
 

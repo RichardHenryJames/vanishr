@@ -63,6 +63,7 @@ export const socialEn = {
       user: 'this person',
       event: 'this event',
       venue: 'this place',
+      venue_photo: 'this photo',
       community: 'this community',
       community_post: 'this post',
       comment: 'this comment',

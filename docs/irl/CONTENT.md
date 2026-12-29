@@ -7,7 +7,7 @@ hours or claims about a business. See ARCHITECTURE.md section 7 and CONTRIBUTING
 
 | Path | What |
 |---|---|
-| `data/photos/*.jpg`, `manifest.json`, `ATTRIBUTION.md` | Real photographs from Wikimedia Commons for the 12 categories and for well-known public places in the 8 launch metros |
+| `data/photos/*.jpg`, `manifest.json`, `ATTRIBUTION.md` | Real, openly licensed photographs (mostly Wikimedia Commons) for the 12 categories, each kind of venue, well-known places in the 8 launch metros and imported places that have their own photo |
 | `data/curated/<city>-suggestions.csv`, `all-suggestions.csv`, `suggestions.hi.csv`, `README.md` | Curated place suggestions (no dates) in English plus Hindi text |
 | `data/tools/` | Scripts that build and verify the above (own `package.json`, `sharp` only; `cache/` and `node_modules/` are git-ignored) |
 
@@ -29,8 +29,15 @@ Nothing is scraped; only the two public APIs above are called, with the limits t
 ### 3.1 Files
 
 * `data/photos/<slug>-<nn>.jpg`, `<slug>` is a category id (`music-concerts`, `nightlife`, `food-cafes`, `comedy`, `sports-fitness`, `tech-startups`,
-  `art-culture`, `travel-outdoors`, `workshops`, `networking`, `college-events`, `free-activities`) or a place slug (`gateway-of-india`, `india-gate`, `charminar`...).
-* 1600 px wide JPEG (long edge at least 1400 px, landscape), quality about 84 (lowered stepwise if needed), metadata stripped, at most 450 KB each.
+  `art-culture`, `travel-outdoors`, `workshops`, `networking`, `college-events`, `free-activities`), `type-<venue type>` (`type-cafe`, `type-lake`...),
+  a place slug (`gateway-of-india`, `india-gate`, `charminar`...) or `osm-<wikidata id>`.
+* Landscape JPEG, metadata stripped. Category and type photos are 1200x800, aiming for 120 KB; places are at most 200 KB.
+
+Which picture a screen shows, in order: the item's own photo (organiser upload, or the oldest visible visitor photo of a place), the exact photo of that place
+(`place-osm`, from Wikidata), otherwise a representative photo of its venue type or category, which the apps label "Representative image". So nothing is ever
+blank, and an upload replaces the stand-in without any admin work. `place-osm` photos come from `place-photos.mjs` (only for imported places whose OpenStreetMap
+entry links to Wikidata; bad ones are listed in `REJECTED` there). Everything is loaded at startup by `StockPhotoLoader`; a photo removed from the manifest
+leaves the pools on the next start. AI-generated images are not used; if ever needed, mark the entry `ai: true` with `attributionText: null`.
 
 ### 3.2 `manifest.json` schema
 
@@ -39,9 +46,12 @@ An array; each element:
 | Field | Type | Meaning |
 |---|---|---|
 | `file` | string | File name inside `data/photos/` |
-| `kind` | `"category"` \| `"place"` | What the photo illustrates |
+| `kind` | `"category"` \| `"type"` \| `"place"` \| `"place-osm"` | What the photo illustrates |
 | `category` | string \| null | One of the 12 category ids when `kind = "category"`, else `null` |
+| `type` | string | Venue type id when `kind = "type"` |
 | `place` | string \| null | Place slug when `kind = "place"`, else `null` |
+| `osmRef` | string | `node/123` etc. when `kind = "place-osm"` |
+| `pools` | string[] | Extra representative pools (the `other` type also fills `default`) |
 | `city` | `blr` `bom` `del` `hyd` `pnq` `maa` `ccu` `amd` \| null | Metro of a place photo, `null` for category photos |
 | `subject` | string | Human name of the subject ("Charminar") |
 | `alt` | string | English alt text describing the image |
@@ -73,6 +83,7 @@ node search-commons.mjs <slot-id> ...         # candidates -> cache/candidates/<
 node contact-sheets.mjs --from=0 --per=8 <slot-id> [<slot-id>]   # numbered sheets in cache/sheets/ to look at
 # 2. record the chosen file titles with a short alt text in selection.json: { "<slot-id>": [ { "title": "File:...", "alt": "..." } ] }
 node build-photos.mjs                         # re-verifies licences, downloads, re-encodes, writes manifest.json + ATTRIBUTION.md
+node place-photos.mjs --only=cache\osm-refs.txt   # exact photos for imported places (file: one "node/123" per line)
 node review-photos.mjs                        # sheets of the built photos in cache/sheets/final-<n>.jpg; look for watermarks and banners
 node verify-photos.mjs --online               # files, sizes, hashes, licences (also re-checked on Commons)
 node build-curated.mjs; node verify-curated.mjs
@@ -141,8 +152,8 @@ Nominatim is picky: plain names usually work ("Qutub Minar"), long comma-separat
 
 ## 5. Verification scripts
 
-* `node verify-photos.mjs [--online]`: every manifest entry has an existing JPEG with the stated dimensions, size at most 450 KB, sha256, an allowed licence, a licence URL,
-  a non-empty author, an `attributionText` that names author, licence and Commons, an entry in `ATTRIBUTION.md`; no stray files; no metadata; every category has at least 3 images and every metro at least 6.
+* `node verify-photos.mjs [--online]`: every manifest entry has an existing JPEG with the stated dimensions, a size limit, sha256, an allowed licence, a licence URL,
+  a non-empty author, an `attributionText` that names author, licence and source, an entry in `ATTRIBUTION.md`; no stray files; no metadata; every category has at least 3 images and every metro at least 6.
 * `node verify-curated.mjs`: header, UTF-8 and BOM, RFC 4180 quoting, cell counts, category ids and kinds, coordinates and radii, forbidden content (dates, years, prices, hours, URLs, digits, promotion),
   unique titles per city, description lengths, image files and attributions against the manifest, `all-suggestions.csv` equals the concatenation, Hindi parity and script.
 

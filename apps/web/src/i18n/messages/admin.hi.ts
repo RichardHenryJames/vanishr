@@ -247,6 +247,7 @@ export const adminHi: typeof adminEn = {
     typeUser: 'व्यक्ति',
     typeEvent: 'इवेंट',
     typeVenue: 'जगह',
+    typeVenuePhoto: 'जगह की फ़ोटो',
     typeCommunity: 'कम्युनिटी',
     typePost: 'कम्युनिटी पोस्ट',
     typeComment: 'कमेंट',

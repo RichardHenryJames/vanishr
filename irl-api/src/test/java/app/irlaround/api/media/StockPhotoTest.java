@@ -76,5 +76,17 @@ class StockPhotoTest extends IrlIntegrationTest {
         Files.writeString(manifest, "[{\"file\": \"own.jpg\", \"kind\": \"type\", \"type\": \"park\", \"sha256\": \"" + ownSha + "\", \"attributionText\": \"Photo: B / CC0\"}]");
         loader.load(manifest);
         assertEquals(0, db.count("SELECT count(*) FROM irl.stock_photos WHERE pool = 'type:cafe'", Db.p()), "removed photos leave the pools");
+
+        String madeSha = photo("made.jpg", 140), uncreditedSha = photo("uncredited.jpg", 190);
+        UUID library = venue("bookstore", null), museum = venue("museum", null);
+        Files.writeString(manifest, """
+                [{"file": "made.jpg", "kind": "type", "type": "bookstore", "sha256": "%s", "alt": "A bookshop", "attributionText": null, "ai": true},
+                 {"file": "uncredited.jpg", "kind": "type", "type": "museum", "sha256": "%s", "alt": "A museum", "attributionText": null}]
+                """.formatted(madeSha, uncreditedSha));
+        loader.load(manifest);
+        JsonNode made = get("/v1/venues/" + library, null).json().get("cover");
+        assertTrue(made.get("representative").asBoolean(), made.toString());
+        assertTrue(made.path("attribution").isNull() || made.path("attribution").isMissingNode(), "our own picture has no credit");
+        assertEquals(0, db.count("SELECT count(*) FROM irl.stock_photos WHERE pool = 'type:museum'", Db.p()), "a third-party photo needs its credit");
     }
 }

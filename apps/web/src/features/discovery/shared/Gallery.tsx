@@ -24,13 +24,15 @@ interface GalleryProps {
   /** Aspect classes of the hero. */
   ratio?: string;
   className?: string;
+  /** A control drawn over the bottom corner of the photo on screen (e.g. report it). */
+  action?: (image: ImageRef) => ReactNode;
 }
 
 /**
  * The hero of a detail page: one photo (or the branded art), or a snap slider when there are several, with dots and a counter. The
  * first slide is the shared element that the card morphed into.
  */
-export function Gallery({ sharedId, title, images, art, ratio = 'aspect-[4/3] md:aspect-[16/9]', className }: GalleryProps) {
+export function Gallery({ sharedId, title, images, art, ratio = 'aspect-[4/3] md:aspect-[16/9]', className, action }: GalleryProps) {
   const { t } = useI18n();
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -40,17 +42,23 @@ export function Gallery({ sharedId, title, images, art, ratio = 'aspect-[4/3] md
     if (el) setIndex(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
   }, []);
 
+  const current = images[Math.min(index, images.length - 1)];
+  const overlay = current && action ? <div className="absolute bottom-2 start-2">{action(current)}</div> : null;
+
   if (images.length <= 1) {
     return (
-      <Img
-        image={images[0]}
-        sizes="(min-width: 1024px) 1024px, 100vw"
-        ratio={0}
-        priority
-        viewTransitionName={sharedElementName(sharedId)}
-        fallback={art}
-        className={cn(ratio, className)}
-      />
+      <div className={cn('relative', className)}>
+        <Img
+          image={images[0]}
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          ratio={0}
+          priority
+          viewTransitionName={sharedElementName(sharedId)}
+          fallback={art}
+          className={ratio}
+        />
+        {overlay}
+      </div>
     );
   }
 
@@ -78,6 +86,7 @@ export function Gallery({ sharedId, title, images, art, ratio = 'aspect-[4/3] md
       <span className="pointer-events-none absolute bottom-3 end-3 rounded-full bg-scrim px-2 py-0.5 text-caption font-extrabold text-on-dark tabular" aria-hidden="true">
         {index + 1}/{images.length}
       </span>
+      {overlay}
     </div>
   );
 }

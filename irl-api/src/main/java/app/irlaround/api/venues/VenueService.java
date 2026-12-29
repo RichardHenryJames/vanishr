@@ -70,10 +70,12 @@ public class VenueService {
     private final ObjectMapper json;
     private final Clock clock;
     private final AutoModeration auto;
+    private final VenuePhotos photos;
     private final TransactionTemplate tx;
 
     public VenueService(Db db, Cities cities, EventAccess access, VenueCardsService cards, EventCardsService eventCards, Images images,
-                        Memberships memberships, RateLimits limits, ObjectMapper json, Clock clock, AutoModeration auto, PlatformTransactionManager txManager) {
+                        Memberships memberships, RateLimits limits, ObjectMapper json, Clock clock, AutoModeration auto, VenuePhotos photos,
+                        PlatformTransactionManager txManager) {
         this.db = db;
         this.cities = cities;
         this.access = access;
@@ -85,6 +87,7 @@ public class VenueService {
         this.json = json;
         this.clock = clock;
         this.auto = auto;
+        this.photos = photos;
         this.tx = new TransactionTemplate(txManager);
     }
 
@@ -178,7 +181,9 @@ public class VenueService {
                 (rs, i) -> new Extra(rs.getString("description"), Db.uuids(rs, "image_ids"), Db.uuid(rs, "cover_media_id"), rs.getString("website"),
                         rs.getString("instagram_handle"), rs.getString("hours"), rs.getString("opening_hours_raw"), rs.getString("source"), rs.getBoolean("can_edit")))
                 .orElseThrow(ApiException::notFound);
+        List<UUID> visitors = photos.visible(id);
         List<UUID> imageIds = new ArrayList<>(new LinkedHashSet<>(x.cover() == null ? x.imageIds() : concat(x.cover(), x.imageIds())));
+        imageIds.addAll(visitors.stream().filter(v -> !imageIds.contains(v)).toList());
         Map<UUID, ImageRef> found = images.load(imageIds);
         List<ImageRef> gallery = imageIds.stream().map(found::get).filter(Objects::nonNull).toList();
         if (gallery.isEmpty() && summary.cover() != null) gallery = List.of(summary.cover()); // the representative photo
@@ -192,7 +197,7 @@ public class VenueService {
                 EventAccess.bind(Db.p("v", id), caller), UUID.class);
         List<EventCard> upcoming = eventCards.load(upcomingIds, caller, near, Viewer.lang());
         return new VenueDetail(summary, x.description(), gallery, x.website(), x.instagram(), hours(x.hoursJson(), x.hoursRaw(), x.source()), organizers, upcoming,
-                x.canEdit());
+                x.canEdit(), visitors);
     }
 
     private static List<UUID> concat(UUID first, List<UUID> rest) {

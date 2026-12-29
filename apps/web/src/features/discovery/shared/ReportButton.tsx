@@ -14,14 +14,15 @@ import { cn } from '@/lib/cn';
 
 const Sheet = dynamic(() => import('@/components/motion/Sheet').then((m) => m.Sheet), { ssr: false });
 
-const REASONS: Record<'event' | 'venue' | 'comment', ReportReason[]> = {
+const REASONS: Record<'event' | 'venue' | 'venue_photo' | 'comment', ReportReason[]> = {
   event: ['misleading', 'scam', 'spam', 'duplicate', 'harassment', 'hate', 'sexual', 'violence', 'illegal', 'underage', 'other'],
   venue: ['misleading', 'duplicate', 'spam', 'illegal', 'sexual', 'violence', 'other'],
+  venue_photo: ['misleading', 'sexual', 'violence', 'harassment', 'hate', 'underage', 'illegal', 'spam', 'other'],
   comment: ['harassment', 'hate', 'spam', 'sexual', 'violence', 'scam', 'underage', 'illegal', 'other'],
 };
 
 interface ReportButtonProps {
-  targetType: Extract<ReportTargetType, 'event' | 'venue' | 'comment'>;
+  targetType: Extract<ReportTargetType, 'event' | 'venue' | 'venue_photo' | 'comment'>;
   targetId: string;
   /** What is being reported, shown at the top of the sheet. */
   name: string;

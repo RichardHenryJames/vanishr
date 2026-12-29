@@ -204,6 +204,8 @@ export interface OrganizerEvent extends EventCard {
 export interface VenueDetail extends VenueSummary {
   description: string | null; images: ImageRef[]; website: string | null; instagramHandle: string | null;
   openingHours: Record<string, string> | null; organizers: OrganizerSummary[]; upcoming: EventCard[]; canEdit: boolean;
+  /** Photos in `images` that visitors added; each can be reported as `venue_photo`. */
+  visitorPhotoIds: Uuid[];
 }
 
 // ------------------------------------------------------------------ places and "I'm going"
@@ -393,7 +395,7 @@ export interface Conversation {
 
 // ------------------------------------------------------------------ safety, uploads, analytics
 
-export type ReportTargetType = 'user' | 'event' | 'venue' | 'community' | 'community_post' | 'comment' | 'message' | 'plan' | 'organizer';
+export type ReportTargetType = 'user' | 'event' | 'venue' | 'venue_photo' | 'community' | 'community_post' | 'comment' | 'message' | 'plan' | 'organizer';
 export type ReportReason = 'spam' | 'harassment' | 'hate' | 'sexual' | 'violence' | 'scam' | 'misleading' | 'illegal' | 'underage' | 'duplicate' | 'other';
 export interface ReportInput { targetType: ReportTargetType; targetId: string; reason: ReportReason; details?: string | null }
 

@@ -9,10 +9,14 @@ import { api, ApiError } from '@/api/client';
 import { useVenueTypeName, useMeta } from '@/api/meta';
 import { queryClient } from '@/api/queryClient';
 import { useTheme } from '@/theme/ThemeProvider';
-import { useT } from '@/i18n/useT';
+import { useT, tNow } from '@/i18n/useT';
 import { localeTag } from '@/i18n';
 import { useSession } from '@/auth/session';
 import { requireSignIn } from '@/auth/gate';
+import { errorText } from '@/features/social/kit/errors';
+import { pickImage, uploadImage } from '@/features/social/kit/images';
+import { showToast } from '@/ui/Toast';
+import { haptics } from '@/util/haptics';
 import { track } from '@/analytics/track';
 import { useOffline } from '@/hooks/useOffline';
 import { Entrance } from '@/motion/Entrance';
@@ -121,6 +125,24 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
   const hours = openingHours(detail?.openingHours ?? null, lang);
 
   const open = (url: string) => void WebBrowser.openBrowserAsync(url).catch(() => undefined);
+  const [uploading, setUploading] = useState(false);
+  const addPhoto = async () => {
+    const picked = await pickImage([4, 3]);
+    if (!picked) return;
+    setUploading(true);
+    try {
+      const image = await uploadImage(picked);
+      await api.venues.addPhoto(venue.id, image.id);
+      haptics.success();
+      showToast({ message: tNow('discovery.venue.photoAdded'), icon: 'checkmark-circle' });
+      await onRefresh();
+    } catch (e) {
+      haptics.error();
+      showToast({ message: errorText(e, tNow('social.common.photoFailed')), icon: 'alert-circle' });
+    } finally {
+      setUploading(false);
+    }
+  };
 
   return (
     <View style={styles.fill}>
@@ -182,6 +204,18 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
               />
             ) : null}
           </View>
+          <Button
+            testID="venue-add-photo"
+            size="md"
+            variant="secondary"
+            icon="camera-outline"
+            label={t('discovery.venue.addPhoto')}
+            loading={uploading}
+            onPress={() => requireSignIn('create', () => void addPhoto())}
+          />
+          <Text variant="caption" tone="tertiary">
+            {t('discovery.venue.addPhotoHint')}
+          </Text>
         </View>
 
         <Entrance>
@@ -228,12 +262,12 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
           </View>
         ) : null}
 
-        {detail && detail.images.length > 1 ? (
+        {detail && (detail.images.length > 1 || detail.visitorPhotoIds.length > 0) ? (
           <View style={styles.block}>
             <Text variant="section" accessibilityRole="header" style={styles.padX}>
               {t('discovery.event.photos')}
             </Text>
-            <Gallery images={detail.images} />
+            <Gallery images={detail.images} reportable={detail.visitorPhotoIds} onReport={(photo) => requireSignIn('generic', () => setReport({ type: 'venue_photo', id: photo }))} />
           </View>
         ) : null}
 
