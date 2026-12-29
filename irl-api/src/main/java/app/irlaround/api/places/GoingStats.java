@@ -62,6 +62,18 @@ public class GoingStats {
         return out;
     }
 
+    /** The first date in the range that each venue is on the viewer's own "I'm going" list; other venues are absent. */
+    public Map<UUID, LocalDate> viewerDates(Collection<UUID> venueIds, LocalDate from, LocalDate to, UUID viewer) {
+        List<UUID> ids = venueIds.stream().filter(Objects::nonNull).distinct().toList();
+        Map<UUID, LocalDate> out = new HashMap<>();
+        if (viewer == null || ids.isEmpty()) return out;
+        db.list("SELECT venue_id, min(visit_date) AS first_date FROM irl.venue_visits WHERE user_id = :viewer AND venue_id IN (:ids) "
+                        + "AND visit_date BETWEEN :from AND :to GROUP BY venue_id", Db.p("viewer", viewer, "ids", ids, "from", from, "to", to),
+                (rs, i) -> Map.entry(Db.uuid(rs, "venue_id"), rs.getObject("first_date", LocalDate.class)))
+                .forEach(e -> out.put(e.getKey(), e.getValue()));
+        return out;
+    }
+
     /** Turns aggregates into the card shape, resolving every sampled person in one query. */
     public Map<UUID, HangoutGoing> cards(Collection<UUID> venueIds, Map<UUID, Agg> aggregates, String date) {
         Map<UUID, UserSummary> people = users.summaries(aggregates.values().stream().flatMap(a -> a.friendIds().stream()).toList());

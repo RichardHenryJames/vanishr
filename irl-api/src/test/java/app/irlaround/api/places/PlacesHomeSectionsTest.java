@@ -144,6 +144,9 @@ class PlacesHomeSectionsTest extends PlacesIntegrationTest {
         assertEquals(1, card(friends, "Plan Park").going().friends().count());
         assertEquals(pal.id(), card(friends, "Plan Park").going().friends().sample().get(0).id());
         assertEquals(2, card(friends, "Plan Park").going().count(), "me and pal; yesterday is not counted");
+        assertTrue(card(friends, "Plan Park").viewerGoing());
+        assertEquals(TODAY.plusDays(1).toString(), card(friends, "Plan Park").viewerDate(), "my next day there, not yesterday");
+        assertFalse(card(friends, "Pal Cafe").viewerGoing());
         HangoutCard secret = card(out.get("popular-hangouts").section(), "Secret Cafe");
         assertEquals(2, secret.going().count(), "everyone is counted");
         assertEquals(0, secret.going().friends().count(), "nobody is named");

@@ -221,6 +221,10 @@ export interface GoingPlan {
 /** A place card for the hangouts lists, ranked by popularity, distance and who is going. */
 export interface HangoutCard extends VenueSummary {
   going: { date: string | null; count: number; friends: Friends };
+  /** The signed-in viewer plans to be here on the card's date (or within its range: the week, or the weekend). */
+  viewerGoing?: boolean;
+  /** The first such date (YYYY-MM-DD); null when not going. */
+  viewerDate?: string | null;
 }
 export interface Friends { count: number; sample: UserSummary[] }
 

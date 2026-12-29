@@ -147,10 +147,11 @@ public class HangoutsService {
         Map<UUID, VenueSummary> venues = cards.summaries(ids, near);
         Map<UUID, Agg> aggregates = stats.aggregate(venues.keySet(), from, to, viewer);
         Map<UUID, HangoutGoing> going = stats.cards(venues.keySet(), aggregates, from.equals(to) ? from.toString() : null);
+        Map<UUID, LocalDate> mine = stats.viewerDates(venues.keySet(), from, to, viewer);
         List<HangoutCard> out = new ArrayList<>();
         for (UUID id : ids) {
             VenueSummary venue = venues.get(id);
-            if (venue != null) out.add(new HangoutCard(venue, going.get(id)));
+            if (venue != null) out.add(HangoutCard.of(venue, going.get(id), mine.get(id)));
         }
         return out;
     }

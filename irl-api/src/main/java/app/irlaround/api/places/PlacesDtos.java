@@ -1,5 +1,6 @@
 package app.irlaround.api.places;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 import app.irlaround.api.model.Dtos.Friends;
@@ -25,5 +26,10 @@ public final class PlacesDtos {
     /** {@code date} is null when the card covers a range of days (for example the weekend). */
     public record HangoutGoing(String date, int count, Friends friends) { }
 
-    public record HangoutCard(@JsonUnwrapped VenueSummary venue, HangoutGoing going) { }
+    /** {@code viewerGoing}/{@code viewerDate}: the signed-in viewer's own plans on the card's date or within its range. */
+    public record HangoutCard(@JsonUnwrapped VenueSummary venue, HangoutGoing going, boolean viewerGoing, String viewerDate) {
+        static HangoutCard of(VenueSummary venue, HangoutGoing going, LocalDate viewerDate) {
+            return new HangoutCard(venue, going, viewerDate != null, viewerDate == null ? null : viewerDate.toString());
+        }
+    }
 }

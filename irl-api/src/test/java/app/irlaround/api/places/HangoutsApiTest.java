@@ -184,6 +184,25 @@ class HangoutsApiTest extends PlacesIntegrationTest {
     }
 
     @Test
+    void cardsSayWhetherTheViewerIsGoingThere() throws Exception {
+        UUID city = newCity(IST);
+        UUID venue = newVenue(city, "My Place", "cafe", 0.9);
+        newVenue(city, "Other Place", "cafe", 0.1);
+        LocalDate today = today(IST);
+        TestUser viewer = newUser("viewer");
+        visit(viewer, venue, today.plusDays(2), "private");
+
+        JsonNode anonymous = list(city, "date=" + today.plusDays(2), null).json().get("items").get(0);
+        assertFalse(anonymous.get("viewerGoing").asBoolean());
+        assertTrue(anonymous.get("viewerDate").isNull());
+        JsonNode items = list(city, "date=" + today.plusDays(2), viewer).json().get("items");
+        assertTrue(items.get(0).get("viewerGoing").asBoolean());
+        assertEquals(today.plusDays(2).toString(), items.get(0).get("viewerDate").asText());
+        assertFalse(items.get(1).get("viewerGoing").asBoolean());
+        assertFalse(list(city, "", viewer).json().get("items").get(0).get("viewerGoing").asBoolean(), "not going today");
+    }
+
+    @Test
     void cursorsPageThroughEveryPlaceOnceInStableOrder() throws Exception {
         UUID city = newCity(IST);
         for (int i = 0; i < 25; i++) newVenue(city, String.format("Paged Place %02d", i), "cafe", 0.99 - i * 0.01);

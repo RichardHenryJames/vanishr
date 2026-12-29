@@ -93,6 +93,8 @@ public class PlacesHomeSections implements Spi.HomeSectionProvider {
         Map<UUID, Agg> weekend = stats.aggregate(specs.get(1).ids(), weekStart, weekEnd, viewer);
         Map<UUID, HangoutGoing> weekCards = stats.cards(weekIds, week, null);
         Map<UUID, HangoutGoing> weekendCards = stats.cards(specs.get(1).ids(), weekend, null);
+        Map<UUID, LocalDate> myWeek = stats.viewerDates(weekIds, today, weekAhead, viewer);
+        Map<UUID, LocalDate> myWeekend = stats.viewerDates(specs.get(1).ids(), weekStart, weekEnd, viewer);
 
         String lang = Viewer.lang();
         List<Positioned> out = new ArrayList<>();
@@ -102,11 +104,13 @@ public class PlacesHomeSections implements Spi.HomeSectionProvider {
                 if (!plans.isEmpty()) out.add(section(spec, "going", lang, citySlug, plans));
                 continue;
             }
-            Map<UUID, HangoutGoing> source = spec.id().equals("going-this-weekend") ? weekendCards : weekCards;
+            boolean weekendSection = spec.id().equals("going-this-weekend");
+            Map<UUID, HangoutGoing> source = weekendSection ? weekendCards : weekCards;
+            Map<UUID, LocalDate> own = weekendSection ? myWeekend : myWeek;
             List<HangoutCard> items = new ArrayList<>();
             for (UUID id : spec.ids()) {
                 VenueSummary venue = venues.get(id);
-                if (venue != null) items.add(new HangoutCard(venue, source.get(id)));
+                if (venue != null) items.add(HangoutCard.of(venue, source.get(id), own.get(id)));
             }
             if (!items.isEmpty()) out.add(section(spec, "hangouts", lang, citySlug, items));
         }
