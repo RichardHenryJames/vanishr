@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
 import * as Clipboard from 'expo-clipboard';
-import { brand, eventPath, radius, space, type EventCard as Event } from '@irl/shared';
+import { brand, radius, space, type EventCard as Event } from '@irl/shared';
 import { api } from '@/api/client';
 import { track } from '@/analytics/track';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -17,10 +17,10 @@ import { Icon, type IconName } from '@/ui/Icon';
 import { Button } from '@/ui/Button';
 import { PlaceArt } from '@/ui/PlaceArt';
 import { showToast } from '@/ui/Toast';
-import { publicUrl, shareLink } from '@/util/share';
 import { eventWhen } from '@/util/dates';
 import { haptics } from '@/util/haptics';
 import { eventPlace } from '@/cards/EventCard';
+import { shareUrl } from './links';
 
 type Channel = 'native' | 'copy_link' | 'instagram_story';
 
@@ -30,14 +30,13 @@ function recordShare(event: Event, channel: Channel) {
   api.events.share(event.id, channel).catch(() => undefined);
 }
 
-export function ShareSheet({ event, visible, onClose }: { event: Event; visible: boolean; onClose: () => void }) {
+export function ShareSheet({ event, url, visible, onClose }: { event: Event; url: string; visible: boolean; onClose: () => void }) {
   const { t } = useT();
   const [story, setStory] = useState(false);
   const close = () => {
     setStory(false);
     onClose();
   };
-  const path = eventPath(event.citySlug, event.slug);
 
   return (
     <Sheet visible={visible} onClose={close} title={story ? t('discovery.share.storyTitle') : t('discovery.share.title')}>
@@ -52,7 +51,7 @@ export function ShareSheet({ event, visible, onClose }: { event: Event; visible:
             onPress={() => {
               close();
               recordShare(event, 'native');
-              void shareLink(t('share.event', { title: event.title }), path);
+              void shareUrl(t('share.event', { title: event.title }), url);
             }}
           />
           <Option
@@ -62,7 +61,7 @@ export function ShareSheet({ event, visible, onClose }: { event: Event; visible:
             onPress={() => {
               close();
               recordShare(event, 'copy_link');
-              void Clipboard.setStringAsync(publicUrl(path)).then(() => {
+              void Clipboard.setStringAsync(url).then(() => {
                 haptics.success();
                 showToast({ message: t('toast.copied'), icon: 'checkmark-circle' });
               });

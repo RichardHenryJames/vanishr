@@ -33,12 +33,12 @@ import { DetailScaffold } from '@/features/discovery/DetailScaffold';
 import { Gallery } from '@/features/discovery/Gallery';
 import { apiIcon } from '@/features/discovery/icons';
 import { Notice } from '@/features/discovery/InfoRow';
+import { shareUrl, usePublicUrl } from '@/features/discovery/links';
 import { MiniMap, openDirections } from '@/features/discovery/maps';
 import { openCreatePlan, openEvent, openOrganizer, openUser, venuePreviewKey } from '@/features/discovery/nav';
 import { addDays, todayKey } from '@/features/discovery/time';
 import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 import { DEFAULT_TIMEZONE } from '@/features/discovery/city';
-import { shareLink } from '@/util/share';
 
 export default function VenueScreen() {
   const params = useLocalSearchParams<{ city: string; slug: string; date?: string }>();
@@ -117,6 +117,7 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
   const { pulling, refresh } = usePullRefresh(() => Promise.all([onRefresh(), going.refetch()]));
   const distance = distanceText(venue.distanceKm);
   const defaultVisibility: Visibility3 = session.user?.profile.goingVisibility ?? 'followers';
+  const publicLink = usePublicUrl();
   const hours = openingHours(detail?.openingHours ?? null, lang);
 
   const open = (url: string) => void WebBrowser.openBrowserAsync(url).catch(() => undefined);
@@ -138,7 +139,7 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
             icon="share-social-outline"
             label={t('common.share')}
             background={colors.surfaceRaised}
-            onPress={() => void shareLink(t('share.place', { title: venue.name }), venuePath(venue.citySlug, venue.slug))}
+            onPress={() => void shareUrl(t('share.place', { title: venue.name }), publicLink(venuePath(venue.citySlug, venue.slug)))}
           />
         }
         refreshControl={<RefreshControl refreshing={pulling} onRefresh={refresh} tintColor={colors.violet} colors={[colors.violet]} />}>

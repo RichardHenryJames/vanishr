@@ -15,6 +15,7 @@ import { TextField } from '@/ui/TextField';
 import { Skeleton } from '@/ui/Skeleton';
 import { ErrorState } from '@/ui/EmptyState';
 import { haptics } from '@/util/haptics';
+import { sortCities } from '@/state/cities';
 import { cityDisplayName, selectCity, useCurrentCity } from './city';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -52,7 +53,7 @@ function CityList({ onPick }: { onPick: (city: City) => void }) {
   }
   if (!meta.data) return <ErrorState title={t('onboarding.cityError')} onRetry={() => void meta.refetch()} />;
 
-  const cities = [...meta.data.cities].filter((c) => c.status !== 'hidden').sort((a, b) => Number(b.status === 'live') - Number(a.status === 'live'));
+  const cities = sortCities(meta.data.cities);
 
   return (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.list}>

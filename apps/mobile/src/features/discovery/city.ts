@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import type { City } from '@irl/shared';
+import type { City, Lang } from '@irl/shared';
 import { useMeta } from '@/api/meta';
 import { track } from '@/analytics/track';
+import { cityName, sortCities } from '@/state/cities';
 import { prefs } from '@/state/prefs';
 
 export const DEFAULT_TIMEZONE = 'Asia/Kolkata';
@@ -13,7 +14,7 @@ export function useCurrentCity(override?: string | null) {
   const wanted = override || stored;
   const city = useMemo(() => {
     const cities = meta.data?.cities ?? [];
-    return (wanted ? cities.find((c) => c.slug === wanted) : cities.find((c) => c.status === 'live')) ?? null;
+    return (wanted ? cities.find((c) => c.slug === wanted) : sortCities(cities).find((c) => c.status === 'live')) ?? null;
   }, [meta.data, wanted]);
   return {
     slug: wanted ?? city?.slug ?? null,
@@ -31,7 +32,6 @@ export function selectCity(city: City) {
   track('city_selected', { props: { city: city.slug } });
 }
 
-export function cityDisplayName(city: City | null, lang: 'en' | 'hi'): string {
-  if (!city) return '';
-  return lang === 'hi' && city.nameLocal ? city.nameLocal : city.name;
+export function cityDisplayName(city: City | null, lang: Lang): string {
+  return city ? cityName(city, lang) : '';
 }

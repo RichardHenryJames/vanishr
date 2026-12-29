@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useQuery } from '@tanstack/react-query';
-import { dayLabel, formatEventWhen, radius, space, type EventCard as Event, type EventDetail } from '@irl/shared';
+import { dayLabel, eventPath, formatEventWhen, radius, space, type EventCard as Event, type EventDetail } from '@irl/shared';
 import { api, ApiError } from '@/api/client';
 import { queryClient } from '@/api/queryClient';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -36,6 +36,7 @@ import { Comments } from '@/features/discovery/Comments';
 import { DetailScaffold } from '@/features/discovery/DetailScaffold';
 import { Gallery } from '@/features/discovery/Gallery';
 import { InfoCard, InfoRow, Notice } from '@/features/discovery/InfoRow';
+import { usePublicUrl } from '@/features/discovery/links';
 import { MiniMap, openDirections } from '@/features/discovery/maps';
 import { eventPreviewKey, openCreatePlan, openEvent, openOrganizer, openVenueBySlug } from '@/features/discovery/nav';
 import { ShareSheet } from '@/features/discovery/ShareSheet';
@@ -127,6 +128,8 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
   const { pulling, refresh } = usePullRefresh(onRefresh);
   const similar = useQuery({ queryKey: ['similar', card.id, lang], queryFn: () => api.events.similar(card.id) });
 
+  const publicLink = usePublicUrl();
+  const url = event?.shareUrl || publicLink(eventPath(card.citySlug, card.slug));
   const open = card.status === 'published';
   const when = formatEventWhen(card.startsAt, card.timezone, lang, card.endsAt);
   const relative = card.startsAt ? dayLabel(card.startsAt, card.timezone, lang) : null;
@@ -234,7 +237,7 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
               subtitle={relative}
               trailing={
                 event?.startsAt && open ? (
-                  <PressableScale testID="event-calendar" haptic="tick" onPress={() => void addToCalendar(event)} accessibilityLabel={t('discovery.event.addCalendar')} style={styles.link}>
+                  <PressableScale testID="event-calendar" haptic="tick" onPress={() => void addToCalendar(event, url)} accessibilityLabel={t('discovery.event.addCalendar')} style={styles.link}>
                     <Text variant="meta" tone="violet">
                       {t('discovery.event.addCalendar')}
                     </Text>
@@ -338,6 +341,11 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
 
         <View style={styles.pad}>
           <Attendees eventId={card.id} goingCount={actions.goingCount} interestedCount={actions.interestedCount} />
+          {card.saveCount > 0 ? (
+            <Text variant="caption" tone="tertiary">
+              {t('entity.savedCount', { count: card.saveCount })}
+            </Text>
+          ) : null}
           <View style={styles.social}>
             <Button
               testID="event-plan"
@@ -411,7 +419,7 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
         </View>
       </DetailScaffold>
 
-      <ShareSheet event={card} visible={share} onClose={() => setShare(false)} />
+      <ShareSheet event={card} url={url} visible={share} onClose={() => setShare(false)} />
       <PeoplePicker
         visible={invite}
         onClose={() => setInvite(false)}
