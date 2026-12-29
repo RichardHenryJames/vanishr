@@ -1,10 +1,14 @@
+import { discoveryHi } from './discovery.hi';
 import type { Catalog } from './en';
+import { socialHi } from './social.hi';
 
 /**
  * हिन्दी। Written for Hindi readers, not translated word for word: short, warm, everyday Hindi (आप), with common English
  * loan words (प्लान, नोटिफ़िकेशन, ऐप) where people really say them.
  */
 export const hi: Catalog = {
+  discovery: discoveryHi,
+  social: socialHi,
   common: {
     ok: 'ठीक है', cancel: 'रद्द करें', retry: 'फिर कोशिश करें', done: 'हो गया', close: 'बंद करें', save: 'सेव करें', saved: 'सेव किया', next: 'आगे',
     back: 'पीछे', skip: 'छोड़ें', continue: 'जारी रखें', loading: 'लोड हो रहा है', seeAll: 'सब देखें', free: 'मुफ़्त', search: 'खोजें', clear: 'हटाएँ',

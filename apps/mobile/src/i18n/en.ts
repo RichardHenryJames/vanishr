@@ -1,8 +1,13 @@
+import { discoveryEn } from './discovery.en';
+import { socialEn } from './social.en';
+
 /**
  * English UI strings. Hindi lives in hi.ts and must have exactly the same keys (a unit test enforces it).
  * Placeholders use {name}. Plural keys come as `<key>_one` / `<key>_other` and are read with tp().
  */
 export const en = {
+  discovery: discoveryEn,
+  social: socialEn,
   common: {
     ok: 'OK', cancel: 'Cancel', retry: 'Try again', done: 'Done', close: 'Close', save: 'Save', saved: 'Saved', next: 'Next', back: 'Back',
     skip: 'Skip', continue: 'Continue', loading: 'Loading', seeAll: 'See all', free: 'Free', search: 'Search', clear: 'Clear', share: 'Share',

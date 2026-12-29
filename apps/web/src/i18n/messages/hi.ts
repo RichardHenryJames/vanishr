@@ -1,10 +1,16 @@
+import { adminHi } from './admin.hi';
+import { discoveryHi } from './discovery.hi';
 import type { Dictionary } from './en';
+import { socialHi } from './social.hi';
 
 /**
  * Hindi UI strings, written natively (warm, short, polite "आप" form, no gendered first-person verbs) rather than translated word for word.
  * Brand and proper names stay in Latin script. Same shape as `en.ts` (enforced by the `Dictionary` type).
  */
 export const hi: Dictionary = {
+  discovery: discoveryHi,
+  social: socialHi,
+  admin: adminHi,
   app: {
     name: 'IRL Around',
     tagline: 'अपने लोगों को ढूँढ़िए। अपना शहर खोजिए। असली प्लान बनाइए।',

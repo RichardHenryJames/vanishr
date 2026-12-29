@@ -1,8 +1,15 @@
+import { adminEn } from './admin.en';
+import { discoveryEn } from './discovery.en';
+import { socialEn } from './social.en';
+
 /**
  * English UI strings. `hi.ts` must have exactly the same shape (the `Dictionary` type enforces it, and a test checks the keys).
  * Plurals use `_one` / `_other`. Placeholders use `{name}`.
  */
 export const en = {
+  discovery: discoveryEn,
+  social: socialEn,
+  admin: adminEn,
   app: {
     name: 'IRL Around',
     tagline: 'Find your people. Discover your city. Make real plans.',
