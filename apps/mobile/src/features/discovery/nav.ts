@@ -33,6 +33,7 @@ export function openVenueBySlug(citySlug: string, slug: string) {
 }
 
 export const openCommunity = (citySlug: string, slug: string) => router.push(`/community/${seg(citySlug)}/${seg(slug)}` as Href);
+export const openCommunities = () => router.push('/communities' as Href);
 export const openUser = (username: string) => router.push(`/u/${seg(username)}` as Href);
 export const openOrganizer = (slug: string) => router.push(`/o/${seg(slug)}` as Href);
 export const openPlan = (id: string) => router.push(`/plan/${seg(id)}` as Href);
@@ -84,7 +85,7 @@ export function seeAllAction(path: string | null): (() => void) | null {
     return () => openExplore({ category: params.get('category') ?? undefined, when: params.get('when') ?? undefined, sort: params.get('sort') ?? undefined, segment: 'events' });
   }
   if (parts[1] === 'venues' && parts.length === 2) return () => openHangouts({ city: parts[0] });
-  if (parts[1] === 'communities' && parts.length === 2) return () => openSearch({ tab: 'communities' });
+  if (parts[1] === 'communities' && parts.length === 2) return openCommunities;
   if (parts[0] === 'explore') return () => openExplore({ category: params.get('category') ?? undefined, when: params.get('when') ?? undefined });
   const link = parseLink(path);
   return link ? () => router.push(link as Href) : null;

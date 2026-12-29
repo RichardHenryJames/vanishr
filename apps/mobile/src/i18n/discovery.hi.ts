@@ -27,7 +27,7 @@ export const discoveryHi: typeof discoveryEn = {
   calendar: { previous: 'पिछला महीना', next: 'अगला महीना', selected: 'चुनी हुई' },
   search: {
     placeholder: 'इवेंट, जगहें, लोग खोजें', clear: 'खोज मिटाएँ', searchFor: '"{query}" खोजें', recent: 'हाल की खोजें',
-    clearAll: 'सब मिटाएँ', removeRecent: '{query} हटाएँ', browse: 'श्रेणी से देखें', communities: '{city} की कम्युनिटी',
+    clearAll: 'सब मिटाएँ', removeRecent: '{query} हटाएँ', browse: 'श्रेणी से देखें',
     tabAll: 'सब', tabEvents: 'इवेंट', tabPlaces: 'जगहें', tabCommunities: 'कम्युनिटी', tabPeople: 'लोग', tabOrganizers: 'आयोजक',
     noResultsTitle: '"{query}" से कुछ नहीं मिला', noResultsBody: 'वर्तनी जाँचें या कम शब्द लिखकर देखें।', seeAllType: 'सब देखें', areas: 'इलाक़े',
     placesCount_one: '{count} जगह', placesCount_other: '{count} जगहें', errorTitle: 'खोज पूरी नहीं हो पाई', startTitle: 'अगला प्लान यहीं से',

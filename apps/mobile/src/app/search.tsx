@@ -26,9 +26,9 @@ import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { EventCard } from '@/cards/EventCard';
 import { UserRow, VenueRow } from '@/cards/cards';
 import { CategoryStrip } from '@/features/discovery/CategoryStrip';
-import { cityDisplayName, useCurrentCity } from '@/features/discovery/city';
+import { useCurrentCity } from '@/features/discovery/city';
 import { CardSkeletons, PageFooter } from '@/features/discovery/listBits';
-import { openCommunity, openEvent, openExplore, openMap, openOrganizer, openUser, openVenue } from '@/features/discovery/nav';
+import { openCommunities, openCommunity, openEvent, openExplore, openMap, openOrganizer, openUser, openVenue } from '@/features/discovery/nav';
 import { CommunityRow, OrganizerRow, SuggestionRow } from '@/features/discovery/searchRows';
 import { useRecentSearches } from '@/features/discovery/useRecentSearches';
 
@@ -45,7 +45,7 @@ export default function SearchScreen() {
   const { colors } = useTheme();
   const { t, lang } = useT();
   const insets = useSafeAreaInsets();
-  const { slug, city } = useCurrentCity();
+  const { slug } = useCurrentCity();
   const [input, setInput] = useState(params.q ?? '');
   const [submitted, setSubmitted] = useState((params.q ?? '').trim());
   const [debounced, setDebounced] = useState(input.trim());
@@ -71,7 +71,6 @@ export default function SearchScreen() {
   };
 
   const suggesting = text.length > 0 && text !== submitted;
-  const browsingCommunities = !text && tab === 'communities';
 
   const onSuggestion = (s: Suggestion) => {
     Keyboard.dismiss();
@@ -87,12 +86,7 @@ export default function SearchScreen() {
     else submit(s.label, 'all');
   };
 
-  const back = () => {
-    // Communities browsing opened from the start view goes back to it first.
-    if (browsingCommunities && params.tab !== 'communities') setTab('all');
-    else if (router.canGoBack()) router.back();
-    else router.replace('/home' as Href);
-  };
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/home' as Href));
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
@@ -109,7 +103,7 @@ export default function SearchScreen() {
               if (!value.trim()) setSubmitted('');
             }}
             onSubmitEditing={() => submit(input, 'all')}
-            autoFocus={!params.q && params.tab !== 'communities'}
+            autoFocus={!params.q}
             returnKeyType="search"
             autoCorrect={false}
             placeholder={t('discovery.search.placeholder')}
@@ -138,13 +132,13 @@ export default function SearchScreen() {
 
       {suggesting ? (
         <Suggestions query={debounced} city={slug} lang={lang} typed={text} onSearch={() => submit(text, 'all')} onPick={onSuggestion} />
-      ) : submitted || browsingCommunities ? (
+      ) : submitted ? (
         <View style={styles.fill}>
-          {submitted ? <Tabs value={tab} onChange={setTab} /> : null}
-          <Results query={submitted} tab={tab} city={slug} cityName={cityDisplayName(city, lang)} onTab={setTab} />
+          <Tabs value={tab} onChange={setTab} />
+          <Results query={submitted} tab={tab} city={slug} onTab={setTab} />
         </View>
       ) : (
-        <Start recent={recent} onSearch={(q) => submit(q, 'all')} onCommunities={() => setTab('communities')} />
+        <Start recent={recent} onSearch={(q) => submit(q, 'all')} />
       )}
     </View>
   );
@@ -194,7 +188,7 @@ function Suggestions({ query, city, lang, typed, onSearch, onPick }: { query: st
   );
 }
 
-function Start({ recent, onSearch, onCommunities }: { recent: ReturnType<typeof useRecentSearches>; onSearch: (q: string) => void; onCommunities: () => void }) {
+function Start({ recent, onSearch }: { recent: ReturnType<typeof useRecentSearches>; onSearch: (q: string) => void }) {
   const { colors } = useTheme();
   const { t, lang } = useT();
   const meta = useMeta();
@@ -244,21 +238,21 @@ function Start({ recent, onSearch, onCommunities }: { recent: ReturnType<typeof 
         </View>
       ) : null}
       <View style={styles.row}>
-        <Chip icon="people-outline" label={t('discovery.search.tabCommunities')} onPress={onCommunities} />
+        <Chip icon="people-outline" label={t('discovery.search.tabCommunities')} onPress={openCommunities} />
         <Chip icon="map-outline" label={t('discovery.home.map')} onPress={() => openMap()} />
       </View>
     </ScrollView>
   );
 }
 
-function Results({ query, tab, city, cityName, onTab }: { query: string; tab: Tab; city: string | null; cityName: string; onTab: (t: Tab) => void }) {
+function Results({ query, tab, city, onTab }: { query: string; tab: Tab; city: string | null; onTab: (t: Tab) => void }) {
   const { t, tp, lang } = useT();
   const insets = useSafeAreaInsets();
   const userId = useSession().user?.id ?? '';
   const near = useNearMe();
   const offline = useOffline();
   const coords = near.coords;
-  const effective: Tab = query ? tab : 'communities';
+  const effective = tab;
   const overviewTypes = effective === 'people' ? (['users'] as const) : effective === 'organizers' ? (['organizers'] as const) : undefined;
 
   const overview = useQuery({
@@ -274,7 +268,7 @@ function Results({ query, tab, city, cityName, onTab }: { query: string; tab: Ta
       void queryClient.invalidateQueries({ queryKey: ['searchHistory'] });
       return result;
     },
-    enabled: Boolean(query) && (effective === 'all' || effective === 'people' || effective === 'organizers'),
+    enabled: effective === 'all' || effective === 'people' || effective === 'organizers',
   });
 
   const events = useInfiniteQuery({
@@ -293,7 +287,7 @@ function Results({ query, tab, city, cityName, onTab }: { query: string; tab: Ta
   });
   const communities = useInfiniteQuery({
     queryKey: ['search-communities', query, city, lang, userId],
-    queryFn: ({ pageParam }) => api.communities.list({ q: query || undefined, city: city ?? undefined, cursor: pageParam }),
+    queryFn: ({ pageParam }) => api.communities.list({ q: query, city: city ?? undefined, cursor: pageParam }),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.nextCursor ?? undefined,
     enabled: effective === 'communities',
@@ -343,11 +337,7 @@ function Results({ query, tab, city, cityName, onTab }: { query: string; tab: Ta
         <ErrorState title={t('discovery.search.errorTitle')} onRetry={() => void active.refetch()} />
       )
     ) : count === 0 ? (
-      query ? (
-        <EmptyState illustration="no-results" title={t('discovery.search.noResultsTitle', { query })} body={t('discovery.search.noResultsBody')} />
-      ) : (
-        <EmptyState illustration="no-communities" title={t('explore.emptyTitle')} body={t('discovery.search.startBody')} />
-      )
+      <EmptyState illustration="no-results" title={t('discovery.search.noResultsTitle', { query })} body={t('discovery.search.noResultsBody')} />
     ) : null;
 
   if (effective === 'all') {
@@ -365,11 +355,7 @@ function Results({ query, tab, city, cityName, onTab }: { query: string; tab: Ta
       keyExtractor={(row) => row.key}
       renderItem={({ item }) => <View style={styles.resultRow}>{item.node}</View>}
       ListHeaderComponent={
-        !query ? (
-          <Text variant="section" accessibilityRole="header" style={styles.browseTitle}>
-            {t('discovery.search.communities', { city: cityName })}
-          </Text>
-        ) : !status && !paged?.hasNextPage ? (
+        !status && !paged?.hasNextPage ? (
           <Text variant="caption" tone="tertiary" style={styles.count} accessibilityLiveRegion="polite">
             {tp('discovery.search.results', count)}
           </Text>
@@ -481,6 +467,5 @@ const styles = StyleSheet.create({
   all: { paddingHorizontal: space[4], gap: space[6], paddingTop: space[2] },
   overviewSection: { gap: space[2] },
   resultRow: { paddingVertical: space[2] },
-  browseTitle: { paddingVertical: space[2] },
   count: { paddingVertical: space[1] },
 });

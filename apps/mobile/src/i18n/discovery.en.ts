@@ -26,7 +26,7 @@ export const discoveryEn = {
   calendar: { previous: 'Previous month', next: 'Next month', selected: 'selected' },
   search: {
     placeholder: 'Search events, places, people', clear: 'Clear search', searchFor: 'Search for "{query}"', recent: 'Recent searches',
-    clearAll: 'Clear all', removeRecent: 'Remove {query}', browse: 'Browse by category', communities: 'Communities in {city}',
+    clearAll: 'Clear all', removeRecent: 'Remove {query}', browse: 'Browse by category',
     tabAll: 'All', tabEvents: 'Events', tabPlaces: 'Places', tabCommunities: 'Communities', tabPeople: 'People', tabOrganizers: 'Organisers',
     noResultsTitle: 'Nothing for "{query}"', noResultsBody: 'Check the spelling or try fewer words.', seeAllType: 'See all', areas: 'Areas',
     placesCount_one: '{count} place', placesCount_other: '{count} places', errorTitle: "Search didn't work", startTitle: 'Find your next plan',
