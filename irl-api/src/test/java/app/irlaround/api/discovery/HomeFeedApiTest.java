@@ -306,4 +306,56 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
         JsonNode feed = feed(city, "", null);
         assertEquals(List.of("monsoon"), texts(section(feed, "collections").get("items"), "slug"));
     }
+
+    @Test
+    void aPublishedCollectionListsItsPublicItemsInOrder() throws Exception {
+        City city = newCity("hcit");
+        TestUser viewer = newUser("viewer");
+        TestUser troll = newUser("troll");
+        TestUser staff = newUser("mod", "moderator");
+        UUID event = event(city).title("Listed gig").save();
+        UUID pending = event(city).status("pending_review").save();
+        UUID hall = venue(city, "Collection Hall", city.lat(), city.lng(), "theatre", 0.5);
+        UUID closed = venue(city, "Hidden Hall", city.lat(), city.lng(), "theatre", 0.5, "hidden", "user");
+        UUID open = community(city, "public", null);
+        UUID secret = community(city, "private", null);
+        UUID trolls = community(city, "public", troll);
+        UUID id = collection(city, "published");
+        int position = 0;
+        for (var item : List.of(java.util.Map.entry("community", trolls), java.util.Map.entry("venue", hall), java.util.Map.entry("event", pending),
+                java.util.Map.entry("event", event), java.util.Map.entry("community", secret), java.util.Map.entry("venue", closed),
+                java.util.Map.entry("community", open))) {
+            db.update("INSERT INTO irl.curated_collection_items (collection_id, item_type, item_id, position) VALUES (:c, :t, :i, :p)",
+                    Db.p("c", id, "t", item.getKey(), "i", item.getValue(), "p", position++));
+        }
+
+        var anonymous = get("/v1/collections/" + id, null);
+        assertEquals(200, anonymous.status(), anonymous.body());
+        assertEquals("public, max-age=30, stale-while-revalidate=120", anonymous.header("Cache-Control"));
+        JsonNode body = anonymous.json();
+        assertEquals(city.slug(), body.get("citySlug").asText());
+        assertEquals("Monsoon picks", body.get("title").asText());
+        assertEquals(List.of("community", "venue", "event", "community"), texts(body.get("items"), "type"));
+        assertEquals(trolls.toString(), body.at("/items/0/community/id").asText());
+        assertEquals(hall.toString(), body.at("/items/1/venue/id").asText());
+        assertEquals("Listed gig", body.at("/items/2/event/title").asText());
+        assertEquals(open.toString(), body.at("/items/3/community/id").asText());
+        assertFalse(body.at("/items/2").has("venue"), "only the matching field is present");
+        assertEquals(4, get("/v1/collections/" + id, staff).json().get("items").size(), "staff see what the public sees");
+
+        block(viewer, troll);
+        assertEquals(List.of("venue", "event", "community"), texts(get("/v1/collections/" + id, viewer).json().get("items"), "type"));
+
+        assertEquals(404, get("/v1/collections/" + collection(city, "draft"), staff).status());
+        assertEquals(404, get("/v1/collections/" + UUID.randomUUID(), null).status());
+        db.update("UPDATE irl.cities SET status = 'hidden' WHERE id = :c", Db.p("c", city.id()));
+        assertEquals(404, get("/v1/collections/" + id, null).status());
+    }
+
+    private UUID collection(City city, String status) {
+        UUID id = UUID.randomUUID();
+        db.update("INSERT INTO irl.curated_collections (id, city_id, slug, title, status) VALUES (:id, :c, :s, 'Monsoon picks', :st)",
+                Db.p("id", id, "c", city.id(), "s", "k-" + Text.random("abcdefghjkmnpqrstuvwxyz", 10), "st", status));
+        return id;
+    }
 }

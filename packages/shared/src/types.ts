@@ -220,6 +220,13 @@ export interface Friends { count: number; sample: UserSummary[] }
 
 export interface CollectionRef { id: Uuid; slug: string; title: string; subtitle: string | null; cover: ImageRef | null }
 
+/** `GET /v1/collections/{id}`: items in the curator's order; narrow on `type`. */
+export type CollectionItem =
+  | { type: 'event'; event: EventCard }
+  | { type: 'venue'; venue: VenueSummary }
+  | { type: 'community'; community: CommunitySummary };
+export interface CollectionDetail extends CollectionRef { citySlug: string; items: CollectionItem[] }
+
 export type HomeSection =
   | { id: string; kind: 'events'; layout: 'hero' | 'carousel' | 'list'; title: string; subtitle: string | null; seeAll: string | null; items: EventCard[] }
   | { id: string; kind: 'communities'; layout: 'carousel'; title: string; subtitle: string | null; seeAll: string | null; items: CommunitySummary[] }

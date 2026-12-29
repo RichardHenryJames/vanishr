@@ -82,6 +82,7 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 | Method | Path | Auth | Notes |
 |---|---|---|---|
 | GET | `/v1/cities/{slug}/home?lat&lng` | public | `HomeFeed`. See "Home feed". |
+| GET | `/v1/collections/{id}?lat&lng` | public | `CollectionDetail`: a **published** curated collection (the ones the home feed lists; drafts and hidden cities are 404) with its `items` in the curator's order, each `{ type: 'event'\|'venue'\|'community', event\|venue\|community }`. Only public content is returned, the same for everyone: published public events (completed or cancelled ones drop out), active places, active public communities. Content from blocked people is left out. `lat,lng` fill `distanceKm`. Cached like other detail endpoints. |
 | GET | `/v1/events` | public | `Page<EventCard>` filtered by `EventQuery`. Default sort `relevance` (ranking below) when `city` is given. |
 | GET | `/v1/events/map?city&bbox=west,south,east,north&category&when&free&q` | public | `MapResponse`, at most 300 pins, ordered by ranking; `truncated` when more exist. Uses `&&` on the GiST index. |
 | GET | `/v1/events/{id}` and `/v1/cities/{city}/events/{slug}` | public | `EventDetail`. Draft, pending, rejected, removed: only creator, organizer members, mods. `unlisted`: anyone with the link. Records nothing; clients send `event_view`. |

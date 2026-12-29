@@ -163,6 +163,9 @@ export function createApiClient(config: ApiClientConfig) {
       unblock: (id: string) => del<void>(`/v1/users/${enc(id)}/block`),
     },
     home: (citySlug: string, near?: { lat: number; lng: number }) => get<T.HomeFeed>(`/v1/cities/${enc(citySlug)}/home`, near),
+    collections: {
+      get: (id: string, near?: { lat: number; lng: number }) => get<T.CollectionDetail>(`/v1/collections/${enc(id)}`, near),
+    },
     events: {
       list: (q: T.EventQuery) => get<T.Page<T.EventCard>>('/v1/events', q as Query),
       map: (q: { city?: string; bbox: string; category?: string; when?: string; free?: boolean; q?: string }) => get<T.MapResponse>('/v1/events/map', q),
