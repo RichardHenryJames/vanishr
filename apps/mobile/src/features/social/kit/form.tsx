@@ -1,6 +1,6 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, type ReactNode, type Ref } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { KeyboardAwareScrollView, KeyboardStickyView } from 'react-native-keyboard-controller';
+import { KeyboardAwareScrollView, KeyboardStickyView, type KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, space } from '@irl/shared';
@@ -14,10 +14,12 @@ import { Icon, type IconName } from '@/ui/Icon';
 import { haptics } from '@/util/haptics';
 
 /** Back header, a keyboard aware scroll body and a footer that rides above the keyboard. */
-export function FormScreen({ title, children, footer, right, testID }: { title: string; children: ReactNode; footer: ReactNode; right?: ReactNode; testID?: string }) {
+export function FormScreen({ title, children, footer, right, header, scrollRef, testID }: { title: string; children: ReactNode; footer: ReactNode; right?: ReactNode; header?: ReactNode; scrollRef?: Ref<KeyboardAwareScrollViewRef>; testID?: string }) {
   return (
     <Screen title={title} back right={right} testID={testID}>
+      {header}
       <KeyboardAwareScrollView
+        ref={scrollRef}
         bottomOffset={96}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.body}
