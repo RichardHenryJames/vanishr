@@ -20,8 +20,8 @@ import { dateParts, eventWhen } from '@/util/dates';
 import { distanceText } from './EventCard';
 import { VISIBILITY_ICONS } from '@/going/VisibilitySheet';
 
-export function VenueCover({ venue, style }: { venue: VenueSummary; style?: StyleProp<ViewStyle> }) {
-  return venue.cover ? <Img image={venue.cover} style={style} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} categoryId={venue.categoryIds[0]} style={style} />;
+export function VenueCover({ venue, style, showCredit }: { venue: VenueSummary; style?: StyleProp<ViewStyle>; showCredit?: boolean }) {
+  return venue.cover ? <Img image={venue.cover} style={style} showCredit={showCredit} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} categoryId={venue.categoryIds[0]} style={style} />;
 }
 
 /** OpenStreetMap places must carry their credit wherever they appear. */

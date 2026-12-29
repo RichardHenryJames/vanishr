@@ -130,7 +130,7 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
         heroHeight={300}
         hero={
           <Animated.View {...sharedCover('venue', venue.id)} style={StyleSheet.absoluteFill}>
-            <VenueCover venue={venue} style={StyleSheet.absoluteFill} />
+            <VenueCover venue={venue} showCredit style={StyleSheet.absoluteFill} />
           </Animated.View>
         }
         actions={

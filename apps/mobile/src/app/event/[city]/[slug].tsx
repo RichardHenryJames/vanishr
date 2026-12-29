@@ -187,7 +187,7 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
         heroHeight={Math.min(400, Math.round(screenHeight * 0.52))}
         hero={
           <Animated.View {...sharedCover('event', card.id)} style={StyleSheet.absoluteFill}>
-            <EventCover event={card} size="lg" style={StyleSheet.absoluteFill} />
+            <EventCover event={card} size="lg" showCredit style={StyleSheet.absoluteFill} />
           </Animated.View>
         }
         actions={

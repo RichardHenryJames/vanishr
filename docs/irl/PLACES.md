@@ -55,7 +55,7 @@ The first matching rule wins, in this order: `amenity`, `craft`, `leisure`, `nat
 | `tourism=viewpoint` | viewpoint | travel-outdoors | outdoor | 100 |
 | `tourism=museum`; `tourism=gallery`, `amenity=arts_centre` | museum, art_gallery | art-culture | venue | 100 each |
 | `amenity=theatre`, `cinema` | theatre, cinema | art-culture | venue | 100 each |
-| `historic=fort/monument/castle/archaeological_site/memorial` | heritage | art-culture | landmark | 100 |
+| `historic=fort/monument/castle/archaeological_site` | heritage | art-culture | landmark | 100 |
 | `amenity=marketplace`; `shop=mall` | market, mall | free-activities | venue | 100 each |
 | `leisure=bowling_alley` | bowling | sports-fitness | venue | 100 |
 | `leisure=amusement_arcade/miniature_golf/trampoline_park` | arcade | sports-fitness | venue | 100 |
@@ -63,9 +63,9 @@ The first matching rule wins, in this order: `amenity`, `craft`, `leisure`, `nat
 | `leisure=water_park`; `tourism=zoo/theme_park/aquarium` | amusement | travel-outdoors | venue | 100 |
 | `shop=books` | bookstore | networking | venue | 100 |
 | `amenity=coworking_space` | coworking | tech-startups | venue | 100 |
-| `tourism=attraction` (nothing above matched) | heritage if it has `historic`, else other | art-culture / none | landmark | 100 |
+| `tourism=attraction` (nothing above matched; statues and plaques left out) | heritage if it has `historic`, else other | art-culture / none | landmark | 100 |
 
-Anything else is ignored.
+Anything else is ignored, including `historic=memorial` on its own (mostly statues and plaques, not places to go).
 
 ### Cleaning
 
@@ -92,8 +92,8 @@ score      = min(1, richness + 0.2 * typeWeight)          decides who survives t
 popularity = 0.7 * percentile of score within (city, type) + 0.3 * typeWeight       stored, 0 to 1
 ```
 
-Type weights: heritage, mall, amusement 0.70; museum, park, lake, beach, market 0.60; restaurant, cafe, viewpoint, brewery, cinema,
-theatre 0.50; bar, pub, nightclub, art_gallery, garden 0.45; trail, bowling, arcade, street_food 0.40; sports_venue, bookstore,
+Type weights: mall, amusement 0.70; museum, park, lake, beach, market 0.60; restaurant, cafe, viewpoint, brewery, cinema,
+theatre 0.50; heritage, bar, pub, nightclub, art_gallery, garden 0.45; trail, bowling, arcade, street_food 0.40; sports_venue, bookstore,
 dessert, food_court 0.35; coworking, fast_food, activity_centre 0.30; other 0.25.
 
 Known bias: chains score well (brand, website), and places nobody has described score low however good they are. The caps keep about

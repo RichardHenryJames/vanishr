@@ -24,9 +24,9 @@ export function distanceText(km: number | null): string | null {
   return km < 1 ? `${Math.max(100, Math.round(km * 10) * 100)} m` : `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
 }
 
-export function EventCover({ event, style, size = 'md' }: { event: Event; style?: StyleProp<ViewStyle>; size?: 'sm' | 'md' | 'lg' }) {
+export function EventCover({ event, style, size = 'md', showCredit }: { event: Event; style?: StyleProp<ViewStyle>; size?: 'sm' | 'md' | 'lg'; showCredit?: boolean }) {
   return event.cover ? (
-    <Img image={event.cover} size={size} style={style} />
+    <Img image={event.cover} size={size} style={style} showCredit={showCredit} />
   ) : (
     <PlaceArt seed={event.id} categoryId={event.category.id} style={style} />
   );

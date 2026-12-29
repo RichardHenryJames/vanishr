@@ -7,9 +7,10 @@ import { Text } from './Text';
 
 /**
  * Remote cover with a dominant-colour placeholder that blurs into the photo. The box size comes from the parent (fixed aspect
- * ratios), so nothing shifts while loading. Third-party credit is always shown when present.
+ * ratios), so nothing shifts while loading. Pass `showCredit` where the photo is the subject (detail pages, viewer): cards stay
+ * clean and the licence credit appears one tap away.
  */
-export function Img({ image, size = 'md', fit = 'cover', style, showCredit = true }: { image: ImageRef; size?: 'sm' | 'md' | 'lg'; fit?: ImageContentFit; style?: StyleProp<ViewStyle>; showCredit?: boolean }) {
+export function Img({ image, size = 'md', fit = 'cover', style, showCredit = false }: { image: ImageRef; size?: 'sm' | 'md' | 'lg'; fit?: ImageContentFit; style?: StyleProp<ViewStyle>; showCredit?: boolean }) {
   const { colors } = useTheme();
   const { t } = useT();
   return (
@@ -27,7 +28,7 @@ export function Img({ image, size = 'md', fit = 'cover', style, showCredit = tru
       {showCredit && image.attribution ? (
         <View style={[styles.credit, { backgroundColor: colors.overlay }]}>
           <Text variant="caption" tone="onDark" numberOfLines={1}>
-            {t('common.attribution', { credit: image.attribution })}
+            {t('common.attribution', { credit: image.attribution.replace(/^photo:\s*/i, '') })}
           </Text>
         </View>
       ) : null}

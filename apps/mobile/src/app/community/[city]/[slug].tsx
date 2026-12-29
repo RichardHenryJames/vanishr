@@ -416,7 +416,7 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
   const header = (
     <View>
       <Animated.View {...sharedCover('community', c.id)} style={[styles.cover, { paddingTop: insets.top }]}>
-        {c.cover ? <Img image={c.cover} size="lg" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={c.id} categoryId={c.category?.id} style={StyleSheet.absoluteFill} />}
+        {c.cover ? <Img image={c.cover} size="lg" showCredit style={StyleSheet.absoluteFill} /> : <PlaceArt seed={c.id} categoryId={c.category?.id} style={StyleSheet.absoluteFill} />}
         <LinearGradient colors={[colors.overlay, 'transparent']} style={styles.scrim} />
       </Animated.View>
       <View style={styles.info}>

@@ -56,7 +56,7 @@ function Viewer({ images, start, onClose }: { images: ImageRef[]; start: number;
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }) => (
             <View style={{ width, height, justifyContent: 'center' }}>
-              <Img image={item} size="lg" fit="contain" style={{ width, height: height * 0.75 }} />
+              <Img image={item} size="lg" fit="contain" showCredit style={{ width, height: height * 0.75 }} />
             </View>
           )}
         />

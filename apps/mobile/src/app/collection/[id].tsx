@@ -97,7 +97,7 @@ export default function CollectionScreen() {
         heroHeight={Math.round(Math.min(width * 0.75, height * 0.45, 360))}
         hero={
           <Animated.View {...coverTag} style={StyleSheet.absoluteFill}>
-            {head.cover ? <Img image={head.cover} size="lg" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={head.id} categoryId="culture" style={StyleSheet.absoluteFill} />}
+            {head.cover ? <Img image={head.cover} size="lg" showCredit style={StyleSheet.absoluteFill} /> : <PlaceArt seed={head.id} categoryId="culture" style={StyleSheet.absoluteFill} />}
           </Animated.View>
         }
         actions={

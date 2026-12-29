@@ -82,7 +82,7 @@ class OsmImporterTest extends PlacesIntegrationTest {
         assertEquals(4, summary.skipped().get("no_name"), summary.toString());
         assertEquals(4, summary.skipped().get("closed_or_private"), summary.toString());
         assertEquals(1, summary.skipped().get("outside_area"), summary.toString());
-        assertEquals(2, summary.skipped().get("not_a_place"), summary.toString());
+        assertEquals(3, summary.skipped().get("not_a_place"), summary.toString()); // includes the Queen Victoria statue
         assertTrue(summary.duplicates() >= 1, "the Twin Brew duplicate collapses: " + summary);
         Set<String> slugs = new HashSet<>();
         for (Map<String, Object> row : rows) {

@@ -21,7 +21,7 @@ public final class PlaceTypes {
 
     /** Base weight of a type in [0, 1]: how much a typical place of that type matters to someone choosing where to go. */
     private static final Map<String, Double> WEIGHT = Map.ofEntries(
-            Map.entry("heritage", 0.70), Map.entry("mall", 0.70), Map.entry("amusement", 0.70), Map.entry("museum", 0.60),
+            Map.entry("mall", 0.70), Map.entry("amusement", 0.70), Map.entry("museum", 0.60), Map.entry("heritage", 0.45),
             Map.entry("park", 0.60), Map.entry("lake", 0.60), Map.entry("beach", 0.60), Map.entry("market", 0.60),
             Map.entry("viewpoint", 0.50), Map.entry("restaurant", 0.50), Map.entry("cafe", 0.50), Map.entry("brewery", 0.50),
             Map.entry("cinema", 0.50), Map.entry("theatre", 0.50), Map.entry("bar", 0.45), Map.entry("pub", 0.45),
@@ -95,7 +95,8 @@ public final class PlaceTypes {
                 default: break;
             }
         }
-        if (oneOf(tags.get("historic"), "fort", "monument", "castle", "archaeological_site", "memorial")) return single("heritage");
+        // Memorials are mostly statues and plaques, not somewhere to go; notable ones are also tagged as attractions (below).
+        if (oneOf(tags.get("historic"), "fort", "monument", "castle", "archaeological_site")) return single("heritage");
         String shop = tags.get("shop");
         if (shop != null) {
             switch (shop) {
@@ -105,7 +106,8 @@ public final class PlaceTypes {
                 default: break;
             }
         }
-        if ("attraction".equals(tourism)) return tags.get("historic") != null ? single("heritage") : single("other");
+        if ("attraction".equals(tourism) && !oneOf(tags.get("memorial"), "statue", "bust", "plaque", "stone", "blue_plaque"))
+            return tags.get("historic") != null ? single("heritage") : single("other");
         return null;
     }
 
