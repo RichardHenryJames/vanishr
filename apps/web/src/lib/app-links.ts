@@ -2,7 +2,7 @@
  * Android App Links and iOS Universal Links files. Both return null unless real values are configured: a made-up fingerprint or
  * team id would be worse than a 404. The paths mirror `linkPaths` in `apps/mobile/app.config.ts`.
  */
-export const APP_LINK_PATHS = ['/*/events/*', '/*/venues/*', '/*/communities/*', '/p/*', '/u/*', '/o/*'];
+export const APP_LINK_PATHS = ['/*/events/*', '/*/venues/*', '/*/communities/*', '/p/*', '/u/*', '/o/*', '/collections/*'];
 
 const SHA256_FINGERPRINT = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/;
 const APPLE_TEAM_ID = /^[A-Z0-9]{10}$/;

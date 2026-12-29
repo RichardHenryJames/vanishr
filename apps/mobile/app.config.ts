@@ -105,6 +105,7 @@ const linkPaths = [
   { pathPrefix: '/p/' },
   { pathPrefix: '/u/' },
   { pathPrefix: '/o/' },
+  { pathPrefix: '/collections/' },
 ];
 
 export default ({ config }: ConfigContext): ExpoConfig => {
