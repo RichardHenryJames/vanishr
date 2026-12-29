@@ -1,12 +1,5 @@
 import { env } from '@/config/env';
-import { queryClient } from '@/api/queryClient';
-import type { MetaResponse } from '@irl/shared';
-
-/** Base URL of the public web app: the build setting first, then what the server says, then the App Links host. */
-export function webBase(): string {
-  const fromServer = queryClient.getQueryData<MetaResponse>(['meta'])?.webBaseUrl?.replace(/\/+$/, '');
-  return env.webBaseUrl || fromServer || (env.webHost ? `https://${env.webHost}` : '');
-}
+import { webBase } from '@/linking/webBase';
 
 export type LegalPage = 'privacy' | 'terms' | 'community-guidelines' | 'child-safety' | 'support';
 

@@ -1,8 +1,8 @@
 import { Linking, Share } from 'react-native';
-import { env } from '@/config/env';
+import { webBase } from '@/linking/webBase';
 
 export function publicUrl(path: string): string {
-  const base = env.webBaseUrl || (env.webHost ? `https://${env.webHost}` : '');
+  const base = webBase();
   return base ? `${base}${path}` : `irlaround:/${path}`;
 }
 
