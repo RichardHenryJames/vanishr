@@ -60,6 +60,8 @@ class OrganizerAnalyticsTest extends AdminTestSupport {
         JsonNode one = null;
         for (JsonNode event : month.json().path("events")) if (event.path("eventId").asText().equals(e1.toString())) one = event;
         assertThat(one.path("title").asText()).startsWith("Mine one");
+        assertThat(one.path("citySlug").asText()).isEqualTo("blr");
+        assertThat(one.path("slug").asText()).isEqualTo(db.value("SELECT slug FROM irl.events WHERE id = :e", Db.p("e", e1), String.class));
         assertThat(one.path("status").asText()).isEqualTo("published");
         assertThat(one.path("impressions").asLong()).isEqualTo(5);
         assertThat(one.path("views").asLong()).isEqualTo(2);

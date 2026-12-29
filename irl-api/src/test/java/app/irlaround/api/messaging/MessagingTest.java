@@ -353,6 +353,39 @@ class MessagingTest extends SocialTest {
         expectError(404, "not_found", get("/v1/conversations/" + chat, spy));
     }
 
+    @Test
+    void theUnreadTotalLeavesOutMutedAndBlockedChats() throws Exception {
+        var ana = newUser("ana");
+        var ben = newUser("ben");
+        var cy = newUser("cy");
+        var dee = newUser("dee");
+        String withBen = dm(ben, ana);
+        String withCy = dm(cy, ana);
+        send(ben, withBen, "one");
+        send(ben, withBen, "two");
+        send(cy, withCy, "three");
+        var owner = newUser("owner");
+        UUID club = publishedCommunity(owner, "Badge Club");
+        ok(put("/v1/communities/" + club + "/membership", ana, null));
+        ok(put("/v1/communities/" + club + "/membership", dee, null));
+        String chat = ok(get("/v1/communities/" + club + "/conversation", ana)).get("id").asText();
+        ok(get("/v1/communities/" + club + "/conversation", dee));
+        send(dee, chat, "four");
+
+        JsonNode unread = ok(get("/v1/conversations/unread-count", ana));
+        assertEquals(4, unread.get("count").asInt());
+        assertEquals(3, unread.get("conversations").asInt());
+        expect(204, put("/v1/conversations/" + withCy + "/mute", ana, m("muted", true)));
+        assertEquals(3, ok(get("/v1/conversations/unread-count", ana)).get("count").asInt());
+        blockDirect(ana, ben);
+        blockDirect(dee, ana);
+        JsonNode after = ok(get("/v1/conversations/unread-count", ana));
+        assertEquals(0, after.get("count").asInt());
+        assertEquals(0, after.get("conversations").asInt());
+        assertEquals(0, find(conversationsOf(ana), chat).get("unreadCount").asInt(), "a blocked sender's messages are not unread in the list either");
+        expectError(401, "unauthorized", get("/v1/conversations/unread-count", null));
+    }
+
     // ------------------------------------------------------------------ notifications
 
     @Test

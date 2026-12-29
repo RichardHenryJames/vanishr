@@ -102,7 +102,7 @@ public final class Dtos {
                                   boolean canEdit, Instant createdAt) { }
 
     public record EventStats(UUID eventId, String title, Instant startsAt, String status, long impressions, long views, long saves,
-                             long interested, long going, long shares) { }
+                             long interested, long going, long shares, String slug, String citySlug) { }
 
     public record StatTotals(long impressions, long views, long saves, long interested, long going, long shares) { }
 

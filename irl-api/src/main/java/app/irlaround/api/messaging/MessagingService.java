@@ -43,6 +43,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class MessagingService {
     public record SendInput(String body, Long replyToId, UUID clientMsgId) { }
 
+    public record UnreadCount(long count, long conversations) { }
+
     static final int MAX_LENGTH = 2000;
     static final int PAGE_DEFAULT = 30;
     static final int PAGE_MAX = 50;
@@ -166,9 +168,14 @@ public class MessagingService {
             + "WHEN 'plan' THEN EXISTS (SELECT 1 FROM irl.squad_plan_members h WHERE h.plan_id = c.plan_id AND h.user_id = :me AND h.status = 'joined' AND h.role = 'host') "
             + "WHEN 'event' THEN :staff ELSE FALSE END";
 
+    /** Messages of others after the last read one, leaving out deleted ones and blocked senders; counted up to 100 per conversation. */
+    private static final String UNREAD = "(SELECT count(*) FROM (SELECT 1 FROM irl.messages m WHERE " + MessageSql.inConversation("c.id")
+            + " AND m.id > cm.last_read_message_id AND m.sender_id IS DISTINCT FROM :me AND m.deleted_at IS NULL "
+            + "AND NOT EXISTS (SELECT 1 FROM irl.blocks ub WHERE (ub.blocker_id = :me AND ub.blocked_id = m.sender_id) OR (ub.blocker_id = m.sender_id AND ub.blocked_id = :me))"
+            + MessageSql.OLDEST_FIRST + " LIMIT 100) u)";
+
     private static final String SELECT_ROWS = "SELECT c.id, c.kind, c.event_id, c.plan_id, c.community_id, c.dm_key, cm.muted, coalesce(c.last_message_at, c.created_at) AS sort_at, "
-            + "(SELECT count(*) FROM (SELECT 1 FROM irl.messages m WHERE " + MessageSql.inConversation("c.id") + " AND m.id > cm.last_read_message_id AND m.sender_id IS DISTINCT FROM :me "
-            + "AND m.deleted_at IS NULL" + MessageSql.OLDEST_FIRST + " LIMIT 100) u) AS unread, " + ALLOWED + " AS allowed, " + MODERATES + " AS moderates "
+            + UNREAD + " AS unread, " + ALLOWED + " AS allowed, " + MODERATES + " AS moderates "
             + "FROM irl.conversation_members cm JOIN irl.conversations c ON c.id = cm.conversation_id "
             + "WHERE cm.user_id = :me AND cm.left_at IS NULL";
 
@@ -199,6 +206,30 @@ public class MessagingService {
                 .filter(r -> !r.kind().equals("dm") || !blockedWith.contains(otherInDm(r.dmKey(), me))).toList();
         String next = more ? Cursors.encodeTime(page.get(page.size() - 1).sortAt(), page.get(page.size() - 1).id()) : null;
         return new Page<>(views(me, shown), next);
+    }
+
+    /**
+     * The inbox badge: unread messages (at most 100 per conversation) and how many conversations have some, over the chats the list
+     * shows, leaving out muted ones.
+     */
+    @Transactional(readOnly = true)
+    public UnreadCount unread(UUID me) {
+        record Unread(String kind, String dmKey, long unread) { }
+        List<Unread> rows = db.list("SELECT c.kind, c.dm_key, " + UNREAD + " AS unread FROM irl.conversation_members cm JOIN irl.conversations c ON c.id = cm.conversation_id "
+                        + "WHERE cm.user_id = :me AND cm.left_at IS NULL AND NOT cm.muted AND " + ALLOWED
+                        // a community whose owner is blocked has no card, so it is not in the list either
+                        + " AND NOT EXISTS (SELECT 1 FROM irl.communities oc JOIN irl.blocks ob ON (ob.blocker_id = :me AND ob.blocked_id = oc.owner_id) "
+                        + "OR (ob.blocker_id = oc.owner_id AND ob.blocked_id = :me) WHERE oc.id = c.community_id)",
+                Db.p("me", me, "staff", accounts.isStaff(me)), (rs, i) -> new Unread(rs.getString("kind"), rs.getString("dm_key"), rs.getLong("unread")));
+        Set<UUID> blockedWith = blockedPeople(me);
+        long total = 0;
+        long threads = 0;
+        for (Unread r : rows) {
+            if (r.unread() == 0 || (r.kind().equals("dm") && blockedWith.contains(otherInDm(r.dmKey(), me)))) continue;
+            total += r.unread();
+            threads++;
+        }
+        return new UnreadCount(total, threads);
     }
 
     private Set<UUID> blockedPeople(UUID me) {

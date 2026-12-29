@@ -61,12 +61,13 @@ public class OrganizerStats {
         stats.values().forEach(row -> {
             for (int i = 0; i < 6; i++) total[i] += row[i];
         });
-        List<EventStats> events = db.list("SELECT id, title, starts_at, status FROM irl.events WHERE organizer_id = :o AND status <> 'removed' "
-                        + "ORDER BY starts_at DESC NULLS LAST, id LIMIT " + LISTED_EVENTS, p, (rs, i) -> {
+        List<EventStats> events = db.list("SELECT e.id, e.title, e.starts_at, e.status, e.slug, c.slug AS city_slug FROM irl.events e JOIN irl.cities c ON c.id = e.city_id "
+                        + "WHERE e.organizer_id = :o AND e.status <> 'removed' ORDER BY e.starts_at DESC NULLS LAST, e.id LIMIT " + LISTED_EVENTS, p, (rs, i) -> {
                     UUID id = Db.uuid(rs, "id");
                     long[] row = stats.getOrDefault(id, new long[6]);
                     Instant starts = Db.instant(rs, "starts_at");
-                    return new EventStats(id, rs.getString("title"), starts, rs.getString("status"), row[0], row[1], row[2], row[3], row[4], row[5]);
+                    return new EventStats(id, rs.getString("title"), starts, rs.getString("status"), row[0], row[1], row[2], row[3], row[4], row[5],
+                            rs.getString("slug"), rs.getString("city_slug"));
                 });
         return new OrganizerAnalytics(new StatTotals(total[0], total[1], total[2], total[3], total[4], total[5]), events);
     }

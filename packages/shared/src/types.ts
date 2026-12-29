@@ -181,8 +181,10 @@ export interface OrganizerDetail extends OrganizerSummary {
 export interface OrganizerEventStats {
   eventId: Uuid; title: string; startsAt: IsoTime | null; status: EventStatus;
   impressions: number; views: number; saves: number; interested: number; going: number; shares: number;
+  /** For linking to the public event page. */
+  slug?: string; citySlug?: string;
 }
-export interface OrganizerAnalytics { totals: Omit<OrganizerEventStats, 'eventId' | 'title' | 'startsAt' | 'status'>; events: OrganizerEventStats[] }
+export interface OrganizerAnalytics { totals: Omit<OrganizerEventStats, 'eventId' | 'title' | 'startsAt' | 'status' | 'slug' | 'citySlug'>; events: OrganizerEventStats[] }
 /** `POST /v1/organizers/{id}/announcements`: how many attendees were told. */
 export interface AnnouncementResult { recipients: number }
 
@@ -374,6 +376,8 @@ export interface Message {
   id: number; conversationId: Uuid; sender: UserSummary | null; kind: 'text' | 'system'; body: string;
   replyToId: number | null; createdAt: IsoTime; deleted: boolean; clientMsgId: Uuid | null;
 }
+/** `GET /v1/conversations/unread-count`: muted chats excluded; each conversation counts at most 100 messages. */
+export interface UnreadMessages { count: number; conversations: number }
 export interface Conversation {
   id: Uuid; kind: 'event' | 'plan' | 'community' | 'dm'; title: string; subtitle: string | null;
   avatar: ImageRef | null; participants: UserSummary[]; lastMessage: Message | null; unreadCount: number;

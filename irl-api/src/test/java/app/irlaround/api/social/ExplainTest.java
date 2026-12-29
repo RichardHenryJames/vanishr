@@ -76,7 +76,9 @@ class ExplainTest extends SocialTest {
                 + " LIMIT 31", chatParams, "messages_conversation_idx");
         plan("messages: latest id", "SELECT " + MessageSql.newestId(MessageSql.inConversation(":c")), chatParams, "messages_conversation_idx");
         plan("conversations: unread count per thread", "SELECT (SELECT count(*) FROM (SELECT 1 FROM irl.messages m WHERE " + MessageSql.inConversation("cm.conversation_id")
-                + " AND m.id > :last AND m.sender_id IS DISTINCT FROM :me AND m.deleted_at IS NULL" + MessageSql.OLDEST_FIRST + " LIMIT 100) u) "
+                + " AND m.id > :last AND m.sender_id IS DISTINCT FROM :me AND m.deleted_at IS NULL "
+                + "AND NOT EXISTS (SELECT 1 FROM irl.blocks ub WHERE (ub.blocker_id = :me AND ub.blocked_id = m.sender_id) OR (ub.blocker_id = m.sender_id AND ub.blocked_id = :me))"
+                + MessageSql.OLDEST_FIRST + " LIMIT 100) u) "
                 + "FROM irl.conversation_members cm WHERE cm.user_id = :me AND cm.left_at IS NULL", Db.p("last", newest - 40, "me", viewer.id()), "messages_conversation_idx");
         plan("conversations: last message per thread", "SELECT m.id FROM irl.conversations c CROSS JOIN LATERAL (SELECT * FROM irl.messages m WHERE "
                 + MessageSql.inConversation("c.id") + " AND " + Users.notBlocked("m.sender_id", viewer.id()) + MessageSql.NEWEST_FIRST + " LIMIT 1) m WHERE c.id = :c",

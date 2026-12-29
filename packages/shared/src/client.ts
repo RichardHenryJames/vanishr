@@ -269,6 +269,7 @@ export function createApiClient(config: ApiClientConfig) {
     conversations: {
       list: (cursor?: string) => get<T.Page<T.Conversation>>('/v1/conversations', { cursor }),
       get: (id: string) => get<T.Conversation>(`/v1/conversations/${enc(id)}`),
+      unreadCount: () => get<T.UnreadMessages>('/v1/conversations/unread-count'),
       startDm: (userId: string) => post<T.Conversation>('/v1/conversations/dm', { userId }),
       messages: (id: string, q: { before?: number; after?: number; limit?: number } = {}) => get<{ items: T.Message[]; hasMore: boolean }>(`/v1/conversations/${enc(id)}/messages`, q),
       send: (id: string, b: { body: string; replyToId?: number; clientMsgId: string }) => post<T.Message>(`/v1/conversations/${enc(id)}/messages`, b),

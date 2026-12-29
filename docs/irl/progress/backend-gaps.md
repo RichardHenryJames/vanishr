@@ -18,4 +18,4 @@ Source: `mobile-social.md` contract gaps plus lead additions. Verify: `mvn -q -B
 - [x] 11. `HangoutCard.viewerGoing`/`viewerDate` (batched). Tests in `HangoutsApiTest`, `PlacesHomeSectionsTest`.
 - [x] 12. Shared client: admin saves no longer send `id`; `admin.removeSource`, community `invite`/`pinPost`/`unpinPost`/`attachEvent`/`detachEvent`, `plans.rotateShareToken`, `setMember` role `owner`, typed `follow`/`join`/`announce`/`plans.invite`. Test in `packages/shared/test`. Web and mobile typecheck.
 - [x] 13. `EventSourceRow.cityId`, `termsUrl`, `refreshIntervalMinutes`. Test in `AdminSourcesTest`.
-- [ ] 14. `GET /v1/conversations/unread-count`; `slug`/`citySlug` on organiser analytics rows.
+- [x] 14. `GET /v1/conversations/unread-count` (`api.conversations.unreadCount`; blocked senders no longer count in the list either); `slug`/`citySlug` on analytics event rows. Tests in `MessagingTest`, `OrganizerAnalyticsTest`.

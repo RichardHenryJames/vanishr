@@ -106,7 +106,7 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 | GET/PATCH | `/v1/organizers/{id}` and `/v1/organizers/by-slug/{slug}` | public/org | `OrganizerDetail`. |
 | GET | `/v1/organizers/{id}/events?status=&cursor&limit` | org | `Page<OrganizerEvent>`: the team's events in any state (including `pending_review`, `rejected`, `cancelled`), latest start first. `removed` ones only with `status=removed`. `reviewStatus` is `pending`, `approved` or `rejected`; `rejectionReason` is the moderator's note. Others 403. |
 | POST | `/v1/organizers/{id}/verification-request` | org | `{ evidence }`. |
-| GET | `/v1/organizers/{id}/analytics?days=30` | org | `OrganizerAnalytics`. |
+| GET | `/v1/organizers/{id}/analytics?days=30` | org | `OrganizerAnalytics`; event rows carry `slug` and `citySlug` for links. |
 | POST | `/v1/organizers/{id}/announcements` | org | `{ eventId, message }`. Notifies attendees of that event (`organizer_announcement`), max 3 per event per day. |
 | GET | `/v1/search?q&city&types=events,venues,...&lat&lng&limit` | public | `SearchResults` (limit applies per type, default 5). Full text on `tsvector`, typo tolerance through `pg_trgm` similarity >= 0.3. Records search history for signed-in users (not for empty or 1-character queries). |
 | GET | `/v1/search/suggest?q&city` | public | `Suggestion[]` (max 8), prefix and trigram match over events, venues, communities, categories, localities. |
@@ -233,6 +233,7 @@ Voting is **approval voting**: each member can vote for any number of options; t
 | POST | `/v1/notifications/read` | user | `{ ids?: Uuid[], all?: boolean }`. |
 | GET | `/v1/conversations` | user | `Page<Conversation>` by last message. |
 | POST | `/v1/conversations/dm` | user | `{ userId }`. Allowed unless blocked either way. Non-followers: max 5 new threads per day. |
+| GET | `/v1/conversations/unread-count` | user | `{ count, conversations }` for the inbox badge: unread messages from others (at most 100 per conversation; deleted and blocked senders left out) and how many conversations have some. Muted chats are not counted. |
 | GET | `/v1/conversations/{id}` | member | `Conversation`, the same shape as in the list; 404 if you can't read it. A member who has not opened a group chat yet is added to it, as when opening it from the event, plan or community. |
 | GET | `/v1/conversations/{id}/messages?before=<id>&after=<id>&limit` | member | `{ items: Message[], hasMore }` ascending; clients poll with `after`. |
 | POST | `/v1/conversations/{id}/messages` | member | `{ body, replyToId?, clientMsgId }` (idempotent on `clientMsgId`). |

@@ -38,6 +38,11 @@ public class MessagingController {
         return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "private, no-store").body(messaging.list(Viewer.require(), cursor, limit));
     }
 
+    @GetMapping("/v1/conversations/unread-count")
+    public ResponseEntity<MessagingService.UnreadCount> unreadCount() {
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "private, no-store").body(messaging.unread(Viewer.require()));
+    }
+
     @GetMapping("/v1/conversations/{id}")
     public ResponseEntity<Conversation> one(@PathVariable UUID id) {
         return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "private, no-store").body(messaging.get(Viewer.require(), id));
