@@ -223,7 +223,9 @@ export function createApiClient(config: ApiClientConfig) {
       join: (id: string) => put<void>(`/v1/communities/${enc(id)}/membership`),
       leave: (id: string) => del<void>(`/v1/communities/${enc(id)}/membership`),
       members: (id: string, q: { status?: 'pending'; cursor?: string } = {}) => get<T.Page<T.CommunityMember>>(`/v1/communities/${enc(id)}/members`, q),
-      setMember: (id: string, userId: string, b: { role?: 'moderator' | 'member'; status?: 'active' | 'banned' }) => put<void>(`/v1/communities/${enc(id)}/members/${enc(userId)}`, b),
+      setMember: (id: string, userId: string, b: { role?: 'moderator' | 'member'; status?: 'active' | 'banned' | 'removed' }) => put<void>(`/v1/communities/${enc(id)}/members/${enc(userId)}`, b),
+      /** Declines a join request or removes a member without banning them. */
+      removeMember: (id: string, userId: string) => put<void>(`/v1/communities/${enc(id)}/members/${enc(userId)}`, { status: 'removed' }),
       posts: (id: string, cursor?: string) => get<T.Page<T.CommunityPost>>(`/v1/communities/${enc(id)}/posts`, { cursor }),
       post: (id: string, b: { body: string; imageId?: string; eventId?: string }) => post<T.CommunityPost>(`/v1/communities/${enc(id)}/posts`, b, { idempotencyKey: newIdempotencyKey() }),
       removePost: (id: string, postId: string) => del<void>(`/v1/communities/${enc(id)}/posts/${enc(postId)}`),

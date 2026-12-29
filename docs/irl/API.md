@@ -192,7 +192,7 @@ freshness  = 1 for published < 3 days ago, decaying linearly to 0 over 30 days
 | PATCH | `/v1/communities/{id}` | owner/mod | |
 | PUT | `/v1/communities/{id}/membership` | user | Join. `join_policy=approval` creates `pending`. DELETE leaves (the owner cannot leave without transferring). |
 | GET | `/v1/communities/{id}/members?status=pending` | member/mod | `Page<CommunityMember>`; pending only for mods. |
-| PUT | `/v1/communities/{id}/members/{userId}` | mod | `{ role?, status? }` approve, promote, demote, ban (owner only changes roles). |
+| PUT | `/v1/communities/{id}/members/{userId}` | mod | `{ role?, status? }`. `status`: `active` approves a request or lifts a ban; `banned` bans; `removed` declines a join request or removes a member **without** banning (they may ask to join again; on a banned person it lifts the ban). Only the owner changes roles or acts on a moderator; the owner can't be changed; you can't ban or remove yourself (leave instead). 204. |
 | GET/POST | `/v1/communities/{id}/posts` | member | `Page<CommunityPost>`; POST `{ body, imageId?, eventId? }`. |
 | DELETE | `/v1/communities/{id}/posts/{postId}` | author/mod | Soft remove. `PUT .../pin` mod. |
 | GET | `/v1/communities/{id}/events` | public | `Page<EventCard>`. `POST /v1/communities/{id}/events {eventId}` (mod) attaches an event. |

@@ -307,6 +307,47 @@ class CommunityTest extends SocialTest {
     }
 
     @Test
+    void moderatorsDeclineRequestsAndRemoveMembersWithoutBanning() throws Exception {
+        var owner = newUser("owner");
+        var mod = newUser("mod");
+        var other = newUser("other");
+        var ana = newUser("ana");
+        UUID id = published(owner, "Careful Club", "joinPolicy", "approval");
+        for (var u : List.of(mod, other))
+            db.update("INSERT INTO irl.community_members (community_id, user_id, role) VALUES (:c, :u, 'moderator')", Db.p("c", id, "u", u.id()));
+        db.update("UPDATE irl.communities SET member_count = 3 WHERE id = :id", Db.p("id", id));
+        String base = "/v1/communities/" + id + "/members/";
+        String membership = "/v1/communities/" + id + "/membership";
+
+        ok(put(membership, ana, null));
+        assertEquals(1, notificationCount(mod, "community_join_request"));
+        expectError(403, "forbidden", put(base + ana.id(), newUser("outsider"), m("status", "removed")));
+        expectError(400, "validation_failed", put(base + ana.id(), mod, m("status", "removed", "role", "member")));
+        expect(204, put(base + ana.id(), mod, m("status", "removed")));
+        assertEquals(0, db.count("SELECT count(*) FROM irl.community_members WHERE community_id = :c AND user_id = :u", Db.p("c", id, "u", ana.id())));
+        assertTrue(ok(get("/v1/communities/" + id, ana)).get("me").isNull());
+        assertEquals(0, notificationCount(mod, "community_join_request"), "the answered request leaves the moderators' activity");
+        assertEquals(3, memberCount(id));
+        expectError(404, "not_found", put(base + ana.id(), mod, m("status", "removed")));
+
+        assertEquals("pending", ok(put(membership, ana, null)).get("status").asText(), "declined, not banned");
+        assertEquals(1, notificationCount(mod, "community_join_request"), "a new request is announced again");
+        expect(204, put(base + ana.id(), mod, m("status", "active")));
+        String chat = ok(get("/v1/communities/" + id + "/conversation", ana)).get("id").asText();
+        expect(204, put(base + ana.id(), mod, m("status", "removed")));
+        assertEquals(3, memberCount(id));
+        assertEquals(activeMembers(id), memberCount(id));
+        expectError(404, "not_found", get("/v1/conversations/" + chat + "/messages", ana));
+        assertEquals("pending", ok(put(membership, ana, null)).get("status").asText());
+
+        expectError(400, "validation_failed", put(base + mod.id(), mod, m("status", "removed")));
+        expectError(403, "forbidden", put(base + other.id(), mod, m("status", "removed")));
+        expectError(409, "conflict", put(base + owner.id(), mod, m("status", "removed")));
+        expect(204, put(base + other.id(), owner, m("status", "removed")));
+        assertEquals(2, memberCount(id));
+    }
+
+    @Test
     void ownersCannotLeaveUntilTheyTransferOwnership() throws Exception {
         var owner = newUser("owner");
         var heir = newUser("heir");

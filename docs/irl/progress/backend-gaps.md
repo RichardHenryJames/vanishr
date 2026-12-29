@@ -6,7 +6,7 @@ Source: `mobile-social.md` contract gaps plus lead additions. Verify: `mvn -q -B
 ## Status
 
 - [x] 1. `GET /v1/collections/{id}` (public) -> `CollectionDetail`; `api.collections.get`. `feed/CollectionService`, test in `HomeFeedApiTest`.
-- [ ] 2. Decline join requests / remove members (`PUT .../members/{userId}` status `removed`).
+- [x] 2. `PUT .../members/{userId}` status `removed` declines a request or removes without banning; `api.communities.removeMember`. Test in `CommunityTest`.
 - [ ] 3. `GET /v1/conversations/{id}`.
 - [ ] 4. Chat moderation for community moderators and plan hosts; `Conversation.canModerate`.
 - [ ] 5. `timeZone` on plan summary, detail and preview.

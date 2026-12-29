@@ -353,8 +353,7 @@ public class CommunityService {
         if (isOwner(c, user) || "owner".equals(c.meRole())) throw ApiException.conflict("Transfer ownership to another member before you leave.");
         db.update("DELETE FROM irl.community_members WHERE community_id = :c AND user_id = :u", Db.p("c", id, "u", user));
         recount(id);
-        db.update("UPDATE irl.conversation_members SET left_at = now() WHERE user_id = :u AND left_at IS NULL AND conversation_id IN "
-                + "(SELECT id FROM irl.conversations WHERE kind = 'community' AND community_id = :c)", Db.p("u", user, "c", id));
+        leaveChat(id, user);
     }
 
     public Page<CommunityMember> members(UUID viewer, UUID id, String status, String cursor, Integer requested) {
@@ -392,16 +391,22 @@ public class CommunityService {
         if (!canModerate(c, actor)) throw ApiException.forbidden();
         if (role == null && status == null) throw ApiException.badRequest("Choose a role or a status.");
         if (role != null && !Set.of("owner", "moderator", "member").contains(role)) throw ApiException.invalid("role", "Use moderator or member.");
-        if (status != null && !Set.of("active", "banned").contains(status)) throw ApiException.invalid("status", "Use active or banned.");
+        if (status != null && !Set.of("active", "banned", "removed").contains(status)) throw ApiException.invalid("status", "Use active, banned or removed.");
+        if (role != null && "removed".equals(status)) throw ApiException.invalid("role", "Leave the role out when removing someone.");
         var targetRow = db.one("SELECT role, status FROM irl.community_members WHERE community_id = :c AND user_id = :u", Db.p("c", id, "u", target),
                 (rs, i) -> new String[]{rs.getString("role"), rs.getString("status")}).orElseThrow(ApiException::notFound);
         String targetRole = targetRow[0];
         String targetStatus = targetRow[1];
         if ("owner".equals(targetRole)) throw ApiException.conflict("The owner can't be changed. Transfer ownership instead.");
         if (target.equals(actor) && "banned".equals(status)) throw ApiException.invalid("status", "You can't ban yourself.");
+        if (target.equals(actor) && "removed".equals(status)) throw ApiException.invalid("status", "Leave the community instead.");
         if (role != null && !owner && !platformStaff) throw ApiException.forbidden("Only the owner can change roles.");
         if (role != null && role.equals("owner") && !owner) throw ApiException.forbidden("Only the owner can transfer ownership.");
         if (status != null && "moderator".equals(targetRole) && !owner && !platformStaff) throw ApiException.forbidden("Only the owner can change a moderator.");
+        if ("removed".equals(status)) {
+            remove(id, target);
+            return;
+        }
         String effective = status != null ? status : targetStatus;
         if (role != null && !role.equals("member") && !"active".equals(effective)) throw ApiException.conflict("Approve the member before promoting them.");
         if (status != null) {
@@ -412,10 +417,7 @@ public class CommunityService {
                         Targets.community(id, c.citySlug(), c.slug()), "community_approved:" + id + ":" + target);
                 growth.firstAction(target, "community_join");
             }
-            if ("banned".equals(status)) {
-                db.update("UPDATE irl.conversation_members SET left_at = now() WHERE user_id = :u AND left_at IS NULL AND conversation_id IN "
-                        + "(SELECT id FROM irl.conversations WHERE kind = 'community' AND community_id = :c)", Db.p("u", target, "c", id));
-            }
+            if ("banned".equals(status)) leaveChat(id, target);
         }
         if (role != null && !(status != null && "banned".equals(status))) {
             if (role.equals("owner")) {
@@ -427,6 +429,27 @@ public class CommunityService {
             }
         }
         recount(id);
+    }
+
+    /**
+     * Declines a join request or removes a member without banning. Their unanswered invitations are withdrawn, and the old
+     * request and approval notifications are deleted so that asking again notifies people again (they are deduplicated by key).
+     */
+    private void remove(UUID community, UUID target) {
+        db.update("DELETE FROM irl.community_members WHERE community_id = :c AND user_id = :u", Db.p("c", community, "u", target));
+        leaveChat(community, target);
+        db.update("UPDATE irl.invitations SET status = 'revoked', responded_at = now() WHERE invitee_id = :u AND community_id = :c AND status = 'pending'",
+                Db.p("u", target, "c", community));
+        db.update("DELETE FROM irl.notifications WHERE dedupe_key = :k AND user_id IN (SELECT user_id FROM irl.community_members "
+                        + "WHERE community_id = :c AND status = 'active' AND role IN ('owner', 'moderator'))",
+                Db.p("k", "community_join:" + community + ":" + target, "c", community));
+        db.update("DELETE FROM irl.notifications WHERE user_id = :u AND dedupe_key = :k", Db.p("u", target, "k", "community_approved:" + community + ":" + target));
+        recount(community);
+    }
+
+    private void leaveChat(UUID community, UUID user) {
+        db.update("UPDATE irl.conversation_members SET left_at = now() WHERE user_id = :u AND left_at IS NULL AND conversation_id IN "
+                + "(SELECT id FROM irl.conversations WHERE kind = 'community' AND community_id = :c)", Db.p("u", user, "c", community));
     }
 
     // ------------------------------------------------------------------ invitations
