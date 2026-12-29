@@ -13,9 +13,21 @@ Order from the owner: code first, emulator later, tests last. Do not run prebuil
 - [x] 6. Event detail (`event/[city]/[slug].tsx`) incl. share, story card, calendar, comments, report
 - [x] 7. Place detail (`venue/[city]/[slug].tsx`) incl. GoingPanel
 - [x] 8. Hangouts (`hangouts.tsx`)
-- [ ] 9. typecheck + lint clean, final report
+- [x] 9. typecheck + lint clean (`npm run typecheck`, `npm run lint` both exit 0), final report
 
 ## Notes
 
-- Routes pushed to other streams: `/create/plan?venueId=&eventId=&date=`, `/create/going?venueId=&date=`, `/create/event?editId=`, `/plan/{id}`, `/community/{city}/{slug}`, `/u/{username}`, `/o/{slug}`, `/inbox/{conversationId}` (event chat), `/auth` (via `requireSignIn`).
+- Routes pushed to other streams: `/create/plan?venueId=&eventId=&date=`, `/create/going?venueId=&date=`, `/create/event?editId=`, `/plan/{id}`, `/community/{city}/{slug}`, `/communities`, `/u/{username}`, `/o/{slug}`, `/inbox/{conversationId}` (event chat), `/profile` (my going), `/auth` (via `requireSignIn`).
 - Reused from mobile-social: `features/social/kit/{ReportSheet,pickers (PeoplePicker),time}`.
+
+## Not verified (needs the emulator)
+
+Shared-element transitions, MapLibre rendering and clusters, story-card capture and sharing, calendar intent, detail-page parallax and keyboard scrolling, sheets, haptics, 360x640 and Hindi layout, deep links (adb).
+
+## Contract gaps
+
+- No public endpoint for a curated collection's items, so collection cards are display-only.
+- No agreed event edit route; "Edit" opens social's `create/event?editId`.
+- `venues.bySlug` takes no coordinates, so place detail shows distance only when opened from a list card.
+- `venues.list` in the shared client has no `limit`; the map calls `api.request` with `limit=50`.
+
