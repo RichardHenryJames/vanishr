@@ -146,7 +146,8 @@ export default function HomeScreen() {
     </View>
   );
 
-  const loading = !feed.feed && !feed.isError;
+  // While offline React Query pauses instead of failing, so say so rather than shimmer for ever.
+  const loading = !feed.feed && !feed.isError && !offline;
   const empty = loading ? (
     <HomeSkeleton />
   ) : !feed.feed ? (
