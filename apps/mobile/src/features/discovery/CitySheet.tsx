@@ -41,7 +41,7 @@ function CityList({ onPick }: { onPick: (city: City) => void }) {
   const { slug, meta } = useCurrentCity();
   const [waitlist, setWaitlist] = useState<string | null>(null);
 
-  if (meta.isPending) {
+  if (meta.isPending && !meta.isPaused) {
     return (
       <View style={styles.list}>
         {[0, 1, 2, 3, 4].map((i) => (
@@ -50,7 +50,7 @@ function CityList({ onPick }: { onPick: (city: City) => void }) {
       </View>
     );
   }
-  if (meta.isError) return <ErrorState title={t('onboarding.cityError')} onRetry={() => void meta.refetch()} />;
+  if (!meta.data) return <ErrorState title={t('onboarding.cityError')} onRetry={() => void meta.refetch()} />;
 
   const cities = [...meta.data.cities].filter((c) => c.status !== 'hidden').sort((a, b) => Number(b.status === 'live') - Number(a.status === 'live'));
 

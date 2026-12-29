@@ -319,7 +319,7 @@ export default function MapScreen() {
         </Map>
       ) : (
         <View style={[styles.fill, styles.center]}>
-          {meta.isError ? (
+          {meta.isError || meta.isPaused ? (
             <EmptyState illustration="error" title={t('discovery.map.failedTitle')} body={t('errors.network')} actionLabel={t('common.retry')} onAction={() => void meta.refetch()} />
           ) : (
             <ActivityIndicator color={colors.violet} accessibilityLabel={t('common.loading')} />

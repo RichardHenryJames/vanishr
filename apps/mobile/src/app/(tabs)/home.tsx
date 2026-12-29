@@ -24,6 +24,7 @@ import { CitySheet } from '@/features/discovery/CitySheet';
 import { cityDisplayName, useCurrentCity } from '@/features/discovery/city';
 import { HomeSectionView, useHeroHeight } from '@/features/discovery/HomeSections';
 import { useHomeFeed } from '@/features/discovery/useHomeFeed';
+import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 import { trackImpression } from '@/features/discovery/impressions';
 import { openExplore, openHangouts, openMap, openSearch } from '@/features/discovery/nav';
 
@@ -58,15 +59,10 @@ export default function HomeScreen() {
   const near = useNearMe();
   const offline = useOffline();
   const feed = useHomeFeed(slug, lang, near.coords, session.user?.id ?? '');
-  const [pulling, setPulling] = useState(false);
+  const { pulling, refresh } = usePullRefresh(() => Promise.all([feed.refetch(), meta.refetch()]));
   const [citySheet, setCitySheet] = useState(false);
 
   const rows = useMemo(() => withAds(feed.feed?.sections ?? []), [feed.feed]);
-
-  const refresh = () => {
-    setPulling(true);
-    void Promise.all([feed.refetch(), meta.refetch()]).finally(() => setPulling(false));
-  };
 
   const toggleNear = async () => {
     if (near.coords) {

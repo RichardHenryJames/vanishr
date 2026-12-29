@@ -35,6 +35,7 @@ import { trackImpression } from '@/features/discovery/impressions';
 import { CardSkeletons, PageFooter } from '@/features/discovery/listBits';
 import { openEvent, openHangouts, openMap, openSearch, openVenue, type ExploreParams } from '@/features/discovery/nav';
 import { todayKey } from '@/features/discovery/time';
+import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 
 type Segment = 'events' | 'places';
 type Row = { key: string; event: Event } | { key: string; venue: VenueSummary } | { key: string; ad: true };
@@ -60,7 +61,6 @@ export default function ExploreScreen() {
   const [segment, setSegment] = useState<Segment>(params.segment === 'places' ? 'places' : 'events');
   const [sheet, setSheet] = useState(false);
   const [citySheet, setCitySheet] = useState(false);
-  const [pulling, setPulling] = useState(false);
   const [appliedAt, setAppliedAt] = useState(params.at);
 
   // A shortcut from Home (categories, "see all") re-applies its filters even if this tab is already mounted.
@@ -111,10 +111,7 @@ export default function ExploreScreen() {
   const count = activeCount(filters);
   const filtered = count > 0;
 
-  const refresh = () => {
-    setPulling(true);
-    void list.refetch().finally(() => setPulling(false));
-  };
+  const { pulling, refresh } = usePullRefresh(() => list.refetch());
 
   const header = (
     <View style={styles.header}>

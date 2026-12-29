@@ -40,6 +40,7 @@ import { MiniMap, openDirections } from '@/features/discovery/maps';
 import { eventPreviewKey, openCreatePlan, openEvent, openOrganizer, openVenueBySlug } from '@/features/discovery/nav';
 import { ShareSheet } from '@/features/discovery/ShareSheet';
 import { ToggleButton } from '@/features/discovery/ToggleButton';
+import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 import { useRailWidths } from '@/features/discovery/HomeSections';
 
 export default function EventScreen() {
@@ -123,7 +124,7 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
   const [invite, setInvite] = useState(false);
   const [report, setReport] = useState<ReportTarget | null>(null);
   const [expanded, setExpanded] = useState(false);
-  const [pulling, setPulling] = useState(false);
+  const { pulling, refresh } = usePullRefresh(onRefresh);
   const similar = useQuery({ queryKey: ['similar', card.id, lang], queryFn: () => api.events.similar(card.id) });
 
   const open = card.status === 'published';
@@ -202,17 +203,7 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
           </>
         }
         bottom={bottom}
-        refreshControl={
-          <RefreshControl
-            refreshing={pulling}
-            onRefresh={() => {
-              setPulling(true);
-              void onRefresh().finally(() => setPulling(false));
-            }}
-            tintColor={colors.violet}
-            colors={[colors.violet]}
-          />
-        }>
+        refreshControl={<RefreshControl refreshing={pulling} onRefresh={refresh} tintColor={colors.violet} colors={[colors.violet]} />}>
         <View style={styles.pad}>
           <View style={styles.badges}>
             <View style={[styles.category, { backgroundColor: card.category.color }]}>

@@ -35,6 +35,7 @@ import { apiIcon } from '@/features/discovery/icons';
 import { CardSkeletons, PageFooter } from '@/features/discovery/listBits';
 import { openCreateGoing, openMap, openVenue } from '@/features/discovery/nav';
 import { addDays, todayKey } from '@/features/discovery/time';
+import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 
 type Sort = 'popular' | 'distance' | 'going';
 type Row = { key: string; place: Hangout } | { key: string; place: null };
@@ -66,7 +67,6 @@ export default function HangoutsScreen() {
   const [focused, setFocused] = useState(false);
   const [calendar, setCalendar] = useState(false);
   const [citySheet, setCitySheet] = useState(false);
-  const [pulling, setPulling] = useState(false);
   const selectedDate = date && date >= today ? date : today;
   const saturday = nextSaturday(today);
   const tomorrow = addDays(today, 1);
@@ -115,10 +115,7 @@ export default function HangoutsScreen() {
 
   const toggleType = (id: string) => setTypes((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id].slice(-MAX_TYPES)));
 
-  const refresh = () => {
-    setPulling(true);
-    void places.refetch().finally(() => setPulling(false));
-  };
+  const { pulling, refresh } = usePullRefresh(() => places.refetch());
 
   const cityName = cityDisplayName(city, lang);
   const venueTypes = meta.data?.venueTypes ?? [];

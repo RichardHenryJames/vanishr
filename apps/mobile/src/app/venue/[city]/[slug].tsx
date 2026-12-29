@@ -36,6 +36,7 @@ import { Notice } from '@/features/discovery/InfoRow';
 import { MiniMap, openDirections } from '@/features/discovery/maps';
 import { openCreatePlan, openEvent, openOrganizer, openUser, venuePreviewKey } from '@/features/discovery/nav';
 import { addDays, todayKey } from '@/features/discovery/time';
+import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 import { DEFAULT_TIMEZONE } from '@/features/discovery/city';
 import { shareLink } from '@/util/share';
 
@@ -112,8 +113,8 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
   const timezone = meta.data?.cities.find((c) => c.slug === venue.citySlug)?.timezone ?? DEFAULT_TIMEZONE;
   const today = todayKey(timezone);
   const [report, setReport] = useState<ReportTarget | null>(null);
-  const [pulling, setPulling] = useState(false);
   const going = useVenueGoing(venue.id, goingRange(today, date));
+  const { pulling, refresh } = usePullRefresh(() => Promise.all([onRefresh(), going.refetch()]));
   const distance = distanceText(venue.distanceKm);
   const defaultVisibility: Visibility3 = session.user?.profile.goingVisibility ?? 'followers';
   const hours = openingHours(detail?.openingHours ?? null, lang);
@@ -140,17 +141,7 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
             onPress={() => void shareLink(t('share.place', { title: venue.name }), venuePath(venue.citySlug, venue.slug))}
           />
         }
-        refreshControl={
-          <RefreshControl
-            refreshing={pulling}
-            onRefresh={() => {
-              setPulling(true);
-              void Promise.all([onRefresh(), going.refetch()]).finally(() => setPulling(false));
-            }}
-            tintColor={colors.violet}
-            colors={[colors.violet]}
-          />
-        }>
+        refreshControl={<RefreshControl refreshing={pulling} onRefresh={refresh} tintColor={colors.violet} colors={[colors.violet]} />}>
         <View style={styles.pad}>
           <View style={styles.badges}>
             <Badge tone="violet" icon={typeIcon} label={typeName} />
