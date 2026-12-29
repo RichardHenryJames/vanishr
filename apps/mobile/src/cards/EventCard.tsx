@@ -7,7 +7,7 @@ import { useT } from '@/i18n/useT';
 import { useEventActions } from '@/features/eventActions';
 import { PressableScale } from '@/motion/PressableScale';
 import { BurstButton } from '@/motion/BurstButton';
-import { sharedCover } from '@/motion/shared';
+import { useCoverTag } from '@/features/discovery/transition';
 import { eventWhen } from '@/util/dates';
 import { Text } from '@/ui/Text';
 import { Img } from '@/ui/Img';
@@ -48,14 +48,18 @@ export interface EventCardProps {
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
   testID?: string;
+  /** Where the card sits; pass the same value to `openEvent` for the shared-element transition. */
+  surface?: string;
 }
 
-export const EventCard = memo(function EventCard({ event, variant = 'large', onPress, style, testID }: EventCardProps) {
+export const EventCard = memo(function EventCard({ event, variant = 'large', onPress, style, testID, surface = 'list' }: EventCardProps) {
   const { colors } = useTheme();
   const { t, tp, lang } = useT();
   const { saved, toggleSave } = useEventActions(event);
+  const coverTag = useCoverTag('event', event.id, surface);
   const when = eventWhen(event.startsAt, event.timezone, lang);
-  const label = [event.title, when, meta(event, lang), event.price.label].filter(Boolean).join(', ');
+  const cancelled = event.status === 'cancelled';
+  const label = [event.title, cancelled ? t('plans.status_cancelled') : null, when, meta(event, lang), event.price.label].filter(Boolean).join(', ');
   const save = (
     <BurstButton
       active={saved}
@@ -74,9 +78,10 @@ export const EventCard = memo(function EventCard({ event, variant = 'large', onP
     return (
       <View style={style}>
         <PressableScale testID={testID} kind="card" onPress={onPress} accessibilityLabel={label}>
-          <Animated.View {...sharedCover('event', event.id)} style={styles.largeCover}>
+          <Animated.View {...coverTag} style={styles.largeCover}>
             <EventCover event={event} style={StyleSheet.absoluteFill} />
             <View style={styles.badges}>
+              {cancelled ? <Badge tone="danger" label={t('plans.status_cancelled')} /> : null}
               <ConfidenceBadge confidence={event.confidence} />
               {event.price.isFree ? <Badge tone="accent" label={t('common.free')} /> : null}
             </View>
@@ -111,12 +116,12 @@ export const EventCard = memo(function EventCard({ event, variant = 'large', onP
     <View
       style={[styles.compact, variant === 'preview' ? { backgroundColor: colors.surfaceRaised, elevation: 6, padding: space[2], borderRadius: radius.card } : null, style]}>
       <PressableScale testID={testID} kind="card" onPress={onPress} accessibilityLabel={label} style={styles.compactPress}>
-        <Animated.View {...sharedCover('event', event.id)} style={styles.thumb}>
+        <Animated.View {...coverTag} style={styles.thumb}>
           <EventCover event={event} size="sm" style={StyleSheet.absoluteFill} />
         </Animated.View>
         <View style={styles.compactText}>
-          <Text variant="meta" tone="violet" numberOfLines={1}>
-            {when}
+          <Text variant="meta" tone={cancelled ? 'danger' : 'violet'} numberOfLines={1}>
+            {cancelled ? `${t('plans.status_cancelled')} · ${when}` : when}
           </Text>
           <Text variant="bodyStrong" numberOfLines={2}>
             {event.title}

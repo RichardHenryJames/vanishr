@@ -20,7 +20,7 @@ function Particle({ progress, angle, color }: { progress: SharedValue<number>; a
 }
 
 /** Particle burst centred on its parent. Mounted only while bursting so lists do not carry idle canvases. */
-function Burst({ colors, onDone }: { colors: string[]; onDone: () => void }) {
+export function Burst({ colors, onDone }: { colors: string[]; onDone: () => void }) {
   const progress = useSharedValue(0);
   useEffect(() => {
     progress.value = withTiming(1, { duration: duration.hero, easing: Easing.out(Easing.cubic) });
