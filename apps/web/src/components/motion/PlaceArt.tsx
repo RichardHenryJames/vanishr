@@ -47,7 +47,8 @@ export function PlaceArt({ seed, icon, venueType, color, ratio, label, className
 
   return (
     <div
-      className={cn('relative isolate overflow-hidden', className)}
+      // `relative` would beat a caller's `absolute` (both are utilities) and collapse the card to zero height.
+      className={cn(!className?.split(' ').includes('absolute') && 'relative', 'isolate overflow-hidden', className)}
       style={{
         aspectRatio: ratio,
         color: fg,
