@@ -1,8 +1,6 @@
 import { useMemo } from 'react';
 import type { City } from '@irl/shared';
-import { api } from '@/api/client';
 import { useMeta } from '@/api/meta';
-import { sessionStore, session } from '@/auth/session';
 import { track } from '@/analytics/track';
 import { prefs } from '@/state/prefs';
 
@@ -26,16 +24,11 @@ export function useCurrentCity(override?: string | null) {
   };
 }
 
+/** The shell (`useServerSync`) carries the new city to the server for signed-in people. */
 export function selectCity(city: City) {
   if (prefs.get().citySlug === city.slug) return;
   prefs.update({ citySlug: city.slug });
   track('city_selected', { props: { city: city.slug } });
-  if (sessionStore.get().status === 'signedIn') {
-    api.me
-      .update({ cityId: city.id })
-      .then((me) => session.adoptUser(me))
-      .catch(() => undefined);
-  }
 }
 
 export function cityDisplayName(city: City | null, lang: 'en' | 'hi'): string {

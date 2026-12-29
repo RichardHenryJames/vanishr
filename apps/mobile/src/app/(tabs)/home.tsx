@@ -1,13 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View, type FlatListProps } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, space, type HomeSection } from '@irl/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
-import { useFeature } from '@/api/meta';
 import { useSession } from '@/auth/session';
-import { startAds } from '@/ads/ads';
 import { AdSlot } from '@/ads/AdSlot';
 import { useNearMe } from '@/location/useNearMe';
 import { useOffline } from '@/hooks/useOffline';
@@ -21,7 +19,7 @@ import { Chip } from '@/ui/Chip';
 import { Skeleton } from '@/ui/Skeleton';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { showToast } from '@/ui/Toast';
-import { OfflineNotice, SearchPill } from '@/features/discovery/bits';
+import { SearchPill } from '@/features/discovery/bits';
 import { CitySheet } from '@/features/discovery/CitySheet';
 import { cityDisplayName, useCurrentCity } from '@/features/discovery/city';
 import { HomeSectionView, useHeroHeight } from '@/features/discovery/HomeSections';
@@ -62,12 +60,6 @@ export default function HomeScreen() {
   const feed = useHomeFeed(slug, lang, near.coords, session.user?.id ?? '');
   const [pulling, setPulling] = useState(false);
   const [citySheet, setCitySheet] = useState(false);
-  const adsFlag = useFeature('ads', true);
-  const hasFeed = Boolean(feed.feed);
-
-  useEffect(() => {
-    if (hasFeed) void startAds(adsFlag);
-  }, [hasFeed, adsFlag]);
 
   const rows = useMemo(() => withAds(feed.feed?.sections ?? []), [feed.feed]);
 
@@ -129,7 +121,6 @@ export default function HomeScreen() {
         <Chip label={t('discovery.home.weekend')} icon="sunny-outline" onPress={() => openExplore({ when: 'weekend' })} />
         <Chip label={t('discovery.home.hangouts')} icon="people-outline" onPress={() => openHangouts()} />
       </ScrollView>
-      <OfflineNotice style={styles.pad} />
       {feed.feed?.curatedOnly ? (
         <Entrance>
           <View style={[styles.curated, { backgroundColor: colors.violetSoft }]}>
@@ -199,7 +190,7 @@ export default function HomeScreen() {
             initialNumToRender={3}
             maxToRenderPerBatch={3}
             windowSize={7}
-            contentContainerStyle={{ paddingBottom: space[10] + insets.bottom }}
+            contentContainerStyle={{ paddingBottom: space[5] }}
             showsVerticalScrollIndicator={false}
           />
         )}

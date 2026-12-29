@@ -25,7 +25,7 @@ import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { EventCard } from '@/cards/EventCard';
 import { VenueCard } from '@/cards/cards';
 import { dateParts } from '@/util/dates';
-import { OfflineNotice, SearchPill } from '@/features/discovery/bits';
+import { SearchPill } from '@/features/discovery/bits';
 import { CategoryStrip } from '@/features/discovery/CategoryStrip';
 import { CitySheet } from '@/features/discovery/CitySheet';
 import { cityDisplayName, useCurrentCity } from '@/features/discovery/city';
@@ -173,7 +173,6 @@ export default function ExploreScreen() {
         ) : null}
         {filtered ? <Chip icon="refresh" label={t('discovery.explore.clearFilters')} onPress={() => setFilters(NO_FILTERS)} /> : null}
       </ScrollView>
-      <OfflineNotice style={styles.pad} />
     </View>
   );
 
@@ -240,7 +239,7 @@ export default function ExploreScreen() {
             onEndReachedThreshold={0.6}
             initialNumToRender={4}
             windowSize={9}
-            contentContainerStyle={{ paddingBottom: space[10] + insets.bottom }}
+            contentContainerStyle={{ paddingBottom: space[5] }}
             showsVerticalScrollIndicator={false}
           />
         )}
