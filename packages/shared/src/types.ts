@@ -291,6 +291,8 @@ export interface CommunityInput {
 export type PlanStatus = 'voting' | 'finalized' | 'cancelled' | 'completed';
 export interface PlanSummary {
   id: Uuid; title: string; timeLabel: string | null; startsAt: IsoTime | null; status: PlanStatus;
+  /** IANA zone of the plan's city; show `startsAt` in it. Null when the plan has no city. */
+  timeZone?: string | null;
   memberCount: number; optionCount: number; host: UserSummary; cover: ImageRef | null;
   me: { role: 'host' | 'member'; status: 'invited' | 'joined' | 'declined' | 'left' } | null;
 }
@@ -309,6 +311,8 @@ export interface PlanDetail extends PlanSummary {
 /** Public preview of a plan reached through a share link. Reveals no member list. */
 export interface PlanPreview {
   title: string; timeLabel: string | null; startsAt: IsoTime | null; status: PlanStatus; host: UserSummary;
+  /** IANA zone of the plan's city, as on PlanSummary. */
+  timeZone?: string | null;
   memberCount: number; maxMembers: number; options: { title: string; coverUrl: string | null }[]; joinable: boolean;
 }
 export interface PlanInput {

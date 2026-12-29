@@ -201,6 +201,7 @@ freshness  = 1 for published < 3 days ago, decaying linearly to 0 over 30 days
 ## Squad Plans
 
 Voting is **approval voting**: each member can vote for any number of options; the most votes wins (ties resolved by the host when finalising).
+`PlanSummary`, `PlanDetail` and `PlanPreview` carry `timeZone`, the IANA zone of the plan's city (null without a city); clients show plan times in it.
 
 | Method | Path | Auth | Notes |
 |---|---|---|---|

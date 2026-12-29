@@ -82,6 +82,7 @@ class PlanTest extends SocialTest {
         assertEquals(0, plan.at("/options/0/votes").asInt());
         assertEquals(host.id().toString(), plan.at("/members/0/user/id").asText());
         assertEquals("blr", plan.at("/city/slug").asText());
+        assertEquals("Asia/Kolkata", plan.get("timeZone").asText());
         String token = db.value("SELECT share_token FROM irl.squad_plans WHERE id = :id", Db.p("id", id(plan)), String.class);
         assertTrue(token.length() >= 22 && token.matches("[A-Za-z0-9_-]+"), "at least 128 random bits, url safe");
         assertTrue(plan.get("shareUrl").asText().endsWith("/p/" + token));
@@ -162,6 +163,24 @@ class PlanTest extends SocialTest {
         expectError(404, "not_found", get("/v1/plans/" + UUID.randomUUID(), host));
         expectError(401, "unauthorized", get("/v1/plans/" + id, null));
         expectError(400, "validation_failed", get("/v1/plans/not-a-uuid", host));
+    }
+
+    @Test
+    void plansCarryTheirCitysTimeZone() throws Exception {
+        var host = newUser("host");
+        JsonNode plan = createPlan(host, "Far away plan", "Pub");
+        UUID id = id(plan);
+        UUID city = UUID.randomUUID();
+        db.update("INSERT INTO irl.cities (id, slug, name, country_code, timezone, currency, center, status) VALUES (:id, :slug, 'Zone city', 'GB', 'Europe/London', 'GBP', "
+                        + "ST_SetSRID(ST_MakePoint(-0.12, 51.5), 4326)::geography, 'hidden')",
+                Db.p("id", city, "slug", "tz-" + city.toString().substring(0, 8)));
+        db.update("UPDATE irl.squad_plans SET city_id = :c WHERE id = :id", Db.p("c", city, "id", id));
+        assertEquals("Europe/London", ok(get("/v1/plans/" + id, host)).get("timeZone").asText());
+        assertEquals("Europe/London", ok(get("/v1/me/plans", host)).at("/items/0/timeZone").asText());
+        String token = db.value("SELECT share_token FROM irl.squad_plans WHERE id = :id", Db.p("id", id), String.class);
+        assertEquals("Europe/London", ok(get("/v1/plans/shared/" + token, null)).get("timeZone").asText());
+        db.update("UPDATE irl.squad_plans SET city_id = NULL WHERE id = :id", Db.p("id", id));
+        assertTrue(ok(get("/v1/plans/" + id, host)).get("timeZone").isNull());
     }
 
     // ------------------------------------------------------------------ patch

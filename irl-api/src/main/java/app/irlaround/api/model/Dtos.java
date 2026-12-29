@@ -138,7 +138,7 @@ public final class Dtos {
 
     public record PlanMembership(String role, String status) { }
 
-    public record PlanSummary(UUID id, String title, String timeLabel, Instant startsAt, String status, int memberCount,
+    public record PlanSummary(UUID id, String title, String timeLabel, Instant startsAt, String timeZone, String status, int memberCount,
                               int optionCount, UserSummary host, ImageRef cover, PlanMembership me) { }
 
     public record PlanOption(UUID id, String title, String note, EventCard event, VenueSummary venue, int position, int votes,
@@ -152,7 +152,7 @@ public final class Dtos {
 
     public record PreviewOption(String title, String coverUrl) { }
 
-    public record PlanPreview(String title, String timeLabel, Instant startsAt, String status, UserSummary host, int memberCount,
+    public record PlanPreview(String title, String timeLabel, Instant startsAt, String timeZone, String status, UserSummary host, int memberCount,
                               int maxMembers, List<PreviewOption> options, boolean joinable) { }
 
     public record Invitation(UUID id, String kind, UserSummary inviter, String message, Instant createdAt, String status,

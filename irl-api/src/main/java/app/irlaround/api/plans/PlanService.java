@@ -262,7 +262,9 @@ public class PlanService {
                     return new PreviewOption(rs.getString("title"), cover == null ? null : cover.urls().get("md"));
                 });
         boolean joinable = plan.open() && "link".equals(plan.joinPolicy()) && joined < plan.maxMembers();
-        return new PlanPreview(plan.title(), plan.timeLabel(), plan.startsAt(), plan.status(), host, joined, plan.maxMembers(), options, joinable);
+        String timeZone = plan.cityId() == null ? null : db.one("SELECT timezone FROM irl.cities WHERE id = :id", Db.p("id", plan.cityId()),
+                (rs, i) -> rs.getString(1)).orElse(null);
+        return new PlanPreview(plan.title(), plan.timeLabel(), plan.startsAt(), timeZone, plan.status(), host, joined, plan.maxMembers(), options, joinable);
     }
 
     // ------------------------------------------------------------------ create

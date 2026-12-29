@@ -46,17 +46,18 @@ public class PlanCardsService implements Spi.PlanCards {
     private List<PlanSummary> summaries(Collection<UUID> ids, UUID viewer, boolean filter) {
         List<UUID> wanted = ids.stream().filter(Objects::nonNull).distinct().toList();
         if (wanted.isEmpty()) return List.of();
-        record Row(UUID id, String title, String timeLabel, java.time.Instant startsAt, String status, int members, int options, UUID host,
+        record Row(UUID id, String title, String timeLabel, java.time.Instant startsAt, String timeZone, String status, int members, int options, UUID host,
                    String meRole, String meStatus, ImageRef cover) { }
         String visibility = filter
                 ? " AND (me.status IN ('joined', 'invited') OR (p.status = 'voting' AND p.join_policy = 'link' AND EXISTS (SELECT 1 FROM irl.follows f "
                 + "WHERE f.follower_id = :viewer AND f.followee_id = coalesce(host.user_id, p.creator_id) AND f.status = 'accepted') AND "
                 + Users.notBlocked("p.creator_id", viewer) + "))"
                 : "";
-        List<Row> rows = db.list("SELECT p.id, p.title, p.time_label, p.starts_at, p.status, "
+        List<Row> rows = db.list("SELECT p.id, p.title, p.time_label, p.starts_at, ci.timezone AS time_zone, p.status, "
                         + "(SELECT count(*) FROM irl.squad_plan_members m WHERE m.plan_id = p.id AND m.status = 'joined') AS members, "
                         + "(SELECT count(*) FROM irl.squad_plan_options o WHERE o.plan_id = p.id) AS options, coalesce(host.user_id, p.creator_id) AS host_id, "
                         + "me.role AS me_role, me.status AS me_status, " + Images.columns("cm", "cover") + " FROM irl.squad_plans p "
+                        + "LEFT JOIN irl.cities ci ON ci.id = p.city_id "
                         + "LEFT JOIN irl.squad_plan_members me ON me.plan_id = p.id AND me.user_id = :viewer "
                         + "LEFT JOIN LATERAL (SELECT hm.user_id FROM irl.squad_plan_members hm WHERE hm.plan_id = p.id AND hm.role = 'host' LIMIT 1) host ON true "
                         + "LEFT JOIN LATERAL (SELECT coalesce(e.cover_media_id, v.cover_media_id) AS media_id FROM irl.squad_plan_options o "
@@ -65,14 +66,14 @@ public class PlanCardsService implements Spi.PlanCards {
                         + "LEFT JOIN irl.media_assets cm ON cm.id = cov.media_id AND cm.status = 'ready' WHERE p.id IN (:ids)" + visibility,
                 Db.p("ids", wanted, "viewer", viewer),
                 (rs, i) -> new Row(Db.uuid(rs, "id"), rs.getString("title"), rs.getString("time_label"), Db.instant(rs, "starts_at"),
-                        rs.getString("status"), rs.getInt("members"), rs.getInt("options"), Db.uuid(rs, "host_id"), rs.getString("me_role"),
+                        rs.getString("time_zone"), rs.getString("status"), rs.getInt("members"), rs.getInt("options"), Db.uuid(rs, "host_id"), rs.getString("me_role"),
                         rs.getString("me_status"), images.read(rs, "cover")));
         Map<UUID, UserSummary> hosts = users.summaries(rows.stream().map(Row::host).toList());
         Map<UUID, PlanSummary> byId = new HashMap<>();
         for (Row r : rows) {
             UserSummary host = hosts.get(r.host());
             if (host == null) continue;
-            byId.put(r.id(), new PlanSummary(r.id(), r.title(), r.timeLabel(), r.startsAt(), r.status(), r.members(), r.options(), host, r.cover(),
+            byId.put(r.id(), new PlanSummary(r.id(), r.title(), r.timeLabel(), r.startsAt(), r.timeZone(), r.status(), r.members(), r.options(), host, r.cover(),
                     r.meRole() == null ? null : new PlanMembership(r.meRole(), r.meStatus())));
         }
         List<PlanSummary> ordered = new ArrayList<>();
