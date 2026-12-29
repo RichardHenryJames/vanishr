@@ -122,7 +122,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         dark: { image: './assets/brand/splash-icon-dark.png', backgroundColor: midnight },
       },
     ],
-    ['expo-build-properties', { android: { compileSdkVersion: 36, targetSdkVersion: 36, minSdkVersion: 26, enableMinifyInReleaseBuilds: true, enableShrinkResourcesInReleaseBuilds: true } }],
+    // compileSdk 37 is what Expo SDK 59 / React Native 0.89 libraries require; targetSdk stays at the Play requirement.
+    ['expo-build-properties', { android: { compileSdkVersion: 37, targetSdkVersion: 36, minSdkVersion: 26, enableMinifyInReleaseBuilds: true, enableShrinkResourcesInReleaseBuilds: true } }],
     ['expo-location', { locationWhenInUsePermission: 'IRL Around uses your approximate location only while you use the app, to show places and events near you. It is never stored.', isAndroidBackgroundLocationEnabled: false, isIosBackgroundLocationEnabled: false }],
     ['expo-image-picker', { photosPermission: 'IRL Around reads the photo you choose for your profile or an event cover. It never reads other photos.', cameraPermission: false, microphonePermission: false }],
     ['expo-calendar', { calendarPermission: 'IRL Around adds the plans you choose to your calendar.', remindersPermission: false }],
