@@ -112,7 +112,7 @@ export const socialHi: typeof socialEn = {
     emptyMembers: 'अभी कोई सदस्य नहीं', private_label: 'निजी', approval_label: 'मंज़ूरी ज़रूरी',
   },
   profile: {
-    edit: 'प्रोफ़ाइल बदलें', share: 'प्रोफ़ाइल शेयर करें', bio: 'आपके बारे में', bioPlaceholder: 'अपने बारे में एक लाइन', name: 'नाम', username: 'यूज़रनेम',
+    edit: 'प्रोफ़ाइल बदलें', viewPublic: 'दूसरों को कैसी दिखती है', share: 'प्रोफ़ाइल शेयर करें', bio: 'आपके बारे में', bioPlaceholder: 'अपने बारे में एक लाइन', name: 'नाम', username: 'यूज़रनेम',
     usernameHint: '3 से 30 अक्षर: a-z, अंक, डॉट या अंडरस्कोर', errName: 'अपना नाम लिखें।', errUsername: '3 से 30 अक्षर लिखें: a-z, अंक, डॉट या अंडरस्कोर।',
     website: 'वेबसाइट', instagram: 'Instagram', whoProfile: 'आपकी प्रोफ़ाइल कौन देख सकता है', whoActivity: 'आप किन इवेंट में जा रहे हैं, कौन देख सकता है',
     whoGoing: 'आप कहाँ जा रहे हैं, कौन देख सकता है', showAttended: 'जिन इवेंट में गए, उन्हें दिखाएँ', save: 'सेव करें', savedToast: 'प्रोफ़ाइल सेव हो गई',

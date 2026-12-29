@@ -106,7 +106,7 @@ export const socialEn = {
     private_label: 'Private', approval_label: 'Approval needed',
   },
   profile: {
-    edit: 'Edit profile', share: 'Share profile', bio: 'Bio', bioPlaceholder: 'A line about you', name: 'Name', username: 'Username',
+    edit: 'Edit profile', viewPublic: 'View public profile', share: 'Share profile', bio: 'Bio', bioPlaceholder: 'A line about you', name: 'Name', username: 'Username',
     usernameHint: '3 to 30 letters, numbers, dots or underscores', errName: 'Enter your name.', errUsername: 'Use 3 to 30 letters, numbers, dots or underscores.',
     website: 'Website', instagram: 'Instagram', whoProfile: 'Who can see your profile', whoActivity: 'Who can see the events you join',
     whoGoing: 'Who can see where you are going', showAttended: "Show events you've been to", save: 'Save', savedToast: 'Profile saved', photo: 'Profile photo',
