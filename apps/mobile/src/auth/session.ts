@@ -5,6 +5,7 @@ import { prefs } from '@/state/prefs';
 import { api, tokens } from '@/api/client';
 import { queryClient } from '@/api/queryClient';
 import { kv } from '@/storage/kv';
+import { forgetGoogleAccount } from './providers';
 
 export interface SessionState {
   status: 'loading' | 'signedOut' | 'signedIn';
@@ -15,15 +16,20 @@ export interface SessionState {
 
 export const sessionStore = createStore<SessionState>({ status: 'loading', user: null, notice: null });
 
+let refreshingUser: Promise<void> | null = null;
+
 export const session = {
   get: sessionStore.get,
   use: sessionStore.use,
 
-  /** Reads the refresh token from the keystore and, if there is one, loads the profile (refreshing the access token on the way). */
+  /**
+   * Reads the refresh token from the keystore. Returns as soon as the stored session is known, so the splash never waits for
+   * the network; the profile then loads in the background (refreshing the access token on the way).
+   */
   async bootstrap() {
     tokens.onSignedOut(() => {
       sessionStore.set({ status: 'signedOut', user: null, notice: 'forced' });
-      queryClient.clear();
+      resetUserQueries();
     });
     const has = await tokens.loadFromKeystore();
     if (!has) {
@@ -31,17 +37,23 @@ export const session = {
       return;
     }
     sessionStore.set({ status: 'signedIn', user: null });
-    await session.refreshUser();
+    void session.refreshUser();
   },
 
   async refreshUser() {
-    try {
-      const me = await api.me.get();
-      session.adoptUser(me);
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) sessionStore.set({ status: 'signedOut', user: null });
-      // Any other failure (offline, server down): stay signed in and retry on the next foreground or reconnect.
-    }
+    if (refreshingUser) return refreshingUser;
+    refreshingUser = (async () => {
+      try {
+        const me = await api.me.get();
+        session.adoptUser(me);
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) sessionStore.set({ status: 'signedOut', user: null });
+        // Any other failure (offline, server down): stay signed in and retry on the next foreground or reconnect.
+      } finally {
+        refreshingUser = null;
+      }
+    })();
+    return refreshingUser;
   },
 
   adoptUser(me: Me) {
@@ -71,8 +83,15 @@ export const session = {
     }
   },
 
+  /** Updates the cached profile after a change made through the API (settings, profile edit, onboarding). */
+  setUser(me: Me) {
+    if (sessionStore.get().status === 'signedIn') sessionStore.set({ user: me });
+  },
+
   completeSignIn(result: AuthResult) {
     session.adoptUser(result.user);
+    // Screens fetched while signed out now need the signed-in view (saved, going, friends).
+    void queryClient.invalidateQueries();
     return result;
   },
 
@@ -82,16 +101,33 @@ export const session = {
       await api.me.removePushToken(pushToken).catch(() => undefined);
       await kv.remove('pushToken');
     }
+    await session.endSession();
+  },
+
+  /** After the server deleted the account: forget the tokens without calling any signed-in endpoint. */
+  async afterAccountDeletion() {
+    await kv.remove('pushToken');
+    prefs.resetAnonId();
+    await session.endSession();
+  },
+
+  async endSession() {
+    await forgetGoogleAccount();
     await api.auth.logout();
     tokens.clearMemory();
-    queryClient.clear();
     sessionStore.set({ status: 'signedOut', user: null, notice: null });
+    resetUserQueries();
   },
 
   clearNotice() {
     sessionStore.set({ notice: null });
   },
 };
+
+/** Drops everything fetched for the previous person and reloads what is on screen. Public reference data stays. */
+function resetUserQueries() {
+  void queryClient.resetQueries({ predicate: (query) => query.queryKey[0] !== 'meta' });
+}
 
 export const useSession = () => sessionStore.use((s) => s);
 export const useIsSignedIn = () => sessionStore.use((s) => s.status === 'signedIn');

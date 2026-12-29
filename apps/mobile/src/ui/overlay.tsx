@@ -8,10 +8,16 @@ interface Entry {
   node: ReactNode;
   modal: boolean;
   order: number;
+  close: () => void;
 }
 
 const store = createStore<{ entries: Entry[] }>({ entries: [] });
 let counter = 0;
+
+/** Asks every open sheet and dialog to close (used before navigating somewhere that must not be covered). */
+export function closeAllOverlays() {
+  [...store.get().entries].reverse().forEach((e) => e.close());
+}
 
 /** The app content behind overlays; blur views on Android sample it. */
 export const blurTargetRef = { current: null as ComponentRef<typeof View> | null };
@@ -33,7 +39,7 @@ export function Portal({ children, modal = true, onRequestClose }: { children: R
     store.set((s) => {
       const existing = s.entries.find((e) => e.id === id);
       if (!existing) order.current = ++counter;
-      const entry: Entry = { id, node: children, modal, order: order.current };
+      const entry: Entry = { id, node: children, modal, order: order.current, close: () => closeRef.current?.() };
       return { entries: existing ? s.entries.map((e) => (e.id === id ? entry : e)) : [...s.entries, entry] };
     });
   });

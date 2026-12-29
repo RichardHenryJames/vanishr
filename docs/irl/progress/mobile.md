@@ -4,6 +4,10 @@ Owner: mobile engineer. Updated after every step; read top to bottom to continue
 
 ## Resume state (read first)
 
+* Session 7 (mobile shell, 28 Dec ~21:30 PT). Owner's order: write all code first (no prebuild/Gradle/emulator/installs; disk ~7 GB), verify with
+  `npm run typecheck` + `npm run lint`. Plan: config/session/linking fixes -> i18n -> `features/shell` -> `_layout`, tabs, index, auth (commit) ->
+  onboarding, settings, about, `_design` -> OTA tooling (`ota-gate.cjs`, `ota-rollback.cjs`, `verify-aab.ps1`, `scripts/ota-update.ps1`) -> docs.
+  Start state: typecheck PASS; `src/app` only stubs. Two other agents work in parallel (`features/discovery`, `features/social` and their routes).
 * Session 6 (resume, 28 Dec ~23:15). Session 5 had started the first typecheck/fix pass (last edits 23:03). `src/app` still stubs; no `scripts/ota-*`, no tests,
   no APK. Now: typecheck -> fix -> screens -> tests -> debug build -> emulator -> OTA tooling + proof -> docs -> cleanup.
   - 23:20 typecheck PASSES (68 src files). Lint: 18 errors (React Compiler rules) -> fixing.

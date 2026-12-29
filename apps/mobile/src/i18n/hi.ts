@@ -17,6 +17,7 @@ export const hi: Catalog = {
     copied: 'कॉपी हो गया', on: 'चालू', off: 'बंद', sample: 'नमूना', suggestion: 'चुना हुआ सुझाव', adLabel: 'विज्ञापन', attribution: 'फ़ोटो: {credit}',
   },
   tabs: { home: 'होम', explore: 'खोजें', create: 'बनाएँ', activity: 'हलचल', profile: 'प्रोफ़ाइल' },
+  shell: { unreadBadge: '{count} नए', signInAction: 'साइन इन', crashDetails: 'गड़बड़ी की जानकारी' },
   home: {
     greetingMorning: 'सुप्रभात', greetingAfternoon: 'नमस्ते', greetingEvening: 'शुभ संध्या', greetingNight: 'देर रात?',
     greetingName: '{greeting}, {name}', searchPlaceholder: 'इवेंट, जगहें, लोग खोजें', changeCity: 'शहर बदलें',
@@ -59,6 +60,9 @@ export const hi: Catalog = {
     verify: 'पक्का करें और आगे बढ़ें', reasonSave: 'इसे सेव करने के लिए साइन इन करें।', reasonGoing: 'बताने के लिए कि आप जा रहे हैं, साइन इन करें।',
     reasonCreate: 'कुछ बनाने के लिए साइन इन करें।', reasonFollow: 'लोगों को फ़ॉलो करने के लिए साइन इन करें।', reasonGeneric: 'आगे बढ़ने के लिए साइन इन करें।',
     googleFailed: 'Google से साइन इन पूरा नहीं हुआ। फिर कोशिश करें या ईमेल इस्तेमाल करें।', welcomeBack: 'फिर से स्वागत है',
+    close: 'साइन इन बंद करें', welcomeNew: 'आप आ गए! IRL Around में आपका स्वागत है।', appleFailed: 'Apple से साइन इन पूरा नहीं हुआ। फिर कोशिश करें या ईमेल इस्तेमाल करें।',
+    referralInvalid: 'यह रेफ़रल कोड काम नहीं आया। जाँचें या खाली छोड़ दें।', codeHint: 'एक मिनट में न आए तो स्पैम फ़ोल्डर देख लें।',
+    showReferral: 'रेफ़रल कोड डालें', reasonMessage: 'चैट करने के लिए साइन इन करें।', reasonJoin: 'शामिल होने के लिए साइन इन करें।',
   },
   onboarding: {
     welcomeTitle: 'एक नई शुरुआत', welcomeBody: 'आपकी पुरानी चैट पुराने ऐप वर्ज़न में ही रहेंगी। IRL Around एक नया ऐप है, जो असल ज़िंदगी के प्लान के इर्द-गिर्द बना है।',
@@ -69,6 +73,9 @@ export const hi: Catalog = {
     waitlistDone: 'आप लिस्ट में आ गए हैं।', waitlistEmail: 'आपका ईमेल', interestsTitle: 'आपको किसका शौक़ है?',
     interestsBody: 'कम से कम {min} चुनिए। इससे आपको सही चीज़ें दिखाना आसान होता है।', interestsCount_one: '{count} चुना', interestsCount_other: '{count} चुने',
     start: 'खोजना शुरू करें', step: 'चरण {current} / {total}', cityError: 'शहरों की सूची लोड नहीं हो पाई।',
+    openNow: 'यहाँ अभी चालू है', ageNote: 'हम बस एक बार पूछते हैं, और आपकी उम्र कभी नहीं दिखाते।', pickMore_one: '{count} और चुनिए', pickMore_other: '{count} और चुनिए',
+    cityPicked: '{city} चुना गया', languageLabel: 'भाषा', interestsError: 'पसंद की सूची लोड नहीं हो पाई।', waitlistError: 'आपका नाम नहीं जुड़ पाया। ईमेल जाँचकर फिर कोशिश करें।',
+    haveAccount: 'मेरा खाता पहले से है', progress: 'सेटअप कितना हुआ',
   },
   settings: {
     title: 'सेटिंग', language: 'भाषा', theme: 'दिखावट', themeSystem: 'फ़ोन के अनुसार', themeLight: 'हल्का', themeDark: 'गहरा', city: 'शहर',
@@ -86,6 +93,12 @@ export const hi: Catalog = {
     deleteConfirmHint: 'DELETE लिखें', deleteConfirm: 'मेरा खाता मिटा दें', deleteDone: 'आपका खाता मिटा दिया गया।', signOutTitle: 'साइन आउट करें?',
     signOutBody: 'आप कभी भी अपने ईमेल से दोबारा साइन इन कर सकते हैं।', version: 'वर्ज़न {version}', signedInAs: '{name} के रूप में साइन इन', signedOutBody: 'अपनी पसंद सहेजने के लिए साइन इन करें।',
     linkMissing: 'यह लिंक इस वर्ज़न में अभी तैयार नहीं है।',
+    signInCta: 'साइन इन करें या खाता बनाएँ', viewProfile: 'अपनी प्रोफ़ाइल देखें और बदलें', savedRow: 'सेव किए हुए', savedRowBody: 'जो इवेंट आपने बुकमार्क किए',
+    guidelines: 'कम्युनिटी के नियम', childSafety: 'बच्चों की सुरक्षा', support: 'मदद और सहायता', legal: 'नियम और मदद',
+    openSettings: 'फ़ोन की सेटिंग खोलें', prefsError: 'आपकी नोटिफ़िकेशन पसंद लोड नहीं हो पाई।', saveFailed: 'यह सेव नहीं हो पाया। पुरानी पसंद ही लागू है।',
+    cityTitle: 'आपका शहर', citySearch: 'जिस शहर को घूमना है, उसे चुनिए', waitlist: 'मुझे बताएँ', exportTitle: 'IRL Around पर आपका डेटा',
+    exporting: 'आपका डेटा तैयार हो रहा है…', deleting: 'मिटाया जा रहा है…', deleteFailed: 'खाता मिट नहीं पाया। इंटरनेट जाँचकर फिर कोशिश करें।',
+    signedOutToast: 'आप साइन आउट हो गए हैं।', followRequestsNote: 'ये पसंद आपके खाते पर हर फ़ोन में लागू होती है।', chooseVisibility: 'चुनिए कि कौन देखे',
   },
   visibility: {
     followers: 'फ़ॉलोअर', followersBody: 'सिर्फ़ वही लोग देख पाएँगे जो आपको फ़ॉलो करते हैं।', public: 'सबके लिए', publicBody: 'IRL Around पर कोई भी इसे देख सकता है।',
@@ -97,12 +110,13 @@ export const hi: Catalog = {
     checking: 'जाँच रहे हैं…', upToDate: 'आपके पास सबसे नया वर्ज़न है', downloading: 'अपडेट डाउनलोड हो रहा है…', ready: 'अपडेट तैयार है। इस्तेमाल करने के लिए ऐप दोबारा खोलें।',
     error: 'अपडेट की जाँच नहीं हो पाई। थोड़ी देर बाद फिर कोशिश करें।', bundleNote: 'बंडल नोट', disabled: 'डेवलपमेंट बिल्ड में अपडेट बंद रहते हैं', restart: 'अभी दोबारा खोलें',
     recovered: 'एक ख़राब अपडेट के बाद ऐप संभल गया और ऐप के साथ आया वर्ज़न चल रहा है।', created: 'अपडेट बना', none: 'कोई नहीं', debugSection: 'डेवलपर',
-    openDesign: 'डिज़ाइन किट खोलें', openNative: 'नेटिव जाँच खोलें',
+    openDesign: 'डिज़ाइन किट खोलें', openNative: 'नेटिव जाँच खोलें', copyDetails: 'जानकारी कॉपी करें', detailsCopied: 'जानकारी कॉपी हो गई',
+    checkNow: 'अपडेट की जाँच हो रही है', whatIsOta: 'नए सुधार अपने आप पहुँच जाते हैं। इनके लिए ऐप दोबारा इंस्टॉल नहीं करना पड़ता।',
   },
   updates: {
-    bannerTitle: 'अपडेट तैयार है', bannerBody: 'नया वर्ज़न पाने के लिए ऐप दोबारा खोलें।', bannerCta: 'दोबारा खोलें',
+    bannerTitle: 'अपडेट तैयार है', bannerBody: 'नया वर्ज़न पाने के लिए ऐप दोबारा खोलें।', bannerCta: 'दोबारा खोलें', bannerLater: 'बाद में',
     forceTitle: 'अपडेट ज़रूरी है', forceBody: 'IRL Around का यह वर्ज़न बहुत पुराना हो गया है और अब नहीं चलेगा। आगे बढ़ने के लिए इसे स्टोर से अपडेट करें।', forceCta: 'स्टोर खोलें',
-    forceInstalled: 'इंस्टॉल है {installed}, ज़रूरी है {required}',
+    forceInstalled: 'इंस्टॉल है {installed}, ज़रूरी है {required}', forceRecheck: 'फिर से जाँचें',
   },
   offline: { banner: 'आप ऑफ़लाइन हैं। जो पहले से आ चुका है वही दिख रहा है।', back: 'इंटरनेट लौट आया' },
   errors: {
@@ -135,7 +149,10 @@ export const hi: Catalog = {
   ads: { why: 'विज्ञापनों से IRL Around मुफ़्त रह पाता है।', label: 'विज्ञापन' },
   push: { title: 'ख़बर में बने रहिए', body: 'न्योते, प्लान के अपडेट और इवेंट की याद पाने के लिए नोटिफ़िकेशन चालू करें।', enable: 'चालू करें', notNow: 'अभी नहीं' },
   location: { prompt: 'अपने पास का सब देखने के लिए लोकेशन की इजाज़त दें', denied: 'IRL Around के लिए लोकेशन बंद है।', unavailable: 'अभी आपकी जगह का पता नहीं चल पाया।' },
-  design: { title: 'डिज़ाइन किट', subtitle: 'हर बिल्डिंग ब्लॉक, हल्के और गहरे रंग में, नमूना डेटा के साथ।', light: 'हल्का', dark: 'गहरा', toggle: 'गहरा मोड' },
+  design: {
+    title: 'डिज़ाइन किट', subtitle: 'हर बिल्डिंग ब्लॉक, हल्के और गहरे रंग में, नमूना डेटा के साथ।', light: 'हल्का', dark: 'गहरा', toggle: 'गहरा मोड',
+    native: 'नेटिव जाँच', runChecks: 'नेटिव जाँच चलाएँ',
+  },
   share: { event: 'IRL Around पर {title}', place: 'IRL Around पर {title}', plan: 'IRL Around पर मेरे प्लान में आइए: {title}' },
   toast: { retry: 'फिर कोशिश करें', copied: 'क्लिपबोर्ड पर कॉपी हो गया', saved: 'सेव हो गया', removedSaved: 'सेव से हटाया' },
 };

@@ -2,12 +2,15 @@ import type { TargetRef } from '@irl/shared';
 
 /**
  * Maps every way into the app (https App Links on the IRL web host, irlaround:// links, notification targets) to a route.
- * Public web paths: /:city/events|venues|communities/:slug, /p/:token, /u/:username, /o/:slug. Unknown input returns null.
+ * Public web paths: /:city/events|venues|communities/:slug, /p/:token, /u/:username, /o/:slug. App routes (/plan/:id,
+ * /inbox/:id, /event/:city/:slug ...) are accepted too. The root becomes "/" so the index route decides where to go.
+ * Unknown input returns null.
  */
 const SEGMENT = /^[A-Za-z0-9][A-Za-z0-9_.~-]{0,199}$/;
 const COLLECTION: Record<string, string> = { events: 'event', venues: 'venue', communities: 'community' };
-const SHORT: Record<string, string> = { p: 'p', u: 'u', o: 'o' };
-const APP_PATHS = new Set(['home', 'explore', 'activity', 'profile', 'settings', 'settings/about']);
+const SHORT = new Set(['p', 'u', 'o', 'plan', 'inbox']);
+const APP_DETAIL = new Set(['event', 'venue', 'community']);
+const APP_PATHS = new Set(['home', 'explore', 'activity', 'profile', 'search', 'map', 'hangouts', 'plans', 'communities', 'inbox', 'settings', 'settings/about']);
 
 export function parseLink(input: string, opts: { webHost?: string } = {}): string | null {
   const raw = input.trim();
@@ -41,12 +44,12 @@ export function parseLink(input: string, opts: { webHost?: string } = {}): strin
     segments.push(value);
   }
 
-  if (segments.length === 0) return '/home';
+  const [first = '', second = '', third = ''] = segments.map(encodeURIComponent);
+  if (segments.length === 0) return '/';
   if (APP_PATHS.has(segments.join('/'))) return `/${segments.join('/')}`;
-  if (segments.length === 2 && SHORT[segments[0]!]) return `/${SHORT[segments[0]!]}/${encodeURIComponent(segments[1]!)}`;
-  if (segments.length === 3 && COLLECTION[segments[1]!]) {
-    return `/${COLLECTION[segments[1]!]}/${encodeURIComponent(segments[0]!)}/${encodeURIComponent(segments[2]!)}`;
-  }
+  if (segments.length === 2 && SHORT.has(segments[0]!)) return `/${first}/${second}`;
+  if (segments.length === 3 && APP_DETAIL.has(segments[0]!)) return `/${first}/${second}/${third}`;
+  if (segments.length === 3 && COLLECTION[segments[1]!]) return `/${COLLECTION[segments[1]!]}/${first}/${third}`;
   return null;
 }
 
@@ -61,6 +64,7 @@ export function routeForTarget(target: Partial<TargetRef> | null | undefined): s
   if (kind === 'user' && username) return `/u/${seg(username)}`;
   if (kind === 'organizer' && slug) return `/o/${seg(slug)}`;
   if (kind === 'plan' && id) return `/plan/${seg(id)}`;
+  if (kind === 'conversation' && id) return `/inbox/${seg(id)}`;
   return '/activity';
 }
 

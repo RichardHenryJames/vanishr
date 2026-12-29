@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { closeAllOverlays } from '@/ui/overlay';
 import { sessionStore } from './session';
 
 export type SignInReason = 'save' | 'going' | 'create' | 'follow' | 'generic';
@@ -12,6 +13,8 @@ export function requireSignIn(reason: SignInReason, action: () => void): boolean
     return true;
   }
   pending = action;
+  // An open sheet or dialog would otherwise stay on top of the sign-in screen.
+  closeAllOverlays();
   router.push({ pathname: '/auth', params: { reason } });
   return false;
 }

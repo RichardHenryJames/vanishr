@@ -1,9 +1,8 @@
-import { Text, View } from 'react-native';
+import { Redirect } from 'expo-router';
+import { prefs } from '@/state/prefs';
 
+/** The front door: onboarding for someone new, otherwise Home. */
 export default function Index() {
-  return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text>IRL Around</Text>
-    </View>
-  );
+  const onboarded = prefs.use((s) => s.onboardingDone);
+  return <Redirect href={onboarded ? '/home' : '/onboarding'} />;
 }

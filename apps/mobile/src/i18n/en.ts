@@ -16,6 +16,7 @@ export const en = {
     on: 'On', off: 'Off', sample: 'Sample', suggestion: 'Curated suggestion', adLabel: 'Ad', attribution: 'Photo: {credit}',
   },
   tabs: { home: 'Home', explore: 'Explore', create: 'Create', activity: 'Activity', profile: 'Profile' },
+  shell: { unreadBadge: '{count} unread', signInAction: 'Sign in', crashDetails: 'Error details' },
   home: {
     greetingMorning: 'Good morning', greetingAfternoon: 'Good afternoon', greetingEvening: 'Good evening', greetingNight: 'Late night?',
     greetingName: '{greeting}, {name}', searchPlaceholder: 'Search events, places, people', changeCity: 'Change city',
@@ -57,6 +58,9 @@ export const en = {
     signedOutNotice: 'You were signed out. Sign in again to continue.', promptTitle: 'Sign in to continue', verify: 'Verify and continue',
     reasonSave: 'Sign in to save this.', reasonGoing: "Sign in to say you're going.", reasonCreate: 'Sign in to create.', reasonFollow: 'Sign in to follow people.',
     reasonGeneric: 'Sign in to keep going.', googleFailed: "Google sign-in didn't finish. Try again or use your email.", welcomeBack: 'Welcome back',
+    close: 'Close sign-in', welcomeNew: "You're in. Welcome to IRL Around.", appleFailed: "Apple sign-in didn't finish. Try again or use your email.",
+    referralInvalid: "That referral code didn't work. Check it or leave it empty.", codeHint: "Check your spam folder if it isn't there in a minute.",
+    showReferral: 'Add a referral code', reasonMessage: 'Sign in to chat.', reasonJoin: 'Sign in to join.',
   },
   onboarding: {
     welcomeTitle: 'A fresh start', welcomeBody: 'Your old chats stay on your old app version. IRL Around is a new app built around real-life plans.',
@@ -67,6 +71,9 @@ export const en = {
     waitlistDone: "You're on the list.", waitlistEmail: 'Your email', interestsTitle: 'What are you into?',
     interestsBody: 'Pick at least {min}. This helps us show you the right things.', interestsCount_one: '{count} picked', interestsCount_other: '{count} picked',
     start: 'Start exploring', step: 'Step {current} of {total}', cityError: "We couldn't load the cities.",
+    openNow: 'Open now', ageNote: 'We only ask once, and we never show your age.', pickMore_one: 'Pick {count} more', pickMore_other: 'Pick {count} more',
+    cityPicked: '{city} selected', languageLabel: 'Language', interestsError: "We couldn't load the interests.", waitlistError: "Couldn't add you. Check the email and try again.",
+    haveAccount: 'I already have an account', progress: 'Setup progress',
   },
   settings: {
     title: 'Settings', language: 'Language', theme: 'Appearance', themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark', city: 'City',
@@ -84,6 +91,12 @@ export const en = {
     deleteConfirmHint: 'Type DELETE', deleteConfirm: 'Delete my account', deleteDone: 'Your account was deleted.', signOutTitle: 'Sign out?',
     signOutBody: 'You can sign back in any time with your email.', version: 'Version {version}', signedInAs: 'Signed in as {name}', signedOutBody: 'Sign in to sync your choices.',
     linkMissing: 'This link is not set up in this build yet.',
+    signInCta: 'Sign in or create an account', viewProfile: 'View and edit your profile', savedRow: 'Saved', savedRowBody: 'Events you bookmarked',
+    guidelines: 'Community guidelines', childSafety: 'Child safety', support: 'Help and support', legal: 'Legal and help',
+    openSettings: 'Open phone settings', prefsError: "Couldn't load your notification choices.", saveFailed: "Couldn't save that. Your old choice is still on.",
+    cityTitle: 'Your city', citySearch: 'Pick the city you want to explore', waitlist: 'Notify me', exportTitle: 'Your IRL Around data',
+    exporting: 'Preparing your data…', deleting: 'Deleting…', deleteFailed: "Couldn't delete your account. Check your connection and try again.",
+    signedOutToast: "You're signed out.", followRequestsNote: 'Choices apply to this account on every device.', chooseVisibility: 'Choose who can see',
   },
   visibility: {
     followers: 'Followers', followersBody: 'Only people who follow you can see it.', public: 'Public', publicBody: 'Anyone on IRL Around can see it.',
@@ -95,12 +108,13 @@ export const en = {
     checking: 'Checking…', upToDate: "You're on the latest version", downloading: 'Downloading an update…', ready: 'Update ready. Restart to use it.',
     error: "Couldn't check for updates. Try again later.", bundleNote: 'Bundle note', disabled: 'Updates are off in development builds', restart: 'Restart now',
     recovered: 'The app recovered from a faulty update and is running the built-in version.', created: 'Update created', none: 'None', debugSection: 'Developer',
-    openDesign: 'Open design kit', openNative: 'Open native check',
+    openDesign: 'Open design kit', openNative: 'Open native check', copyDetails: 'Copy details', detailsCopied: 'Details copied',
+    checkNow: 'Checking for updates', whatIsOta: 'Improvements arrive on their own. You never need to reinstall for them.',
   },
   updates: {
-    bannerTitle: 'Update ready', bannerBody: 'Restart to get the latest version.', bannerCta: 'Restart',
+    bannerTitle: 'Update ready', bannerBody: 'Restart to get the latest version.', bannerCta: 'Restart', bannerLater: 'Later',
     forceTitle: 'Update required', forceBody: 'This version of IRL Around is too old to keep working. Update it from the store to continue.', forceCta: 'Open the store',
-    forceInstalled: 'Installed {installed}, required {required}',
+    forceInstalled: 'Installed {installed}, required {required}', forceRecheck: 'Check again',
   },
   offline: { banner: "You're offline. Showing what we already have.", back: 'Back online' },
   errors: {
@@ -133,7 +147,10 @@ export const en = {
   ads: { why: 'Ads help keep IRL Around free.', label: 'Ad' },
   push: { title: 'Stay in the loop', body: 'Turn on notifications to hear about invites, plan updates and event reminders.', enable: 'Turn on', notNow: 'Not now' },
   location: { prompt: 'Allow location to see what is near you', denied: 'Location is off for IRL Around.', unavailable: "Couldn't find your position right now." },
-  design: { title: 'Design kit', subtitle: 'Every building block in light and dark, with sample data.', light: 'Light', dark: 'Dark', toggle: 'Dark mode' },
+  design: {
+    title: 'Design kit', subtitle: 'Every building block in light and dark, with sample data.', light: 'Light', dark: 'Dark', toggle: 'Dark mode',
+    native: 'Native check', runChecks: 'Run native checks',
+  },
   share: { event: '{title} on IRL Around', place: '{title} on IRL Around', plan: 'Join my plan on IRL Around: {title}' },
   toast: { retry: 'Retry', copied: 'Copied to clipboard', saved: 'Saved', removedSaved: 'Removed from saved' },
 };
