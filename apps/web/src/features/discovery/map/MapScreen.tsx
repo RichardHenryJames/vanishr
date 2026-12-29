@@ -2,7 +2,7 @@
 
 import { formatEventWhen, type City, type MapPin as Pin, type MetaResponse, type VenueSummary } from '@irl/shared';
 import { useQuery } from '@tanstack/react-query';
-import { ChevronRight, LayoutList, LocateFixed, Map as MapIcon, RotateCw, Search, X } from 'lucide-react';
+import { CalendarRange, ChevronRight, IndianRupee, LayoutList, LocateFixed, Map as MapIcon, RotateCw, Search, X } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -22,13 +22,15 @@ import { cn } from '@/lib/cn';
 import { useNearMe } from '@/lib/hooks/useNearMe';
 import { PlaceRow } from '../places/PlaceRow';
 import { replaceUrl, useMediaQuery } from '../shared/client';
-import { filtersHref, parseFilters, patchFilters, WHEN_FILTERS, type DiscoveryFilters } from '../filters';
+import { DateRangeForm, PriceOptions, priceLabel, rangeLabel } from '../shared/FilterBar';
+import { filtersHref, parseFilters, patchFilters, toEventQuery, WHEN_FILTERS, type DiscoveryFilters } from '../filters';
 import { bboxParam, boundsAround, type Bounds } from './cluster';
 import type { MapCameraView, MapController, MapItem } from './MapView';
 import { PreviewPager } from './PreviewPager';
 import type { MapStart } from './start';
 
 const MapView = dynamic(() => import('./MapView'), { ssr: false, loading: () => <div className="skeleton absolute inset-0 !rounded-none" /> });
+const Sheet = dynamic(() => import('@/components/motion/Sheet').then((m) => m.Sheet), { ssr: false });
 
 type Layer = 'events' | 'places';
 
@@ -64,11 +66,12 @@ function EventPreview({ pin, city }: { pin: Pin; city: City }) {
   );
 }
 
-function Chip({ active, onClick, children, icon }: { active: boolean; onClick: () => void; children: ReactNode; icon?: ReactNode }) {
+function Chip({ active, onClick, children, icon, popup }: { active: boolean; onClick: () => void; children: ReactNode; icon?: ReactNode; popup?: boolean }) {
   return (
     <button
       type="button"
-      aria-pressed={active}
+      aria-pressed={popup ? undefined : active}
+      aria-haspopup={popup ? 'dialog' : undefined}
       onClick={onClick}
       className={cn('press inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-meta font-extrabold shadow-raised transition-colors', active ? 'bg-accent text-on-accent' : 'bg-raised text-fg hover:bg-sunken')}
     >
@@ -79,7 +82,7 @@ function Chip({ active, onClick, children, icon }: { active: boolean; onClick: (
 }
 
 export function MapScreen({ city, cityName, start }: { city: City; cityName: string; start: MapStart }) {
-  const { t, tn } = useI18n();
+  const { t, tn, locale } = useI18n();
   const { meta } = useMeta();
   const localName = useLocalName();
   const search = useSearchParams();
@@ -87,12 +90,16 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
   const desktop = useMediaQuery('(min-width: 1024px)');
   const categoryIds = useMemo(() => meta.categories.map((c) => c.id), [meta.categories]);
   const filters = parseFilters(new URLSearchParams(search.toString()), categoryIds);
+  // Converted here: the React Compiler gives up on the memoised callbacks if `filters` is passed to a function after them.
+  const { when, from, to, free, priceMax } = toEventQuery(filters, { city: city.slug, timezone: city.timezone });
   const layer: Layer = search.get('layer') === 'places' ? 'places' : 'events';
   const view = search.get('view') === 'list' ? 'list' : 'map';
   const controller = useRef<MapController>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [area, setArea] = useState<Bounds>(() => boundsAround(start.center, city.radiusKm / 2));
   const [pending, setPending] = useState<Bounds | null>(null);
+  const [panel, setPanel] = useState<'dates' | 'price' | null>(null);
+  const [panelUsed, setPanelUsed] = useState(false);
   const measured = useRef(false);
   const centred = useRef(false);
 
@@ -114,6 +121,10 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
     [layer, view],
   );
   const set = (patch: Partial<DiscoveryFilters>) => replaceUrl(url(patchFilters(filters, patch)));
+  const openPanel = (next: 'dates' | 'price') => {
+    setPanelUsed(true);
+    setPanel(next);
+  };
 
   const onMove = useCallback(
     (camera: MapCameraView, byUser: boolean) => {
@@ -132,9 +143,8 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
 
   const bbox = bboxParam(area);
   const events = useQuery({
-    queryKey: ['map-events', city.slug, bbox, filters.category, filters.when, filters.price, filters.q],
-    queryFn: () =>
-      browserApi().events.map({ city: city.slug, bbox, category: filters.category, when: filters.when, free: filters.price === 'free' ? true : undefined, q: filters.q }),
+    queryKey: ['map-events', city.slug, bbox, filters.category, when, from, to, free, priceMax, filters.q],
+    queryFn: () => browserApi().events.map({ city: city.slug, bbox, category: filters.category, when, from, to, free, priceMax, q: filters.q }),
     enabled: layer === 'events',
     staleTime: 60_000,
     placeholderData: (previous) => previous,
@@ -218,8 +228,14 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
                 {t(`discovery.filters.${when}`)}
               </Chip>
             ))}
+            <Chip active={Boolean(filters.from || filters.to)} popup onClick={() => openPanel('dates')} icon={<CalendarRange size={14} aria-hidden="true" />}>
+              {filters.from || filters.to ? rangeLabel(filters, locale) : t('discovery.filters.pickDates')}
+            </Chip>
             <Chip active={filters.price === 'free'} onClick={() => set({ price: filters.price === 'free' ? undefined : 'free' })}>
               {t('discovery.filters.free')}
+            </Chip>
+            <Chip active={Boolean(filters.price) && filters.price !== 'free'} popup onClick={() => openPanel('price')} icon={<IndianRupee size={14} aria-hidden="true" />}>
+              {filters.price && filters.price !== 'free' ? priceLabel(filters.price, city.currency, locale, t) : t('discovery.filters.price')}
             </Chip>
           </>
         ) : null}
@@ -384,6 +400,33 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
             {view === 'list' ? t('discovery.map.map') : t('discovery.map.list')}
           </button>
         </div>
+      ) : null}
+
+      {panelUsed ? (
+        <>
+          <Sheet open={panel === 'dates'} onClose={() => setPanel(null)} title={t('discovery.filters.dateRange')}>
+            <DateRangeForm
+              key={`${filters.from ?? ''}-${filters.to ?? ''}-${panel}`}
+              from={filters.from}
+              to={filters.to}
+              timezone={city.timezone}
+              onApply={(from, to) => {
+                set({ from, to, when: undefined });
+                setPanel(null);
+              }}
+            />
+          </Sheet>
+          <Sheet open={panel === 'price'} onClose={() => setPanel(null)} title={t('discovery.filters.price')}>
+            <PriceOptions
+              value={filters.price}
+              currency={city.currency}
+              onChoose={(price) => {
+                set({ price });
+                setPanel(null);
+              }}
+            />
+          </Sheet>
+        </>
       ) : null}
     </div>
   );

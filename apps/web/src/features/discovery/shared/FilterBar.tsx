@@ -1,5 +1,6 @@
 'use client';
 
+import type { Lang } from '@irl/shared';
 import { ArrowUpDown, CalendarRange, Check, ChevronDown, IndianRupee, LocateFixed, Ruler, X } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useState, type FormEvent, type ReactNode } from 'react';
@@ -14,7 +15,7 @@ import { cn } from '@/lib/cn';
 import { dayParts } from '@/lib/dates';
 import { useNearMe } from '@/lib/hooks/useNearMe';
 import {
-  activeFilterCount, datePickerBounds, DISTANCE_FILTERS, formatAmount, needsLocation, patchFilters, PRICE_FILTERS, WHEN_FILTERS, type DiscoveryFilters, type EventSort,
+  activeFilterCount, datePickerBounds, DISTANCE_FILTERS, formatAmount, needsLocation, patchFilters, PRICE_FILTERS, WHEN_FILTERS, type DiscoveryFilters, type EventSort, type PriceFilter,
 } from '../filters';
 
 const Sheet = dynamic(() => import('@/components/motion/Sheet').then((m) => m.Sheet), { ssr: false });
@@ -68,20 +69,13 @@ export function FilterBar({ filters, onChange, timezone, currency, show = { cate
     if (!near.coords) near.request();
   };
 
-  const priceLabel = (value: (typeof PRICE_FILTERS)[number]) =>
-    value === 'free' ? t('discovery.filters.free') : t('discovery.filters.under', { amount: formatAmount(Number(value), currency, locale) });
   const sortLabels: Record<EventSort, string> = {
     relevance: t('discovery.filters.sortRelevance'),
     date: t('discovery.filters.sortDate'),
     popular: t('discovery.filters.sortPopular'),
     distance: t('discovery.filters.sortDistance'),
   };
-  const shortDate = (key: string) => {
-    const p = dayParts(key, locale);
-    return `${p.day} ${p.month}`;
-  };
   const range = filters.from || filters.to;
-  const rangeLabel = range ? [filters.from ? shortDate(filters.from) : '…', filters.to ? shortDate(filters.to) : '…'].join(' – ') : t('discovery.filters.pickDates');
   const count = activeFilterCount(filters);
 
   return (
@@ -97,7 +91,7 @@ export function FilterBar({ filters, onChange, timezone, currency, show = { cate
             </Pill>
           ))}
           <Pill active={Boolean(range)} popup onClick={() => open('dates')} icon={<CalendarRange size={16} aria-hidden="true" />}>
-            {rangeLabel}
+            {range ? rangeLabel(filters, locale) : t('discovery.filters.pickDates')}
           </Pill>
         </Rail>
       ) : null}
@@ -125,7 +119,7 @@ export function FilterBar({ filters, onChange, timezone, currency, show = { cate
         <div className="flex flex-wrap items-center gap-2">
           {show.price ? (
             <Pill active={Boolean(filters.price)} popup onClick={() => open('price')} icon={<IndianRupee size={15} aria-hidden="true" />}>
-              {filters.price ? priceLabel(filters.price) : t('discovery.filters.price')}
+              {filters.price ? priceLabel(filters.price, currency, locale, t) : t('discovery.filters.price')}
             </Pill>
           ) : null}
           {show.distance ? (
@@ -166,9 +160,9 @@ export function FilterBar({ filters, onChange, timezone, currency, show = { cate
       {opened ? (
         <>
           <Sheet open={panel === 'price'} onClose={() => setPanel(null)} title={t('discovery.filters.price')}>
-            <Options
+            <PriceOptions
               value={filters.price}
-              options={[{ id: undefined, label: t('discovery.filters.anyPrice') }, ...PRICE_FILTERS.map((p) => ({ id: p, label: priceLabel(p) }))]}
+              currency={currency}
               onChoose={(price) => {
                 set({ price });
                 setPanel(null);
@@ -198,7 +192,7 @@ export function FilterBar({ filters, onChange, timezone, currency, show = { cate
             />
           </Sheet>
           <Sheet open={panel === 'dates'} onClose={() => setPanel(null)} title={t('discovery.filters.dateRange')}>
-            <DateRange
+            <DateRangeForm
               key={`${filters.from ?? ''}-${filters.to ?? ''}-${panel}`}
               from={filters.from}
               to={filters.to}
@@ -212,6 +206,32 @@ export function FilterBar({ filters, onChange, timezone, currency, show = { cate
         </>
       ) : null}
     </div>
+  );
+}
+
+/** "Free" or "Under ₹500". */
+export function priceLabel(value: PriceFilter, currency: string, locale: Lang, t: ReturnType<typeof useI18n>['t']): string {
+  return value === 'free' ? t('discovery.filters.free') : t('discovery.filters.under', { amount: formatAmount(Number(value), currency, locale) });
+}
+
+/** "3 Jan – 5 Jan"; an open end shows as an ellipsis. */
+export function rangeLabel({ from, to }: Pick<DiscoveryFilters, 'from' | 'to'>, locale: Lang): string {
+  const short = (key: string | undefined) => {
+    if (!key) return '…';
+    const p = dayParts(key, locale);
+    return `${p.day} ${p.month}`;
+  };
+  return `${short(from)} – ${short(to)}`;
+}
+
+export function PriceOptions({ value, currency, onChoose }: { value: PriceFilter | undefined; currency: string; onChoose: (value: PriceFilter | undefined) => void }) {
+  const { t, locale } = useI18n();
+  return (
+    <Options
+      value={value}
+      options={[{ id: undefined, label: t('discovery.filters.anyPrice') }, ...PRICE_FILTERS.map((p) => ({ id: p, label: priceLabel(p, currency, locale, t) }))]}
+      onChoose={onChoose}
+    />
   );
 }
 
@@ -241,7 +261,7 @@ function Options<T extends string>({ value, options, onChoose }: { value: T | un
   );
 }
 
-function DateRange({ from, to, timezone, onApply }: { from?: string; to?: string; timezone: string; onApply: (from?: string, to?: string) => void }) {
+export function DateRangeForm({ from, to, timezone, onApply }: { from?: string; to?: string; timezone: string; onApply: (from?: string, to?: string) => void }) {
   const { t } = useI18n();
   const bounds = datePickerBounds(timezone);
   const [start, setStart] = useState(from ?? '');

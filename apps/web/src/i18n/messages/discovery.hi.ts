@@ -111,6 +111,7 @@ export const discoveryHi: typeof discoveryEn = {
     count_one: '{count} जगह',
     count_other: '{count} जगहें',
     osm: 'जगहों का डेटा © OpenStreetMap contributors',
+    youGoingOn: 'आपका जाना पक्का · {date}',
   },
   explore: {
     title: 'खोजें',
@@ -298,6 +299,18 @@ export const discoveryHi: typeof discoveryEn = {
     events: 'इवेंट',
     going: 'जाने वाले',
     hours: 'समय',
+  },
+  collection: {
+    eyebrow: 'चुनिंदा सूची',
+    share: 'यह सूची शेयर करें',
+    shareText: 'IRL Around पर देखिए: {title}',
+    communities_one: '{count} समुदाय',
+    communities_other: '{count} समुदाय',
+    itemsLabel: 'इस सूची में',
+    empty: 'इस सूची में अभी कुछ नहीं है',
+    emptyBody: 'हो सकता है इसके इवेंट बीत गए हों। देखिए, {city} में और क्या चल रहा है।',
+    explore: '{city} में और घूमें-खोजें',
+    metaDescription: '{title}: {city} में करने लायक़ चुनिंदा चीज़ें।',
   },
   footer: {
     label: 'साइट का निचला हिस्सा',

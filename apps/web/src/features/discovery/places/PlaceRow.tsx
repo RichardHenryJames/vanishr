@@ -2,7 +2,7 @@
 
 import { formatDistance, type HangoutCard, type VenueSummary } from '@irl/shared';
 import { ChevronRight, Users } from 'lucide-react';
-import { PlaceCover, useVenueTypeInfo } from '@/components/cards/PlaceCards';
+import { PlaceCover, useVenueTypeInfo, YouAreGoing } from '@/components/cards/PlaceCards';
 import { TransitionLink } from '@/components/motion/ViewTransition';
 import { useI18n } from '@/i18n/client';
 import { routes } from '@/lib/routes';
@@ -29,7 +29,9 @@ export function PlaceRow({ place, className }: { place: VenueSummary | HangoutCa
           )}
         </h3>
         <p className="truncate text-meta text-fg-2">{[info.name, place.locality, distance ? t('cards.away', { distance }) : null].filter(Boolean).join(' · ')}</p>
-        {going > 0 ? (
+        {'viewerGoing' in place && place.viewerGoing && place.viewerDate ? (
+          <YouAreGoing date={place.viewerDate} className="mb-0 mt-1" />
+        ) : going > 0 ? (
           <p className="mt-0.5 flex items-center gap-1 text-caption font-extrabold">
             <Users size={12} aria-hidden="true" />
             {tn('cards.going', going)}

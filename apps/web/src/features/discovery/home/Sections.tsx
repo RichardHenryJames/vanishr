@@ -9,6 +9,7 @@ import { HeroCarousel } from '@/components/motion/HeroCarousel';
 import { Img } from '@/components/motion/Img';
 import { PlaceArt } from '@/components/motion/PlaceArt';
 import { Rail } from '@/components/motion/Rail';
+import { TransitionLink } from '@/components/motion/ViewTransition';
 import { ApiIcon } from '@/components/ui/Icon';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { useI18n } from '@/i18n/client';
@@ -37,14 +38,14 @@ function CategoryChips({ items, city }: { items: CategoryChip[]; city: string })
 
 function CollectionCard({ collection }: { collection: CollectionRef }) {
   return (
-    <article className="relative overflow-hidden rounded-card shadow-card">
-      <Img image={collection.cover} sizes="300px" ratio={4 / 3} fallback={<PlaceArt seed={collection.id} icon="sparkles" className="absolute inset-0" />}>
+    <TransitionLink href={`/collections/${collection.id}`} sharedId={collection.id} className="press relative block overflow-hidden rounded-card shadow-card">
+      <Img image={collection.cover} sizes="300px" ratio={4 / 3} vtCover fallback={<PlaceArt seed={collection.id} icon="sparkles" className="absolute inset-0" />}>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-scrim to-transparent p-4 pt-12 text-on-dark">
           <h3 className="line-clamp-2 text-event-title">{collection.title}</h3>
           {collection.subtitle ? <p className="line-clamp-1 text-secondary opacity-85">{collection.subtitle}</p> : null}
         </div>
       </Img>
-    </article>
+    </TransitionLink>
   );
 }
 

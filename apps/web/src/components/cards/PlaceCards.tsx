@@ -76,13 +76,13 @@ function DistanceChip({ km }: { km: number | null }) {
 }
 
 /** Quick "I'm going" for a place on one day. Optimistic; signed-out taps open the sign-in dialog; visibility follows the user's default. */
-function useQuickGoing(venue: Pick<VenueSummary, 'id'>, date: string) {
+function useQuickGoing(venue: Pick<VenueSummary, 'id'>, date: string, initial: boolean) {
   const { t, locale } = useI18n();
   const gate = useAuthGate();
   const toast = useToast();
   const { city } = useMeta();
   const toggle = useOptimisticToggle({
-    initial: false,
+    initial,
     commit: (next) => (next ? browserApi().venues.setGoing(venue.id, { date }) : browserApi().venues.clearGoing(venue.id, date)),
     errorMessage: t('going.errorToast'),
     onCommitted: (next) => {
@@ -101,11 +101,24 @@ function useQuickGoing(venue: Pick<VenueSummary, 'id'>, date: string) {
   };
 }
 
+/** "You're going · Saturday, 3 Jan": the signed-in visitor's own plan, on cards and rows. */
+export function YouAreGoing({ date, className }: { date: string; className?: string }) {
+  const { locale, t } = useI18n();
+  const { city } = useMeta();
+  const when = phrase(date, city.timezone, locale, { today: t('time.today'), tomorrow: t('time.tomorrow') });
+  return (
+    <span className={cn('pop mb-1 flex w-fit max-w-full items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-caption font-extrabold text-on-accent', className)}>
+      <Check size={12} strokeWidth={3} aria-hidden="true" className="shrink-0" />
+      <span className="truncate">{t('discovery.places.youGoingOn', { date: when })}</span>
+    </span>
+  );
+}
+
 export function HangoutCard({ hangout, priority, className }: { hangout: HangoutData; priority?: boolean; className?: string }) {
   const { locale, t, tn } = useI18n();
   const { city } = useMeta();
-  const date = hangout.going.date ?? todayKey(city.timezone);
-  const quick = useQuickGoing(hangout, date);
+  const date = hangout.viewerDate ?? hangout.going.date ?? todayKey(city.timezone);
+  const quick = useQuickGoing(hangout, date, hangout.viewerGoing ?? false);
   const href = routes.venue(hangout.citySlug, hangout.slug);
   const friends = friendsLabel(hangout.going.friends, locale, t, tn);
   const count = Math.max(0, hangout.going.count + quick.delta);
@@ -135,6 +148,7 @@ export function HangoutCard({ hangout, priority, className }: { hangout: Hangout
         ) : null}
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
           <div className="min-w-0 text-caption font-bold">
+            {quick.going ? <YouAreGoing date={date} /> : null}
             {hangout.going.friends.count > 0 && friends ? (
               <span className="flex items-center gap-2">
                 <AvatarStack users={hangout.going.friends.sample} total={hangout.going.friends.count} max={3} size={22} ring="friend" />

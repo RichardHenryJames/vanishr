@@ -110,6 +110,7 @@ export const discoveryEn = {
     count_one: '{count} place',
     count_other: '{count} places',
     osm: 'Place data © OpenStreetMap contributors',
+    youGoingOn: "You're going · {date}",
   },
   explore: {
     title: 'Explore',
@@ -297,6 +298,18 @@ export const discoveryEn = {
     events: 'Events',
     going: 'Going',
     hours: 'Hours',
+  },
+  collection: {
+    eyebrow: 'Curated list',
+    share: 'Share this list',
+    shareText: '{title} on IRL Around',
+    communities_one: '{count} community',
+    communities_other: '{count} communities',
+    itemsLabel: 'In this list',
+    empty: 'Nothing in this list right now',
+    emptyBody: 'Its events may have ended. See what else is on in {city}.',
+    explore: 'Explore {city}',
+    metaDescription: '{title}: a curated list of things to do in {city}.',
   },
   footer: {
     label: 'Site footer',
