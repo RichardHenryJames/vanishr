@@ -280,9 +280,12 @@ export interface CommunitySummary {
   me: { role: 'owner' | 'moderator' | 'member'; status: 'active' | 'pending' | 'banned' } | null;
   memberSample: UserSummary[];
 }
+export type CommunityStatus = 'active' | 'pending_review' | 'hidden' | 'removed';
 export interface CommunityDetail extends CommunitySummary {
   owner: UserSummary | null; moderators: UserSummary[]; upcoming: EventCard[]; shareUrl: string;
   canEdit: boolean; canModerate: boolean; conversationId: Uuid | null; createdAt: IsoTime;
+  /** Review state, only for the owner, moderators and staff (null for others). `pending_review` communities aren't public yet. */
+  status?: CommunityStatus | null;
 }
 export interface CommunityMember { user: UserSummary; role: 'owner' | 'moderator' | 'member'; status: 'active' | 'pending' | 'banned'; joinedAt: IsoTime }
 export interface CommunityPost {

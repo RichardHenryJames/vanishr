@@ -129,7 +129,7 @@ public final class Dtos {
 
     public record CommunityDetail(@JsonUnwrapped CommunitySummary community, UserSummary owner, List<UserSummary> moderators,
                                   List<EventCard> upcoming, String shareUrl, boolean canEdit, boolean canModerate,
-                                  UUID conversationId, Instant createdAt) { }
+                                  UUID conversationId, Instant createdAt, String status) { }
 
     public record CommunityMember(UserSummary user, String role, String status, Instant joinedAt) { }
 

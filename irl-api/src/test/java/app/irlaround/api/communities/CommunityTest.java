@@ -162,6 +162,7 @@ class CommunityTest extends SocialTest {
         UUID id = UUID.fromString(create(owner, "Waiting Room").get("id").asText());
         ok(get("/v1/communities/" + id, owner));
         ok(get("/v1/communities/" + id, staff()));
+        assertEquals("pending_review", ok(get("/v1/communities/" + id, owner)).get("status").asText(), "the owner knows it is in review");
         expectError(404, "not_found", get("/v1/communities/" + id, stranger));
         expectError(404, "not_found", get("/v1/communities/" + id, null));
         expectError(404, "not_found", put("/v1/communities/" + id + "/membership", stranger, null));
@@ -290,6 +291,8 @@ class CommunityTest extends SocialTest {
         assertEquals(1, notificationCount(owner, "community_join_request"));
         assertEquals(1, notificationCount(mod, "community_join_request"));
         assertEquals("pending", ok(get("/v1/communities/" + id, ana)).at("/me/status").asText());
+        assertTrue(ok(get("/v1/communities/" + id, ana)).get("status").isNull(), "review state is for owners and moderators");
+        assertEquals("active", ok(get("/v1/communities/" + id, mod)).get("status").asText());
 
         JsonNode pending = ok(get("/v1/communities/" + id + "/members?status=pending", owner));
         assertEquals(1, pending.get("items").size());

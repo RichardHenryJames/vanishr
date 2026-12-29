@@ -188,7 +188,7 @@ freshness  = 1 for published < 3 days ago, decaying linearly to 0 over 30 days
 | Method | Path | Auth | Notes |
 |---|---|---|---|
 | GET | `/v1/communities?city&q&category` | public | `Page<CommunitySummary>`; private ones only for members. |
-| GET | `/v1/communities/{id}` and `/v1/cities/{city}/communities/{slug}` | public | `CommunityDetail`. Private: members only (others 404). |
+| GET | `/v1/communities/{id}` and `/v1/cities/{city}/communities/{slug}` | public | `CommunityDetail`. Private: members only (others 404). `status` (`active`, `pending_review`, `hidden`, `removed`) is sent only to the owner, moderators and staff; null for others. |
 | POST | `/v1/communities` | user | `CommunityInput`. Creator is owner. Verified organizers and admins publish immediately; others `pending_review` for the first community, later ones publish (max 3 communities per user). |
 | PATCH | `/v1/communities/{id}` | owner/mod | |
 | PUT | `/v1/communities/{id}/membership` | user | Join. `join_policy=approval` creates `pending`. DELETE leaves (the owner cannot leave without transferring). |

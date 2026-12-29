@@ -186,7 +186,7 @@ public class CommunityService {
                 Db.p("c", id), (rs, i) -> Db.uuid(rs, "id")).orElse(null) : null;
         boolean moderate = canModerate(c, viewer);
         return new CommunityDetail(summary, owner, users.inOrder(moderatorIds), eventCards.events(upcomingIds, viewer), shareUrl(c.citySlug(), c.slug()),
-                moderate, moderate, conversation, c.createdAt());
+                moderate, moderate, conversation, c.createdAt(), moderate ? c.status() : null);
     }
 
     String shareUrl(String citySlug, String slug) {
