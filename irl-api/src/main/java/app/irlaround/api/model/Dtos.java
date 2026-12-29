@@ -188,7 +188,8 @@ public final class Dtos {
     public record DuplicateGroup(String key, List<AdminEventRow> events) { }
 
     public record EventSourceRow(UUID id, String kind, String name, String baseUrl, String permissionStatus, boolean enabled,
-                                 Instant lastSyncedAt, long eventCount, String licenseNote) { }
+                                 Instant lastSyncedAt, long eventCount, String licenseNote, UUID cityId, String termsUrl,
+                                 Integer refreshIntervalMinutes) { }
 
     public record RowError(int row, String message) { }
 

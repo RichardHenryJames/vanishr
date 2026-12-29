@@ -259,7 +259,7 @@ Push: FCM data message `{ type, title, body, target }`. Pushes honour `Preferenc
 | GET | `/v1/admin/communities?status`, `POST /v1/admin/communities/{id}/approve\|hide\|remove` | |
 | GET | `/v1/admin/reports?status=open&targetType` | `Page<AdminReport>`. `POST /v1/admin/reports/{id}/resolve` `{ action: 'dismiss' \| 'hide' \| 'remove' \| 'warn' \| 'suspend', note }` records a `moderation_actions` row and an `audit_log` entry. |
 | GET/POST/PATCH | `/v1/admin/cities` | **A**. Status, centre, radius, time zone, currency. A city goes live by `status='live'`. |
-| GET/POST/PATCH | `/v1/admin/sources` | `EventSourceRow`; a source with `permission_status != 'permitted'` cannot be enabled (database constraint). |
+| GET/POST/PATCH | `/v1/admin/sources` | `EventSourceRow` (with `cityId`, `termsUrl`, `refreshIntervalMinutes`); a source with `permission_status != 'permitted'` cannot be enabled (database constraint). |
 | POST | `/v1/admin/imports/csv?sourceId&cityId&dryRun=true` | Body `text/csv`; header columns: `title,description,category,starts_at,ends_at,venue,address,lat,lng,price_min,price_max,currency,booking_url,organizer,external_id,image_url`. Dry run reports without writing. Returns `ImportResult`. Imported rows publish only when the source is `permitted` and `kind` is csv/partner/editorial; `image_url` is ignored (images are uploaded separately so licences are clear). |
 | GET/POST | `/v1/admin/collections` | Curated collections of events/venues/communities. |
 | GET | `/v1/admin/analytics?from&to&city` | `AnalyticsSummary`. |

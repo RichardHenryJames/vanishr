@@ -421,6 +421,7 @@ export interface DuplicateGroup { key: string; events: AdminEventRow[] }
 export interface EventSourceRow {
   id: Uuid; kind: string; name: string; baseUrl: string | null; permissionStatus: 'permitted' | 'pending' | 'unknown';
   enabled: boolean; lastSyncedAt: IsoTime | null; eventCount: number; licenseNote: string | null;
+  cityId?: Uuid | null; termsUrl?: string | null; refreshIntervalMinutes?: number | null;
 }
 export interface ImportResult { created: number; updated: number; skipped: number; duplicates: number; errors: { row: number; message: string }[] }
 

@@ -67,6 +67,9 @@ class AdminSourcesTest extends AdminTestSupport {
         assertThat(ok.status()).isEqualTo(201);
         assertThat(ok.json().path("baseUrl").asText()).isEqualTo("https://events.example");
         assertThat(ok.json().path("eventCount").asInt()).isZero();
+        assertThat(ok.json().path("termsUrl").asText()).isEqualTo("https://events.example/terms");
+        assertThat(ok.json().path("refreshIntervalMinutes").asInt()).isEqualTo(60);
+        assertThat(ok.json().path("cityId").asText()).isEqualTo(cityId("blr").toString());
         String id = ok.json().path("id").asText();
         assertThat(patch("/v1/admin/sources/" + id, mod, Map.of("kind", "partner_api")).status()).isEqualTo(400);
         assertThat(patch("/v1/admin/sources/" + id, mod, Map.of("name", "y")).status()).isEqualTo(400);

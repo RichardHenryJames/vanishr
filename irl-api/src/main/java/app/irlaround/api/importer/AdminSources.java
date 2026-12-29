@@ -177,11 +177,13 @@ public class AdminSources {
 
     private static String select() {
         return "SELECT s.id, s.kind, s.name, s.base_url, s.permission_status, s.enabled, s.last_synced_at, s.license_note, s.created_at, "
+                + "s.city_id, s.terms_url, s.refresh_interval_minutes, "
                 + "(SELECT count(*) FROM irl.events e WHERE e.source_id = s.id) AS event_count FROM irl.event_sources s";
     }
 
     private static EventSourceRow row(java.sql.ResultSet rs, int i) throws java.sql.SQLException {
         return new EventSourceRow(Db.uuid(rs, "id"), rs.getString("kind"), rs.getString("name"), rs.getString("base_url"), rs.getString("permission_status"),
-                rs.getBoolean("enabled"), Db.instant(rs, "last_synced_at"), rs.getLong("event_count"), rs.getString("license_note"));
+                rs.getBoolean("enabled"), Db.instant(rs, "last_synced_at"), rs.getLong("event_count"), rs.getString("license_note"),
+                Db.uuid(rs, "city_id"), rs.getString("terms_url"), Db.nullableInt(rs, "refresh_interval_minutes"));
     }
 }
