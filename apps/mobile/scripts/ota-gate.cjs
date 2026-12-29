@@ -179,7 +179,7 @@ async function publish(dir, expected, message, ctx, options) {
   if (dirty && (ctx.store || !options.allowDirty)) fail('apps/mobile or packages/shared has uncommitted changes (or had them at export): commit and export again.');
   if (marker.commit !== lib.git(['rev-parse', 'HEAD'])) fail('HEAD moved since the export: export again.');
 
-  const config = lib.publicConfig(ctx.env);
+  const config = lib.appConfig(ctx.env);
   const before = await served(ctx, config, runtime).catch(() => null);
   console.log(`serving before: ${before?.id ?? before?.directive ?? 'nothing'}`);
   const published = ctx.provider === 'eas' ? publishEas(ctx, out, runtime, message) : publishSelf(ctx, config, out, runtime, message);
@@ -196,7 +196,7 @@ async function publish(dir, expected, message, ctx, options) {
 
 async function readback(runtime, ctx, options) {
   if (!runtime) fail(`readback needs a runtime\n${USAGE}`);
-  const config = lib.publicConfig(ctx.env);
+  const config = lib.appConfig(ctx.env);
   const reply = await served(ctx, config, runtime);
   console.log(`channel ${ctx.channel}, runtime ${runtime}: HTTP ${reply.status}, update ${reply.id ?? reply.directive ?? 'none'}`);
   if (options.expect && !reply.has(options.expect)) fail(`expected ${options.expect}`);

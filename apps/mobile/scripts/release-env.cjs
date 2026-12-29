@@ -95,9 +95,12 @@ function resolveRuntime(env, cwd = mobileRoot) {
   return runtime;
 }
 
-/** The evaluated Expo config for `env`. */
-function publicConfig(env, cwd = mobileRoot) {
-  return parseJsonOutput(runBin('expo', ['config', '--type', 'public', '--json'], env, { cwd }));
+/**
+ * The evaluated Expo config for `env`. The "prebuild" view, because the "public" one drops the code-signing certificate and key id,
+ * which made signed builds look unsigned and skipped the signature check on read-back.
+ */
+function appConfig(env, cwd = mobileRoot) {
+  return parseJsonOutput(runBin('expo', ['config', '--type', 'prebuild', '--json'], env, { cwd }));
 }
 
 function readRuntimes() {
@@ -141,6 +144,6 @@ function easCli(args, env) {
 }
 
 module.exports = {
-  mobileRoot, repoRoot, runtimesFile, loadEas, profileInfo, releaseEnv, envFingerprint, runBin, resolveRuntime, publicConfig,
+  mobileRoot, repoRoot, runtimesFile, loadEas, profileInfo, releaseEnv, envFingerprint, runBin, resolveRuntime, appConfig,
   readRuntimes, recordRuntime, git, parseJsonOutput, dirtyBundleFiles, otaApiOrigin, easCli,
 };

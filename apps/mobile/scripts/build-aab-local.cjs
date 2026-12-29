@@ -108,7 +108,7 @@ step(1, 'checks');
 const commit = lib.git(['rev-parse', 'HEAD']);
 const dirty = lib.git(['status', '--porcelain', '--', 'apps/mobile', 'packages/shared']) !== '';
 if (isStore && dirty) fail('Store builds need a clean apps/mobile and packages/shared tree (commit first).');
-const config = lib.publicConfig(env, root);
+const config = lib.appConfig(env, root);
 assert.equal(config.android.package, 'app.vanishr.android', 'package');
 assert.equal(config.runtimeVersion.policy, 'fingerprint', 'runtimeVersion.policy');
 assert.ok(config.updates.url, 'updates.url is empty: set EXPO_PUBLIC_API_URL (self) or use --provider eas');

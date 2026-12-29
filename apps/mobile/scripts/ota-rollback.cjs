@@ -56,7 +56,7 @@ async function main() {
 
   if (provider === 'self') {
     if (!env.IRL_OTA_PUBLISH_TOKEN) fail('Set IRL_OTA_PUBLISH_TOKEN (the publisher token of the update server).');
-    const config = lib.publicConfig(env);
+    const config = lib.appConfig(env);
     const args = [path.join(lib.repoRoot, 'scripts', 'ota-self', 'rollback.mjs'), '--api', lib.otaApiOrigin(env, config), '--runtime', options.runtime,
       '--platform', 'android', '--channel', info.channel, '--mode', options.mode];
     if (config.updates?.codeSigningCertificate) args.push('--cert', path.resolve(lib.mobileRoot, config.updates.codeSigningCertificate));
