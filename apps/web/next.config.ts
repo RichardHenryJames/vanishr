@@ -20,9 +20,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@irl/shared'],
   outputFileTracingRoot: repoRoot,
   outputFileTracingIncludes: {
-    '/og/**': ['./src/fonts/og/**/*'],
-    '/opengraph-image': ['./src/fonts/og/**/*'],
-    '/icons/**': ['./src/fonts/og/**/*'],
+    '/og/**': ['./src/fonts/og/**/*', './public/brand/logo/irl-around-horizontal-dark-bg.svg'],
   },
   turbopack: { root: repoRoot },
   experimental: {

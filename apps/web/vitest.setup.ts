@@ -6,7 +6,10 @@ afterEach(() => {
   cleanup();
 });
 
-// jsdom does not implement these; the dialog and menu components rely on them.
+// jsdom does not implement these; the dialog, menu and snap-scrolling components rely on them.
+if (typeof Element !== 'undefined') {
+  Element.prototype.scrollTo ??= () => undefined;
+}
 if (typeof HTMLDialogElement !== 'undefined') {
   HTMLDialogElement.prototype.showModal ??= function showModal(this: HTMLDialogElement) {
     this.setAttribute('open', '');

@@ -1,25 +1,25 @@
 'use client';
 
 import { Languages, Moon, Sun } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useI18n } from '@/i18n/client';
 import { LOCALE_NAMES } from '@/i18n/config';
 import { cn } from '@/lib/cn';
 import type { ThemePreference } from '@/lib/cookies';
 
+const DARK = '(prefers-color-scheme: dark)';
+function subscribeScheme(onChange: () => void) {
+  const mq = window.matchMedia(DARK);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+}
+
 /** Icon button that flips between light and dark (the effective theme), cross-fading through a view transition. */
 export function ThemeToggle({ className }: { className?: string }) {
   const { t } = useI18n();
   const { theme, setTheme } = usePreferences();
-  const [systemDark, setSystemDark] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    setSystemDark(mq.matches);
-    const on = (e: MediaQueryListEvent) => setSystemDark(e.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
+  const systemDark = useSyncExternalStore(subscribeScheme, () => window.matchMedia(DARK).matches, () => false);
   const dark = theme === 'dark' || (theme === 'system' && systemDark);
   const next: ThemePreference = dark ? 'light' : 'dark';
   return (

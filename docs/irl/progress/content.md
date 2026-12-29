@@ -21,3 +21,15 @@ Owner: content (`data/**`, `docs/irl/CONTENT.md`, this file).
   Sidi Saiyyed Mosque and VV Puram Food Street and DakshinaChitra were replaced by Sarkhej Roza, Church Street and nothing (Chennai has 14 anyway) because OSM has no named feature for them).
   Tools written, not yet run: `build-photos.mjs`, `verify-photos.mjs`, `build-curated.mjs`, `verify-curated.mjs`, `probe-nominatim.mjs`.
   Next: contact sheets + visual picks into `data/tools/selection.json`, then `build-photos.mjs`, `build-curated.mjs`, verify scripts, docs.
+
+* Instance 3 (resume, 28 Dec ~21:25): found `selection.json` partly filled (8 of 12 categories, 11 places), candidates cached for all 115 slots
+  (0 candidates: dagdusheth-ganpati, pataleshwar-caves, marble-palace, kolkata-maidan, jama-masjid-ahmedabad, modhera-sun-temple),
+  and `data/curated/*.csv` already generated once (to be regenerated after photos exist). Continuing with visual picks (`node pick.mjs <slot> <idx,...>`).
+* Instance 4 (resume, 28 Dec ~22:56): `selection.json` had 141 picks in 104 slots and `build-photos.mjs` had already run at 22:16 (141 photos, 40.3 MB; every metro >= 10,
+  categories >= 3 except music-concerts = 2). `docs/irl/CONTENT.md` written except section 8. Now: add a music photo, review all built photos on contact sheets and
+  drop weak ones, rebuild, `build-curated.mjs`, verify scripts, CONTENT section 8, report.
+* Instance 5 (resume, 28 Dec ~23:15): instance 4 had written `review-photos.mjs` (contact sheets `cache/sheets/final-1..8.jpg` of the built photos),
+  added `search-commons.mjs --only-text`, and was looking for better comedy/music candidates (`cache/sheets/r-comedy.jpg`, `r-music.jpg`). Continuing there.
+  Text pools exist: `cache/candidates/{comedy,music-concerts,nightlife,art-culture,networking,free-activities}-text.json` (pick with `<pool>:<idx>`).
+  Visual review of `final-*.jpg`, to fix: art-culture-02 (watermark), nightlife-03 (brand logos), free-activities (4x same building), workshops 02/03 near-duplicates,
+  music-concerts only 2.

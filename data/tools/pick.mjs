@@ -21,7 +21,8 @@ if (idxArg === '-') {
     const cands = JSON.parse(fs.readFileSync(path.join(CACHE_DIR, 'candidates', `${src}.json`), 'utf8'));
     const c = cands[Number(n)];
     if (!c) throw new Error(`no candidate #${n} for ${src}`);
-    const alt = alts[k] ?? (slot.kind === 'place' ? `${slot.subject}, ${CITIES[slot.city].name}` : null);
+      const city = slot.kind === 'place' ? CITIES[slot.city].name : null;
+      const alt = alts[k] ?? (slot.kind === 'place' ? (slot.subject.includes(city.split(' ')[0]) ? slot.subject : `${slot.subject}, ${city}`) : null);
     if (!alt) throw new Error(`category photos need alt text (pick #${s})`);
     console.log(`${slotId} #${s}: ${c.title} | ${c.width}x${c.height} | ${c.license} | ${c.artist.slice(0, 40)}`);
     return { title: c.title, alt };

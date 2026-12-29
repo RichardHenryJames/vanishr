@@ -14,6 +14,7 @@ import { ConsentBanner } from './ConsentBanner';
 import { MetaProvider } from './MetaProvider';
 import { PreferencesProvider } from './PreferencesProvider';
 import { QueryProvider } from './QueryProvider';
+import { ServiceWorker } from './ServiceWorker';
 import { SessionProvider } from './SessionProvider';
 
 interface ProvidersProps {
@@ -44,6 +45,7 @@ export function Providers({ config, locale, dictionary, meta, metaDegraded, city
                       {children}
                       <ConsentBanner />
                       <NavigationSignal />
+                      <ServiceWorker />
                     </AuthGateProvider>
                   </ToastProvider>
                 </MotionProvider>

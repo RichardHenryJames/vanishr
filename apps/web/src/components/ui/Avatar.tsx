@@ -21,7 +21,7 @@ export function initialOf(name: string): string {
 export interface AvatarProps {
   user: AvatarUser;
   /** Pixel size of the circle. */
-  size?: 24 | 28 | 32 | 40 | 48 | 56 | 72 | 96;
+  size?: 18 | 22 | 24 | 28 | 32 | 40 | 48 | 56 | 72 | 96;
   /** `friend` draws the lime ring used for people you follow. */
   ring?: 'none' | 'friend';
   className?: string;

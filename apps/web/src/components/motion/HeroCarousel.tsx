@@ -37,19 +37,12 @@ export function HeroCarousel<T>({ items, label, getKey, renderMedia, renderConte
   const dots = useRef<(HTMLButtonElement | null)[]>([]);
   const slides = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  // Autoplay is opt-out: `null` follows the motion preference (reduced motion starts paused); any interaction pins it.
+  const [choice, setChoice] = useState<boolean | null>(null);
   const [visible, setVisible] = useState(true);
-  const stopped = useRef(false);
   const activeRef = useRef(0);
   const count = items.length;
-
-  // Autoplay is opt-out, and a visitor who prefers reduced motion starts paused.
-  useEffect(() => {
-    if (count > 1 && !prefersReducedMotion() && !stopped.current) setPlaying(true);
-  }, [count]);
-  useEffect(() => {
-    if (reduced) setPlaying(false);
-  }, [reduced]);
+  const playing = count > 1 && (choice ?? !reduced);
 
   const applyProgress = useCallback((progress: number) => {
     slides.current.forEach((slide, i) => slide?.style.setProperty('--p', (progress - i).toFixed(3)));
@@ -118,10 +111,7 @@ export function HeroCarousel<T>({ items, label, getKey, renderMedia, renderConte
     return () => clearInterval(id);
   }, [playing, visible, count, goTo, autoAdvanceMs]);
 
-  const stop = () => {
-    stopped.current = true;
-    setPlaying(false);
-  };
+  const stop = () => setChoice(false);
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'ArrowRight') {
@@ -204,10 +194,7 @@ export function HeroCarousel<T>({ items, label, getKey, renderMedia, renderConte
               type="button"
               aria-label={playing ? t('a11y.pause') : t('a11y.play')}
               aria-pressed={!playing}
-              onClick={() => {
-                stopped.current = playing;
-                setPlaying((p) => !p);
-              }}
+              onClick={() => setChoice(!playing)}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-scrim/50 text-on-dark backdrop-blur-md before:absolute before:h-11 before:w-11 before:content-['']"
             >
               {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}

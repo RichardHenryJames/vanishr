@@ -1,7 +1,7 @@
 import { cn } from '@/lib/cn';
 import { hashString, prefersDarkText, seededRandom } from '@/lib/color';
 import brandAssets from '@/generated/brand-assets.json';
-import { iconByName } from '@/components/ui/Icon';
+import { ApiIcon } from '@/components/ui/Icon';
 import { ThemedImg } from '@/components/ui/ThemedImg';
 
 export interface PlaceArtProps {
@@ -37,7 +37,6 @@ export function PlaceArt({ seed, icon, venueType, color, ratio, label, className
   const fallback = FALLBACKS[h % FALLBACKS.length]!;
   const base = color && /^#[0-9a-f]{6}$/i.test(color) ? color : fallback.css;
   const darkText = color && /^#[0-9a-f]{6}$/i.test(color) ? prefersDarkText(color) : fallback.darkText;
-  const Icon = iconByName(icon);
   const rand = seededRandom(h);
   const rings = Array.from({ length: 3 }, (_, i) => ({ cx: 20 + rand() * 60, cy: 20 + rand() * 60, r: 22 + i * 16 + rand() * 8 }));
   const dots = Array.from({ length: 14 }, () => ({ cx: rand() * 100, cy: rand() * 100, r: 0.6 + rand() * 1.1 }));
@@ -70,7 +69,7 @@ export function PlaceArt({ seed, icon, venueType, color, ratio, label, className
           </svg>
           <div className="absolute inset-0 flex items-center justify-center">
             <span className="block w-[34%] max-w-24 opacity-90 drop-shadow-sm" style={{ aspectRatio: '1' }}>
-              <Icon size="100%" strokeWidth={1.5} aria-hidden="true" />
+              <ApiIcon name={icon} size="100%" strokeWidth={1.5} />
             </span>
           </div>
         </>

@@ -45,7 +45,9 @@ export function PreferencesProvider({ initialTheme, children }: { initialTheme: 
       document.documentElement.lang = lang;
       router.refresh();
       // Keep the account in step so server-generated strings (push text) follow, when there is an account.
-      void getAccessToken().then((token) => token && browserApi().me.update({ locale: lang }).catch(() => undefined));
+      void getAccessToken().then(async (token) => {
+        if (token) await browserApi().me.update({ locale: lang }).catch(() => undefined);
+      });
     },
     [router],
   );

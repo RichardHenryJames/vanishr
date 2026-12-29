@@ -83,9 +83,10 @@ export function Sheet({ open, onClose, title, description, children, snapPoints 
     moveTo(height || 600, finishClose);
   }, [finishClose, height, moveTo]);
 
+  if (open && !mounted) setMounted(true);
+  // Closing is animated: stay mounted until the panel has left the screen.
   useEffect(() => {
-    if (open) setMounted(true);
-    else if (mounted && !closing.current) requestClose();
+    if (!open && mounted && !closing.current) requestClose();
   }, [open, mounted, requestClose]);
 
   // Open: show the dialog, measure the panel, then spring to the initial stop.

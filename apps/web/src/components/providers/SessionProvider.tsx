@@ -47,11 +47,13 @@ export function SessionProvider({ initialUser, hint, children }: { initialUser: 
   }, [hint, initialUser, router]);
 
   // The server is authoritative after every navigation that re-renders the layout (sign-in, sign-out, router.refresh()).
-  useEffect(() => {
+  const [serverUser, setServerUser] = useState(initialUser);
+  if (serverUser !== initialUser) {
+    setServerUser(initialUser);
     setUserState(initialUser);
     if (initialUser) setStatus('authenticated');
     else if (!hasSessionHint()) setStatus('anonymous');
-  }, [initialUser]);
+  }
 
   const completeSignIn = useCallback(
     (payload: SessionPayload) => {

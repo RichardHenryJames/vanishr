@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 
 /** Public configuration resolved on the server at request time and handed to the browser. */
 export interface RuntimeConfig {
@@ -27,8 +27,13 @@ export function getRuntimeConfig(): RuntimeConfig {
   return current;
 }
 
-export function ConfigProvider({ config, children }: { config: RuntimeConfig; children: ReactNode }) {
+function setRuntimeConfig(config: RuntimeConfig) {
   if (typeof window !== 'undefined') current = config;
+}
+
+export function ConfigProvider({ config, children }: { config: RuntimeConfig; children: ReactNode }) {
+  // Set during the first render (not in an effect): child effects run before parent effects and may already call the API.
+  useState(() => setRuntimeConfig(config));
   return <ConfigContext.Provider value={config}>{children}</ConfigContext.Provider>;
 }
 

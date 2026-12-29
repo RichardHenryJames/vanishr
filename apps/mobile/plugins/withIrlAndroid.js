@@ -7,7 +7,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { withAndroidManifest, withDangerousMod, AndroidConfig } = require('expo/config-plugins');
+const { withAndroidManifest, withAppBuildGradle, withDangerousMod, AndroidConfig } = require('expo/config-plugins');
 
 const profile = process.env.IRL_BUILD_PROFILE || process.env.EAS_BUILD_PROFILE || '';
 const isStore = profile === 'production-play' || profile === 'production-apk' || process.env.EXPO_PUBLIC_APP_ENV === 'production';
@@ -44,6 +44,54 @@ function withDevCleartext(config) {
   });
 }
 
+/** Android 11+ package visibility: without this, sharing to Instagram Stories cannot see that Instagram is installed. */
+function withShareTargets(config) {
+  return withAndroidManifest(config, (cfg) => {
+    const manifest = cfg.modResults.manifest;
+    manifest.queries = manifest.queries ?? [{}];
+    const queries = manifest.queries[0];
+    queries.package = queries.package ?? [];
+    if (!queries.package.some((p) => p.$['android:name'] === 'com.instagram.android')) {
+      queries.package.push({ $: { 'android:name': 'com.instagram.android' } });
+    }
+    return cfg;
+  });
+}
+
+/**
+ * Release signing from the environment, as the legacy app did it. The Gradle text is the same whatever the environment holds,
+ * so signing never changes the fingerprint. Without the variables a release build keeps the debug keystore and says so loudly.
+ */
+const SIGNING = `
+// irl-release-signing
+def irlKeystore = System.getenv('IRL_SIGNING_KEYSTORE')
+def irlPassword = System.getenv('IRL_SIGNING_PASSWORD')
+if (irlKeystore) {
+    if (!irlPassword) throw new GradleException('IRL_SIGNING_PASSWORD is required with IRL_SIGNING_KEYSTORE.')
+    android.signingConfigs.create('irlRelease') {
+        storeFile file(irlKeystore)
+        storePassword irlPassword
+        keyAlias System.getenv('IRL_SIGNING_ALIAS') ?: 'vanishr-release'
+        keyPassword irlPassword
+    }
+    android.buildTypes.release.signingConfig = android.signingConfigs.irlRelease
+} else {
+    gradle.taskGraph.whenReady { graph ->
+        if (graph.allTasks.any { it.name in ['assembleRelease', 'bundleRelease'] }) {
+            logger.warn('\\n!!! IRL: this release build is signed with the DEBUG keystore. TEST ONLY, never upload or distribute it. !!!\\n')
+        }
+    }
+}
+`;
+
+function withReleaseSigning(config) {
+  return withAppBuildGradle(config, (cfg) => {
+    if (!cfg.modResults.contents.includes('// irl-release-signing')) cfg.modResults.contents += SIGNING;
+    return cfg;
+  });
+}
+
 module.exports = function withIrlAndroid(config) {
-  return isStore ? config : withDevCleartext(config);
+  const shared = withReleaseSigning(withShareTargets(config));
+  return isStore ? shared : withDevCleartext(shared);
 };

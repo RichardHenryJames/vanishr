@@ -1,3 +1,4 @@
-import { domAnimation } from 'motion/react';
+import { domMax } from 'motion/react';
 
-export default domAnimation;
+// `domMax` (not `domAnimation`) because the bottom sheet is dragged. Loaded lazily, so it never reaches first-load JS.
+export default domMax;

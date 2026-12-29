@@ -22,30 +22,40 @@ interface Options {
 export function useOptimisticToggle({ initial, commit, errorMessage, onCommitted }: Options) {
   const { t } = useT();
   const toast = useToast();
-  const [value, setValue] = useState(initial);
+  const [state, setState] = useState({ base: initial, value: initial });
+  if (state.base !== initial) setState({ base: initial, value: initial });
+  const value = state.value;
   const [pending, setPending] = useState(false);
   const latest = useRef(value);
-  latest.current = value;
+  const again = useRef<(next: boolean) => Promise<void>>(undefined);
 
-  useEffect(() => setValue(initial), [initial]);
+  useEffect(() => {
+    latest.current = value;
+  }, [value]);
 
   const set = useCallback(
     async (next: boolean) => {
       const previous = latest.current;
-      setValue(next);
+      latest.current = next;
+      setState((s) => ({ ...s, value: next }));
       setPending(true);
       try {
         await commit(next);
         onCommitted?.(next);
       } catch {
-        setValue(previous);
-        toast({ tone: 'error', title: errorMessage, action: { label: t('common.retry'), onClick: () => void set(next) } });
+        latest.current = previous;
+        setState((s) => ({ ...s, value: previous }));
+        toast({ tone: 'error', title: errorMessage, action: { label: t('common.retry'), onClick: () => void again.current?.(next) } });
       } finally {
         setPending(false);
       }
     },
     [commit, errorMessage, onCommitted, t, toast],
   );
+
+  useEffect(() => {
+    again.current = set;
+  }, [set]);
 
   return { value, set, pending, delta: value === initial ? 0 : value ? 1 : -1 };
 }

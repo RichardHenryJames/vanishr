@@ -52,3 +52,15 @@ export function dayPhrase(key: string, timezone: string, lang: Lang, words: { to
   const parts = dayParts(key, lang);
   return `${parts.weekdayLong}, ${parts.day} ${parts.month}`;
 }
+
+/** "now", "5 min ago", "yesterday", then a date after a week. For activity and messages. */
+export function timeAgo(iso: string, lang: Lang, timezone: string, now: Date = new Date()): string {
+  const seconds = Math.min(0, Math.round((new Date(iso).getTime() - now.getTime()) / 1000));
+  const rtf = new Intl.RelativeTimeFormat(LOCALES[lang], { numeric: 'auto', style: 'short' });
+  const past = -seconds;
+  if (past < 60) return rtf.format(0, 'second');
+  if (past < 3600) return rtf.format(-Math.floor(past / 60), 'minute');
+  if (past < 86_400) return rtf.format(-Math.floor(past / 3600), 'hour');
+  if (past < 7 * 86_400) return rtf.format(-Math.floor(past / 86_400), 'day');
+  return new Intl.DateTimeFormat(LOCALES[lang], { timeZone: timezone, day: 'numeric', month: 'short' }).format(new Date(iso));
+}

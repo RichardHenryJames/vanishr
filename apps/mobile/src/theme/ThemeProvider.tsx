@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Appearance, StyleSheet, View, useColorScheme } from 'react-native';
-import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 import { Canvas, Image as SkiaImage, makeImageFromView, type SkImage } from '@shopify/react-native-skia';
 import { dark, light, type ColorTheme, type ThemeName } from '@irl/shared';
 import { prefs, type ThemePref } from '@/state/prefs';
@@ -33,13 +34,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
   const pref = prefs.use((s) => s.theme);
   const reduced = useReducedMotionPref();
-  const rootRef = useRef<View>(null);
+  const rootRef = useRef<ComponentRef<typeof View>>(null);
   const [snapshot, setSnapshot] = useState<SkImage | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const fade = useSharedValue(0);
 
   useEffect(() => {
-    Appearance.setColorScheme(pref === 'system' ? null : pref);
+    Appearance.setColorScheme(pref === 'system' ? 'unspecified' : pref);
   }, [pref]);
 
   const scheme: ThemeName = (pref === 'system' ? system : pref) === 'dark' ? 'dark' : 'light';
@@ -51,16 +52,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       if (next === prefs.get().theme) return;
       if (!reduced && rootRef.current) {
         try {
-          const image = await makeImageFromView(rootRef);
+          const image = await makeImageFromView(rootRef as unknown as Parameters<typeof makeImageFromView>[0]);
           if (image) {
-            fade.value = 1;
+            fade.set(1);
             setSnapshot(image);
             prefs.update({ theme: next });
             // Let the new theme render underneath before the old picture starts to fade.
             requestAnimationFrame(() => {
-              fade.value = withTiming(0, { duration: duration.base + 60, easing: Easing.out(Easing.quad) }, (finished) => {
-                if (finished) runOnJS(clearSnapshot)();
-              });
+              fade.set(
+                withTiming(0, { duration: duration.base + 60, easing: Easing.out(Easing.quad) }, (finished) => {
+                  if (finished) scheduleOnRN(clearSnapshot);
+                }),
+              );
             });
             return;
           }

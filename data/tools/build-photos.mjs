@@ -23,6 +23,15 @@ for (const page of await imageInfoForTitles(titles)) {
   if (d) infos.set(page.title, d);
 }
 
+// Check every pick before touching data/photos, so a file whose licence changed on Commons cannot leave a half-built folder.
+const rejected = titles.flatMap((t) => {
+  const d = infos.get(t);
+  if (!d) return [`${t}: no Commons record`];
+  if (!licenceAllowed(d.license)) return [`${t}: licence "${d.license}" not allowed`];
+  return d.nonFree === 'true' ? [`${t}: flagged non-free`] : [];
+});
+if (rejected.length) throw new Error(`Fix selection.json first:\n${rejected.join('\n')}`);
+
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.jpg')) fs.unlinkSync(path.join(OUT, f));
 
@@ -37,17 +46,18 @@ for (const slot of slots) {
   let n = 0;
   for (const pick of picks) {
     const d = infos.get(pick.title);
-    if (!d) throw new Error(`No Commons record for ${pick.title}`);
-    if (!licenceAllowed(d.license)) throw new Error(`Licence ${d.license} not allowed for ${pick.title}`);
-    if (d.nonFree === 'true') throw new Error(`Non-free flag on ${pick.title}`);
     const author = pick.author || cleanAuthor(d.artist) || cleanAuthor(d.credit);
     if (!author) throw new Error(`No author for ${pick.title}`);
     n += 1;
     const file = `${slot.id}-${String(n).padStart(2, '0')}.jpg`;
     const raw = await getBinary(d.thumbUrl, 'bin');
-    let quality = 84, out;
-    for (; quality >= 66; quality -= 4) {
-      out = await sharp(raw).rotate().resize({ width: 1600, withoutEnlargement: true }).jpeg({ quality, mozjpeg: true }).toBuffer();
+    // Very detailed scenes (foliage) need a narrower rendition as well as lower quality; 1400 px is the floor verify-photos accepts.
+    let quality, out;
+    for (const width of [1600, 1500, 1400]) {
+      for (quality = 84; quality >= 66; quality -= 4) {
+        out = await sharp(raw).rotate().resize({ width, withoutEnlargement: true }).jpeg({ quality, mozjpeg: true }).toBuffer();
+        if (out.length <= MAX_BYTES) break;
+      }
       if (out.length <= MAX_BYTES) break;
     }
     if (out.length > MAX_BYTES) throw new Error(`${file} is still ${out.length} bytes at q${quality}`);
@@ -68,7 +78,8 @@ for (const slot of slots) {
       sourceUrl: d.pageUrl,
       author,
       license: d.license,
-      licenseUrl: d.licenseUrl,
+      // Commons gives no licence URL for public-domain files; link the file page, which states why it is in the public domain.
+      licenseUrl: d.licenseUrl || (d.license === 'Public domain' ? d.pageUrl : ''),
       attributionText: `Photo: ${author} / ${d.license} / Wikimedia Commons`,
       retrievedAt,
       sha256: crypto.createHash('sha256').update(out).digest('hex'),

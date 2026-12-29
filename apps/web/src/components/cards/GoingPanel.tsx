@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Eye, Lock, ShieldCheck, Users } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
 import dynamic from 'next/dynamic';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useAuthGate } from '@/components/auth/AuthGate';
 import { useSession } from '@/components/providers/SessionProvider';
 import { AvatarStack } from '@/components/motion/AvatarStack';
@@ -53,6 +53,12 @@ export interface GoingPanelProps {
   className?: string;
 }
 
+const slide = {
+  enter: (direction: number) => ({ opacity: 0, x: direction * 28 }),
+  center: { opacity: 1, x: 0 },
+  exit: (direction: number) => ({ opacity: 0, x: direction * -28 }),
+};
+
 function VisibilityIcon({ value, size = 16 }: { value: Visibility3; size?: number }) {
   const Icon = value === 'public' ? Eye : value === 'private' ? Lock : Users;
   return <Icon size={size} aria-hidden="true" />;
@@ -75,12 +81,14 @@ export function GoingPanel({ venueId, timezone, initial, client, viewer, classNa
   const dates = useMemo(() => buildDays(timezone, GOING_DAYS), [timezone]);
   const today = todayKey(timezone);
   const [selected, setSelected] = useState(today);
-  const previous = useRef(0);
-  const direction = useRef(1);
+  // +1 when moving to a later date, -1 to an earlier one: the people list slides the same way.
+  const [direction, setDirection] = useState(1);
   const key = useMemo(() => ['venue-going', venueId, dates[0]] as const, [venueId, dates]);
 
-  const defaultVisibility: Visibility3 = isVisibility(me?.profile.goingVisibility) ? me.profile.goingVisibility : 'followers';
-  const [chosen, setChosen] = useState<Visibility3>(defaultVisibility);
+  const preferred = session.user?.profile.goingVisibility;
+  const [picked, setChosen] = useState<Visibility3 | null>(null);
+  // The account default applies as soon as the session is known (it may restore after the first render), until the viewer picks one.
+  const chosen: Visibility3 = picked ?? (isVisibility(preferred) ? preferred : 'followers');
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const query = useQuery({ queryKey: key, queryFn: () => go.load(dates[0]!, GOING_DAYS), initialData: initial, initialDataUpdatedAt: 0, staleTime: 20_000 });
@@ -92,9 +100,7 @@ export function GoingPanel({ venueId, timezone, initial, client, viewer, classNa
   const visibility = mine?.visibility ?? chosen;
 
   const select = (date: string) => {
-    const index = dates.indexOf(date);
-    direction.current = index >= previous.current ? 1 : -1;
-    previous.current = index;
+    setDirection(dates.indexOf(date) >= dates.indexOf(selected) ? 1 : -1);
     setSelected(date);
   };
 
@@ -147,12 +153,14 @@ export function GoingPanel({ venueId, timezone, initial, client, viewer, classNa
       <DateStrip days={strip} selected={selected} onSelect={select} timezone={timezone} label={t('going.datesLabel')} />
 
       <div className="mt-3 min-h-40" aria-live="polite">
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="wait" initial={false} custom={direction}>
           <m.div
             key={selected}
-            initial={{ opacity: 0, x: direction.current * 28 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: direction.current * -28 }}
+            custom={direction}
+            variants={slide}
+            initial="enter"
+            animate="center"
+            exit="exit"
             transition={{ ...spring.gentle }}
             role="group"
             aria-label={t('going.peopleLabel', { date: when })}

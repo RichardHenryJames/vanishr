@@ -34,7 +34,9 @@ const isStoreProfile = profile === 'production-play' || profile === 'production-
 const appEnv = process.env.EXPO_PUBLIC_APP_ENV ?? (isStoreProfile ? 'production' : profile === 'preview' ? 'preview' : 'development');
 const channel = process.env.IRL_UPDATES_CHANNEL ?? (isStoreProfile ? (profile === 'production-apk' ? 'production' : 'production-play') : profile);
 const provider = (process.env.IRL_UPDATES_PROVIDER ?? 'self') as 'self' | 'eas';
-const apiUrl = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
+const apiRaw = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
+/** `mock` means local fixtures (non-production only): there is no server to derive an update URL from. */
+const apiUrl = apiRaw === 'mock' ? '' : apiRaw;
 const webHost = (process.env.IRL_WEB_HOST ?? '').trim().toLowerCase();
 const certPath = process.env.IRL_UPDATES_CERT_PATH ?? './certs/irl-ota.crt';
 
@@ -72,9 +74,29 @@ if (isStoreProfile && process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_ID === undefined
   fail('EXPO_PUBLIC_ADMOB_ANDROID_APP_ID is not set. A store build must carry the real AdMob application id (or set EXPO_PUBLIC_FEATURE_ADS=off).');
 }
 
+/**
+ * Firebase config files (FCM push, Google sign-in) stay outside this folder and are referenced by path only. The path is made
+ * relative to the project so the fingerprint is the same whatever drive or directory the build runs from.
+ */
+function firebaseFile(name: 'IRL_GOOGLE_SERVICES_JSON' | 'IRL_GOOGLE_SERVICES_PLIST'): string | undefined {
+  const raw = process.env[name]?.trim();
+  if (!raw) return undefined;
+  const absolute = path.resolve(__dirname, raw);
+  if (!fs.existsSync(absolute)) fail(`${name} points to a file that does not exist.`);
+  return path.relative(__dirname, absolute).replace(/\\/g, '/');
+}
+const googleServicesAndroid = firebaseFile('IRL_GOOGLE_SERVICES_JSON');
+const googleServicesIos = firebaseFile('IRL_GOOGLE_SERVICES_PLIST');
+
 const midnight = '#171A2C';
 const ivory = '#F4F1EA';
 const lime = '#B8F36B';
+
+/** Fonts are embedded in the binary (native contract); the family name on Android is the file name, as in tokens.ts. */
+const FONT_FILES = ['400Regular', '500Medium', '600SemiBold', '700Bold', '800ExtraBold'].flatMap((w) => [
+  `./node_modules/@expo-google-fonts/manrope/${w}/Manrope_${w}.ttf`,
+  `./node_modules/@expo-google-fonts/noto-sans-devanagari/${w}/NotoSansDevanagari_${w}.ttf`,
+]);
 
 const linkPaths = [
   { pathPattern: '/.*/events/.*' },
@@ -105,7 +127,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ['expo-calendar', { calendarPermission: 'IRL Around adds the plans you choose to your calendar.', remindersPermission: false }],
     ['expo-notifications', { icon: './assets/brand/notification-icon.png', color: lime, defaultChannel: 'irl_default' }],
     ['expo-secure-store', { configureAndroidBackup: true, faceIDPermission: false }],
-    'expo-font',
+    ['expo-font', { fonts: FONT_FILES }],
     'expo-web-browser',
     'expo-apple-authentication',
     ['react-native-google-mobile-ads', { androidAppId: androidAdsAppId, iosAppId: iosAdsAppId, delayAppMeasurementInit: true, userTrackingUsageDescription: 'IRL Around uses this to show ads that are more relevant to you. You can say no and still use everything.' }],
@@ -146,12 +168,15 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       supportsTablet: false,
       usesAppleSignIn: true,
       associatedDomains: hostIsPlaceholder ? [] : [`applinks:${webHost}`],
-      infoPlist: { ITSAppUsesNonExemptEncryption: false },
+      // Instagram Stories sharing (react-native-share) needs the schemes declared.
+      infoPlist: { ITSAppUsesNonExemptEncryption: false, LSApplicationQueriesSchemes: ['instagram', 'instagram-stories'] },
       config: { usesNonExemptEncryption: false },
+      ...(googleServicesIos ? { googleServicesFile: googleServicesIos } : {}),
     },
     android: {
       package: ANDROID_PACKAGE,
       versionCode: VERSION_CODE,
+      ...(googleServicesAndroid ? { googleServicesFile: googleServicesAndroid } : {}),
       adaptiveIcon: {
         foregroundImage: './assets/brand/adaptive-foreground.png',
         backgroundColor: midnight,

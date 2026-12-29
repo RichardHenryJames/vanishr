@@ -4,6 +4,25 @@ Owner: mobile engineer. Updated after every step; read top to bottom to continue
 
 ## Resume state (read first)
 
+* Session 6 (resume, 28 Dec ~23:15). Session 5 had started the first typecheck/fix pass (last edits 23:03). `src/app` still stubs; no `scripts/ota-*`, no tests,
+  no APK. Now: typecheck -> fix -> screens -> tests -> debug build -> emulator -> OTA tooling + proof -> docs -> cleanup.
+  - 23:20 typecheck PASSES (68 src files). Lint: 18 errors (React Compiler rules) -> fixing.
+  - 23:35 lint + typecheck PASS. Config: fonts now really embedded (expo-font `fonts`), `mock` API url ignored for update URL,
+    metro resolves `@irl/shared` under the subst drive. Scripts: `scripts/release-env.cjs` + `scripts/build-aab-local.cjs` written.
+    Warm-up build: detached shell `warm`, log `apps/mobile/.irl-local/warm.log` (+ `.irl-local/builds/warm/logs`). Now: screens.
+  - OTA stream reports its server READY (`vanishr-wt\ota\docs\irl\progress\ota.md` has exact commands, port 8095).
+* Session 5 (resume, 28 Dec ~22:56). Found on disk: session 4 added `src/{ads,features,going,linking,motion,push,updates,util}` and UI/cards files (about 4,000 lines,
+  never typechecked), `src/app` is still only `_layout.tsx` + `index.tsx` stubs, no `scripts/ota-*`, no tests, no APK. Gradle wrapper processes from session 4 are gone.
+  Now: typecheck what exists -> fix -> screens -> tests -> debug build -> emulator -> OTA tooling + proof -> docs -> cleanup.
+* Session 4 (resume, 28 Dec ~22:10). Session 3 left: `src/` has config, api, auth, i18n, theme, ui/*, motion/*, cards/*, going/* (written, NOT typechecked); no screens
+  (`src/app` only a stub), no updates/, linking, tests, scripts. Gradle debug build had not finished (no APK). Plan: signing plugin -> prebuild -> debug build in
+  background -> screens/runtime -> tests -> OTA tooling -> emulator -> measurements -> OTA proof -> docs -> cleanup. Do NOT `Get-ChildItem -Recurse` a missing path (walks node_modules).
+* Session 3 (resume, 28 Dec ~21:30). Found from session 2: config, eas.json, core libs partly written under `src/` (config/env, api client, session, i18n en/hi,
+  prefs, storage, theme, Text, motion tokens, haptics, useNearMe, useOffline, analytics), assets synced, android/ prebuilt but the native build unfinished.
+* Lead note (applied): FCM + Google sign-in use `google-services.json` at the repo root (gitignored; NEVER open). app.config reads `IRL_GOOGLE_SERVICES_JSON` /
+  `IRL_GOOGLE_SERVICES_PLIST` (relative path, e.g. `../../google-services.json`), omitted when unset. `apps/mobile/android` is gitignored (verified).
+  Wave 2: Instagram Stories share of event cards: `react-native-view-shot` added to the freeze, Instagram package visibility added (withIrlAndroid + iOS schemes).
+* Session 3 steps: config update done, `expo prebuild --clean` done, `assembleDebug` x86_64 running in shell `gradledbg`; writing app code meanwhile.
 * Session 2 (resume). Found: `apps/mobile` = Expo SDK 59 template with `src/`, `scripts/`, `assets/` EMPTY (template reset), `app.json`, `tsconfig.json`,
   `package.json` (native-freeze dependencies already installed, no jest/skia/lottie/pager yet), `node_modules` (349 dirs), `package-lock.json`. No app code existed.
 * Environment: Node 26.15.1, npm 11, `java` on PATH is 17, `JAVA_HOME` = openjdk-21 (`C:\Users\parimalkumar\.jdks\openjdk-21.0.2`), Android SDK `%LOCALAPPDATA%\Android\Sdk`

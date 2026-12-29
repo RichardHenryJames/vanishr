@@ -2,7 +2,7 @@
 
 import { ApiError } from '@irl/shared';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { useSession } from '@/components/providers/SessionProvider';
 import { Button } from '@/components/ui/Button';
 import { Checkbox, Field, isValidEmail, OtpInput, TextInput } from '@/components/ui/Form';
@@ -26,6 +26,7 @@ interface SignInPanelProps {
 }
 
 const RESEND_SECONDS = 30;
+const noSubscription = () => () => undefined;
 
 /** Email one-time code in two steps, plus Google and Apple when configured, with the 18+ confirmation and `?ref=` referral. */
 export function SignInPanel({ next, reason, referral, variant = 'page', onDone }: SignInPanelProps) {
@@ -43,11 +44,9 @@ export function SignInPanel({ next, reason, referral, variant = 'page', onDone }
   const [formError, setFormError] = useState<string | null>(null);
   const [resendAt, setResendAt] = useState(0);
   const [now, setNow] = useState(() => Date.now());
-  const [referralCode, setReferralCode] = useState<string | null>(isValidReferral(referral) ? referral : null);
-
-  useEffect(() => {
-    if (!referralCode) setReferralCode(getReferral());
-  }, [referralCode]);
+  // `?ref=` on this page wins, else the code remembered for this tab by the landing page.
+  const remembered = useSyncExternalStore(noSubscription, getReferral, () => null);
+  const referralCode = isValidReferral(referral) ? referral : remembered;
 
   useEffect(() => {
     if (step !== 'code') return;

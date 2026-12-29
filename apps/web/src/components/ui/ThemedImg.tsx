@@ -20,13 +20,13 @@ interface ThemedImgProps {
  * so a lazy-loaded image is never downloaded for the wrong theme. Decorative unless `alt` is given.
  */
 export function ThemedImg({ light, dark, width, height, alt = '', className, style, priority }: ThemedImgProps) {
-  const common = { width, height, alt, loading: priority ? ('eager' as const) : ('lazy' as const), decoding: 'async' as const, style };
+  const common = { width, height, loading: priority ? ('eager' as const) : ('lazy' as const), decoding: 'async' as const, style };
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element -- static SVG from brand/dist */}
-      <img src={light} className={cn('art-light', className)} {...common} aria-hidden={alt ? undefined : true} />
+      <img src={light} alt={alt} className={cn('art-light', className)} {...common} aria-hidden={alt ? undefined : true} />
       {/* eslint-disable-next-line @next/next/no-img-element -- static SVG from brand/dist */}
-      <img src={dark} className={cn('art-dark', className)} {...common} aria-hidden={alt ? undefined : true} />
+      <img src={dark} alt={alt} className={cn('art-dark', className)} {...common} aria-hidden={alt ? undefined : true} />
     </>
   );
 }

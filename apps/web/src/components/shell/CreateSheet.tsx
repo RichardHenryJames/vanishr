@@ -1,29 +1,11 @@
 'use client';
 
-import { CalendarPlus, MapPinCheck, Users, Vote, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { Sheet } from '@/components/motion/Sheet';
 import { StatusBadge } from '@/components/ui/Badge';
 import { useT } from '@/i18n/client';
 import { cn } from '@/lib/cn';
-import { AVAILABLE } from '@/lib/routes';
-import type { MessageKey } from '@/i18n/messages';
-
-interface Action {
-  id: 'event' | 'plan' | 'community' | 'going';
-  icon: LucideIcon;
-  title: MessageKey;
-  hint: MessageKey;
-  built: boolean;
-}
-
-// "I'm going" is real in this build. The other three open their composer in the next wave and say so instead of pretending.
-export const CREATE_ACTIONS: Action[] = [
-  { id: 'event', icon: CalendarPlus, title: 'create.event', hint: 'create.eventHint', built: false },
-  { id: 'plan', icon: Vote, title: 'create.plan', hint: 'create.planHint', built: false },
-  { id: 'community', icon: Users, title: 'create.community', hint: 'create.communityHint', built: AVAILABLE.community },
-  { id: 'going', icon: MapPinCheck, title: 'create.going', hint: 'create.goingHint', built: true },
-];
+import { CREATE_ACTIONS, createHref } from './create-actions';
 
 /** The Create button's quick-action sheet: Event, Squad plan, Community, I'm going. */
 export default function CreateSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -45,7 +27,7 @@ export default function CreateSheet({ open, onClose }: { open: boolean; onClose:
           );
           return (
             <li key={action.id} className="reveal" style={{ animationDelay: `${i * 40}ms` }}>
-              <Link href={`/create?type=${action.id}`} onClick={onClose} className="press block h-full rounded-card bg-surface p-4 shadow-card transition-colors hover:bg-sunken">
+              <Link href={createHref(action.id)} onClick={onClose} className="press block h-full rounded-card bg-surface p-4 shadow-card transition-colors hover:bg-sunken">
                 {inner}
               </Link>
             </li>

@@ -15,7 +15,7 @@ import { cn } from '@/lib/cn';
 const Sheet = dynamic(() => import('@/components/motion/Sheet').then((m) => m.Sheet), { ssr: false });
 
 /** Waitlist form for a coming-soon city. */
-function Waitlist({ city, onDone }: { city: City; onDone: () => void }) {
+export function Waitlist({ city, onDone }: { city: City; onDone: () => void }) {
   const { t, locale } = useI18n();
   const toast = useToast();
   const [email, setEmail] = useState('');

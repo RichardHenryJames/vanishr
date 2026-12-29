@@ -71,9 +71,11 @@ export function refreshSession(force = false): Promise<SessionPayload | null> {
       throw error;
     }
   };
-  const locked = typeof navigator !== 'undefined' && 'locks' in navigator
-    ? navigator.locks.request('irl-session-refresh', run)
-    : run();
+  // The DOM typings do not unwrap the callback's promise, the runtime does.
+  const locked: Promise<SessionPayload | null> =
+    typeof navigator !== 'undefined' && 'locks' in navigator
+      ? (navigator.locks.request('irl-session-refresh', run) as unknown as Promise<SessionPayload | null>)
+      : run();
   inflight = locked.finally(() => {
     inflight = null;
   });

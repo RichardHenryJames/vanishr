@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useT } from '@/i18n/client';
 import { useConfig } from '@/lib/config';
 
@@ -51,8 +51,13 @@ export function GoogleButton({ onToken, adultConfirmed, onNeedAdult, onError }: 
   const { googleClientId } = useConfig();
   const { t } = useT();
   const host = useRef<HTMLDivElement>(null);
+  // Callers pass inline callbacks; keeping them in refs stops the Google button from being re-rendered on every keystroke.
   const handler = useRef(onToken);
-  handler.current = onToken;
+  const failed = useRef(onError);
+  useEffect(() => {
+    handler.current = onToken;
+    failed.current = onError;
+  }, [onToken, onError]);
 
   useEffect(() => {
     if (!googleClientId || !host.current) return;
@@ -64,11 +69,11 @@ export function GoogleButton({ onToken, adultConfirmed, onNeedAdult, onError }: 
         const width = Math.min(400, Math.max(240, host.current.clientWidth));
         window.google.accounts.id.renderButton(host.current, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', width, logo_alignment: 'left' });
       })
-      .catch(() => !cancelled && onError());
+      .catch(() => !cancelled && failed.current());
     return () => {
       cancelled = true;
     };
-  }, [googleClientId, onError]);
+  }, [googleClientId]);
 
   if (!googleClientId) return null;
   return (

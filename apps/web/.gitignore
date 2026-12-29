@@ -1,0 +1,6 @@
+# Local logs and scratch files.
+.scratch/
+/screenshots/.tmp/
+.env
+.env.*
+!.env.example

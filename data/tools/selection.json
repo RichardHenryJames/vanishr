@@ -7,6 +7,42 @@
   {
    "title": "File:Mary Simpson and Samvel Yervinyan perform at Yanni's Concert in Bangalore (India) on 18-April-2014 as part of Yanni's 2014 World Tour.jpg",
    "alt": "A concert stage with a pianist and violinist under stage lights"
+  },
+  {
+   "title": "File:Beach-Please-2022-crowd-stage-lights-night-performance.jpg",
+   "alt": "A festival crowd with raised hands facing a stage flooded with purple and yellow light beams"
+  }
+ ],
+ "nightlife": [
+  {
+   "title": "File:Restaurants, Place du Tertre, Paris 30 September 2019.jpg",
+   "alt": "A cobbled street lined with lit-up restaurants and fairy lights at night"
+  },
+  {
+   "title": "File:Heart Cup Coffee, Gachibowli 2.jpg",
+   "alt": "A rooftop terrace restaurant glowing with string lights and coloured windows at night"
+  },
+  {
+   "title": "File:DSC 6751 A blue-and-white billiard ball sits on a red felt pool table soft bar lights and a TV blurred in the background.jpg",
+   "alt": "A billiard ball on a red pool table with soft lounge lights behind"
+  }
+ ],
+ "food-cafes": [
+  {
+   "title": "File:Delicious Street Food - 2.jpg",
+   "alt": "A street-food cart piled with colourful sprouts, sev and vegetables"
+  },
+  {
+   "title": "File:Egg roll with chowmein filling.JPG",
+   "alt": "A street cook tossing noodles and fillings on a large griddle"
+  },
+  {
+   "title": "File:Assorted bhujiyas.JPG",
+   "alt": "A roadside chaat stall with jars and trays of crunchy snacks"
+  },
+  {
+   "title": "File:Chchhole bhature.JPG",
+   "alt": "Freshly fried puffy bhature served with chickpea curry"
   }
  ],
  "comedy": [
@@ -53,16 +89,38 @@
  ],
  "art-culture": [
   {
-   "title": "File:Thanjavur, Brihadishwara Temple, dance (6851706080).jpg",
-   "alt": "Bharatanatyam dancers in costume on a temple stage at night"
+   "title": "File:Bharatanatyam dance performance at the Khajuraho Dance Festival 2026 009.jpg",
+   "alt": "A classical dancer and musicians performing below a temple lit in deep blue"
   },
   {
-   "title": "File:As Shiva in her popular Bharatnatyam Dance Theatre Production Aalavadhu Eppadiyo staged in 2016 in Chennai.jpg",
-   "alt": "A classical dancer in a red costume on a dark stage"
+   "title": "File:National Gallery of Modern Art (NGMA), New Delhi.jpg",
+   "alt": "The red sandstone facade of a modern art gallery with a white sculpture on the lawn"
+  },
+  {
+   "title": "File:Hasthamudra18.JPG",
+   "alt": "A dancer's hand with red-tinted fingertips forming a classical gesture"
   },
   {
    "title": "File:Kathak dancer Namrata Rai with her group.jpg",
    "alt": "Three dancers performing a stage dance in green and blue sarees"
+  }
+ ],
+ "travel-outdoors": [
+  {
+   "title": "File:Kedarkantha trek.jpg",
+   "alt": "Trekkers and tents on a snowy Himalayan ridge under a pink sunset sky"
+  },
+  {
+   "title": "File:Kedarkantha camps in heaven.jpg",
+   "alt": "A row of orange tents on a hillside campsite at dusk"
+  },
+  {
+   "title": "File:Tent at High Shelf Camp.jpg",
+   "alt": "A red tent pitched on rocks below a mountain ridge in evening light"
+  },
+  {
+   "title": "File:Backpacking in Grand Teton NP-NPS.jpg",
+   "alt": "A hiker with a large backpack looking down a green mountain valley"
   }
  ],
  "workshops": [
@@ -75,8 +133,8 @@
    "alt": "Hands shaping a clay pot on a potter's wheel"
   },
   {
-   "title": "File:Art of Pot Making 6.JPG",
-   "alt": "A potter shaping a tall clay pot by hand"
+   "title": "File:Andretta pottery at Dastkar Bazaar, Delhi.jpg",
+   "alt": "Glazed pottery bowls, jugs and teapots laid out on a table"
   },
   {
    "title": "File:Blue pottery from Jaipur 2.jpg",
@@ -115,6 +173,24 @@
    "alt": "Students walking across a courtyard of a yellow colonial college building"
   }
  ],
+ "free-activities": [
+  {
+   "title": "File:Bara Gumbad, Lodhi Gardens, Delhi.jpg",
+   "alt": "People relaxing on the lawn in front of a domed monument in a city garden"
+  },
+  {
+   "title": "File:Band-Stand-Cubbon-Park-Bengaluru-karnataka-India.jpg",
+   "alt": "A garden path leading to an ornate park bandstand"
+  },
+  {
+   "title": "File:Lake at Lodhi Gardens.jpg",
+   "alt": "A goose at the edge of a green park lake"
+  },
+  {
+   "title": "File:Indian spices for sale at the Anjuna flea-market, Anjuna Beach, Goa.jpg",
+   "alt": "Sacks of bright spices lined up at an open-air market stall"
+  }
+ ],
  "cubbon-park": [
   {
    "title": "File:Cubbon Park Road.jpg",
@@ -123,6 +199,12 @@
   {
    "title": "File:Stage-3-cubbon park-bangalore-India.jpg",
    "alt": "Cubbon Park, Bengaluru"
+  }
+ ],
+ "lalbagh": [
+  {
+   "title": "File:Bonsai Park in Lalbagh 1.jpg",
+   "alt": "Flower-covered garden arches in Lalbagh Botanical Garden, Bengaluru"
   }
  ],
  "bangalore-palace": [
@@ -184,17 +266,95 @@
  "bangalore-skyline": [
   {
    "title": "File:UB City at night .jpg",
-   "alt": "Bengaluru skyline, Bengaluru"
+   "alt": "Bengaluru skyline"
   },
   {
    "title": "File:UB City, Bangalore.JPG",
-   "alt": "Bengaluru skyline, Bengaluru"
+   "alt": "Bengaluru skyline"
+  }
+ ],
+ "bull-temple": [
+  {
+   "title": "File:Sri Big Bull Temple, Dodda Ganeshana Gudi, Bangalore, India - 20130526-04.JPG",
+   "alt": "Dodda Basavana Gudi (Bull Temple), Bengaluru"
+  }
+ ],
+ "st-marys-basilica-blr": [
+  {
+   "title": "File:St. Mary's Basilica Bangalore.jpg",
+   "alt": "St. Mary's Basilica, Bengaluru"
   }
  ],
  "savandurga": [
   {
    "title": "File:Savandurga Hill 02.jpg",
    "alt": "Savandurga hill, Bengaluru"
+  }
+ ],
+ "gateway-of-india": [
+  {
+   "title": "File:Entry to India- The gateway of India.jpg",
+   "alt": "Gateway of India, Mumbai"
+  }
+ ],
+ "marine-drive": [
+  {
+   "title": "File:Marine Lines Mumbai 2021.jpg",
+   "alt": "Marine Drive, Mumbai"
+  }
+ ],
+ "csmt": [
+  {
+   "title": "File:Chatrapati Shivaji Terminus (Victoria Terminus Station).jpg",
+   "alt": "Chhatrapati Shivaji Maharaj Terminus, Mumbai"
+  }
+ ],
+ "haji-ali-dargah": [
+  {
+   "title": "File:Hajiali.jpg",
+   "alt": "Haji Ali Dargah, Mumbai"
+  }
+ ],
+ "bandra-worli-sea-link": [
+  {
+   "title": "File:Mumbai Bandra-Worli Sea Link.jpg",
+   "alt": "Bandra-Worli Sea Link, Mumbai"
+  }
+ ],
+ "elephanta-caves": [
+  {
+   "title": "File:Elephanta caves3.jpg",
+   "alt": "Elephanta Caves, Mumbai"
+  }
+ ],
+ "rajabai-clock-tower": [
+  {
+   "title": "File:Bombay High Court and Rajabai Clock Tower- Lit up at night - 1.jpg",
+   "alt": "Rajabai Clock Tower, Mumbai"
+  }
+ ],
+ "kanheri-caves": [
+  {
+   "title": "File:Grottes de Kanheri - Grotte 3.jpg",
+   "alt": "Sanjay Gandhi National Park and Kanheri Caves, Mumbai"
+  }
+ ],
+ "mumbai-skyline": [
+  {
+   "title": "File:Bandra-Worli Sealink 21.jpg",
+   "alt": "Mumbai skyline"
+  }
+ ],
+ "csmvs-museum": [
+  {
+   "title": "File:Chhatrapati Shivaji Maharaj Vastu Sangrahalaya.jpg",
+   "alt": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya, Mumbai"
+  }
+ ],
+ "bandra-fort": [
+  {
+   "title": "File:Entrance to Bandra Fort.jpg",
+   "alt": "Bandra Fort and Bandstand, Mumbai"
   }
  ],
  "india-gate": [
@@ -215,6 +375,408 @@
   {
    "title": "File:Humayun's Tomb Monument.jpg",
    "alt": "Humayun's Tomb, Delhi NCR"
+  }
+ ],
+ "red-fort": [
+  {
+   "title": "File:Delhi fort.jpg",
+   "alt": "Red Fort, Delhi NCR"
+  }
+ ],
+ "qutub-minar": [
+  {
+   "title": "File:Qutub Minar 932.jpg",
+   "alt": "Qutub Minar, Delhi NCR"
+  }
+ ],
+ "lotus-temple": [
+  {
+   "title": "File:Lotus temple Delhi.jpg",
+   "alt": "Lotus Temple, Delhi NCR"
+  }
+ ],
+ "jama-masjid-delhi": [
+  {
+   "title": "File:Jama Masjid - In the Noon.jpg",
+   "alt": "Jama Masjid, Delhi"
+  }
+ ],
+ "lodhi-garden": [
+  {
+   "title": "File:Lodhi Gardens on a sunny day.jpg",
+   "alt": "Lodhi Garden, Delhi NCR"
+  }
+ ],
+ "agrasen-ki-baoli": [
+  {
+   "title": "File:Baoli, Ugrasen Ki.JPG",
+   "alt": "Agrasen ki Baoli, Delhi NCR"
+  }
+ ],
+ "jantar-mantar-delhi": [
+  {
+   "title": "File:Jantar Mantar, New Delhi (Misra Yantra).jpg",
+   "alt": "Jantar Mantar, Delhi"
+  }
+ ],
+ "purana-qila": [
+  {
+   "title": "File:A shy evening, Purana Qila, Delhi, India (2015).jpg",
+   "alt": "Purana Qila, Delhi NCR"
+  }
+ ],
+ "sunder-nursery": [
+  {
+   "title": "File:Lakharwal Gumbab in the Sunder Nursery Lawns.jpg",
+   "alt": "Sunder Nursery, Delhi NCR"
+  }
+ ],
+ "hauz-khas-fort": [
+  {
+   "title": "File:View of tombs in Hauz Khas.JPG",
+   "alt": "Hauz Khas complex, Delhi NCR"
+  }
+ ],
+ "charminar": [
+  {
+   "title": "File:Charminar at Hyderabad Telangana India.jpg",
+   "alt": "Charminar, Hyderabad"
+  }
+ ],
+ "hussain-sagar": [
+  {
+   "title": "File:Aerial view of Hussain Sagar from Bansalipet.jpg",
+   "alt": "Hussain Sagar, Hyderabad"
+  }
+ ],
+ "golconda-fort": [
+  {
+   "title": "File:Golconda Fort 005.jpg",
+   "alt": "Golconda Fort, Hyderabad"
+  }
+ ],
+ "chowmahalla-palace": [
+  {
+   "title": "File:Chowmahalla Palace Hyderabad India (2025).jpg",
+   "alt": "Chowmahalla Palace, Hyderabad"
+  }
+ ],
+ "qutb-shahi-tombs": [
+  {
+   "title": "File:Qutb Shahi Tomb 5.jpg",
+   "alt": "Qutb Shahi Tombs, Hyderabad"
+  }
+ ],
+ "salar-jung-museum": [
+  {
+   "title": "File:Hyderabad, salarjung museum, sala dell'arte birmana.jpg",
+   "alt": "Salar Jung Museum, Hyderabad"
+  }
+ ],
+ "birla-mandir-hyderabad": [
+  {
+   "title": "File:Birla Mandir in Hyderabad, 2015.JPG",
+   "alt": "Birla Mandir, Hyderabad"
+  }
+ ],
+ "mecca-masjid-hyderabad": [
+  {
+   "title": "File:Mecca Masjid Hyderabad.JPG",
+   "alt": "Mecca Masjid, Hyderabad"
+  }
+ ],
+ "laad-bazaar": [
+  {
+   "title": "File:Charminar view from lad bazar.jpg",
+   "alt": "Laad Bazaar, Hyderabad"
+  }
+ ],
+ "paigah-tombs": [
+  {
+   "title": "File:Paigah Tombs complex belonging to the Paigah family in Hyderabad 01.jpg",
+   "alt": "Paigah Tombs, Hyderabad"
+  }
+ ],
+ "shaniwar-wada": [
+  {
+   "title": "File:The entrance of Shaniwar Wada..JPG",
+   "alt": "Shaniwar Wada, Pune"
+  }
+ ],
+ "aga-khan-palace": [
+  {
+   "title": "File:Aga Khan Palace side view.jpg",
+   "alt": "Aga Khan Palace, Pune"
+  }
+ ],
+ "sinhagad": [
+  {
+   "title": "File:Sinhagad 2010.JPG",
+   "alt": "Sinhagad Fort, Pune"
+  }
+ ],
+ "parvati-hill": [
+  {
+   "title": "File:Parvati.JPG",
+   "alt": "Parvati Hill, Pune"
+  }
+ ],
+ "dagdusheth-ganpati": [
+  {
+   "title": "File:Dagdusheth Ganpati 08.JPG",
+   "alt": "Dagdusheth Halwai Ganpati Temple, Pune"
+  }
+ ],
+ "pune-university": [
+  {
+   "title": "File:Pune University 2a.jpg",
+   "alt": "Savitribai Phule Pune University main building"
+  }
+ ],
+ "lal-mahal": [
+  {
+   "title": "File:Lal Mahal, Pune.jpg",
+   "alt": "Lal Mahal, Pune"
+  }
+ ],
+ "khadakwasla": [
+  {
+   "title": "File:Khadakwasla Dam image.JPG",
+   "alt": "Khadakwasla Dam, Pune"
+  }
+ ],
+ "vetal-tekdi": [
+  {
+   "title": "File:Vetal Hill quarry.jpg",
+   "alt": "Vetal Tekdi, Pune"
+  }
+ ],
+ "bhaja-caves": [
+  {
+   "title": "File:Bhaja Caves IMG 5481.JPG",
+   "alt": "Bhaja Caves, Pune"
+  }
+ ],
+ "marina-beach": [
+  {
+   "title": "File:Fishing Boat at Marina Beach, Chennai.jpg",
+   "alt": "Marina Beach, Chennai"
+  }
+ ],
+ "kapaleeshwarar-temple": [
+  {
+   "title": "File:MylaporeKapaleeshwararTemple.jpg",
+   "alt": "Kapaleeshwarar Temple, Chennai"
+  }
+ ],
+ "fort-st-george": [
+  {
+   "title": "File:Fort St. George, Chennai 2.jpg",
+   "alt": "Fort St. George, Chennai"
+  }
+ ],
+ "san-thome-basilica": [
+  {
+   "title": "File:SANTHOME CATHEDRAL- SIDE VIEW FROM BACK SIDE (EVENING MASS).jpg",
+   "alt": "San Thome Basilica, Chennai"
+  }
+ ],
+ "government-museum-chennai": [
+  {
+   "title": "File:Bhadrakali, bronze, 14th century, Government Museum, Chennai (3) (23601025808).jpg",
+   "alt": "Government Museum, Chennai"
+  }
+ ],
+ "elliots-beach": [
+  {
+   "title": "File:Nature at its best, Sunrise at Besant Nagar beach, Chennai.jpg",
+   "alt": "Elliot's Beach (Besant Nagar), Chennai"
+  }
+ ],
+ "valluvar-kottam": [
+  {
+   "title": "File:Valluvar Kottam terrace reflection.JPG",
+   "alt": "Valluvar Kottam, Chennai"
+  }
+ ],
+ "chennai-central": [
+  {
+   "title": "File:Chennai Central side.jpg",
+   "alt": "Chennai Central railway station"
+  }
+ ],
+ "madras-high-court": [
+  {
+   "title": "File:Chennai High Court.jpg",
+   "alt": "Madras High Court, Chennai"
+  }
+ ],
+ "mahabalipuram-shore-temple": [
+  {
+   "title": "File:Seashore Temple, Mahabalipuram.jpg",
+   "alt": "Shore Temple, Mahabalipuram, Chennai"
+  }
+ ],
+ "guindy-national-park": [
+  {
+   "title": "File:Deer at Guindy National Park.jpg",
+   "alt": "Guindy National Park, Chennai"
+  }
+ ],
+ "victoria-memorial": [
+  {
+   "title": "File:Victoria Memorial Hall, Kolkata.jpg",
+   "alt": "Victoria Memorial, Kolkata"
+  }
+ ],
+ "howrah-bridge": [
+  {
+   "title": "File:Howrah Bridge12.jpg",
+   "alt": "Howrah Bridge, Kolkata"
+  }
+ ],
+ "indian-museum-kolkata": [
+  {
+   "title": "File:Indian Museum Building with Quadrangle - Inside North View - Indian Museum - Kolkata 2014-02-14 9248.JPG",
+   "alt": "Indian Museum, Kolkata"
+  }
+ ],
+ "st-pauls-cathedral-kolkata": [
+  {
+   "title": "File:St Paul's Cathedral.jpg",
+   "alt": "St. Paul's Cathedral, Kolkata"
+  }
+ ],
+ "dakshineswar": [
+  {
+   "title": "File:Dakshineswar Kali Temple, Dakshineswar, West Bengal, India (2007).jpg",
+   "alt": "Dakshineswar Kali Temple, Kolkata"
+  }
+ ],
+ "belur-math": [
+  {
+   "title": "File:Belur Math, Howrah.jpg",
+   "alt": "Belur Math, Kolkata"
+  }
+ ],
+ "prinsep-ghat": [
+  {
+   "title": "File:PrincepGhat.jpg",
+   "alt": "Prinsep Ghat, Kolkata"
+  }
+ ],
+ "eden-gardens": [
+  {
+   "title": "File:Eden Gardens.jpg",
+   "alt": "Eden Gardens, Kolkata"
+  }
+ ],
+ "marble-palace": [
+  {
+   "title": "File:Marble Palace at 46, Muktaram Babu Street, Kolkata.jpg",
+   "alt": "Marble Palace, Kolkata"
+  }
+ ],
+ "college-street": [
+  {
+   "title": "File:College Street WP 20171224 10 57 08 Pro.jpg",
+   "alt": "College Street book market, Kolkata"
+  }
+ ],
+ "kolkata-maidan": [
+  {
+   "title": "File:Maidan open parkland in Kolkata, India.jpg",
+   "alt": "Kolkata Maidan"
+  }
+ ],
+ "science-city-kolkata": [
+  {
+   "title": "File:Science City Kolkata 4643.JPG",
+   "alt": "Science City, Kolkata"
+  }
+ ],
+ "vidyasagar-setu": [
+  {
+   "title": "File:Vidyasagar Setu (7605077050).jpg",
+   "alt": "Vidyasagar Setu, Kolkata"
+  }
+ ],
+ "sabarmati-riverfront": [
+  {
+   "title": "File:Sabarmati 1 Madhur.jpg",
+   "alt": "Sabarmati Riverfront, Ahmedabad"
+  }
+ ],
+ "sabarmati-ashram": [
+  {
+   "title": "File:Gandhiji house.JPG",
+   "alt": "Sabarmati Ashram, Ahmedabad"
+  }
+ ],
+ "adalaj-stepwell": [
+  {
+   "title": "File:1st floor.JPG",
+   "alt": "Adalaj Stepwell, Ahmedabad"
+  }
+ ],
+ "jama-masjid-ahmedabad": [
+  {
+   "title": "File:Jama Masjid, Ahmedabad 01.jpg",
+   "alt": "Jama Masjid, Ahmedabad"
+  }
+ ],
+ "kankaria-lake": [
+  {
+   "title": "File:Boat at Kankaria Lake Ahmedabad.JPG",
+   "alt": "Kankaria Lake, Ahmedabad"
+  }
+ ],
+ "teen-darwaza": [
+  {
+   "title": "File:Teen Darwaja (Three Gates).JPG",
+   "alt": "Teen Darwaza and Bhadra Fort, Ahmedabad"
+  }
+ ],
+ "hutheesing-jain-temple": [
+  {
+   "title": "File:Hathi Singh Jain Temple 78.jpg",
+   "alt": "Hutheesing Jain Temple, Ahmedabad"
+  }
+ ],
+ "science-city-ahmedabad": [
+  {
+   "title": "File:Gujarat science city6.jpg",
+   "alt": "Gujarat Science City, Ahmedabad"
+  }
+ ],
+ "atal-bridge": [
+  {
+   "title": "File:Sabarmati riverfront and Atal Pedestrian Bridge 08.jpg",
+   "alt": "Atal Bridge, Ahmedabad"
+  }
+ ],
+ "sarkhej-roza": [
+  {
+   "title": "File:Sarkhej Roza-Ahmedabad 1.jpg",
+   "alt": "Sarkhej Roza, Ahmedabad"
+  }
+ ],
+ "modhera-sun-temple": [
+  {
+   "title": "File:Sun Temple, Modhera - Sabha Mandap 01.jpg",
+   "alt": "Modhera Sun Temple, Ahmedabad"
+  }
+ ],
+ "nal-sarovar": [
+  {
+   "title": "File:Nal sarovar.jpg",
+   "alt": "Nal Sarovar Bird Sanctuary, Ahmedabad"
+  }
+ ],
+ "ahmedabad-old-city": [
+  {
+   "title": "File:Mukhvas at Manek Chowk.jpg",
+   "alt": "Ahmedabad old city"
   }
  ]
 }

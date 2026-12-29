@@ -20,11 +20,12 @@ export const hi: Catalog = {
     emptyTitle: 'अभी यहाँ कुछ नहीं है', emptyBody: '{city} में रोज़ नई चीज़ें जुड़ती हैं। नीचे खींचकर ताज़ा करें।',
     errorTitle: 'आपका फ़ीड लोड नहीं हो पाया', errorBody: 'इंटरनेट जाँचें और दोबारा कोशिश करें।',
     nearMe: 'मेरे आस-पास', nearMeOn: 'आपके पास की जगहें दिख रही हैं', nearMeDenied: 'लोकेशन बंद है। इसे फ़ोन की सेटिंग में चालू कर सकते हैं।',
-    sampleNote: 'नमूना सामग्री पर साफ़ लिखा होता है, ताकि आप असली और नमूने में फ़र्क़ जान सकें।',
+    sampleNote: 'नमूना सामग्री पर साफ़ लिखा होता है, ताकि आप असली और नमूने में फ़र्क़ जान सकें।', featured: 'ख़ास इवेंट', openSearch: 'खोजें',
   },
   explore: {
     title: 'खोजें', searchPlaceholder: '{city} में खोजें', allCategories: 'सभी', emptyTitle: 'कोई इवेंट नहीं मिला',
     emptyBody: 'कोई और दिन या श्रेणी आज़माएँ। नए इवेंट जुड़ते रहते हैं।', errorTitle: 'इवेंट लोड नहीं हो पाए', places: 'जगहें', events: 'इवेंट',
+    placesEmptyTitle: 'अभी कोई जगह नहीं', placesEmptyBody: 'लोगों की पसंदीदा जगहें शहर-दर-शहर जुड़ रही हैं। थोड़े दिन बाद देखिए।',
   },
   create: {
     sheetTitle: 'बनाएँ', event: 'इवेंट', eventSub: 'जो हो रहा है उसे लिस्ट करें', plan: 'प्लान', planSub: 'दोस्तों के साथ प्लान बनाएँ, वोट से तय करें',
@@ -112,7 +113,21 @@ export const hi: Catalog = {
     youAndFriends: 'आप और {count} और', onDate: '{date} को जा रहे हैं', pickDate: 'दिन चुनिए', seeWho: 'देखिए कौन जा रहा है', done: 'पक्का हो गया',
     privateNote: 'यहाँ आपका नाम सिर्फ़ आपको दिखता है।', signInPrompt: 'बताने के लिए कि आप कहाँ होंगे और देखने के लिए कि और कौन जा रहा है, साइन इन करें।',
   },
-  cards: { going: '{count} जा रहे हैं', interested: '{count} को दिलचस्पी है', friendsGoing: '{names} जा रहे हैं', freeEntry: 'मुफ़्त', typeAndDistance: '{type} · {distance}', goingThisWeek: 'इस हफ़्ते {count} जा रहे हैं' },
+  cards: {
+    going: '{count} जा रहे हैं', interested: '{count} को दिलचस्पी है', friendsGoing: '{names} जा रहे हैं', freeEntry: 'मुफ़्त', typeAndDistance: '{type} · {distance}', goingThisWeek: 'इस हफ़्ते {count} जा रहे हैं',
+    members_one: '{count} सदस्य', members_other: '{count} सदस्य',
+  },
+  plans: {
+    status_voting: 'वोटिंग जारी', status_finalized: 'तय हो गया', status_cancelled: 'रद्द', status_completed: 'हो चुका', hostedBy: '{name} की तरफ़ से',
+    invited: 'आपको बुलाया गया है', join: 'इस प्लान में शामिल हों', joined: 'आप शामिल हैं', full: 'इस प्लान में जगह भर चुकी है', options: 'विकल्प',
+  },
+  entity: {
+    when: 'कब', where: 'कहाँ', about: 'ब्योरा', organizer: 'आयोजक', upcoming: 'आने वाले', members: 'सदस्य', tickets: 'टिकट लें', website: 'वेबसाइट',
+    directions: 'रास्ता देखें', join: 'शामिल हों', joined: 'शामिल हैं', requested: 'अनुरोध भेज दिया', follow: 'फ़ॉलो करें', followingAction: 'फ़ॉलो कर रहे हैं', requestedFollow: 'अनुरोध भेजा',
+    notFoundTitle: 'यह हमें नहीं मिला', notFoundBody: 'हो सकता है इसे हटा दिया गया हो, या लिंक पुराना हो।', goHome: 'होम पर जाएँ', errorTitle: 'यह पेज लोड नहीं हो पाया',
+    interestedCount: '{count} को दिलचस्पी है', savedCount: '{count} ने सेव किया', verified: 'वेरिफ़ाइड', restricted: 'यह प्रोफ़ाइल निजी है।', hours: 'खुलने का समय',
+    noUpcoming: 'अभी कुछ तय नहीं है। थोड़े दिन बाद फिर देखिए।', previewNote: 'पूरा पेज एक अपडेट में आ रहा है। कुछ इंस्टॉल करने की ज़रूरत नहीं।', book: 'बुकिंग या जानकारी',
+  },
   ads: { why: 'विज्ञापनों से IRL Around मुफ़्त रह पाता है।', label: 'विज्ञापन' },
   push: { title: 'ख़बर में बने रहिए', body: 'न्योते, प्लान के अपडेट और इवेंट की याद पाने के लिए नोटिफ़िकेशन चालू करें।', enable: 'चालू करें', notNow: 'अभी नहीं' },
   location: { prompt: 'अपने पास का सब देखने के लिए लोकेशन की इजाज़त दें', denied: 'IRL Around के लिए लोकेशन बंद है।', unavailable: 'अभी आपकी जगह का पता नहीं चल पाया।' },

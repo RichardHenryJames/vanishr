@@ -4,6 +4,7 @@ import {
   ShoppingBasket, Soup, Sparkles, Target, Trees, Trophy, Umbrella, Utensils, UtensilsCrossed, Waves, Wine,
   type LucideIcon,
 } from 'lucide-react';
+import { createElement } from 'react';
 
 /**
  * Icon names arrive from the API (`Category.icon`, `VenueType.icon`) as lucide names. Only the icons the data uses are bundled,
@@ -61,13 +62,12 @@ export function hasApiIcon(name: string): boolean {
 
 interface ApiIconProps {
   name: string | null | undefined;
-  size?: number;
+  size?: number | string;
   className?: string;
   strokeWidth?: number;
 }
 
 /** Renders an icon the API named. Decorative by default (aria-hidden). */
 export function ApiIcon({ name, size = 20, className, strokeWidth = 2 }: ApiIconProps) {
-  const Icon = iconByName(name);
-  return <Icon size={size} strokeWidth={strokeWidth} className={className} aria-hidden="true" />;
+  return createElement(iconByName(name), { size, strokeWidth, className, 'aria-hidden': true });
 }

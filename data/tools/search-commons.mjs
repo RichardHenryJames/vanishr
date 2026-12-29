@@ -13,7 +13,8 @@ const slots = JSON.parse(fs.readFileSync(path.join(TOOLS_DIR, 'slots.json'), 'ut
 const wikipedia = JSON.parse(fs.readFileSync(path.join(TOOLS_DIR, 'slots-wp.json'), 'utf8'));
 const flags = process.argv.slice(2).filter((a) => a.startsWith('--'));
 const wanted = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const useText = flags.includes('--text'); // full-text search is skipped by default: it is often "too busy" and article/category sources are better
+const onlyText = flags.includes('--only-text'); // just the full-text queries, written to <slot>-text.json as an extra pool for pick.mjs
+const useText = onlyText || flags.includes('--text'); // full-text search is skipped by default: it is often "too busy" and article/category sources are better
 const FILTER = 'LicenseShortName|LicenseUrl|UsageTerms|AttributionRequired|Artist|Credit|ImageDescription|DateTimeOriginal|Restrictions|Copyrighted|NonFree|Categories';
 const common = { prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: 1600, iiextmetadatafilter: FILTER };
 const BAD_TITLE = /\b(logo|map|diagram|poster|flag|coat of arms|stamp|screenshot|panorama|collage|montage|wallpaper|sketch|painting|drawing|ticket|banner|icon|plan of|route)\b|\.(svg|png|gif|tif|tiff|webp|pdf)$/i;
@@ -93,7 +94,7 @@ for (const slot of slots) {
     }
   };
   const problems = [];
-  for (const q of [...(wikipedia[slot.id] ?? []).map((t) => `wp:${t}`), ...slot.queries]) {
+  for (const q of [...(wikipedia[slot.id] ?? []).map((t) => `wp:${t}`), ...slot.queries].filter((q) => !onlyText || !/^(cat|wp):/.test(q))) {
     try {
       if (q.startsWith('wp:')) {
         const { first, rest } = await runWikipedia(q.slice(3));
@@ -120,6 +121,6 @@ for (const slot of slots) {
     .map((d) => ({ ...d, score: qualityScore(d.categories), named: [...tokens].some((t) => d.title.toLowerCase().includes(t)) }))
     .sort((a, b) => Number(b.named) - Number(a.named) || Number(b.editorial) - Number(a.editorial) || b.score - a.score || a.order - b.order)
     .slice(0, 40);
-  fs.writeFileSync(path.join(CACHE_DIR, 'candidates', `${slot.id}.json`), JSON.stringify(ok, null, 1));
+  fs.writeFileSync(path.join(CACHE_DIR, 'candidates', `${slot.id}${onlyText ? '-text' : ''}.json`), JSON.stringify(ok, null, 1));
   console.log(`${slot.id}: ${seen.size} found, ${ok.length} acceptable (${ok.filter((d) => d.editorial).length} from the article, ${ok.filter((d) => d.score > 0).length} with a quality badge)${problems.length ? ` | SKIPPED: ${problems.join('; ')}` : ''}`);
 }

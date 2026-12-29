@@ -31,11 +31,9 @@ export function SkeletonText({ lines = 3, className }: { lines?: number; classNa
  */
 export function CrossFade({ ready, skeleton, children, label, className }: { ready: boolean; skeleton: ReactNode; children: ReactNode; label: string; className?: string }) {
   const [gone, setGone] = useState(ready);
+  if (!ready && gone) setGone(false);
   useEffect(() => {
-    if (!ready) {
-      setGone(false);
-      return;
-    }
+    if (!ready) return;
     const id = setTimeout(() => setGone(true), 240);
     return () => clearTimeout(id);
   }, [ready]);

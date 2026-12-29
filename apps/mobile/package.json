@@ -4,6 +4,9 @@
   "description": "IRL Around Android and iOS app (Expo SDK 59, Expo Router, OTA updates).",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/manrope": "^0.4.3",
+    "@expo-google-fonts/noto-sans-devanagari": "^0.4.2",
+    "@expo/vector-icons": "^15.0.2",
     "@irl/shared": "file:../../packages/shared",
     "@maplibre/maplibre-react-native": "^11.5.2",
     "@react-native-async-storage/async-storage": "2.2.1",
@@ -52,6 +55,7 @@
     "react-native-screens": "~4.31.0",
     "react-native-share": "^12.3.1",
     "react-native-svg": "^15.16.2",
+    "react-native-view-shot": "6.4.0",
     "react-native-worklets": "0.14.1"
   },
   "devDependencies": {

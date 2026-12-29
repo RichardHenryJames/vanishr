@@ -18,11 +18,12 @@ export const en = {
     emptyTitle: 'Nothing here yet', emptyBody: 'New things are added to {city} every day. Pull down to refresh.',
     errorTitle: "We couldn't load your feed", errorBody: 'Check your connection and try again.',
     nearMe: 'Near me', nearMeOn: 'Showing places near you', nearMeDenied: 'Location is off. You can turn it on in your phone settings.',
-    sampleNote: 'Sample content is labelled so you always know what is real.',
+    sampleNote: 'Sample content is labelled so you always know what is real.', featured: 'Featured events', openSearch: 'Search',
   },
   explore: {
     title: 'Explore', searchPlaceholder: 'Search in {city}', allCategories: 'All', emptyTitle: 'No events match',
     emptyBody: 'Try another day or category. New events are added all the time.', errorTitle: "Couldn't load events", places: 'Places', events: 'Events',
+    placesEmptyTitle: 'No places yet', placesEmptyBody: 'Places people love are added city by city. Check back soon.',
   },
   create: {
     sheetTitle: 'Create', event: 'Event', eventSub: 'List something that is happening', plan: 'Plan', planSub: 'Plan something with friends and let them vote',
@@ -109,7 +110,21 @@ export const en = {
     youAndFriends: 'You and {count} more', onDate: 'Going on {date}', pickDate: 'Pick a day', seeWho: 'See who is going', done: 'Confirmed',
     privateNote: 'Only you can see your name here.', signInPrompt: 'Sign in to say where you will be and see who else is going.',
   },
-  cards: { going: '{count} going', interested: '{count} interested', friendsGoing: '{names} going', freeEntry: 'Free', typeAndDistance: '{type} · {distance}', goingThisWeek: '{count} going this week' },
+  cards: {
+    going: '{count} going', interested: '{count} interested', friendsGoing: '{names} going', freeEntry: 'Free', typeAndDistance: '{type} · {distance}', goingThisWeek: '{count} going this week',
+    members_one: '{count} member', members_other: '{count} members',
+  },
+  plans: {
+    status_voting: 'Voting', status_finalized: 'Finalised', status_cancelled: 'Cancelled', status_completed: 'Done', hostedBy: 'Hosted by {name}',
+    invited: "You're invited", join: 'Join this plan', joined: "You're in", full: 'This plan is full', options: 'Options',
+  },
+  entity: {
+    when: 'When', where: 'Where', about: 'About', organizer: 'Organised by', upcoming: 'Coming up', members: 'Members', tickets: 'Get tickets', website: 'Website',
+    directions: 'Directions', join: 'Join', joined: 'Joined', requested: 'Request sent', follow: 'Follow', followingAction: 'Following', requestedFollow: 'Requested',
+    notFoundTitle: "We couldn't find that", notFoundBody: 'It may have been removed, or the link is old.', goHome: 'Go to Home', errorTitle: "Couldn't load this page",
+    interestedCount: '{count} interested', savedCount: '{count} saved', verified: 'Verified', restricted: 'This profile is private.', hours: 'Opening hours',
+    noUpcoming: 'Nothing scheduled yet. Check back soon.', previewNote: 'The full page arrives in an update. No install needed.', book: 'Book or get details',
+  },
   ads: { why: 'Ads help keep IRL Around free.', label: 'Ad' },
   push: { title: 'Stay in the loop', body: 'Turn on notifications to hear about invites, plan updates and event reminders.', enable: 'Turn on', notNow: 'Not now' },
   location: { prompt: 'Allow location to see what is near you', denied: 'Location is off for IRL Around.', unavailable: "Couldn't find your position right now." },
