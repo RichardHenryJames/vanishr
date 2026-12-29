@@ -14,24 +14,19 @@ Branch: `irl-around` (not pushed). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IM
 * Repository audited; architecture decided; pricing checked; JDK 21 in `.tools/jdk21`.
 * Verified: `mvn -pl relay -am -DskipTests package` builds the existing relay; Docker available; Android SDK, emulator and system images present.
 
-## Phase 2 onward: status board (28 Dec 2026)
+## Phase 2 onward: status board (29 Dec 2026)
 
-| Stream | State | Where |
+| Area | State | Verified by |
 |---|---|---|
-| Docs: audit, architecture, plan, OTA rules, Azure/cost analysis | done | root and docs/irl |
-| Schema V1000-V1003 (53 tables, PostGIS 17.5) | done, verified on a container | irl-api/src/main/resources/db/irl |
-| API contract (docs/irl/API.md, packages/shared types, client, tokens) | done, 6 tests | packages/shared |
-| Backend foundation (security chain, errors, paging, rate limits, images, notifications, SPI, test base) | done, 6 integration tests pass | irl-api |
-| Backend core (auth, me, meta, push senders, production guard, relay hosting, PostGIS image, dev runtime) | in progress | worktree irl-core |
-| Backend discovery (events, venues, organizers, feed, search, map, SEO API) | in progress | worktree irl-discovery |
-| Backend social (follows, profiles, communities, plans, messaging, notifications API) | in progress | worktree irl-social |
-| Backend admin (reports, moderation, admin API, analytics, imports, jobs) | in progress | worktree irl-admin |
-| Brand identity and assets | in progress | brand/ |
-| Content (licensed photos, curated Bengaluru suggestions) | in progress | data/ |
-| Web foundation (design system, shell, auth BFF, SEO scaffolding, container image) | in progress | apps/web |
-| Mobile foundation (design system, navigation, auth, OTA runtime and tooling, emulator proof) | in progress | apps/mobile |
-| Wave 2: web pages and mobile screens (home, explore, search, map, event, venue, community, plan, profile, create, activity, messages, organizer, admin) | not started | |
-| Wave 3: integration, end-to-end tests, screenshots from real screens, performance, security review, store listings, release builds, deployment docs | not started | |
+| Schema (V1000-V1005, V1100-V1500, 13 migrations) | done | fresh database migrates on start; test suite |
+| Backend (auth, events, venues, places and going, social, communities, plans, messaging, notifications, admin, safety, analytics, SEO, ingestion, self-hosted OTA server) | done | 673 tests (667 passed on the first full run, the 6 failures fixed and re-run green); API smoke check of the apps' endpoints |
+| Contract (API.md, `@irl/shared`) | done, every endpoint implemented | contract check script, typecheck |
+| Data: 14,349 places (8 metros), 139 licensed photos, 112 curated suggestions | done | import on a fresh database |
+| Web app (discovery, social, organiser, admin) | code complete | typecheck, lint, 40 unit tests; not yet run in a browser |
+| Mobile app (shell, discovery, social, organiser) | code complete | typecheck, lint; release build and emulator run in progress |
+| Deployment (DEPLOYMENT.md, web image and workflow, VM overlay, PostGIS migration) | written | not run |
+| Testing: web end to end, mobile on the emulator, OTA proof, VM memory, security review | next | |
+| Store assets and release builds | not started | |
 
 ## Not available / needs the owner
 
