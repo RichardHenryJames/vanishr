@@ -96,7 +96,7 @@ public class Targets {
             case "plan" -> db.one("SELECT p.creator_id, p.title, p.status FROM irl.squad_plans p WHERE p.id = :id", p,
                     (rs, i) -> new Info(type, id, Db.uuid(rs, "creator_id"), rs.getString("title"), null, rs.getString("status")));
             case "organizer" -> db.one("SELECT o.owner_id, o.name, o.slug, o.status FROM irl.organizers o WHERE o.id = :id", p,
-                    (rs, i) -> new Info(type, id, Db.uuid(rs, "owner_id"), rs.getString("name"), "/organizers/" + rs.getString("slug"),
+                    (rs, i) -> new Info(type, id, Db.uuid(rs, "owner_id"), rs.getString("name"), "/o/" + rs.getString("slug"),
                             rs.getString("status")));
             default -> Optional.empty();
         };

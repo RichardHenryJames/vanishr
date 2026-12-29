@@ -109,7 +109,7 @@ public class SeoService {
         if (offer.get("price") == null) offer.remove("price");
         offer.put("url", r.bookingUrl() != null ? r.bookingUrl() : canonical);
         if (offer.containsKey("price")) ld.put("offers", offer);
-        if (r.orgName() != null) ld.put("organizer", Map.of("@type", "Organization", "name", r.orgName(), "url", properties.baseUrl() + "/organizers/" + r.orgSlug()));
+        if (r.orgName() != null) ld.put("organizer", Map.of("@type", "Organization", "name", r.orgName(), "url", properties.baseUrl() + "/o/" + r.orgSlug()));
         ld.put("url", canonical);
         return new Page(r.title(), excerpt(r.description() == null ? r.title() : r.description(), 160), canonical, image, noIndex, ld);
     }

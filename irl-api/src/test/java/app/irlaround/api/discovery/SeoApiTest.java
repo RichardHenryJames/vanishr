@@ -152,6 +152,8 @@ class SeoApiTest extends DiscoveryTestSupport {
         assertEquals("499", ld.get("offers").get("price").asText());
         assertEquals("INR", ld.get("offers").get("priceCurrency").asText());
         assertEquals("Seo Organisers", ld.get("organizer").get("name").asText());
+        assertEquals(properties.baseUrl() + "/o/" + db.value("SELECT slug FROM irl.organizers WHERE id = :o", Db.p("o", org), String.class),
+                ld.get("organizer").get("url").asText(), "the organiser's public web page");
 
         UUID free = event(city).title("Free Walk").free().status("cancelled").save();
         JsonNode cancelled = page("event", city, free).get("jsonLd");

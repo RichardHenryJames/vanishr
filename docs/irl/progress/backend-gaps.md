@@ -13,7 +13,7 @@ Source: `mobile-social.md` contract gaps plus lead additions. Verify: `mvn -q -B
 - [x] 6. `PlanOption.createdBy`; creators remove their option only while voting is open (deadline included). Test in `PlanTest`.
 - [x] 7. `GET /v1/organizers/{id}/events`; `api.organizers.events`. Test in `OrganizersApiTest`.
 - [x] 8. `CommunityDetail.status` for owner, moderators and staff. Test in `CommunityTest`.
-- [ ] 9. SEO JSON-LD organiser URL `/o/{slug}`.
+- [x] 9. SEO JSON-LD (and the admin report preview) link organisers at `/o/{slug}`. Test in `SeoApiTest`.
 - [ ] 10. Events map date and price filters.
 - [ ] 11. `viewerGoing`/`viewerDate` on hangout cards.
 - [ ] 12. Shared client fixes: `id` not sent in admin save bodies; `removeSource`, community invite/pin/attach, plan token rotate; `setMember` role `owner`; real response types.
