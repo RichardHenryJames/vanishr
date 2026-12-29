@@ -273,6 +273,8 @@ class IngestionTest extends DiscoveryTestSupport {
                     + "AND cover_media_id IS NOT NULL", "id", garden));
             assertEquals("Photo: A / CC BY 4.0", db.one("SELECT m.attribution FROM irl.media_assets m JOIN irl.venues v ON v.cover_media_id = m.id WHERE v.id = :id",
                     Db.p("id", garden), (rs, i) -> rs.getString(1)).orElseThrow());
+            assertEquals(1, intOf("SELECT count(*) FROM irl.venues WHERE id = :id AND attribution = '© OpenStreetMap contributors'", "id", garden), "place credit, not photo credit");
+            assertEquals(1, intOf("SELECT count(*) FROM irl.venues WHERE id = :id AND attribution IS NULL", "id", venueNamed(city, "Curated Fort")));
             UUID event = db.one("SELECT id FROM irl.events WHERE venue_id = :v", Db.p("v", garden), (rs, i) -> Db.uuid(rs, "id")).orElseThrow();
             assertEquals(1, intOf("SELECT count(*) FROM irl.events WHERE id = :id AND confidence = 'suggestion' AND status = 'published' AND starts_at IS NULL AND price_min IS NULL", "id", event));
 

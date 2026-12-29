@@ -22,12 +22,14 @@ import app.irlaround.api.common.Text;
 import app.irlaround.api.events.Cities;
 import app.irlaround.api.media.MediaController;
 import app.irlaround.api.model.Dtos.ImageRef;
+import app.irlaround.api.places.osm.OsmImporter;
 import app.irlaround.api.venues.VenueService;
 import org.springframework.stereotype.Component;
 
 /**
  * Loads the curated suggestions in {@code data/curated/*.csv} (public landmarks, outdoor places and ideas: no dates, no prices). Columns:
- * title, description, category, venue, address, locality, lat, lng, kind, image_file, attribution, source_note and an optional city (default blr).
+ * title, description, category, venue, address, locality, lat, lng, kind, image_file, attribution (the photo credit, kept on the image),
+ * source_note (where the data came from; naming OpenStreetMap puts its credit on the venue) and an optional city (default blr).
  * Each row becomes a venue (confidence suggestion, source curated) and an undated suggestion event at it. Safe to run again: rows are matched
  * by a stable external id and by place name, never duplicated. Files named {@code *.hi.csv} (city, title, description_hi) add the Hindi text,
  * matched by city and title.
@@ -208,7 +210,9 @@ public class CuratedSuggestionLoader {
         lng = Geo.round(lng);
 
         boolean[] created = {false};
-        UUID venueId = venue(city, venueName, description, address, locality, lat, lng, kind, category, attribution, cell(row, col, "image_file"), images, created, out);
+        String placeCredit = sourceNote != null && sourceNote.contains("OpenStreetMap") ? OsmImporter.ATTRIBUTION : null;
+        UUID venueId = venue(city, venueName, description, address, locality, lat, lng, kind, category, attribution, placeCredit,
+                cell(row, col, "image_file"), images, created, out);
         if (created[0]) out.venues++;
         String external = "curated:" + sha1(city.slug() + "|" + venueName.toLowerCase(Locale.ROOT) + "|" + title.toLowerCase(Locale.ROOT));
         var result = ingestion.upsert(source, new EventIngestionService.Item(external, city.id(), title, description, category, venueId, lat, lng, venueName, address, null, null,
@@ -230,13 +234,13 @@ public class CuratedSuggestionLoader {
         return null;
     }
 
-    private UUID venue(Cities.Info city, String name, String description, String address, String locality, double lat, double lng, String kind, String category, String attribution,
-                       String imageFile, Path images, boolean[] created, Counts out) {
+    private UUID venue(Cities.Info city, String name, String description, String address, String locality, double lat, double lng, String kind, String category, String photoCredit,
+                       String placeCredit, String imageFile, Path images, boolean[] created, Counts out) {
         var existing = db.one("SELECT id, cover_media_id FROM irl.venues WHERE city_id = :c AND status <> 'hidden' AND lower(name) = lower(:n) "
                         + "AND ST_DWithin(location, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, 250) ORDER BY (source = 'curated') DESC, created_at LIMIT 1",
                 Db.p("c", city.id(), "n", name, "lat", lat, "lng", lng), (rs, i) -> new UUID[]{Db.uuid(rs, "id"), Db.uuid(rs, "cover_media_id")}).orElse(null);
         UUID cover = existing == null ? null : existing[1];
-        if (cover == null && imageFile != null) cover = image(imageFile, images, name, attribution, out);
+        if (cover == null && imageFile != null) cover = image(imageFile, images, name, photoCredit, out);
         if (existing != null) {
             if (cover != null && existing[1] == null)
                 db.update("UPDATE irl.venues SET cover_media_id = :cover, updated_at = now() WHERE id = :id", Db.p("cover", cover, "id", existing[0]));
@@ -252,7 +256,7 @@ public class CuratedSuggestionLoader {
                         + "'active', 'suggestion', :type, 'curated', :attribution)",
                 Db.p("id", id, "city", city.id(), "slug", uniqueSlug(city.id(), name), "name", truncate(name, 120), "description", truncate(description, 3000),
                         "address", truncate(address, 300), "locality", truncate(locality, 80), "lat", lat, "lng", lng, "cats", "{\"" + category + "\"}", "kind", kind,
-                        "cover", cover, "type", type, "attribution", truncate(attribution, 200)));
+                        "cover", cover, "type", type, "attribution", placeCredit));
         created[0] = true;
         return id;
     }
