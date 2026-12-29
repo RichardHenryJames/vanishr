@@ -13,6 +13,7 @@ import { safeNext } from '@/lib/redirect';
 import { bff } from '@/lib/session/client';
 import type { SessionPayload } from '@/lib/session/types';
 import { AppleButton, GoogleButton } from './SocialButtons';
+import { AgreeNote } from '@/features/discovery/legal/AgreeNote';
 
 interface SignInPanelProps {
   /** Where to go after signing in (same-origin path). */
@@ -168,6 +169,7 @@ export function SignInPanel({ next, reason, referral, variant = 'page', onDone }
             {t('auth.sendCode')}
           </Button>
           <p className="text-caption text-fg-2">{t('auth.newHere')} {t('auth.privacyNote')}</p>
+          <AgreeNote />
         </form>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); void verify(code); }} className="mt-6 flex flex-col gap-4" noValidate>

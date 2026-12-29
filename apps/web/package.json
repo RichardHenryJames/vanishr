@@ -19,6 +19,7 @@
     "test:e2e": "playwright test",
     "mock-api": "node e2e/mock-api/server.mjs",
     "assets:sync": "node scripts/assets-sync.mjs",
+    "legal:sync": "node scripts/legal-sync.mjs",
     "docker:build": "docker build -f Dockerfile -t irl-web:local ../.."
   },
   "dependencies": {

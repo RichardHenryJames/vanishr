@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: repoRoot,
   outputFileTracingIncludes: {
     '/og/**': ['./src/fonts/og/**/*', './public/brand/logo/irl-around-horizontal-dark-bg.svg'],
+    // The legal pages read their Markdown at request time.
+    '/*': ['./src/content/legal/**/*.md'],
   },
   turbopack: { root: repoRoot },
   experimental: {

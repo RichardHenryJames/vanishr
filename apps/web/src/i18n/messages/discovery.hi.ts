@@ -309,7 +309,7 @@ export const discoveryHi: typeof discoveryEn = {
     terms: 'इस्तेमाल की शर्तें',
     guidelines: 'समुदाय के नियम',
     childSafety: 'बच्चों की सुरक्षा',
-    deleteAccount: 'अपना खाता मिटाएँ',
+    deleteAccount: 'अपना खाता हटाएँ',
     support: 'मदद और सहायता',
     events: 'इवेंट',
     places: 'जगहें',
@@ -322,5 +322,6 @@ export const discoveryHi: typeof discoveryEn = {
     contents: 'इस पेज पर',
     related: 'IRL Around से और',
     back: 'होम पर लौटें',
+    agree: 'आगे बढ़कर आप हमारी {terms} और {privacy} मानते हैं।',
   },
 };

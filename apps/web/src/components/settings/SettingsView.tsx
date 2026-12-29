@@ -1,7 +1,8 @@
 'use client';
 
 import type { Lang, Me, NotificationPrefKey, Preferences, Visibility3 } from '@irl/shared';
-import { Download, Eye, Lock, LogOut, RotateCcw, Trash2, Users } from 'lucide-react';
+import { ChevronRight, Download, Eye, Lock, LogOut, RotateCcw, Trash2, Users } from 'lucide-react';
+import Link from 'next/link';
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { haptic } from '@/components/motion/haptics';
 import { cityDisplayName, useCity } from '@/components/providers/MetaProvider';
@@ -23,6 +24,7 @@ import { cn } from '@/lib/cn';
 import { THEMES } from '@/lib/cookies';
 import { signInHref } from '@/lib/redirect';
 import { VISIBILITIES } from '@/components/cards/goingLogic';
+import { LEGAL_LINKS } from '@/features/discovery/shared/SiteFooter';
 
 export const NOTIFICATION_KEYS: NotificationPrefKey[] = ['going', 'invites', 'plans', 'reminders', 'follows', 'community', 'organizer', 'messages', 'email'];
 
@@ -297,6 +299,19 @@ export function SettingsView({ user, preferences, unavailable }: { user: Me | nu
             <AccountData />
           </div>
         ) : null}
+      </Card>
+
+      <Card title={t('discovery.footer.about')}>
+        <ul className="divide-y divide-line">
+          {LEGAL_LINKS.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="press flex min-h-12 items-center justify-between gap-3 text-body font-bold">
+                {t(item.key)}
+                <ChevronRight size={18} aria-hidden="true" className="text-fg-3 rtl:rotate-180" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Card>
 
       {me ? (

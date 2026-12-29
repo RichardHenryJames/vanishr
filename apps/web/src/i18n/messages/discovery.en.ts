@@ -321,5 +321,6 @@ export const discoveryEn = {
     contents: 'On this page',
     related: 'More from IRL Around',
     back: 'Back to Home',
+    agree: 'By continuing you agree to our {terms} and {privacy}.',
   },
 };
