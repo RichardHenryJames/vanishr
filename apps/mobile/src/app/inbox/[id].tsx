@@ -224,6 +224,17 @@ function ThreadView({ id }: { id: string }) {
         ...(selected.sender?.id === me?.id
           ? [{ key: 'delete', label: t('social.chat.delete'), icon: 'trash-outline' as const, destructive: true, onPress: () => ask({ title: t('social.chat.deleteTitle'), confirmLabel: t('common.delete'), destructive: true, onConfirm: () => void remove(selected) }) }]
           : [
+              ...(c?.canModerate
+                ? [
+                    {
+                      key: 'remove',
+                      label: t('social.chat.remove'),
+                      icon: 'trash-outline' as const,
+                      destructive: true,
+                      onPress: () => ask({ title: t('social.chat.removeTitle'), body: t('social.chat.removeBody'), confirmLabel: t('common.remove'), destructive: true, onConfirm: () => void remove(selected) }),
+                    },
+                  ]
+                : []),
               {
                 key: 'report',
                 label: t('social.chat.report'),

@@ -28,25 +28,6 @@ import { SuccessPanel } from '@/features/social/kit/SuccessPanel';
 import { useConfetti } from '@/features/social/kit/Confetti';
 import { useDiscardGuard } from '@/features/social/kit/actions';
 
-/**
- * The API does not say whether a new community is waiting for review: a public one that anonymous visitors can open is live,
- * a private one follows the server rule (staff, verified organisers and second communities publish at once).
- */
-async function isLive(community: CommunityDetail): Promise<boolean> {
-  try {
-    if (community.visibility === 'public') {
-      await api.request('GET', `/v1/communities/${encodeURIComponent(community.id)}`, { auth: 'none' });
-      return true;
-    }
-    const me = await api.me.get();
-    if (me.role !== 'user') return true;
-    const [mine, organisers] = await Promise.all([api.me.communities(), api.me.organizers()]);
-    return organisers.some((o) => o.verified) || mine.some((c) => c.id !== community.id && c.me?.role === 'owner');
-  } catch {
-    return false;
-  }
-}
-
 export default function CreateCommunity() {
   const params = useLocalSearchParams<{ editId?: string }>();
   const signedIn = useSession().status === 'signedIn';
@@ -86,7 +67,7 @@ function CommunityForm({ existing }: { existing: CommunityDetail | null }) {
   const [visibility, setVisibility] = useState<'public' | 'private'>(existing?.visibility ?? 'public');
   const [joinPolicy, setJoinPolicy] = useState<'open' | 'approval'>(existing?.joinPolicy ?? 'open');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<{ community: CommunityDetail; live: boolean } | null>(null);
+  const [result, setResult] = useState<CommunityDetail | null>(null);
   const cover = useImageUpload(existing?.cover ?? null, { aspect: [16, 9] });
   const keyFor = useSubmissionKey();
   const { celebrate, confetti } = useConfetti();
@@ -101,12 +82,12 @@ function CommunityForm({ existing }: { existing: CommunityDetail | null }) {
       if (existing) {
         const patch: Partial<CommunityInput> = { ...input };
         delete patch.cityId;
-        return { community: await api.communities.update(existing.id, patch), live: true };
+        return api.communities.update(existing.id, patch);
       }
-      const community = await api.request<CommunityDetail>('POST', '/v1/communities', { body: input, idempotencyKey: keyFor(input) });
-      return { community, live: await isLive(community) };
+      // Sent directly so that a retry reuses the same idempotency key.
+      return api.request<CommunityDetail>('POST', '/v1/communities', { body: input, idempotencyKey: keyFor(input) });
     },
-    onSuccess: ({ community, live }) => {
+    onSuccess: (community) => {
       release();
       void client.invalidateQueries({ queryKey: ['community'] });
       void client.invalidateQueries({ queryKey: ['communities'] });
@@ -117,7 +98,7 @@ function CommunityForm({ existing }: { existing: CommunityDetail | null }) {
         goBack(paths.community(community.citySlug, community.slug));
         return;
       }
-      setResult({ community, live });
+      setResult(community);
       celebrate();
     },
     onError: (error) => {
@@ -151,7 +132,8 @@ function CommunityForm({ existing }: { existing: CommunityDetail | null }) {
   };
 
   if (result) {
-    const { community, live } = result;
+    const community = result;
+    const live = community.status !== 'pending_review';
     return (
       <Screen back title={t('social.community.newTitle')}>
         {confetti}

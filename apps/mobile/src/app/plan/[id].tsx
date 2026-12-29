@@ -6,7 +6,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Animated, { FadeIn, FadeInDown, LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { radius, space, type PlanDetail, type PlanOption, type PlanOptionInput, type PlanStatus, type UserSummary } from '@irl/shared';
 import { api } from '@/api/client';
-import { useMeta } from '@/api/meta';
 import { useSession } from '@/auth/session';
 import { track } from '@/analytics/track';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -117,7 +116,6 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
   const { t, tp, lang } = useT();
   const client = useQueryClient();
   const me = useSession().user;
-  const meta = useMeta();
   const subtitleOf = useOptionSubtitle();
   const now = useNow();
   const { celebrate, confetti } = useConfetti();
@@ -144,10 +142,12 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
   const canVote = joined && voting && !closed;
   const lead = leaders(plan);
   const chosen = plan.options.find((o) => o.id === plan.chosenOptionId) ?? null;
-  const timezone = meta.data?.cities.find((c) => c.slug === plan.city?.slug)?.timezone ?? 'Asia/Kolkata';
+  const timezone = plan.timeZone ?? 'Asia/Kolkata';
   const when = plan.startsAt ? eventWhen(plan.startsAt, timezone, lang) : plan.timeLabel;
   const joinedMembers = plan.members.filter((m) => m.status === 'joined');
   const canInvite = joined && open && (plan.joinPolicy === 'link' || host);
+  // The host may remove any option while voting; whoever added one may only until the deadline.
+  const canRemove = (option: PlanOption) => voting && (host || (joined && !closed && option.createdBy != null && option.createdBy === me?.id));
 
   const set = (next: PlanDetail) => client.setQueryData(keys.plan(id), next);
   const settle = (next: PlanDetail) => {
@@ -276,12 +276,11 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
 
   const sendInvites = async (ids: string[]) => {
     try {
-      const result = (await api.plans.invite(id, ids)) as unknown as { invited?: number } | undefined;
-      const count = result?.invited ?? ids.length;
+      const { invited } = await api.plans.invite(id, ids);
       setPeople(false);
       haptics.success();
       track('invite_sent', { entityType: 'plan', entityId: id });
-      showToast({ message: count > 0 ? tp('social.plan.invitesSent', count) : t('social.plan.nobodyInvited'), icon: 'paper-plane' });
+      showToast({ message: invited > 0 ? tp('social.plan.invitesSent', invited) : t('social.plan.nobodyInvited'), icon: 'paper-plane' });
       void client.invalidateQueries({ queryKey: keys.plan(id) });
     } catch (error) {
       failToast(error);
@@ -294,19 +293,29 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
     track('invite_sent', { entityType: 'plan', entityId: id, props: { channel: 'share' } });
     void Share.share({ message: `${t('social.plan.shareMessage', { title: plan.title })}\n${shareUrl}`, url: shareUrl }).catch(() => undefined);
   };
-  const copy = () => {
-    if (!shareUrl) return;
-    void Clipboard.setStringAsync(shareUrl).then(() => {
+  const copy = (url = shareUrl) => {
+    if (!url) return;
+    void Clipboard.setStringAsync(url).then(() => {
       haptics.success();
       showToast({ message: tNow('social.common.linkCopied'), icon: 'copy' });
     });
   };
 
+  const resetLink = useMutation({
+    mutationFn: () => api.plans.rotateShareToken(id),
+    onSuccess: (data) => {
+      haptics.success();
+      set(data);
+      showToast({ message: tNow('social.plan.linkReset'), icon: 'link', actionLabel: tNow('social.common.copyLink'), onAction: () => copy(data.shareUrl) });
+    },
+    onError: (error) => failToast(error, () => resetLink.mutate()),
+  });
+
   const inviteActions: SheetAction[] = [
     ...(shareUrl
       ? [
           { key: 'share', label: t('social.common.shareLink'), icon: 'share-social' as const, onPress: share },
-          { key: 'copy', label: t('social.common.copyLink'), icon: 'copy-outline' as const, onPress: copy },
+          { key: 'copy', label: t('social.common.copyLink'), icon: 'copy-outline' as const, onPress: () => copy() },
         ]
       : []),
     ...(canInvite ? [{ key: 'people', label: t('social.plan.pickPeople'), icon: 'person-add' as const, onPress: () => setPeople(true) }] : []),
@@ -324,6 +333,16 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
   const menuActions: SheetAction[] = [
     ...(canInvite || shareUrl ? [{ key: 'invite', label: t('social.plan.invite'), icon: 'person-add-outline' as const, onPress: () => setInvite(true) }] : []),
     ...(host && voting ? [{ key: 'edit', label: t('social.plan.edit'), icon: 'create-outline' as const, onPress: () => go(`/create/plan?editId=${id}`) }] : []),
+    ...(host && open && shareUrl
+      ? [
+          {
+            key: 'reset-link',
+            label: t('social.plan.resetLink'),
+            icon: 'refresh' as const,
+            onPress: () => ask({ title: t('social.plan.resetLinkTitle'), body: t('social.plan.resetLinkBody'), confirmLabel: t('social.plan.resetLink'), onConfirm: () => resetLink.mutate() }),
+          },
+        ]
+      : []),
     ...(host && plan.status === 'finalized' && (!plan.startsAt || new Date(plan.startsAt).getTime() <= now)
       ? [{ key: 'complete', label: t('social.plan.complete'), icon: 'flag-outline' as const, onPress: () => change.mutate('complete') }]
       : []),
@@ -481,7 +500,7 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
                     onToggle={() => toggleVote(option.id)}
                     onOpen={option.event || option.venue ? () => openOption(option) : undefined}
                     onRemove={
-                      host && voting
+                      canRemove(option)
                         ? () => ask({ title: t('social.plan.removeTitle'), body: t('social.plan.removeBody'), confirmLabel: t('common.remove'), destructive: true, onConfirm: () => removeOption.mutate(option.id) })
                         : undefined
                     }

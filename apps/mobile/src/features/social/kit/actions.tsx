@@ -60,6 +60,8 @@ export interface ConfirmRequest {
   cancelLabel?: string;
   destructive?: boolean;
   onConfirm: () => void;
+  /** A second, stronger choice, for example "Decline and ban". */
+  alternative?: { label: string; onPress: () => void };
 }
 
 /** `ask(...)` shows a confirmation dialog; render `dialog` once in the screen. */
@@ -85,6 +87,19 @@ export function useConfirm(): { ask: (request: ConfirmRequest) => void; dialog: 
                   request.onConfirm();
                 },
               },
+              ...(request.alternative
+                ? [
+                    {
+                      label: request.alternative.label,
+                      testID: 'confirm-alternative',
+                      variant: 'secondary' as const,
+                      onPress: () => {
+                        close();
+                        request.alternative?.onPress();
+                      },
+                    },
+                  ]
+                : []),
               { label: request.cancelLabel ?? t('common.cancel'), variant: 'ghost' as const, onPress: close },
             ]
           : []

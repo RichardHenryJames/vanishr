@@ -269,7 +269,10 @@ function EventFlow({ meta, existing, organizerId, onAgain }: { meta: MetaRespons
     onSuccess: (event) => {
       release();
       void client.invalidateQueries({ queryKey: keys.myOrganizers });
-      if (form.organizerId) void client.invalidateQueries({ queryKey: keys.organizer(form.organizerId) });
+      if (form.organizerId) {
+        void client.invalidateQueries({ queryKey: keys.organizer(form.organizerId) });
+        void client.invalidateQueries({ queryKey: keys.organizerEvents(form.organizerId) });
+      }
       if (existing) {
         void client.invalidateQueries({ queryKey: ['event'] });
         haptics.success();

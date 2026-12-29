@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, ScrollView } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { radius, space, type EventCard as Event, type EventStatus, type OrganizerDetail } from '@irl/shared';
+import { radius, space, type EventStatus, type OrganizerDetail, type OrganizerEvent } from '@irl/shared';
 import { api } from '@/api/client';
 import { useSession } from '@/auth/session';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -13,6 +13,7 @@ import { Entrance } from '@/motion/Entrance';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { Button } from '@/ui/Button';
+import { Chip } from '@/ui/Chip';
 import { Icon, type IconName } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
 import { Sheet } from '@/ui/Sheet';
@@ -38,6 +39,8 @@ const STATUS: Record<EventStatus, { key: 'statusPublished' | 'statusPending' | '
   rejected: { key: 'statusRejected', tone: 'danger' },
   removed: { key: 'statusRemoved', tone: 'danger' },
 };
+
+const FILTERS = [undefined, 'published', 'pending_review', 'rejected', 'cancelled', 'completed'] as const;
 
 /** A short text to send with a confirmation: a verification proof, an update to guests or a cancellation reason. */
 function TextForm({ label, placeholder, hint, min, max, submitLabel, danger, errorMessage, onSubmit }: { label: string; placeholder?: string; hint?: string; min: number; max: number; submitLabel: string; danger?: boolean; errorMessage: string; onSubmit: (text: string) => Promise<string | null> }) {
@@ -111,25 +114,23 @@ function Dashboard({ organiser: o, refetch }: { organiser: OrganizerDetail; refe
   const { colors } = useTheme();
   const { t, tp } = useT();
   const client = useQueryClient();
-  const events = useInfinitePage(keys.organizerEvents(o.id), (cursor) => api.events.list({ organizerId: o.id, sort: 'date', cursor }));
-  const [selected, setSelected] = useState<Event | null>(null);
+  const [filter, setFilter] = useState<EventStatus | undefined>(undefined);
+  const events = useInfinitePage([...keys.organizerEvents(o.id), filter ?? 'all'], (cursor) => api.organizers.events(o.id, { status: filter, cursor }));
+  const [selected, setSelected] = useState<OrganizerEvent | null>(null);
   const [verify, setVerify] = useState(false);
-  const [announce, setAnnounce] = useState<Event | null>(null);
-  const [cancel, setCancel] = useState<Event | null>(null);
-
-  // The listing only has published events; keep the organiser's own upcoming ones (for example in review) too.
-  const merged = [...o.upcoming.filter((e) => !events.items.some((x) => x.id === e.id)), ...events.items];
+  const [announce, setAnnounce] = useState<OrganizerEvent | null>(null);
+  const [cancel, setCancel] = useState<OrganizerEvent | null>(null);
 
   const send = useMutation({
     mutationFn: ({ eventId, message }: { eventId: string; message: string }) => api.organizers.announce(o.id, eventId, message),
   });
 
-  const sendAnnouncement = async (event: Event, message: string): Promise<string | null> => {
+  const sendAnnouncement = async (event: OrganizerEvent, message: string): Promise<string | null> => {
     try {
-      const result = (await send.mutateAsync({ eventId: event.id, message })) as unknown as { sent?: number } | undefined;
+      const { recipients } = await send.mutateAsync({ eventId: event.id, message });
       haptics.success();
       setAnnounce(null);
-      showToast({ message: tp('social.organiser.announceSent', result?.sent ?? 0), icon: 'megaphone' });
+      showToast({ message: tp('social.organiser.announceSent', recipients), icon: 'megaphone' });
       return null;
     } catch (error) {
       if (isStatus(error, 429)) return tNow('social.organiser.announceLimit');
@@ -137,13 +138,13 @@ function Dashboard({ organiser: o, refetch }: { organiser: OrganizerDetail; refe
     }
   };
 
-  const cancelEvent = async (event: Event, reason: string): Promise<string | null> => {
+  const cancelEvent = async (event: OrganizerEvent, reason: string): Promise<string | null> => {
     try {
       await api.events.cancel(event.id, reason);
       haptics.warning();
       setCancel(null);
       showToast({ message: tNow('social.organiser.cancelled'), icon: 'close-circle' });
-      void events.refetch();
+      void client.invalidateQueries({ queryKey: keys.organizerEvents(o.id) });
       void refetch();
       void client.invalidateQueries({ queryKey: ['event'] });
       return null;
@@ -169,8 +170,8 @@ function Dashboard({ organiser: o, refetch }: { organiser: OrganizerDetail; refe
   const actions: SheetAction[] = selected
     ? [
         { key: 'view', label: t('social.organiser.view'), icon: 'eye-outline', onPress: () => go(paths.event(selected.citySlug, selected.slug)) },
-        ...(selected.status !== 'cancelled' && selected.status !== 'completed'
-          ? [{ key: 'edit', label: t('social.organiser.edit'), icon: 'create-outline' as const, onPress: () => go(`/create/event?editId=${selected.id}`) }]
+        ...(selected.status !== 'cancelled' && selected.status !== 'completed' && selected.status !== 'removed'
+          ? [{ key: 'edit', label: selected.status === 'rejected' ? t('social.organiser.resubmit') : t('social.organiser.edit'), icon: 'create-outline' as const, onPress: () => go(`/create/event?editId=${selected.id}`) }]
           : []),
         ...(selected.status === 'published'
           ? [
@@ -208,13 +209,24 @@ function Dashboard({ organiser: o, refetch }: { organiser: OrganizerDetail; refe
       <Text variant="section" accessibilityRole="header">
         {t('social.organiser.events')}
       </Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
+        {FILTERS.map((status) => (
+          <Chip
+            key={status ?? 'all'}
+            testID={`organiser-filter-${status ?? 'all'}`}
+            label={status ? t(`social.organiser.${STATUS[status].key}`) : t('social.organiser.filterAll')}
+            selected={filter === status}
+            onPress={() => setFilter(status)}
+          />
+        ))}
+      </ScrollView>
     </View>
   );
 
   return (
     <Screen back title={t('social.organiser.title')} testID="organiser-dashboard">
       <RefreshList
-        data={merged}
+        data={events.items}
         keyExtractor={(e) => e.id}
         onRefresh={() => Promise.all([events.refetch(), refetch()])}
         onEndReached={events.loadMore}
@@ -225,7 +237,7 @@ function Dashboard({ organiser: o, refetch }: { organiser: OrganizerDetail; refe
             <RowsSkeleton rows={3} />
           ) : (
             <Text tone="secondary" align="center" style={styles.notice}>
-              {events.isError ? errorText(events.error) : t('social.organiser.noEvents')}
+              {events.isError ? errorText(events.error) : filter ? t('social.organiser.noneHere') : t('social.organiser.noEvents')}
             </Text>
           )
         }
@@ -240,6 +252,27 @@ function Dashboard({ organiser: o, refetch }: { organiser: OrganizerDetail; refe
                 <IconButton testID={`event-actions-${index}`} icon="ellipsis-horizontal" label={`${t('social.organiser.actions')}: ${item.title}`} onPress={() => setSelected(item)} />
               </View>
               <EventCard event={item} variant="compact" onPress={() => go(paths.event(item.citySlug, item.slug))} />
+              {item.status === 'pending_review' ? (
+                <Text variant="caption" tone="secondary" style={styles.note}>
+                  {t('social.organiser.pendingHint')}
+                </Text>
+              ) : null}
+              {item.status === 'rejected' ? (
+                <View style={[styles.rejected, { backgroundColor: colors.dangerSoft }]}>
+                  {item.rejectionReason ? (
+                    <>
+                      <Text variant="meta" weight={800}>
+                        {t('social.organiser.rejectedWhy')}
+                      </Text>
+                      <Text variant="secondary">{item.rejectionReason}</Text>
+                    </>
+                  ) : null}
+                  <Text variant="caption" tone="secondary">
+                    {t('social.organiser.resubmitHint')}
+                  </Text>
+                  <Button testID={`event-resubmit-${index}`} label={t('social.organiser.resubmit')} size="md" variant="secondary" icon="create-outline" onPress={() => go(`/create/event?editId=${item.id}`)} />
+                </View>
+              ) : null}
             </View>
           </Entrance>
         )}
@@ -293,6 +326,9 @@ const styles = StyleSheet.create({
   item: { paddingHorizontal: space[4], paddingBottom: space[3] },
   event: { borderRadius: radius.card, padding: space[2], gap: space[1] },
   eventTop: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingLeft: space[1] },
+  filters: { gap: space[2] },
+  note: { paddingHorizontal: space[1] },
+  rejected: { borderRadius: radius.md, padding: space[3], gap: space[2] },
   form: { gap: space[3], paddingBottom: space[3] },
   multiline: { minHeight: 96, textAlignVertical: 'top' },
 });

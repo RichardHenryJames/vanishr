@@ -27,7 +27,6 @@ import { errorText, failToast, isStatus } from '@/features/social/kit/errors';
 import { RefreshList } from '@/features/social/kit/RefreshList';
 import { RowsSkeleton, SignedOut } from '@/features/social/kit/states';
 import { useConfetti } from '@/features/social/kit/Confetti';
-import { useConversations } from '@/features/social/chat/conversations';
 import { InvitationCard, NotificationRow } from '@/features/social/activity/rows';
 
 type Row =
@@ -66,7 +65,7 @@ function Activity() {
   const notifications = useInfinitePage(keys.notifications, (cursor) => api.notifications.list({ cursor }), { refetchInterval: poll });
   const invitations = useQuery({ queryKey: keys.invitations, queryFn: () => api.me.invitations(), refetchInterval: poll });
   const requests = useQuery({ queryKey: keys.followRequests, queryFn: () => api.me.followRequests() });
-  const conversations = useConversations({ enabled: true, refetchInterval: poll });
+  const unreadChats = useQuery({ queryKey: keys.unreadChats, queryFn: () => api.conversations.unreadCount(), refetchInterval: poll });
   const { celebrate, confetti } = useConfetti();
   const [now, setNow] = useState(() => new Date());
 
@@ -77,10 +76,10 @@ function Activity() {
       void client.invalidateQueries({ queryKey: keys.invitations });
       void client.invalidateQueries({ queryKey: keys.followRequests });
       void client.invalidateQueries({ queryKey: keys.unread });
+      void client.invalidateQueries({ queryKey: keys.unreadChats });
     }, [client]),
   );
 
-  const unreadChats = conversations.items.filter((c) => c.unreadCount > 0 && !c.muted).length;
   const hasUnread = notifications.items.some((n) => !n.readAt);
   const pending = (invitations.data?.items ?? []).filter((i) => i.status === 'pending');
 
@@ -170,7 +169,7 @@ function Activity() {
   const right = (
     <View style={styles.headerRight}>
       {hasUnread ? <IconButton icon="checkmark-done" testID="activity-mark-all" label={t('activity.markAllRead')} onPress={() => markRead.mutate('all')} /> : null}
-      <IconButton icon="chatbubbles-outline" testID="activity-inbox" label={t('social.activity.messages')} badge={unreadChats || undefined} onPress={() => go('/inbox')} />
+      <IconButton icon="chatbubbles-outline" testID="activity-inbox" label={t('social.activity.messages')} badge={unreadChats.data?.conversations || undefined} onPress={() => go('/inbox')} />
     </View>
   );
 
@@ -185,7 +184,7 @@ function Activity() {
           data={rows}
           keyExtractor={(row) => (row.type === 'notification' ? row.item.id : row.type === 'invitation' ? row.invitation.id : row.type === 'header' ? `h-${row.key}` : row.type)}
           itemLayoutAnimation={LinearTransition.springify().damping(22)}
-          onRefresh={() => Promise.all([notifications.refetch(), invitations.refetch(), requests.refetch(), conversations.refetch()])}
+          onRefresh={() => Promise.all([notifications.refetch(), invitations.refetch(), requests.refetch(), unreadChats.refetch()])}
           onEndReached={notifications.loadMore}
           loadingMore={notifications.isFetchingNextPage}
           renderItem={({ item: row, index }) => {

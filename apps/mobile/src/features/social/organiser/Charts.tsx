@@ -8,6 +8,8 @@ import { useT } from '@/i18n/useT';
 import { spring } from '@/motion/tokens';
 import { useReducedMotionPref } from '@/motion/useMotion';
 import { Text } from '@/ui/Text';
+import { Icon } from '@/ui/Icon';
+import { PressableScale } from '@/motion/PressableScale';
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 
@@ -59,15 +61,19 @@ export function Funnel({ steps }: { steps: FunnelStep[] }) {
   );
 }
 
-/** Opened (violet) against going (lime) for one event. */
-export function EventBars({ title, views, going, max, index }: { title: string; views: number; going: number; max: number; index: number }) {
+/** Opened (violet) against going (lime) for one event; tappable when the event has a public page. */
+export function EventBars({ title, views, going, max, index, onPress }: { title: string; views: number; going: number; max: number; index: number; onPress?: () => void }) {
   const { colors } = useTheme();
   const { t } = useT();
-  return (
-    <View accessible accessibilityLabel={`${title}. ${t('social.analytics.views')}: ${views}. ${t('social.analytics.going')}: ${going}`} style={styles.step}>
-      <Text variant="meta" numberOfLines={2}>
-        {title}
-      </Text>
+  const label = `${title}. ${t('social.analytics.views')}: ${views}. ${t('social.analytics.going')}: ${going}`;
+  const content = (
+    <>
+      <View style={styles.pair}>
+        <Text variant="meta" numberOfLines={2} style={styles.flex}>
+          {title}
+        </Text>
+        {onPress ? <Icon name="chevron-forward" size={16} color={colors.textTertiary} /> : null}
+      </View>
       <View style={styles.pair}>
         <View style={styles.flex}>
           <Bar ratio={views / max} color={colors.violet} track={colors.surfaceSunken} height={10} index={index} />
@@ -84,6 +90,15 @@ export function EventBars({ title, views, going, max, index }: { title: string; 
           {compactCount(going)}
         </Text>
       </View>
+    </>
+  );
+  return onPress ? (
+    <PressableScale kind="card" onPress={onPress} accessibilityRole="link" accessibilityLabel={label} style={styles.event}>
+      {content}
+    </PressableScale>
+  ) : (
+    <View accessible accessibilityLabel={label} style={styles.event}>
+      {content}
     </View>
   );
 }
@@ -92,6 +107,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   list: { gap: space[3] },
   step: { gap: 4 },
+  event: { gap: 4, minHeight: 44, justifyContent: 'center' },
   line: { flexDirection: 'row', alignItems: 'center' },
   pair: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   value: { width: 40, textAlign: 'right' },

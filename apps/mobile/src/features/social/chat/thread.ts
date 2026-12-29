@@ -113,6 +113,7 @@ export async function markRead(conversationId: string, lastMessageId: number) {
   patchConversation(conversationId, { unreadCount: 0 });
   await api.conversations.markRead(conversationId, lastMessageId).catch(() => undefined);
   void queryClient.invalidateQueries({ queryKey: keys.unread });
+  void queryClient.invalidateQueries({ queryKey: keys.unreadChats });
 }
 
 export async function setMuted(conversation: Conversation, muted: boolean) {
@@ -120,6 +121,7 @@ export async function setMuted(conversation: Conversation, muted: boolean) {
   queryClient.setQueryData(keys.conversation(conversation.id), { ...conversation, muted });
   try {
     await api.conversations.mute(conversation.id, muted);
+    void queryClient.invalidateQueries({ queryKey: keys.unreadChats });
   } catch (error) {
     patchConversation(conversation.id, { muted: !muted });
     queryClient.setQueryData(keys.conversation(conversation.id), conversation);

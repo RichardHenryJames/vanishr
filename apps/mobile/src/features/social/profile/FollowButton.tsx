@@ -31,8 +31,7 @@ export function FollowButton({ userId, name, following, followedBy, restricted, 
         await api.users.unfollow(userId);
         return 'none';
       }
-      const result = (await api.users.follow(userId)) as unknown as { following?: FollowState } | undefined;
-      return result?.following ?? 'accepted';
+      return (await api.users.follow(userId)).following;
     },
     onMutate: (follow) => {
       const previous = state;

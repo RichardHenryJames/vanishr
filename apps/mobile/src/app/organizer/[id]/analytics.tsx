@@ -15,6 +15,7 @@ import { Text } from '@/ui/Text';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { EmptyState } from '@/ui/EmptyState';
 import { keys } from '@/features/social/kit/keys';
+import { go, paths } from '@/features/social/kit/nav';
 import { DetailSkeleton, LoadError, SignedOut } from '@/features/social/kit/states';
 import { EventBars, Funnel } from '@/features/social/organiser/Charts';
 
@@ -91,7 +92,15 @@ function Report({ report, surface }: { report: OrganizerAnalytics; surface: stri
             {t('social.analytics.perEvent')}
           </Text>
           {events.slice(0, 10).map((e, i) => (
-            <EventBars key={e.eventId} title={e.title} views={e.views} going={e.going} max={max} index={i} />
+            <EventBars
+              key={e.eventId}
+              title={e.title}
+              views={e.views}
+              going={e.going}
+              max={max}
+              index={i}
+              onPress={e.slug && e.citySlug ? () => go(paths.event(e.citySlug!, e.slug!)) : undefined}
+            />
           ))}
         </View>
       ) : null}

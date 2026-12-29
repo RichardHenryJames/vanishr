@@ -18,6 +18,7 @@ export const keys = {
   unread: ['notifications', 'unread-count'] as const,
   conversations: ['conversations'] as const,
   conversation: (id: string) => ['conversation', id] as const,
+  unreadChats: ['conversations', 'unread-count'] as const,
   communities: (city: string | null, q: string, category: string | null) => ['communities', city, q, category] as const,
   community: (city: string, slug: string) => ['community', city, slug] as const,
   communityPosts: (id: string) => ['communityPosts', id] as const,

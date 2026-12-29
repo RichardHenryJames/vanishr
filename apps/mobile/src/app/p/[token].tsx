@@ -75,7 +75,7 @@ export default function SharedPlan() {
 
   const p = preview.data;
   const block = joinBlock(p);
-  const when = p.startsAt ? eventWhen(p.startsAt, 'Asia/Kolkata', lang) : p.timeLabel;
+  const when = p.startsAt ? eventWhen(p.startsAt, p.timeZone ?? 'Asia/Kolkata', lang) : p.timeLabel;
   const filled = Math.min(1, p.memberCount / Math.max(1, p.maxMembers));
 
   return (

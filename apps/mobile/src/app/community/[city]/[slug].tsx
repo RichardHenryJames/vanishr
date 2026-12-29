@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient, type InfiniteData } from '@tanst
 import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { radius, space, type CommunityDetail, type CommunityMember, type CommunityPost, type EventCard as Event, type Page } from '@irl/shared';
+import { radius, space, type CommunityDetail, type CommunityMember, type CommunityPost, type EventCard as Event, type Page, type UserSummary } from '@irl/shared';
 import { api } from '@/api/client';
 import { useMeta } from '@/api/meta';
 import { useSession } from '@/auth/session';
@@ -51,6 +51,11 @@ import { PostCard } from '@/features/social/communities/PostCard';
 import { Composer, type PostDraft } from '@/features/social/communities/Composer';
 
 type Tab = 'posts' | 'events' | 'about' | 'members';
+type MemberChange = {
+  user: UserSummary;
+  change: { role?: 'owner' | 'moderator' | 'member'; status?: 'active' | 'banned' | 'removed' };
+  wasPending?: boolean;
+};
 type Row =
   | { type: 'composer' }
   | { type: 'post'; post: CommunityPost; pending?: boolean }
@@ -134,12 +139,16 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
       }
       return { previous };
     },
-    onSuccess: (_data, join) => {
+    onSuccess: (mine, join) => {
+      if (mine) setDetail((d) => ({ ...d, me: mine }));
       if (join) {
         track('community_joined', { entityType: 'community', entityId: c.id });
-        if (c.joinPolicy === 'approval') {
+        if (mine?.status === 'pending') {
           haptics.success();
           showToast({ message: tNow('social.community.requestSent'), icon: 'hourglass' });
+        } else if (c.joinPolicy === 'approval') {
+          celebrate();
+          showToast({ message: tNow('social.community.welcome', { name: c.name }), icon: 'sparkles' });
         }
         void maybeAskForPush();
       }
@@ -217,7 +226,7 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
   });
 
   const pin = useMutation({
-    mutationFn: (post: CommunityPost) => api.request<void>(post.pinned ? 'DELETE' : 'PUT', `/v1/communities/${encodeURIComponent(c.id)}/posts/${encodeURIComponent(post.id)}/pin`),
+    mutationFn: (post: CommunityPost) => (post.pinned ? api.communities.unpinPost(c.id, post.id) : api.communities.pinPost(c.id, post.id)),
     onSuccess: () => {
       haptics.success();
       void posts.refetch();
@@ -228,23 +237,41 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
     },
   });
 
+  const memberKeys = { active: keys.communityMembers(c.id, 'active'), pending: keys.communityMembers(c.id, 'pending') };
   const member = useMutation({
-    mutationFn: ({ userId, change }: { userId: string; change: { role?: 'moderator' | 'member' | 'owner'; status?: 'active' | 'banned' } }) =>
-      api.request<void>('PUT', `/v1/communities/${encodeURIComponent(c.id)}/members/${encodeURIComponent(userId)}`, { body: change }),
-    onSuccess: () => {
+    mutationFn: ({ user, change }: MemberChange) =>
+      change.status === 'removed' ? api.communities.removeMember(c.id, user.id) : api.communities.setMember(c.id, user.id, change),
+    onMutate: ({ user, change }) => {
+      const previous = { pending: client.getQueryData(memberKeys.pending), active: client.getQueryData(memberKeys.active) };
+      if (change.status) {
+        client.setQueryData<Page<CommunityMember>>(memberKeys.pending, (d) => (d ? { ...d, items: d.items.filter((m) => m.user.id !== user.id) } : d));
+        if (change.status !== 'active') {
+          client.setQueryData<InfiniteData<Page<CommunityMember>>>(memberKeys.active, (d) =>
+            d ? { ...d, pages: d.pages.map((p) => ({ ...p, items: p.items.filter((m) => m.user.id !== user.id) })) } : d,
+          );
+        }
+      }
+      return { previous };
+    },
+    onSuccess: (_d, { user, change, wasPending }) => {
       haptics.success();
-      void client.invalidateQueries({ queryKey: keys.communityMembers(c.id, 'active') });
-      void client.invalidateQueries({ queryKey: keys.communityMembers(c.id, 'pending') });
+      const name = user.displayName;
+      if (change.status === 'active') showToast({ message: tNow('social.community.approved', { name }), icon: 'person-add' });
+      else if (change.status === 'banned') showToast({ message: tNow('social.community.bannedToast', { name }), icon: 'ban' });
+      else if (change.status === 'removed') showToast({ message: wasPending ? tNow('social.community.declined') : tNow('social.community.removed', { name }), icon: 'person-remove' });
+      void client.invalidateQueries({ queryKey: memberKeys.active });
+      void client.invalidateQueries({ queryKey: memberKeys.pending });
       void refetch();
     },
-    onError: (error, variables) => failToast(error, () => member.mutate(variables), errorText(error)),
+    onError: (error, variables, context) => {
+      client.setQueryData(memberKeys.pending, context?.previous.pending);
+      client.setQueryData(memberKeys.active, context?.previous.active);
+      failToast(error, () => member.mutate(variables), errorText(error));
+    },
   });
 
   const attach = useMutation({
-    mutationFn: ({ eventId, remove }: { eventId: string; remove?: boolean }) =>
-      remove
-        ? api.request<void>('DELETE', `/v1/communities/${encodeURIComponent(c.id)}/events/${encodeURIComponent(eventId)}`)
-        : api.request<void>('POST', `/v1/communities/${encodeURIComponent(c.id)}/events`, { body: { eventId } }),
+    mutationFn: ({ eventId, remove }: { eventId: string; remove?: boolean }) => (remove ? api.communities.detachEvent(c.id, eventId) : api.communities.attachEvent(c.id, eventId)),
     onSuccess: (_d, { remove }) => {
       haptics.success();
       if (!remove) showToast({ message: tNow('social.community.eventAdded'), icon: 'calendar' });
@@ -255,22 +282,24 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
 
   const sendInvites = async (ids: string[]) => {
     try {
-      const result = await api.request<{ invited: number }>('POST', `/v1/communities/${encodeURIComponent(c.id)}/invitations`, { body: { userIds: ids } });
+      const { invited } = await api.communities.invite(c.id, ids);
       setInvite(false);
       haptics.success();
       track('invite_sent', { entityType: 'community', entityId: c.id });
-      showToast({ message: result?.invited ? tp('social.plan.invitesSent', result.invited) : t('social.plan.nobodyInvited'), icon: 'paper-plane' });
+      showToast({ message: invited > 0 ? tp('social.plan.invitesSent', invited) : t('social.plan.nobodyInvited'), icon: 'paper-plane' });
     } catch (error) {
       failToast(error);
     }
   };
 
+  // Communities waiting for review (or hidden) are only visible to their team: nothing public can happen in them yet.
+  const live = !c.status || c.status === 'active';
   const open = c.visibility === 'public' && c.joinPolicy === 'open';
-  const canInvite = (isMember && open) || moderator;
+  const canInvite = live && ((isMember && open) || moderator);
   const share = () => void shareLink(c.name, `/${c.citySlug}/communities/${c.slug}`);
 
   const menuActions: SheetAction[] = [
-    { key: 'share', label: t('social.community.share'), icon: 'share-outline', onPress: share },
+    ...(live ? [{ key: 'share', label: t('social.community.share'), icon: 'share-outline' as const, onPress: share }] : []),
     ...(isMember ? [{ key: 'chat', label: t('social.community.chat'), icon: 'chatbubbles-outline' as const, onPress: () => openChat({ kind: 'community', id: c.id }) }] : []),
     ...(canInvite ? [{ key: 'invite', label: t('social.community.invite'), icon: 'person-add-outline' as const, onPress: () => setInvite(true) }] : []),
     ...(c.canEdit ? [{ key: 'edit', label: t('social.community.edit'), icon: 'create-outline' as const, onPress: () => go(`/create/community?editId=${c.id}`) }] : []),
@@ -311,8 +340,8 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
   const memberActions: SheetAction[] = memberMenu
     ? [
         { key: 'profile', label: t('social.chat.profile'), icon: 'person-outline', onPress: () => go(paths.user(memberMenu.user.username)) },
-        ...(isOwner && memberMenu.role === 'member' ? [{ key: 'promote', label: t('social.community.promote'), icon: 'shield-outline' as const, onPress: () => member.mutate({ userId: memberMenu.user.id, change: { role: 'moderator' } }) }] : []),
-        ...(isOwner && memberMenu.role === 'moderator' ? [{ key: 'demote', label: t('social.community.demote'), icon: 'shield-half-outline' as const, onPress: () => member.mutate({ userId: memberMenu.user.id, change: { role: 'member' } }) }] : []),
+        ...(isOwner && memberMenu.role === 'member' ? [{ key: 'promote', label: t('social.community.promote'), icon: 'shield-outline' as const, onPress: () => member.mutate({ user: memberMenu.user, change: { role: 'moderator' } }) }] : []),
+        ...(isOwner && memberMenu.role === 'moderator' ? [{ key: 'demote', label: t('social.community.demote'), icon: 'shield-half-outline' as const, onPress: () => member.mutate({ user: memberMenu.user, change: { role: 'member' } }) }] : []),
         ...(isOwner
           ? [
               {
@@ -320,31 +349,48 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
                 label: t('social.community.makeOwner'),
                 icon: 'key-outline' as const,
                 onPress: () =>
-                  ask({ title: t('social.community.makeOwnerTitle', { name: memberMenu.user.displayName }), body: t('social.community.makeOwnerBody'), confirmLabel: t('social.community.makeOwner'), onConfirm: () => member.mutate({ userId: memberMenu.user.id, change: { role: 'owner' } }) }),
+                  ask({ title: t('social.community.makeOwnerTitle', { name: memberMenu.user.displayName }), body: t('social.community.makeOwnerBody'), confirmLabel: t('social.community.makeOwner'), onConfirm: () => member.mutate({ user: memberMenu.user, change: { role: 'owner' } }) }),
               },
             ]
           : []),
         ...(isOwner || memberMenu.role === 'member'
           ? [
               {
-                key: 'ban',
-                label: t('social.community.ban'),
+                key: 'remove',
+                label: t('social.community.remove'),
                 icon: 'person-remove-outline' as const,
                 destructive: true,
                 onPress: () =>
-                  ask({ title: t('social.community.banTitle', { name: memberMenu.user.displayName }), body: t('social.community.banBody'), confirmLabel: t('social.community.ban'), destructive: true, onConfirm: () => member.mutate({ userId: memberMenu.user.id, change: { status: 'banned' } }) }),
+                  ask({ title: t('social.community.removeTitle', { name: memberMenu.user.displayName }), body: t('social.community.removeBody'), confirmLabel: t('common.remove'), destructive: true, onConfirm: () => member.mutate({ user: memberMenu.user, change: { status: 'removed' } }) }),
+              },
+              {
+                key: 'ban',
+                label: t('social.community.ban'),
+                icon: 'ban-outline' as const,
+                destructive: true,
+                onPress: () =>
+                  ask({ title: t('social.community.banTitle', { name: memberMenu.user.displayName }), body: t('social.community.banBody'), confirmLabel: t('social.community.ban'), destructive: true, onConfirm: () => member.mutate({ user: memberMenu.user, change: { status: 'banned' } }) }),
               },
             ]
           : []),
       ]
     : [];
 
+  const decline = (user: UserSummary) =>
+    ask({
+      title: t('social.community.declineTitle', { name: user.displayName }),
+      body: t('social.community.declineBody'),
+      confirmLabel: t('social.community.declineRequest'),
+      onConfirm: () => member.mutate({ user, change: { status: 'removed' }, wasPending: true }),
+      alternative: { label: t('social.community.declineBan'), onPress: () => member.mutate({ user, change: { status: 'banned' }, wasPending: true }) },
+    });
+
   // Rows of the single virtualised list, by tab.
   const rows: Row[] = [];
   if (tab === 'posts') {
     if (!isMember && !(signedIn && moderator)) rows.push({ type: 'gate' });
     else {
-      if (isMember) rows.push({ type: 'composer' });
+      if (isMember && live) rows.push({ type: 'composer' });
       sending.forEach((post) => rows.push({ type: 'post', post, pending: true }));
       if (posts.isPending) rows.push({ type: 'loading' });
       else posts.items.forEach((post) => rows.push({ type: 'post', post }));
@@ -383,6 +429,14 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
         <Text variant="headline" accessibilityRole="header">
           {c.name}
         </Text>
+        {!live ? (
+          <Animated.View entering={FadeInDown.springify()} testID="community-status" accessibilityLiveRegion="polite" style={[styles.requests, { backgroundColor: c.status === 'removed' ? colors.dangerSoft : colors.violetSoft }]}>
+            <Icon name={c.status === 'pending_review' ? 'hourglass-outline' : c.status === 'hidden' ? 'eye-off-outline' : 'close-circle-outline'} size={22} />
+            <Text variant="secondary" style={styles.flex}>
+              {c.status === 'pending_review' ? t('social.community.statusPending') : c.status === 'hidden' ? t('social.community.statusHidden') : t('social.community.statusRemoved')}
+            </Text>
+          </Animated.View>
+        ) : null}
         <View style={styles.memberLine}>
           <AvatarStack users={c.memberSample} size={24} max={4} />
           <Text variant="meta" tone="secondary">
@@ -506,7 +560,7 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
                       ))}
                     </View>
                   ) : null}
-                  <Button label={t('social.community.share')} variant="secondary" icon="share-outline" onPress={share} />
+                  {live ? <Button label={t('social.community.share')} variant="secondary" icon="share-outline" onPress={share} /> : null}
                 </View>
               );
             case 'gate':
@@ -539,7 +593,14 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
               return posts.isError ? (
                 <LoadError error={posts.error} onRetry={() => void posts.refetch()} />
               ) : (
-                <EmptyState compact illustration="no-activity" title={t('social.community.noPostsTitle')} body={t('social.community.noPostsBody')} actionLabel={t('social.community.newPost')} onAction={() => setCompose(true)} />
+                <EmptyState
+                  compact
+                  illustration="no-activity"
+                  title={t('social.community.noPostsTitle')}
+                  body={live ? t('social.community.noPostsBody') : t('social.community.notLive')}
+                  actionLabel={live ? t('social.community.newPost') : undefined}
+                  onAction={live ? () => setCompose(true) : undefined}
+                />
               );
           }
         }}
@@ -566,19 +627,13 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
               <Text variant="bodyStrong" style={styles.flex} numberOfLines={2}>
                 {m.user.displayName}
               </Text>
-              <Button label={t('social.community.approve')} size="md" onPress={() => member.mutate({ userId: m.user.id, change: { status: 'active' } })} />
-              <IconButton
-                icon="close"
-                label={`${t('social.community.declineRequest')}: ${m.user.displayName}`}
-                onPress={() =>
-                  ask({ title: t('social.community.declineTitle', { name: m.user.displayName }), body: t('social.community.declineBody'), confirmLabel: t('social.community.declineRequest'), destructive: true, onConfirm: () => member.mutate({ userId: m.user.id, change: { status: 'banned' } }) })
-                }
-              />
+              <Button label={t('social.community.approve')} size="md" onPress={() => member.mutate({ user: m.user, change: { status: 'active' }, wasPending: true })} />
+              <IconButton icon="close" label={`${t('social.community.declineRequest')}: ${m.user.displayName}`} onPress={() => decline(m.user)} />
             </View>
           ))}
           {pending.data && !pending.data.items.length ? (
             <Text tone="secondary" align="center">
-              {t('social.profile.requestsEmptyBody')}
+              {t('social.community.noRequests')}
             </Text>
           ) : null}
         </View>
