@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
@@ -118,6 +118,7 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
   const session = useSession();
   const actions = useEventActions(card);
   const widths = useRailWidths();
+  const { height: screenHeight } = useWindowDimensions();
   const [share, setShare] = useState(false);
   const [invite, setInvite] = useState(false);
   const [report, setReport] = useState<ReportTarget | null>(null);
@@ -179,7 +180,7 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
       <DetailScaffold
         testID="event-screen"
         title={card.title}
-        heroHeight={400}
+        heroHeight={Math.min(400, Math.round(screenHeight * 0.52))}
         hero={
           <Animated.View {...sharedCover('event', card.id)} style={StyleSheet.absoluteFill}>
             <EventCover event={card} size="lg" style={StyleSheet.absoluteFill} />

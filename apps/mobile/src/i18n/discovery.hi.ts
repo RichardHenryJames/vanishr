@@ -3,20 +3,20 @@ import type { discoveryEn } from './discovery.en';
 export const discoveryHi: typeof discoveryEn = {
   common: {
     offlineTitle: 'आप ऑफ़लाइन हैं', offlineBody: 'ताज़ा जानकारी के लिए इंटरनेट से जुड़ें।', loadMoreFailed: 'और लोड नहीं हो पाया। दोबारा कोशिश के लिए टैप करें।',
-    end: 'बस, इतना ही था', openSettings: 'सेटिंग', filters: 'फ़िल्टर', filtersCount: 'फ़िल्टर ({count})', price: 'कीमत', showMore: 'और देखें',
+    end: 'बस, इतना ही था', openSettings: 'सेटिंग', filters: 'फ़िल्टर', filtersCount: 'फ़िल्टर ({count})',
   },
   city: {
     title: 'अपना शहर चुनिए', change: '{city}. शहर बदलें', selected: 'चुना हुआ', soonBadge: 'जल्द आ रहा है',
   },
   home: {
-    near: 'मेरे आस-पास', nearOn: 'आपके पास', nearStop: 'लोकेशन इस्तेमाल करना बंद करें', today: 'आज', weekend: 'वीकेंड', hangouts: 'अड्डे', map: 'नक्शा',
-    slide: '{title}, {total} में से {index}', going: 'मैं जा रहा/रही हूँ', goingDone: 'जा रहे हैं', save: 'सेव करें', curatedTitle: 'चुनिंदा सुझाव',
-    friendsToo_one: '{count} दोस्त भी', friendsToo_other: '{count} दोस्त भी', planTogether: 'साथ में प्लान बनाएँ', yourPlan: 'आपका प्लान',
-    explore: 'और खोजें', sponsored: 'प्रायोजित',
+    near: 'मेरे आस-पास', nearOn: 'आपके पास', today: 'आज', weekend: 'वीकेंड', hangouts: 'अड्डे', map: 'नक्शा',
+    slide: '{title}, {total} में से {index}', going: 'मैं जा रहा/रही हूँ', goingDone: 'जा रहे हैं', curatedTitle: 'चुनिंदा सुझाव',
+    friendsToo_one: '{count} दोस्त भी', friendsToo_other: '{count} दोस्त भी', yourPlan: 'आपका प्लान',
+    explore: 'और खोजें',
   },
   explore: {
     hangoutsTitle: 'अड्डे', hangoutsBody: 'देखिए लोग कहाँ जा रहे हैं', mapTitle: 'नक्शा', mapBody: 'आपके आस-पास क्या चल रहा है',
-    clearFilters: 'फ़िल्टर हटाएँ', pickDate: 'तारीख़ चुनें', free: 'मुफ़्त', categories: 'श्रेणियाँ', segment: 'इवेंट या जगहें दिखाएँ',
+    clearFilters: 'फ़िल्टर हटाएँ', pickDate: 'तारीख़ चुनें', free: 'मुफ़्त', segment: 'इवेंट या जगहें दिखाएँ',
   },
   filters: {
     title: 'फ़िल्टर', when: 'कब', category: 'श्रेणी', price: 'कीमत', freeOnly: 'सिर्फ़ मुफ़्त', priceAny: 'कोई भी कीमत', priceUnder: '{amount} तक',
@@ -29,7 +29,7 @@ export const discoveryHi: typeof discoveryEn = {
     placeholder: 'इवेंट, जगहें, लोग खोजें', clear: 'खोज मिटाएँ', searchFor: '"{query}" खोजें', recent: 'हाल की खोजें',
     clearAll: 'सब मिटाएँ', removeRecent: '{query} हटाएँ', browse: 'श्रेणी से देखें',
     tabAll: 'सब', tabEvents: 'इवेंट', tabPlaces: 'जगहें', tabCommunities: 'कम्युनिटी', tabPeople: 'लोग', tabOrganizers: 'आयोजक',
-    noResultsTitle: '"{query}" से कुछ नहीं मिला', noResultsBody: 'वर्तनी जाँचें या कम शब्द लिखकर देखें।', seeAllType: 'सब देखें', areas: 'इलाक़े',
+    noResultsTitle: '"{query}" से कुछ नहीं मिला', noResultsBody: 'वर्तनी जाँचें या कम शब्द लिखकर देखें।', areas: 'इलाक़े',
     placesCount_one: '{count} जगह', placesCount_other: '{count} जगहें', errorTitle: 'खोज पूरी नहीं हो पाई', startTitle: 'अगला प्लान यहीं से',
     startBody: 'किसी कैफ़े, कॉमेडी नाइट या अपने मोहल्ले का नाम लिखकर देखिए।', typeEvent: 'इवेंट', typeVenue: 'जगह', typeCommunity: 'कम्युनिटी',
     typeCategory: 'श्रेणी', typeLocation: 'इलाक़ा', typeQuery: 'हाल की खोज', verified: 'वेरिफ़ाइड आयोजक', organizer: 'आयोजक',
@@ -44,16 +44,16 @@ export const discoveryHi: typeof discoveryEn = {
   },
   event: {
     share: 'शेयर करें', saveAction: 'सेव करें', savedAction: 'सेव किया', interested: 'दिलचस्पी है', going: 'मैं जा रहा/रही हूँ', goingDone: 'आप जा रहे हैं',
-    tickets: 'टिकट', addCalendar: 'कैलेंडर में जोड़ें', calendarOpened: 'सेव करने के लिए कैलेंडर देखें।', calendarFailed: 'कैलेंडर नहीं खुल पाया।',
-    priceTitle: 'कीमत', why: 'आपको यह क्यों दिख रहा है', friendsTitle: 'जो दोस्त जा रहे हैं', goingCount_one: '{count} जा रहा है', goingCount_other: '{count} जा रहे हैं',
+    addCalendar: 'कैलेंडर में जोड़ें', calendarFailed: 'कैलेंडर नहीं खुल पाया।',
+    priceTitle: 'कीमत', why: 'आपको यह क्यों दिख रहा है', goingCount_one: '{count} जा रहा है', goingCount_other: '{count} जा रहे हैं',
     interestedCount_one: '{count} को दिलचस्पी', interestedCount_other: '{count} को दिलचस्पी', attendees: 'कौन-कौन जा रहा है', tabGoing: 'जा रहे हैं',
     tabInterested: 'दिलचस्पी वाले', noAttendees: 'अभी कोई नहीं। सबसे पहले आप बताइए कि आप जा रहे हैं।', privateNote: 'कुछ लोग अपने प्लान निजी रखते हैं, वे सिर्फ़ गिनती में हैं।',
     seeEveryone: 'सब देखें', readMore: 'पूरा पढ़ें', readLess: 'कम दिखाएँ', photos: 'तस्वीरें', photo: '{total} में से तस्वीर {index}', location: 'पता',
     similar: 'आपको ये भी पसंद आ सकते हैं', listedBy: '{name} की लिस्टिंग', checkedOn: '{date} को जाँचा गया', report: 'इस इवेंट की शिकायत करें',
     cancelledTitle: 'यह इवेंट रद्द हो गया है', completedTitle: 'यह इवेंट हो चुका है', pendingTitle: 'जाँच बाक़ी है। अभी सिर्फ़ आप और मॉडरेटर इसे देख सकते हैं।',
     suggestionNote: 'यह एक सुझाव है, पक्का इवेंट नहीं। जाने से पहले जानकारी जाँच लें।', sampleNote: 'यह सिर्फ़ नमूना इवेंट है, असली नहीं।',
-    planWithFriends: 'दोस्तों के साथ प्लान बनाएँ', unlisted: 'निजी लिंक: जिसके पास लिंक है वही देख सकता है।', placeLink: 'जगह देखें',
-    scrollTop: 'ऊपर जाएँ', invite: 'दोस्तों को बुलाएँ', invited: 'न्योते भेज दिए', chat: 'इवेंट चैट',
+    planWithFriends: 'दोस्तों के साथ प्लान बनाएँ', unlisted: 'निजी लिंक: जिसके पास लिंक है वही देख सकता है।',
+    invite: 'दोस्तों को बुलाएँ', invited: 'न्योते भेज दिए', chat: 'इवेंट चैट',
   },
   comments: {
     title: 'बातचीत', count_one: '{count} कमेंट', count_other: '{count} कमेंट', placeholder: 'कुछ पूछें या टिप दें', send: 'कमेंट भेजें',

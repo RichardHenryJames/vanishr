@@ -156,15 +156,13 @@ export default function MapScreen() {
     setMoved(null);
   };
 
-  const searchHere = () => {
-    if (!movedHere || !slug) return;
+  const searchHere = () => {    if (!movedHere || !slug) return;
     setArea({ city: slug, bbox: movedHere.map((n) => n.toFixed(5)).join(',') });
     setMoved(null);
     setSelectedId(null);
   };
 
   const categories = meta.data?.categories ?? [];
-  const bottomSpace = items.length && !listView ? 128 : 0;
   const preview = (id: string) =>
     mode === 'events' ? (
       <EventPreview pin={eventsQuery.data?.pins.find((p) => p.id === id)} timezone={timezone} />
@@ -233,7 +231,7 @@ export default function MapScreen() {
         </Animated.View>
       ) : null}
       {!listView && slug ? (
-        <View style={styles.count} accessibilityLiveRegion="polite">
+        <View style={styles.count} pointerEvents="box-none" accessibilityLiveRegion="polite">
           <View style={[styles.countPill, { backgroundColor: colors.surfaceRaised }]}>
             {active.isFetching ? <ActivityIndicator size="small" color={colors.violet} /> : null}
             <Text variant="caption" weight={700}>
@@ -414,9 +412,7 @@ export default function MapScreen() {
                 {t('discovery.map.emptyBody')}
               </Text>
             </Animated.View>
-          ) : (
-            <View style={{ height: bottomSpace }} />
-          )}
+          ) : null}
         </View>
       ) : null}
 

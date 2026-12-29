@@ -2,20 +2,20 @@
 export const discoveryEn = {
   common: {
     offlineTitle: "You're offline", offlineBody: 'Reconnect to see the latest.', loadMoreFailed: "Couldn't load more. Tap to try again.",
-    end: "You've seen it all", openSettings: 'Settings', filters: 'Filters', filtersCount: 'Filters ({count})', price: 'Price', showMore: 'Show more',
+    end: "You've seen it all", openSettings: 'Settings', filters: 'Filters', filtersCount: 'Filters ({count})',
   },
   city: {
     title: 'Choose your city', change: '{city}. Change city', selected: 'Selected', soonBadge: 'Coming soon',
   },
   home: {
-    near: 'Near me', nearOn: 'Near you', nearStop: 'Stop using my location', today: 'Today', weekend: 'Weekend', hangouts: 'Hangouts', map: 'Map',
-    slide: '{title}, {index} of {total}', going: "I'm going", goingDone: 'Going', save: 'Save', curatedTitle: 'Curated suggestions',
-    friendsToo_one: '{count} friend too', friendsToo_other: '{count} friends too', planTogether: 'Plan together', yourPlan: 'Your plan',
-    explore: 'Explore', sponsored: 'Sponsored',
+    near: 'Near me', nearOn: 'Near you', today: 'Today', weekend: 'Weekend', hangouts: 'Hangouts', map: 'Map',
+    slide: '{title}, {index} of {total}', going: "I'm going", goingDone: 'Going', curatedTitle: 'Curated suggestions',
+    friendsToo_one: '{count} friend too', friendsToo_other: '{count} friends too', yourPlan: 'Your plan',
+    explore: 'Explore',
   },
   explore: {
     hangoutsTitle: 'Hangouts', hangoutsBody: 'See where people are heading', mapTitle: 'Map', mapBody: "What's on around you",
-    clearFilters: 'Clear filters', pickDate: 'Pick a date', free: 'Free', categories: 'Categories', segment: 'Show events or places',
+    clearFilters: 'Clear filters', pickDate: 'Pick a date', free: 'Free', segment: 'Show events or places',
   },
   filters: {
     title: 'Filters', when: 'When', category: 'Category', price: 'Price', freeOnly: 'Free only', priceAny: 'Any price', priceUnder: 'Under {amount}',
@@ -28,7 +28,7 @@ export const discoveryEn = {
     placeholder: 'Search events, places, people', clear: 'Clear search', searchFor: 'Search for "{query}"', recent: 'Recent searches',
     clearAll: 'Clear all', removeRecent: 'Remove {query}', browse: 'Browse by category',
     tabAll: 'All', tabEvents: 'Events', tabPlaces: 'Places', tabCommunities: 'Communities', tabPeople: 'People', tabOrganizers: 'Organisers',
-    noResultsTitle: 'Nothing for "{query}"', noResultsBody: 'Check the spelling or try fewer words.', seeAllType: 'See all', areas: 'Areas',
+    noResultsTitle: 'Nothing for "{query}"', noResultsBody: 'Check the spelling or try fewer words.', areas: 'Areas',
     placesCount_one: '{count} place', placesCount_other: '{count} places', errorTitle: "Search didn't work", startTitle: 'Find your next plan',
     startBody: 'Try a café, a comedy night or the name of your neighbourhood.', typeEvent: 'Event', typeVenue: 'Place', typeCommunity: 'Community',
     typeCategory: 'Category', typeLocation: 'Area', typeQuery: 'Recent', verified: 'Verified organiser', organizer: 'Organiser',
@@ -43,16 +43,16 @@ export const discoveryEn = {
   },
   event: {
     share: 'Share', saveAction: 'Save', savedAction: 'Saved', interested: 'Interested', going: "I'm going", goingDone: "You're going",
-    tickets: 'Tickets', addCalendar: 'Add to calendar', calendarOpened: 'Check your calendar to save it.', calendarFailed: "Couldn't open your calendar.",
-    priceTitle: 'Price', why: 'Why you see this', friendsTitle: 'Friends going', goingCount_one: '{count} going', goingCount_other: '{count} going',
+    addCalendar: 'Add to calendar', calendarFailed: "Couldn't open your calendar.",
+    priceTitle: 'Price', why: 'Why you see this', goingCount_one: '{count} going', goingCount_other: '{count} going',
     interestedCount_one: '{count} interested', interestedCount_other: '{count} interested', attendees: "Who's going", tabGoing: 'Going',
     tabInterested: 'Interested', noAttendees: 'No one yet. Be the first to say you are going.', privateNote: 'Some people keep their plans private, so they are only counted.',
     seeEveryone: 'See everyone', readMore: 'Read more', readLess: 'Show less', photos: 'Photos', photo: 'Photo {index} of {total}', location: 'Location',
     similar: 'You might also like', listedBy: 'Listed by {name}', checkedOn: 'Checked on {date}', report: 'Report this event',
     cancelledTitle: 'This event was cancelled', completedTitle: 'This event has ended', pendingTitle: 'Waiting for review. Only you and moderators can see it.',
     suggestionNote: 'A curated idea, not a confirmed event. Check the details before you go.', sampleNote: 'Sample event for demonstration. It is not real.',
-    planWithFriends: 'Plan this with friends', unlisted: 'Unlisted: only people with the link can see it.', placeLink: 'View place',
-    scrollTop: 'Back to top', invite: 'Invite friends', invited: 'Invites sent', chat: 'Event chat',
+    planWithFriends: 'Plan this with friends', unlisted: 'Unlisted: only people with the link can see it.',
+    invite: 'Invite friends', invited: 'Invites sent', chat: 'Event chat',
   },
   comments: {
     title: 'Comments', count_one: '{count} comment', count_other: '{count} comments', placeholder: 'Ask something or share a tip', send: 'Post comment',
