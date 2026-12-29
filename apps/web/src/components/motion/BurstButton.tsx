@@ -15,6 +15,8 @@ export interface BurstButtonProps {
   /** Accessible name. Also shown when `showLabel`. */
   label: string;
   icon: LucideIcon;
+  /** Shown while not pressed, so a check mark only ever means "done". */
+  idleIcon?: LucideIcon;
   showLabel?: boolean;
   count?: number;
   /** `glass` sits on photos, `solid` on surfaces. */
@@ -32,7 +34,8 @@ export interface BurstButtonProps {
  * Save, Interested and Going control. Optimistic toggle with: an outline-to-filled icon that pops, a burst of particles, a counter
  * that ticks like an odometer, a haptic, and a calm equivalent for reduced motion (colour change only, via globals.css).
  */
-export function BurstButton({ pressed, onPressedChange, label, icon: Icon, showLabel, count, surface = 'solid', size = 'md', disabled, drawOnPress, className, stopPropagation = true }: BurstButtonProps) {
+export function BurstButton({ pressed, onPressedChange, label, icon, idleIcon, showLabel, count, surface = 'solid', size = 'md', disabled, drawOnPress, className, stopPropagation = true }: BurstButtonProps) {
+  const Icon = !pressed && idleIcon ? idleIcon : icon;
   const [burst, setBurst] = useState(0);
   const [popKey, setPopKey] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);

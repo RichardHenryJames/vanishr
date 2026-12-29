@@ -1,7 +1,7 @@
 'use client';
 
 import { formatDistance, formatEventWhen, type EventCard as EventCardData, type EventDetail } from '@irl/shared';
-import { BadgeCheck, CalendarClock, CalendarPlus, Check, Clock3, ExternalLink, MapPin, Navigation, Sparkles, Star, Ticket } from 'lucide-react';
+import { BadgeCheck, CalendarClock, CalendarPlus, Check, Clock3, ExternalLink, Footprints, MapPin, Navigation, Sparkles, Star, Ticket } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -173,6 +173,7 @@ export function EventScreen({ event, similar, breadcrumbs, cityName, now }: Even
         onPressedChange={(next) => attendance.request('going', next)}
         label={attendance.attendance === 'going' ? t('cards.youAreGoing') : t('cards.imGoing')}
         icon={Check}
+        idleIcon={Footprints}
         showLabel
         drawOnPress
         size="lg"

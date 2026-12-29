@@ -1,7 +1,7 @@
 'use client';
 
 import { dayLabel, formatDistance, formatEventWhen, type EventCard as EventCardData, type Lang } from '@irl/shared';
-import { Check, ChevronRight, MapPin } from 'lucide-react';
+import { Check, ChevronRight, Footprints, MapPin } from 'lucide-react';
 import { AvatarStack } from '@/components/motion/AvatarStack';
 import { BurstButton } from '@/components/motion/BurstButton';
 import { Img } from '@/components/motion/Img';
@@ -196,6 +196,7 @@ export function EventHeroContent({ event }: { event: EventCardData }) {
           onPressedChange={going.request}
           label={going.going ? t('cards.youAreGoing') : t('cards.imGoing')}
           icon={Check}
+          idleIcon={Footprints}
           showLabel
           drawOnPress
           surface="glass"

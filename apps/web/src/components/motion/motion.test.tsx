@@ -1,8 +1,10 @@
 import { act, fireEvent, screen } from '@testing-library/react';
+import { Check, Footprints } from 'lucide-react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OtpInput } from '@/components/ui/Form';
 import { createFixtures, dataImageUrl } from '@/fixtures';
 import { mockMotionPreference, renderApp } from '@/test-utils';
+import { BurstButton } from './BurstButton';
 import { HeroCarousel } from './HeroCarousel';
 import { Img } from './Img';
 
@@ -54,6 +56,16 @@ describe('HeroCarousel autoplay', () => {
     act(() => void vi.advanceTimersByTime(18_000));
     expect(scrollTo).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: /play/i })).toBeInTheDocument();
+  });
+});
+
+describe('BurstButton', () => {
+  it('shows the idle icon until pressed, so a check mark only means done', () => {
+    const button = (pressed: boolean) => <BurstButton pressed={pressed} onPressedChange={() => {}} label="Going" icon={Check} idleIcon={Footprints} />;
+    const { rerender } = renderApp(button(false));
+    expect(screen.getByRole('button').querySelector('.lucide-footprints')).not.toBeNull();
+    rerender(button(true));
+    expect(screen.getByRole('button').querySelector('.lucide-check')).not.toBeNull();
   });
 });
 

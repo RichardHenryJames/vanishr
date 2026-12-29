@@ -1,7 +1,7 @@
 'use client';
 
 import { formatDistance, type GoingPlan, type HangoutCard as HangoutData, type VenueSummary } from '@irl/shared';
-import { Check, MapPin, Navigation } from 'lucide-react';
+import { Check, Footprints, MapPin, Navigation } from 'lucide-react';
 import { AvatarStack } from '@/components/motion/AvatarStack';
 import { BurstButton } from '@/components/motion/BurstButton';
 import { Img } from '@/components/motion/Img';
@@ -161,7 +161,7 @@ export function HangoutCard({ hangout, priority, className }: { hangout: Hangout
             )}
           </div>
           <div className="relative z-10 shrink-0">
-            <BurstButton pressed={quick.going} onPressedChange={quick.request} label={quick.going ? t('cards.youAreGoing') : t('cards.imGoing')} icon={Check} drawOnPress size="md" />
+            <BurstButton pressed={quick.going} onPressedChange={quick.request} label={quick.going ? t('cards.youAreGoing') : t('cards.imGoing')} icon={Check} idleIcon={Footprints} drawOnPress size="md" />
           </div>
         </div>
         <Attribution text={hangout.attribution} />
