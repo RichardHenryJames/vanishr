@@ -9,7 +9,7 @@ Order from the owner: code first, emulator later, tests last. Do not run prebuil
 - [x] 2. Home (`(tabs)/home.tsx`)
 - [x] 3. Explore (`(tabs)/explore.tsx`) + filter sheet
 - [x] 4. Search (`search.tsx`)
-- [ ] 5. Map (`map.tsx`)
+- [x] 5. Map (`map.tsx`)
 - [ ] 6. Event detail (`event/[city]/[slug].tsx`) incl. share, story card, calendar, comments, report
 - [ ] 7. Place detail (`venue/[city]/[slug].tsx`) incl. GoingPanel
 - [ ] 8. Hangouts (`hangouts.tsx`)
