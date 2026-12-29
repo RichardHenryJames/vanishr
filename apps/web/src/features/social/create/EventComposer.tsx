@@ -524,7 +524,7 @@ function NewEvent({ organizerId }: { organizerId?: string }) {
     }),
     [city.id, organizerId],
   );
-  const draft = useDraft(`event-${user?.id ?? 'me'}`, initial);
+  const draft = useDraft(`event-${user?.id ?? 'me'}${organizerId ? `-${organizerId}` : ''}`, initial);
 
   if (created) {
     return (

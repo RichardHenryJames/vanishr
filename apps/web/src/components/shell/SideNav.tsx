@@ -39,7 +39,7 @@ export function SideNav() {
         <LogoMark size={36} className="lg:hidden" />
         <Logo size={36} className="hidden lg:inline-flex" />
       </Link>
-      <nav aria-label={t('nav.main')} className="flex flex-1 flex-col gap-1">
+      <nav aria-label={t('nav.main')} className="-mx-1 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-1 [scrollbar-width:none] [&>*]:shrink-0">
         {NAV_ITEMS.filter((i) => i.id !== 'create').map((item) => {
           const Icon = item.icon;
           const active = isActiveRoute(pathname, item.href);

@@ -13,7 +13,20 @@ Owner order: write the code completely first; run tests/emulator later. Verify w
 - [x] 6. Activity (All, Unread, Invites, Requests) and inbox: `/activity`, `/inbox`, `/inbox/[id]`; shell links (side nav, phone header inbox button, profile rows).
 - [x] 7. Organiser tools: `/organizer` (list, create), `/organizer/[id]` (insights with charts, events edit/cancel, updates, settings + verification).
 - [x] 8. Admin: `/admin/**` (overview, people, events queue/featured/duplicates/merge + staff edit at `/admin/events/[id]`, places, organisers, communities, reports, cities, sources + CSV import dry run/apply, collections, analytics, audit); strings `admin.*`; 404 for non-staff (cities admin only).
-- [ ] 9. Final typecheck, lint, unit tests, report.
+- [x] 9. Final typecheck, `npm run lint` and `vitest run` (40 passed) are clean. No build, browser or Playwright run yet (owner order: tests later).
+
+## Unverified (needs a running stack)
+
+Everything above was written against the API contract and the Java code, but not yet clicked through in a browser: screenshots, 360 px and dark/Hindi checks, map pin picker, image crop upload, CSV dry run/apply, and the Playwright journeys from the brief.
+
+## Contract gaps (API or shared client)
+
+- `CommunityDetail` has no status, so "pending review" is only a generic note; a join request can only be declined by banning.
+- Shared client: `setMember` lacks role `owner`; no community invite/pin/attach or plan-token rotate; `follow`/`joinCommunity`/`announce` typed `void` (covered in `features/social/lib/api.ts`).
+- Client `saveCity`/`saveSource`/`saveCollection` send `id`, which the API rejects; admin screens call `request()` instead. No client method for `DELETE /v1/admin/sources/{id}`.
+- `EventSourceRow` lacks `cityId`, `termsUrl` and refresh interval, so the edit form cannot prefill them (only filled fields are sent).
+- Organiser analytics rows have no slug (the event is fetched when "View" is pressed); follower lists carry no relationship, so no follow buttons there.
+- No unread-message count endpoint: the inbox badge sums the first page of conversations. No `GET /v1/conversations/{id}`: the open chat is found by paging the list.
 
 ## Changes to shared foundation files (small, additive)
 
