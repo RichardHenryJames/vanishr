@@ -167,11 +167,18 @@ assert.ok(fs.existsSync(built), `missing ${built}`);
 const file = path.join(out, `irl-around-${config.version}-${config.android.versionCode}-${args.profile}.${format}`);
 fs.copyFileSync(built, file);
 const environment = lib.envFingerprint(env);
+const certificate = config.updates.codeSigningCertificate;
 const record = {
   runtime, channel: info.channel, provider, profile: args.profile, version: config.version, versionCode: config.android.versionCode,
   updateUrl: config.updates.url, envNames: environment.names, envHash: environment.hash, commit, dirty, builtAt: new Date().toISOString(),
 };
-fs.writeFileSync(path.join(out, 'build.json'), `${JSON.stringify({ ...record, file, format, arch: args.arch || 'all', signed: env.IRL_SIGNING_KEYSTORE ? 'release' : 'debug', sha256: crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'), sizeBytes: fs.statSync(file).size, minutes }, null, 2)}\n`);
+const buildOnly = {
+  file, format, arch: args.arch || 'all', signed: env.IRL_SIGNING_KEYSTORE ? 'release' : 'debug',
+  webHost: config.extra?.webHost ?? null,
+  otaCertificateSha256: certificate ? new crypto.X509Certificate(fs.readFileSync(path.resolve(root, certificate))).fingerprint256.replace(/:/g, '') : null,
+  sha256: crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'), sizeBytes: fs.statSync(file).size, minutes,
+};
+fs.writeFileSync(path.join(out, 'build.json'), `${JSON.stringify({ ...record, ...buildOnly }, null, 2)}\n`);
 if (args.record && args.profile !== 'development') lib.recordRuntime(record);
 console.log(`${file} (${(fs.statSync(file).size / 1048576).toFixed(1)} MB)`);
 

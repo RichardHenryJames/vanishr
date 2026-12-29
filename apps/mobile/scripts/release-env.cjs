@@ -115,7 +115,30 @@ function git(args) {
   return result.stdout.trim();
 }
 
+/** Uncommitted changes in anything that ends up in the app bundle. */
+function dirtyBundleFiles() {
+  return git(['status', '--porcelain', '--', 'apps/mobile', 'packages/shared']);
+}
+
+/** Where to publish for the self-hosted provider: IRL_OTA_API_URL, else the origin the app asks for updates. */
+function otaApiOrigin(env, config) {
+  const value = env.IRL_OTA_API_URL || (config.updates?.url || '').replace(/\/v1\/ota\/manifest$/, '');
+  if (!value) throw new Error('No update server: set EXPO_PUBLIC_API_URL (or IRL_OTA_API_URL).');
+  return value.replace(/\/+$/, '');
+}
+
+/** The global EAS CLI entry (npx eas-cli hangs on some machines); EAS_CLI_RUN overrides. */
+function easCli(args, env) {
+  let entry = env.EAS_CLI_RUN;
+  if (!entry) {
+    const root = spawnSync('npm', ['root', '-g'], { shell: true, encoding: 'utf8' }).stdout.trim();
+    entry = path.join(root, 'eas-cli', 'bin', 'run');
+  }
+  if (!fs.existsSync(entry)) throw new Error(`eas-cli not found at ${entry}. Install it globally or set EAS_CLI_RUN.`);
+  return spawnSync(process.execPath, [entry, ...args], { cwd: mobileRoot, env, encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
+}
+
 module.exports = {
   mobileRoot, repoRoot, runtimesFile, loadEas, profileInfo, releaseEnv, envFingerprint, runBin, resolveRuntime, publicConfig,
-  readRuntimes, recordRuntime, git, parseJsonOutput,
+  readRuntimes, recordRuntime, git, parseJsonOutput, dirtyBundleFiles, otaApiOrigin, easCli,
 };
