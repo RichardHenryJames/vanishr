@@ -234,7 +234,7 @@ Voting is **approval voting**: each member can vote for any number of options; t
 | POST | `/v1/conversations/{id}/messages` | member | `{ body, replyToId?, clientMsgId }` (idempotent on `clientMsgId`). |
 | POST | `/v1/conversations/{id}/read` | member | `{ lastMessageId }`. |
 | PUT | `/v1/conversations/{id}/mute` | member | `{ muted }`. |
-| DELETE | `/v1/conversations/{id}/messages/{messageId}` | sender/mod | Soft delete. |
+| DELETE | `/v1/conversations/{id}/messages/{messageId}` | sender/mod | Soft delete. You can always remove your own; others' can be removed by community owners and moderators (community chat), the plan host (plan chat) and platform moderators (event chat), shown to clients as `Conversation.canModerate`. System messages can't be removed. |
 | POST | `/v1/reports` | user | `ReportInput`. Same target twice while open: 409 `duplicate`. 204 otherwise. |
 | PUT | `/v1/uploads/images` | user | Raw body, `Content-Type: image/jpeg` or `image/png`, at most 5 MB and 12 megapixels; magic bytes are checked, metadata (EXIF, GPS) stripped, re-encoded to three JPEG variants. Optional `?alt=`. Returns `ImageRef`. |
 | POST | `/v1/analytics/events` | public | `AnalyticsBatch` (max 50 events). Unknown names ignored. 202. |

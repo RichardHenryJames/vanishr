@@ -602,6 +602,48 @@ class MessagingTest extends SocialTest {
     }
 
     @Test
+    void communityModeratorsAndPlanHostsCanRemoveOthersMessages() throws Exception {
+        var owner = newUser("owner");
+        var mod = newUser("mod");
+        var member = newUser("member");
+        UUID community = publishedCommunity(owner, "Tidy Club");
+        ok(put("/v1/communities/" + community + "/membership", mod, null));
+        ok(put("/v1/communities/" + community + "/membership", member, null));
+        db.update("UPDATE irl.community_members SET role = 'moderator' WHERE community_id = :c AND user_id = :u", Db.p("c", community, "u", mod.id()));
+        String path = "/v1/communities/" + community + "/conversation";
+        String chat = ok(get(path, member)).get("id").asText();
+        assertFalse(ok(get("/v1/conversations/" + chat, member)).get("canModerate").asBoolean());
+        assertTrue(ok(get(path, mod)).get("canModerate").asBoolean());
+        long spam = send(member, chat, "spam").get("id").asLong();
+        expect(204, delete("/v1/conversations/" + chat + "/messages/" + spam, mod));
+
+        var host = newUser("host");
+        var guest = newUser("guest");
+        UUID plan = plan(host, "Hosted chat");
+        joinPlan(plan, guest);
+        String planChat = ok(get("/v1/plans/" + plan + "/conversation", guest)).get("id").asText();
+        assertTrue(ok(get("/v1/plans/" + plan + "/conversation", host)).get("canModerate").asBoolean());
+        assertTrue(find(conversationsOf(host), planChat).get("canModerate").asBoolean());
+        assertFalse(find(conversationsOf(guest), planChat).get("canModerate").asBoolean());
+        String base = "/v1/conversations/" + planChat + "/messages/";
+        long fromGuest = send(guest, planChat, "from guest").get("id").asLong();
+        long fromHost = send(host, planChat, "from host").get("id").asLong();
+        expectError(403, "forbidden", delete(base + fromHost, guest));
+        expect(204, delete(base + fromGuest, host));
+
+        assertFalse(ok(post("/v1/conversations/dm", host, m("userId", guest.id()))).get("canModerate").asBoolean());
+
+        var fan = newUser("fan");
+        var moderator = staff();
+        UUID event = insertEvent("Moderated gig", Instant.now().plus(Duration.ofDays(3)));
+        attend(fan, event, "going");
+        String eventChat = ok(get("/v1/events/" + event + "/conversation", fan)).get("id").asText();
+        long rude = send(fan, eventChat, "rude").get("id").asLong();
+        assertTrue(ok(get("/v1/events/" + event + "/conversation", moderator)).get("canModerate").asBoolean());
+        expect(204, delete("/v1/conversations/" + eventChat + "/messages/" + rude, moderator));
+    }
+
+    @Test
     void newMembersStartWithAnEmptyUnreadCount() throws Exception {
         var owner = newUser("owner");
         var early = newUser("early");

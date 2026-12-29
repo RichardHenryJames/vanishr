@@ -115,13 +115,13 @@ public class MessagingService {
                 return new Access(!blocked, !blocked && active, false, blocked);
             }
             case "plan": {
-                var row = db.one("SELECT p.status, p.closed_at FROM irl.squad_plans p JOIN irl.squad_plan_members m ON m.plan_id = p.id AND m.user_id = :u AND m.status = 'joined' "
-                        + "WHERE p.id = :p", Db.p("u", me, "p", c.planId()), (rs, i) -> new Object[]{rs.getString("status"), Db.instant(rs, "closed_at")});
+                var row = db.one("SELECT p.status, p.closed_at, m.role FROM irl.squad_plans p JOIN irl.squad_plan_members m ON m.plan_id = p.id AND m.user_id = :u AND m.status = 'joined' "
+                        + "WHERE p.id = :p", Db.p("u", me, "p", c.planId()), (rs, i) -> new Object[]{rs.getString("status"), Db.instant(rs, "closed_at"), rs.getString("role")});
                 if (row.isEmpty()) return Access.NONE;
                 String status = (String) row.get()[0];
                 Instant closed = (Instant) row.get()[1];
                 boolean writable = !status.equals("cancelled") && !(status.equals("completed") && closed != null && closed.isBefore(clock.instant().minusSeconds(7 * 86400L)));
-                return new Access(true, writable, false, false);
+                return new Access(true, writable, "host".equals(row.get()[2]), false);
             }
             case "community": {
                 var row = db.one("SELECT m.role FROM irl.community_members m JOIN irl.communities c ON c.id = m.community_id WHERE m.community_id = :c AND m.user_id = :u "
@@ -147,7 +147,8 @@ public class MessagingService {
 
     // ------------------------------------------------------------------ listing and opening
 
-    private record Row(UUID id, String kind, UUID eventId, UUID planId, UUID communityId, String dmKey, boolean muted, long unread, Instant sortAt, boolean allowed) { }
+    private record Row(UUID id, String kind, UUID eventId, UUID planId, UUID communityId, String dmKey, boolean muted, long unread, Instant sortAt, boolean allowed,
+                       boolean moderates) { }
 
     private static final String ALLOWED = "CASE c.kind "
             + "WHEN 'dm' THEN TRUE "
@@ -158,14 +159,22 @@ public class MessagingService {
             + "WHERE a.event_id = e.id AND a.user_id = :me) OR e.created_by = :me OR EXISTS (SELECT 1 FROM irl.organizer_members om WHERE om.organizer_id = e.organizer_id "
             + "AND om.user_id = :me) OR :staff)) END";
 
+    /** May the person remove other people's messages: community owners and moderators, the plan host, staff in event chats. Mirrors {@link #access}. */
+    private static final String MODERATES = "CASE c.kind "
+            + "WHEN 'community' THEN EXISTS (SELECT 1 FROM irl.community_members y WHERE y.community_id = c.community_id AND y.user_id = :me "
+            + "AND y.status = 'active' AND y.role IN ('owner', 'moderator')) "
+            + "WHEN 'plan' THEN EXISTS (SELECT 1 FROM irl.squad_plan_members h WHERE h.plan_id = c.plan_id AND h.user_id = :me AND h.status = 'joined' AND h.role = 'host') "
+            + "WHEN 'event' THEN :staff ELSE FALSE END";
+
     private static final String SELECT_ROWS = "SELECT c.id, c.kind, c.event_id, c.plan_id, c.community_id, c.dm_key, cm.muted, coalesce(c.last_message_at, c.created_at) AS sort_at, "
             + "(SELECT count(*) FROM (SELECT 1 FROM irl.messages m WHERE " + MessageSql.inConversation("c.id") + " AND m.id > cm.last_read_message_id AND m.sender_id IS DISTINCT FROM :me "
-            + "AND m.deleted_at IS NULL" + MessageSql.OLDEST_FIRST + " LIMIT 100) u) AS unread, " + ALLOWED + " AS allowed FROM irl.conversation_members cm JOIN irl.conversations c ON c.id = cm.conversation_id "
+            + "AND m.deleted_at IS NULL" + MessageSql.OLDEST_FIRST + " LIMIT 100) u) AS unread, " + ALLOWED + " AS allowed, " + MODERATES + " AS moderates "
+            + "FROM irl.conversation_members cm JOIN irl.conversations c ON c.id = cm.conversation_id "
             + "WHERE cm.user_id = :me AND cm.left_at IS NULL";
 
     private Row rowMapper(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new Row(Db.uuid(rs, "id"), rs.getString("kind"), Db.uuid(rs, "event_id"), Db.uuid(rs, "plan_id"), Db.uuid(rs, "community_id"), rs.getString("dm_key"),
-                rs.getBoolean("muted"), rs.getLong("unread"), Db.instant(rs, "sort_at"), rs.getBoolean("allowed"));
+                rs.getBoolean("muted"), rs.getLong("unread"), Db.instant(rs, "sort_at"), rs.getBoolean("allowed"), rs.getBoolean("moderates"));
     }
 
     /** The caller's conversations, most recent first. Direct threads with blocked people are hidden; lost access closes the member row. */
@@ -247,24 +256,25 @@ public class MessagingService {
                     UserSummary other = people.get(otherInDm(r.dmKey(), me));
                     if (other == null) continue;
                     out.add(new Conversation(r.id(), "dm", other.displayName(), "@" + other.username(), other.avatar(), List.of(other), lastMessage, r.unread(), r.muted(),
-                            Targets.user(other.id(), other.username())));
+                            Targets.user(other.id(), other.username()), r.moderates()));
                 }
                 case "plan" -> {
                     PlanSummary plan = planCards.get(r.planId());
                     if (plan == null) continue;
-                    out.add(new Conversation(r.id(), "plan", plan.title(), plan.timeLabel(), plan.cover(), List.of(), lastMessage, r.unread(), r.muted(), Targets.plan(plan.id())));
+                    out.add(new Conversation(r.id(), "plan", plan.title(), plan.timeLabel(), plan.cover(), List.of(), lastMessage, r.unread(), r.muted(), Targets.plan(plan.id()),
+                            r.moderates()));
                 }
                 case "community" -> {
                     CommunitySummary community = communityCards.get(r.communityId());
                     if (community == null) continue;
                     out.add(new Conversation(r.id(), "community", community.name(), null, community.cover(), List.of(), lastMessage, r.unread(), r.muted(),
-                            Targets.community(community.id(), community.citySlug(), community.slug())));
+                            Targets.community(community.id(), community.citySlug(), community.slug()), r.moderates()));
                 }
                 default -> {
                     String[] event = events.get(r.eventId());
                     if (event == null) continue;
                     out.add(new Conversation(r.id(), "event", event[0], event[1], eventCovers.get(r.eventId()), List.of(), lastMessage, r.unread(), r.muted(),
-                            Targets.event(r.eventId(), event[3], event[2])));
+                            Targets.event(r.eventId(), event[3], event[2]), r.moderates()));
                 }
             }
         }
@@ -479,8 +489,7 @@ public class MessagingService {
                 (rs, i) -> new Object[]{Db.uuid(rs, "sender_id"), rs.getString("kind"), rs.getObject("deleted_at") != null}).orElseThrow(ApiException::notFound);
         if ("system".equals(row[1])) throw ApiException.forbidden();
         boolean own = me.equals(row[0]);
-        boolean moderator = access.moderate() && c.kind().equals("community");
-        if (!own && !moderator) throw ApiException.forbidden();
+        if (!own && !access.moderate()) throw ApiException.forbidden();
         if ((boolean) row[2]) return;
         db.update("UPDATE irl.messages SET deleted_at = now() WHERE id = :m", Db.p("m", messageId));
     }

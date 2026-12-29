@@ -169,7 +169,7 @@ public final class Dtos {
     public record Messages(List<Message> items, boolean hasMore) { }
 
     public record Conversation(UUID id, String kind, String title, String subtitle, ImageRef avatar, List<UserSummary> participants,
-                               Message lastMessage, long unreadCount, boolean muted, TargetRef target) { }
+                               Message lastMessage, long unreadCount, boolean muted, TargetRef target, boolean canModerate) { }
 
     public record AdminUserRow(@JsonUnwrapped UserSummary user, String email, String role, String status, String citySlug,
                                Instant createdAt, Instant lastSeenAt, long reportCount) { }

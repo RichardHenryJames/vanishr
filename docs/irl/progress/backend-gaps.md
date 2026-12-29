@@ -8,7 +8,7 @@ Source: `mobile-social.md` contract gaps plus lead additions. Verify: `mvn -q -B
 - [x] 1. `GET /v1/collections/{id}` (public) -> `CollectionDetail`; `api.collections.get`. `feed/CollectionService`, test in `HomeFeedApiTest`.
 - [x] 2. `PUT .../members/{userId}` status `removed` declines a request or removes without banning; `api.communities.removeMember`. Test in `CommunityTest`.
 - [x] 3. `GET /v1/conversations/{id}`; `api.conversations.get`. Test in `MessagingTest`.
-- [ ] 4. Chat moderation for community moderators and plan hosts; `Conversation.canModerate`.
+- [x] 4. Plan hosts (and staff in event chats) may remove messages like community moderators; `Conversation.canModerate`. Test in `MessagingTest`.
 - [ ] 5. `timeZone` on plan summary, detail and preview.
 - [ ] 6. `createdBy` on plan options; creator may remove while voting is open.
 - [ ] 7. `GET /v1/organizers/{id}/events?status=`.

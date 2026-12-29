@@ -349,6 +349,8 @@ export interface Conversation {
   id: Uuid; kind: 'event' | 'plan' | 'community' | 'dm'; title: string; subtitle: string | null;
   avatar: ImageRef | null; participants: UserSummary[]; lastMessage: Message | null; unreadCount: number;
   muted: boolean; target: TargetRef;
+  /** You may remove other people's messages here: community owners and moderators, the plan host, platform moderators in event chats. */
+  canModerate?: boolean;
 }
 
 // ------------------------------------------------------------------ safety, uploads, analytics
