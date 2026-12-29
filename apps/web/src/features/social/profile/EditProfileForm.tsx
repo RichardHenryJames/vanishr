@@ -3,7 +3,7 @@
 import type { ImageRef, Me, Visibility3 } from '@irl/shared';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
-import { useMeta } from '@/components/providers/MetaProvider';
+import { cityDisplayName, useMeta } from '@/components/providers/MetaProvider';
 import { useSession } from '@/components/providers/SessionProvider';
 import { Button } from '@/components/ui/Button';
 import { Field, Select, Switch, TextInput } from '@/components/ui/Form';
@@ -169,7 +169,7 @@ export function EditProfileForm({ me }: { me: Me }) {
               {!values.cityId ? <option value="">-</option> : null}
               {live.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {locale === 'hi' && c.nameLocal && /[\u0900-\u097F]/.test(c.nameLocal) ? c.nameLocal : c.name}
+                  {cityDisplayName(c, locale)}
                 </option>
               ))}
             </Select>

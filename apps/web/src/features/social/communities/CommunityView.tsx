@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { EventCard } from '@/components/cards/EventCard';
 import { useAuthGate } from '@/components/auth/AuthGate';
-import { useMeta } from '@/components/providers/MetaProvider';
+import { cityDisplayName, useMeta } from '@/components/providers/MetaProvider';
 import { useSession } from '@/components/providers/SessionProvider';
 import { haptic } from '@/components/motion/haptics';
 import { AvatarStack } from '@/components/motion/AvatarStack';
@@ -278,7 +278,7 @@ export function CommunityView({ initial }: { initial: CommunityDetail }) {
           <p className="flex flex-wrap items-center gap-2 text-secondary font-bold text-fg-2">
             <AvatarStack users={community.memberSample} total={community.memberCount} max={4} size={28} />
             {tn('cards.members', community.memberCount)}
-            {where ? <span>· {locale === 'hi' && where.nameLocal && /[\u0900-\u097F]/.test(where.nameLocal) ? where.nameLocal : where.name}</span> : null}
+            {where ? <span>· {cityDisplayName(where, locale)}</span> : null}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             {joinControl}

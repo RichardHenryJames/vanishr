@@ -4,6 +4,7 @@ import type { Category, City, Interest, Lang, MetaResponse, VenueType } from '@i
 import { useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { useLocale } from '@/i18n/client';
+import { cityLabel } from '@/features/discovery/content/names';
 import { track } from '@/lib/analytics';
 import { COOKIE, writePreferenceCookie } from '@/lib/cookies';
 import { orderCities } from '@/lib/meta';
@@ -76,5 +77,5 @@ export function useLocalName(): (names: Record<Lang, string> | undefined) => str
 }
 
 export function cityDisplayName(city: City, locale: Lang): string {
-  return locale === 'hi' && city.nameLocal && /[\u0900-\u097F]/.test(city.nameLocal) ? city.nameLocal : city.name;
+  return cityLabel(city, locale);
 }

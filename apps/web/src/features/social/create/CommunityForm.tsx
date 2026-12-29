@@ -4,7 +4,7 @@ import type { CommunityDetail, CommunityInput } from '@irl/shared';
 import type { ImageRef } from '@irl/shared';
 import { Globe, Lock, UserCheck, Users } from 'lucide-react';
 import { useCallback, useState, type FormEvent } from 'react';
-import { useLocalName, useMeta } from '@/components/providers/MetaProvider';
+import { cityDisplayName, useLocalName, useMeta } from '@/components/providers/MetaProvider';
 import { useSession } from '@/components/providers/SessionProvider';
 import { Button } from '@/components/ui/Button';
 import { Field, Select, TextInput } from '@/components/ui/Form';
@@ -89,7 +89,7 @@ function Fields({ values, patch, errors, editing }: { values: Values; patch: (ch
                 <Select value={values.cityId} onChange={(e) => patch({ cityId: e.target.value })}>
                   {live.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {locale === 'hi' && c.nameLocal && /[\u0900-\u097F]/.test(c.nameLocal) ? c.nameLocal : c.name}
+                      {cityDisplayName(c, locale)}
                     </option>
                   ))}
                 </Select>

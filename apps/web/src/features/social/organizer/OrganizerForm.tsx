@@ -4,7 +4,7 @@ import type { ImageRef, OrganizerDetail } from '@irl/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useCallback, useState, type FormEvent } from 'react';
-import { useMeta } from '@/components/providers/MetaProvider';
+import { cityDisplayName, useMeta } from '@/components/providers/MetaProvider';
 import { useSession } from '@/components/providers/SessionProvider';
 import { haptic } from '@/components/motion/haptics';
 import { Button } from '@/components/ui/Button';
@@ -76,7 +76,7 @@ function Fields({ values, patch, errors }: { values: Values; patch: (change: Par
               .filter((c) => c.status === 'live' || c.id === values.cityId)
               .map((c) => (
                 <option key={c.id} value={c.id}>
-                  {locale === 'hi' && c.nameLocal && /[\u0900-\u097F]/.test(c.nameLocal) ? c.nameLocal : c.name}
+                  {cityDisplayName(c, locale)}
                 </option>
               ))}
           </Select>
