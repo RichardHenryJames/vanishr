@@ -18,7 +18,7 @@ import { useI18n } from '@/i18n/client';
 import { track } from '@/lib/analytics';
 import { browserApi } from '@/lib/api/browser';
 import { cn } from '@/lib/cn';
-import { buildDays, dayPhrase, todayKey } from '@/lib/dates';
+import { buildDays, dayInSentence, todayKey } from '@/lib/dates';
 import { UserRow } from './SocialCards';
 import { dayOf, GOING_DAYS, isVisibility, makePlanHref, peopleFor, stripDays, VISIBILITIES, withMyEntry } from './goingLogic';
 
@@ -96,7 +96,9 @@ export function GoingPanel({ venueId, timezone, initial, client, viewer, classNa
   const day = dayOf(data, selected);
   const mine = day.mine;
   const people = peopleFor(day, me);
-  const when = dayPhrase(selected, timezone, locale, { today: t('time.today'), tomorrow: t('time.tomorrow') });
+  const sentenceDay = (date: string) =>
+    dayInSentence(date, timezone, locale, { today: t('going.today'), tomorrow: t('going.tomorrow'), onDay: (d) => t('going.onDay', { date: d }) });
+  const when = sentenceDay(selected).on;
   const visibility = mine?.visibility ?? chosen;
 
   const select = (date: string) => {
@@ -120,9 +122,9 @@ export function GoingPanel({ venueId, timezone, initial, client, viewer, classNa
     },
     onSuccess: (result, { date, entry }) => {
       queryClient.setQueryData(key, result);
-      const label = dayPhrase(date, timezone, locale, { today: t('time.today'), tomorrow: t('time.tomorrow') });
+      const day = sentenceDay(date);
       track(entry ? 'going_set' : 'going_cleared', { entityType: 'venue', entityId: venueId, surface: 'going_panel' });
-      toast({ tone: 'success', title: entry ? t('going.savedToast', { date: label }) : t('going.clearedToast', { date: label }) });
+      toast({ tone: 'success', title: entry ? t('going.savedToast', { date: day.on }) : t('going.clearedToast', { date: day.plain }) });
     },
   });
 

@@ -53,6 +53,15 @@ export function dayPhrase(key: string, timezone: string, lang: Lang, words: { to
   return `${parts.weekdayLong}, ${parts.day} ${parts.month}`;
 }
 
+/**
+ * A day inside a sentence: `plain` for "your plan for {date}", `on` for "going {date}", which takes a preposition for a calendar
+ * date ("on Saturday, 3 Jan") but not for today or tomorrow.
+ */
+export function dayInSentence(key: string, timezone: string, lang: Lang, words: { today: string; tomorrow: string; onDay: (date: string) => string }, now: Date = new Date()) {
+  const plain = dayPhrase(key, timezone, lang, words, now);
+  return { plain, on: plain === words.today || plain === words.tomorrow ? plain : words.onDay(plain) };
+}
+
 /** "now", "5 min ago", "yesterday", then a date after a week. For activity and messages. */
 export function timeAgo(iso: string, lang: Lang, timezone: string, now: Date = new Date()): string {
   const seconds = Math.min(0, Math.round((new Date(iso).getTime() - now.getTime()) / 1000));

@@ -5,7 +5,7 @@ import { en } from '@/i18n/messages/en';
 import { hi } from '@/i18n/messages/hi';
 import { createTranslator } from '@/i18n/translate';
 import { appleAppSiteAssociation, assetLinks } from './app-links';
-import { buildDays, dayPhrase, todayKey } from './dates';
+import { buildDays, dayInSentence, dayPhrase, todayKey } from './dates';
 import { FALLBACK_META, orderCities, pickCity } from './meta';
 import { parseSitemapName, sitemapIndexXml, urlsetXml } from './sitemap';
 
@@ -76,6 +76,12 @@ describe('dates are local to the venue city', () => {
     expect(dayPhrase('2027-01-01', 'Asia/Kolkata', 'en', words, now)).toBe('Today');
     expect(dayPhrase('2027-01-02', 'Asia/Kolkata', 'en', words, now)).toBe('Tomorrow');
     expect(dayPhrase('2027-01-09', 'Asia/Kolkata', 'en', words, now)).toContain('Saturday');
+  });
+
+  it('adds "on" only before a calendar date inside a sentence', () => {
+    const words = { today: 'today', tomorrow: 'tomorrow', onDay: (date: string) => `on ${date}` };
+    expect(dayInSentence('2027-01-01', 'Asia/Kolkata', 'en', words, now).on).toBe('today');
+    expect(dayInSentence('2027-01-09', 'Asia/Kolkata', 'en', words, now).on).toMatch(/^on Saturday/);
   });
 });
 

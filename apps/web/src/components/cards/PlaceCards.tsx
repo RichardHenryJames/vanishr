@@ -16,7 +16,7 @@ import { useI18n } from '@/i18n/client';
 import { track } from '@/lib/analytics';
 import { browserApi } from '@/lib/api/browser';
 import { cn } from '@/lib/cn';
-import { dayPhrase as phrase, todayKey } from '@/lib/dates';
+import { dayInSentence, dayPhrase as phrase, todayKey } from '@/lib/dates';
 import { useOptimisticToggle } from '@/lib/hooks/useOptimisticToggle';
 import { routes } from '@/lib/routes';
 import { friendsLabel } from './labels';
@@ -87,8 +87,8 @@ function useQuickGoing(venue: Pick<VenueSummary, 'id'>, date: string, initial: b
     errorMessage: t('going.errorToast'),
     onCommitted: (next) => {
       track(next ? 'going_set' : 'going_cleared', { entityType: 'venue', entityId: venue.id, surface: 'hangout_card' });
-      const when = phrase(date, city.timezone, locale, { today: t('time.today'), tomorrow: t('time.tomorrow') });
-      toast({ tone: 'success', title: next ? t('going.savedToast', { date: when }) : t('going.clearedToast', { date: when }) });
+      const day = dayInSentence(date, city.timezone, locale, { today: t('going.today'), tomorrow: t('going.tomorrow'), onDay: (d) => t('going.onDay', { date: d }) });
+      toast({ tone: 'success', title: next ? t('going.savedToast', { date: day.on }) : t('going.clearedToast', { date: day.plain }) });
     },
   });
   return {
