@@ -2,7 +2,10 @@ package app.irlaround.api.places;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.model.Dtos.TargetRef;
@@ -24,6 +27,8 @@ public class GoingNotifier {
     public static final int MAX_RECIPIENTS = 500;
 
     private record Recipient(UUID id, String locale, int friendToday, int matchToday, boolean hasEntry) { }
+
+    private record Wording(boolean match, String lang) { }
 
     private final Db db;
     private final NotificationService notifications;
@@ -49,16 +54,20 @@ public class GoingNotifier {
                         rs.getBoolean("has_entry")));
         TargetRef target = new TargetRef("venue", venue.id(), venue.citySlug(), venue.slug(), null);
         String key = "going:" + visitor + ":" + venue.id() + ":" + date;
+        // one insert per wording, not per follower
+        Map<Wording, List<UUID>> groups = new LinkedHashMap<>();
         for (Recipient r : recipients) {
+            if (r.hasEntry() ? r.matchToday() >= MATCH_PER_DAY : r.friendToday() >= FRIEND_PER_DAY) continue;
             String lang = r.locale() != null && r.locale().startsWith("hi") ? "hi" : "en";
-            String when = GoingTexts.when(lang, date, today);
-            if (r.hasEntry()) {
-                if (r.matchToday() < MATCH_PER_DAY) {
-                    notifications.create(r.id(), "going_match", GoingTexts.matchTitle(lang, name, venue.name(), when), GoingTexts.matchBody(lang), visitor, target, key);
-                }
-            } else if (r.friendToday() < FRIEND_PER_DAY) {
-                notifications.create(r.id(), "going_friend", GoingTexts.friendTitle(lang, name, venue.name(), when), GoingTexts.friendBody(lang), visitor, target, key);
-            }
+            groups.computeIfAbsent(new Wording(r.hasEntry(), lang), w -> new ArrayList<>()).add(r.id());
         }
+        groups.forEach((w, ids) -> {
+            String when = GoingTexts.when(w.lang(), date, today);
+            if (w.match()) {
+                notifications.createForAll(ids, "going_match", GoingTexts.matchTitle(w.lang(), name, venue.name(), when), GoingTexts.matchBody(w.lang()), visitor, target, key);
+            } else {
+                notifications.createForAll(ids, "going_friend", GoingTexts.friendTitle(w.lang(), name, venue.name(), when), GoingTexts.friendBody(w.lang()), visitor, target, key);
+            }
+        });
     }
 }

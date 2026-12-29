@@ -62,21 +62,46 @@ public class NotificationService {
     public boolean create(UUID userId, String type, String title, String body, UUID actorId, TargetRef target, String dedupeKey) {
         if (userId == null || userId.equals(actorId)) return false;
         if (actorId != null && users.blockedEither(userId, actorId)) return false;
-        String targetJson;
-        try {
-            targetJson = json.writeValueAsString(target == null ? new TargetRef("none", null, null, null, null) : target);
-        } catch (JsonProcessingException e) {
-            throw new IllegalStateException("Notification target could not be written");
-        }
         UUID id = UUID.randomUUID();
         int inserted = db.update("INSERT INTO irl.notifications (id, user_id, type, title, body, actor_id, target, dedupe_key) "
                         + "SELECT :id, u.id, :type, :title, :body, :actor, cast(:target AS jsonb), :dedupe FROM irl.users u "
                         + "WHERE u.id = :user AND u.status = 'active' ON CONFLICT (user_id, dedupe_key) WHERE dedupe_key IS NOT NULL DO NOTHING",
-                Db.p("id", id, "type", type, "title", title, "body", body, "actor", actorId, "target", targetJson, "dedupe", dedupeKey,
+                Db.p("id", id, "type", type, "title", title, "body", body, "actor", actorId, "target", targetJson(target), "dedupe", dedupeKey,
                         "user", userId));
         if (inserted == 0) return false;
         if (push.enabled() && pushAllowed(userId, type)) afterCommit(() -> deliver(userId, title, body, target, type));
         return true;
+    }
+
+    /**
+     * The same notification for many people with one insert, for fan-outs such as "a friend is going". The actor, inactive and
+     * blocked recipients are skipped; pushes go out after commit to those whose preference allows them.
+     *
+     * @return how many notification rows were created
+     */
+    public int createForAll(List<UUID> userIds, String type, String title, String body, UUID actorId, TargetRef target, String dedupeKey) {
+        if (userIds.isEmpty()) return 0;
+        List<UUID> created = db.column("INSERT INTO irl.notifications (id, user_id, type, title, body, actor_id, target, dedupe_key) "
+                        + "SELECT gen_random_uuid(), u.id, :type, :title, :body, cast(:viewer AS uuid), cast(:target AS jsonb), :dedupe FROM irl.users u "
+                        + "WHERE u.id IN (:users) AND u.status = 'active' AND u.id IS DISTINCT FROM cast(:viewer AS uuid) AND " + Users.notBlocked("u.id", actorId)
+                        + " ON CONFLICT (user_id, dedupe_key) WHERE dedupe_key IS NOT NULL DO NOTHING RETURNING user_id",
+                Db.p("type", type, "title", title, "body", body, "viewer", actorId, "target", targetJson(target), "dedupe", dedupeKey, "users", userIds),
+                UUID.class);
+        if (!created.isEmpty() && push.enabled()) {
+            String key = PREFERENCE.get(type);
+            List<UUID> allowed = key == null ? created : db.column("SELECT u.id FROM irl.users u LEFT JOIN irl.user_preferences p ON p.user_id = u.id "
+                    + "WHERE u.id IN (:users) AND coalesce((p.notifications ->> :key)::boolean, true)", Db.p("users", created, "key", key), UUID.class);
+            if (!allowed.isEmpty()) afterCommit(() -> allowed.forEach(user -> deliver(user, title, body, target, type)));
+        }
+        return created.size();
+    }
+
+    private String targetJson(TargetRef target) {
+        try {
+            return json.writeValueAsString(target == null ? new TargetRef("none", null, null, null, null) : target);
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("Notification target could not be written");
+        }
     }
 
     private boolean pushAllowed(UUID userId, String type) {

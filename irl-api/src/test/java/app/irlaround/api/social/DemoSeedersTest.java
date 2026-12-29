@@ -5,6 +5,7 @@ import java.util.UUID;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.communities.CommunityDemoSeeder;
 import app.irlaround.api.plans.PlanDemoSeeder;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -20,6 +21,13 @@ class DemoSeedersTest extends SocialTest {
 
     private void people(int count) {
         for (int i = 0; i < count; i++) newUser("demo.person" + i);
+    }
+
+    /** The database is shared: other tests keep 'demo' fixtures in their own test cities, which these counts must not include. */
+    @BeforeEach
+    void unflagFixturesOutsideTheMetros() {
+        db.update("UPDATE irl.communities SET confidence = 'confirmed' WHERE confidence = 'demo' AND city_id NOT IN "
+                + "(SELECT id FROM irl.cities WHERE slug IN ('blr','bom','del','hyd','pnq','maa','ccu','amd'))", Db.p());
     }
 
     private long demoCommunities() {

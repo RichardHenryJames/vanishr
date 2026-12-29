@@ -29,6 +29,8 @@ class ReviewSignInTest extends CoreIntegrationTest {
         review.reset();
         db.update("DELETE FROM irl.auth_identities WHERE provider = 'email' AND subject = :e", Db.p("e", REVIEW_EMAIL));
         db.update("UPDATE irl.users SET email = NULL WHERE email = CAST(:e AS citext)", Db.p("e", REVIEW_EMAIL));
+        // the database is shared: a test without the review setting may have mailed this address
+        db.update("DELETE FROM irl.email_otps WHERE email = CAST(:e AS citext)", Db.p("e", REVIEW_EMAIL));
     }
 
     private Result enter(String code) throws Exception {

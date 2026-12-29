@@ -66,7 +66,7 @@ class PlacesPerformanceTest extends PlacesIntegrationTest {
                     + "(ARRAY['restaurant','restaurant','restaurant','restaurant','restaurant','cafe','cafe','cafe','park','fast_food','sports_venue','heritage',"
                     + "'cinema','lake','mall','bar','market','theatre','bookstore','pub','museum','brewery','nightclub','garden'])[1 + (g * 13) % 24], "
                     + "((g * 7919) % 10007) / 10007.0, 'node/' || (:base + g) FROM generate_series(1, :n) g",
-                    Db.p("c", city, "lat", LAT, "lng", LNG + 2 * c, "n", VENUES_PER_CITY, "base", 9_000_000_000L + c * 100_000L));
+                    Db.p("c", city, "lat", LAT, "lng", LNG + 2 * c, "n", VENUES_PER_CITY, "base", 8_000_000_000L + c * 100_000L));
             cities.add(city);
         }
         db.update("INSERT INTO irl.users (id, email, email_verified_at, username, display_name, role, referral_code, adult_confirmed_at, onboarding_done_at, city_id) "
@@ -160,7 +160,8 @@ class PlacesPerformanceTest extends PlacesIntegrationTest {
                 List<String> plan = db.column("EXPLAIN (ANALYZE, BUFFERS) " + sql, (MapSqlParameterSource) invocation.getArgument(1), String.class);
                 String text = String.join("\n", plan);
                 report.append("\n-- ").append(sql).append('\n').append(text).append('\n');
-                if (FULL_SCAN.matcher(text).find()) problems.add(label + ": full scan in " + sql);
+                // a deep page ranks the whole city (an eighth of this table), where a sequential scan is the right plan; time still counts
+                if (FULL_SCAN.matcher(text).find() && !label.contains("offset")) problems.add(label + ": full scan in " + sql);
                 Matcher time = EXECUTION.matcher(text);
                 if (!time.find() || Double.parseDouble(time.group(1)) > 100) problems.add(label + ": slow query " + sql);
             }

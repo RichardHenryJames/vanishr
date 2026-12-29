@@ -5,13 +5,17 @@ import java.util.Map;
 import java.util.UUID;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.spi.Spi;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 /**
  * Erasure and export of the base user data: push devices, follows, blocks, notifications, search history, referral, and the rows
  * that only exist for the person (profile, interests, preferences). The users row itself is anonymised by {@link MeDeletion}.
+ * Ordered first: {@link MeExport} keeps the first section of each name, and these are the complete ones.
  */
 @Component
+@Order(Ordered.HIGHEST_PRECEDENCE)
 public class MeData implements Spi.ErasureContributor, Spi.ExportContributor {
     private static final int NOTIFICATION_LIMIT = 1000;
     private final Db db;

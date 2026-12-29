@@ -105,7 +105,7 @@ class AdminSourcesTest extends AdminTestSupport {
         assertThat(get("/v1/admin/sources/" + made.get(0), mod).json().path("eventCount").asInt()).isEqualTo(1);
         assertThat(get("/v1/admin/sources?kind=bogus", mod).status()).isEqualTo(400);
         assertThat(get("/v1/admin/sources?permission=bogus", mod).status()).isEqualTo(400);
-        assertThat(get("/v1/admin/sources?enabled=true&kind=public_feed&limit=50", mod).json().path("items")).isEmpty();
+        assertThat(ids(get("/v1/admin/sources?enabled=true&kind=public_feed&limit=50", mod).json().path("items"), "id")).doesNotContainAnyElementsOf(made);
     }
 
     @Test

@@ -200,7 +200,7 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
         venue(city, "Hidden Spot", city.lat(), city.lng(), "park", 0.99, "hidden", "user");
         JsonNode feed = feed(city, "", null);
         assertTrue(feed.get("curatedOnly").asBoolean());
-        assertEquals(List.of("categories", "curated-suggestions", "venues"), texts(feed.get("sections"), "id"));
+        assertEquals(List.of("categories", "curated-suggestions", "popular-hangouts", "parks-and-outdoors", "venues"), texts(feed.get("sections"), "id"));
         assertEquals(List.of(idea.toString()), itemIds(feed, "curated-suggestions"));
         assertEquals("suggestion", section(feed, "curated-suggestions").get("items").get(0).get("confidence").asText());
         assertEquals("Curated suggestions", section(feed, "curated-suggestions").get("title").asText());
