@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * About eight sample plans in every state, hosted and joined by the demo users (usernames "demo.*"; nothing is added without them).
- * Options use demo venues and events when the discovery seeders created some, plain suggestions otherwise. Safe to run repeatedly.
+ * Options use demo venues of a matching type when the discovery seeders created some, plain suggestions otherwise. Safe to run repeatedly.
  */
 @Component
 public class PlanDemoSeeder implements Spi.DemoSeeder {
@@ -38,7 +38,18 @@ public class PlanDemoSeeder implements Spi.DemoSeeder {
     }
 
     private record Sample(String title, String description, String timeLabel, String status, String policy, int max, When when, int votingHours, int members,
-                          List<String> options, int[] votes) { }
+                          List<Option> options) { }
+
+    /** venueType links a demo venue of that type in the host's city, so the card matches the title; null is a plain suggestion. */
+    private record Option(String title, String venueType, int votes) { }
+
+    private static Option at(String venueType, String title, int votes) {
+        return new Option(title, venueType, votes);
+    }
+
+    private static Option idea(String title, int votes) {
+        return new Option(title, null, votes);
+    }
 
     private static When next(DayOfWeek day, int hour, int minute) {
         return new When(day, LocalTime.of(hour, minute), 0);
@@ -46,21 +57,21 @@ public class PlanDemoSeeder implements Spi.DemoSeeder {
 
     private static final List<Sample> SAMPLES = List.of(
             new Sample("Saturday brunch and a walk", "Somewhere with good dosa, then a stroll.", "Saturday morning", "voting", "link", 8, next(DayOfWeek.SATURDAY, 10, 30), 40, 5,
-                    List.of("Filter coffee and dosa", "Brunch cafe", "Park walk first"), new int[]{3, 1, 2}),
+                    List.of(at("cafe", "Filter coffee and dosa", 3), at("restaurant", "Brunch spot", 1), at("park", "Park walk first", 2))),
             new Sample("Friday night out", "Dinner, then see what is on.", "Friday evening", "voting", "link", 10, next(DayOfWeek.FRIDAY, 19, 30), 20, 4,
-                    List.of("Rooftop dinner", "Live music venue", "Board game cafe"), new int[]{2, 3, 0}),
+                    List.of(at("restaurant", "Dinner first", 2), at("bar", "Live music", 3), at("cafe", "Board game cafe", 0))),
             new Sample("Birthday trek, invitation only", "Sunrise trek followed by breakfast.", "Next Sunday", "voting", "invited_only", 6, next(DayOfWeek.SUNDAY, 6, 0), 72, 3,
-                    List.of("Nandi Hills", "Savandurga"), new int[]{1, 1}),
+                    List.of(idea("Nandi Hills", 1), idea("Savandurga", 1))),
             new Sample("Comedy night crew", "Settled: we are going.", "Thursday 8pm", "finalized", "link", 12, next(DayOfWeek.THURSDAY, 20, 0), 0, 6,
-                    List.of("Stand-up at the club", "Open mic downtown"), new int[]{4, 2}),
+                    List.of(at("theatre", "Stand-up night", 4), idea("Open mic downtown", 2))),
             new Sample("Weekend lake cycling", "Decided: Hesaraghatta lake loop.", "Sunday 6am", "finalized", "link", 8, next(DayOfWeek.SUNDAY, 6, 0), 0, 4,
-                    List.of("Lake loop", "Cubbon Park laps"), new int[]{3, 1}),
+                    List.of(idea("Lake loop", 3), idea("Cubbon Park laps", 1))),
             new Sample("Last month's street food walk", "It happened, and it was good.", "Last month", "completed", "link", 10, new When(DayOfWeek.SATURDAY, LocalTime.of(18, 0), 4), 0, 5,
-                    List.of("Old city lanes"), new int[]{4}),
+                    List.of(idea("Old city lanes", 4))),
             new Sample("Cancelled: rooftop movie", "Rain stopped play.", "Last Friday", "cancelled", "link", 10, new When(DayOfWeek.FRIDAY, LocalTime.of(19, 0), 1), 0, 3,
-                    List.of("Rooftop screening", "Indoor movie"), new int[]{2, 1}),
+                    List.of(idea("Rooftop screening", 2), at("cinema", "Indoor movie", 1))),
             new Sample("Small dinner for four", "Quiet dinner, four seats.", "Tuesday night", "voting", "link", 4, next(DayOfWeek.TUESDAY, 20, 30), 60, 2,
-                    List.of("Italian", "South Indian thali"), new int[]{0, 0}));
+                    List.of(at("restaurant", "Italian", 0), idea("South Indian thali", 0))));
 
     private final Db db;
 
@@ -81,8 +92,6 @@ public class PlanDemoSeeder implements Spi.DemoSeeder {
             log.info("Demo plans skipped: no demo users");
             return;
         }
-        List<UUID> venues = db.column("SELECT id FROM irl.venues WHERE confidence = 'demo' AND status = 'active' ORDER BY created_at, id LIMIT 40", Db.p(), UUID.class);
-        List<UUID> events = db.column("SELECT id FROM irl.events WHERE confidence = 'demo' AND status = 'published' AND starts_at > now() ORDER BY starts_at, id LIMIT 40", Db.p(), UUID.class);
         int created = 0;
         for (int i = 0; i < SAMPLES.size(); i++) {
             Sample s = SAMPLES.get(i);
@@ -108,13 +117,16 @@ public class PlanDemoSeeder implements Spi.DemoSeeder {
             }
             List<UUID> optionIds = new ArrayList<>();
             for (int o = 0; o < s.options().size(); o++) {
+                Option choice = s.options().get(o);
                 UUID option = UUID.randomUUID();
                 optionIds.add(option);
-                UUID venue = o < venues.size() && (i + o) % 2 == 0 ? venues.get((i + o) % venues.size()) : null;
-                UUID event = venue == null && !events.isEmpty() && (i + o) % 3 == 0 ? events.get((i + o) % events.size()) : null;
-                db.update("INSERT INTO irl.squad_plan_options (id, plan_id, title, event_id, venue_id, position, created_by) VALUES (:id, :p, :t, :e, :v, :pos, :by)",
-                        Db.p("id", option, "p", plan, "t", s.options().get(o), "e", event, "v", venue, "pos", o, "by", host));
-                for (int v = 0; v < s.votes()[o] && v < joined.size(); v++) {
+                UUID venue = choice.venueType() == null ? null
+                        : db.one("SELECT id FROM irl.venues WHERE confidence = 'demo' AND status = 'active' AND venue_type = :t "
+                                        + "AND city_id = (SELECT city_id FROM irl.users WHERE id = :h) ORDER BY created_at, id LIMIT 1",
+                                Db.p("t", choice.venueType(), "h", host), (rs, n) -> Db.uuid(rs, "id")).orElse(null);
+                db.update("INSERT INTO irl.squad_plan_options (id, plan_id, title, venue_id, position, created_by) VALUES (:id, :p, :t, :v, :pos, :by)",
+                        Db.p("id", option, "p", plan, "t", choice.title(), "v", venue, "pos", o, "by", host));
+                for (int v = 0; v < choice.votes() && v < joined.size(); v++) {
                     db.update("INSERT INTO irl.squad_plan_votes (plan_id, option_id, user_id) VALUES (:p, :o, :u) ON CONFLICT DO NOTHING", Db.p("p", plan, "o", option, "u", joined.get(v)));
                 }
             }

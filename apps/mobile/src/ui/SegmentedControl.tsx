@@ -43,7 +43,14 @@ export function SegmentedControl<T extends string>({ segments, value, onChange, 
             accessibilityState={{ selected }}
             onPress={() => onChange(s.value)}
             style={styles.item}>
-            <Text variant="meta" align="center" numberOfLines={2} tone={selected ? 'primary' : 'secondary'}>
+            <Text
+              variant="meta"
+              align="center"
+              // A single long word ("Communities") shrinks to fit instead of breaking mid-word; phrases may use two lines.
+              numberOfLines={s.label.includes(' ') ? 2 : 1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+              tone={selected ? 'primary' : 'secondary'}>
               {s.label}
             </Text>
           </PressableScale>
