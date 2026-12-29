@@ -17,7 +17,7 @@ export const hi: Catalog = {
     copied: 'कॉपी हो गया', on: 'चालू', off: 'बंद', sample: 'नमूना', suggestion: 'चुना हुआ सुझाव', adLabel: 'विज्ञापन', attribution: 'फ़ोटो: {credit}',
   },
   tabs: { home: 'होम', explore: 'खोजें', create: 'बनाएँ', activity: 'हलचल', profile: 'प्रोफ़ाइल' },
-  shell: { unreadBadge: '{count} नए', signInAction: 'साइन इन', crashDetails: 'गड़बड़ी की जानकारी' },
+  shell: { unreadBadge: '{count} नए', signInAction: 'साइन इन' },
   home: {
     greetingMorning: 'सुप्रभात', greetingAfternoon: 'नमस्ते', greetingEvening: 'शुभ संध्या', greetingNight: 'देर रात?',
     greetingName: '{greeting}, {name}', searchPlaceholder: 'इवेंट, जगहें, लोग खोजें', changeCity: 'शहर बदलें',
@@ -74,7 +74,7 @@ export const hi: Catalog = {
     interestsBody: 'कम से कम {min} चुनिए। इससे आपको सही चीज़ें दिखाना आसान होता है।', interestsCount_one: '{count} चुना', interestsCount_other: '{count} चुने',
     start: 'खोजना शुरू करें', step: 'चरण {current} / {total}', cityError: 'शहरों की सूची लोड नहीं हो पाई।',
     openNow: 'यहाँ अभी चालू है', ageNote: 'हम बस एक बार पूछते हैं, और आपकी उम्र कभी नहीं दिखाते।', pickMore_one: '{count} और चुनिए', pickMore_other: '{count} और चुनिए',
-    cityPicked: '{city} चुना गया', languageLabel: 'भाषा', interestsError: 'पसंद की सूची लोड नहीं हो पाई।', waitlistError: 'आपका नाम नहीं जुड़ पाया। ईमेल जाँचकर फिर कोशिश करें।',
+    languageLabel: 'भाषा', interestsError: 'पसंद की सूची लोड नहीं हो पाई।', waitlistError: 'आपका नाम नहीं जुड़ पाया। ईमेल जाँचकर फिर कोशिश करें।',
     haveAccount: 'मेरा खाता पहले से है', progress: 'सेटअप कितना हुआ',
   },
   settings: {
@@ -96,7 +96,7 @@ export const hi: Catalog = {
     signInCta: 'साइन इन करें या खाता बनाएँ', viewProfile: 'अपनी प्रोफ़ाइल देखें और बदलें', savedRow: 'सेव किए हुए', savedRowBody: 'जो इवेंट आपने बुकमार्क किए',
     guidelines: 'कम्युनिटी के नियम', childSafety: 'बच्चों की सुरक्षा', support: 'मदद और सहायता', legal: 'नियम और मदद',
     openSettings: 'फ़ोन की सेटिंग खोलें', prefsError: 'आपकी नोटिफ़िकेशन पसंद लोड नहीं हो पाई।', saveFailed: 'यह सेव नहीं हो पाया। पुरानी पसंद ही लागू है।',
-    cityTitle: 'आपका शहर', citySearch: 'जिस शहर को घूमना है, उसे चुनिए', waitlist: 'मुझे बताएँ', exportTitle: 'IRL Around पर आपका डेटा',
+    exportTitle: 'IRL Around पर आपका डेटा',
     exporting: 'आपका डेटा तैयार हो रहा है…', deleting: 'मिटाया जा रहा है…', deleteFailed: 'खाता मिट नहीं पाया। इंटरनेट जाँचकर फिर कोशिश करें।',
     signedOutToast: 'आप साइन आउट हो गए हैं।',
     privacySection: 'प्राइवेसी',
@@ -111,8 +111,8 @@ export const hi: Catalog = {
     checking: 'जाँच रहे हैं…', upToDate: 'आपके पास सबसे नया वर्ज़न है', downloading: 'अपडेट डाउनलोड हो रहा है…', ready: 'अपडेट तैयार है। इस्तेमाल करने के लिए ऐप दोबारा खोलें।',
     error: 'अपडेट की जाँच नहीं हो पाई। थोड़ी देर बाद फिर कोशिश करें।', bundleNote: 'बंडल नोट', disabled: 'डेवलपमेंट बिल्ड में अपडेट बंद रहते हैं', restart: 'अभी दोबारा खोलें',
     recovered: 'एक ख़राब अपडेट के बाद ऐप संभल गया और ऐप के साथ आया वर्ज़न चल रहा है।', created: 'अपडेट बना', none: 'कोई नहीं', debugSection: 'डेवलपर',
-    openDesign: 'डिज़ाइन किट खोलें', openNative: 'नेटिव जाँच खोलें', copyDetails: 'जानकारी कॉपी करें', detailsCopied: 'जानकारी कॉपी हो गई',
-    checkNow: 'अपडेट की जाँच हो रही है', whatIsOta: 'नए सुधार अपने आप पहुँच जाते हैं। इनके लिए ऐप दोबारा इंस्टॉल नहीं करना पड़ता।',
+    openDesign: 'डिज़ाइन किट खोलें', copyDetails: 'जानकारी कॉपी करें', detailsCopied: 'जानकारी कॉपी हो गई',
+    whatIsOta: 'नए सुधार अपने आप पहुँच जाते हैं। इनके लिए ऐप दोबारा इंस्टॉल नहीं करना पड़ता।',
   },
   updates: {
     bannerTitle: 'अपडेट तैयार है', bannerBody: 'नया वर्ज़न पाने के लिए ऐप दोबारा खोलें।', bannerCta: 'दोबारा खोलें', bannerLater: 'बाद में',

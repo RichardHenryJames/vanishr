@@ -16,7 +16,7 @@ export const en = {
     on: 'On', off: 'Off', sample: 'Sample', suggestion: 'Curated suggestion', adLabel: 'Ad', attribution: 'Photo: {credit}',
   },
   tabs: { home: 'Home', explore: 'Explore', create: 'Create', activity: 'Activity', profile: 'Profile' },
-  shell: { unreadBadge: '{count} unread', signInAction: 'Sign in', crashDetails: 'Error details' },
+  shell: { unreadBadge: '{count} unread', signInAction: 'Sign in' },
   home: {
     greetingMorning: 'Good morning', greetingAfternoon: 'Good afternoon', greetingEvening: 'Good evening', greetingNight: 'Late night?',
     greetingName: '{greeting}, {name}', searchPlaceholder: 'Search events, places, people', changeCity: 'Change city',
@@ -72,7 +72,7 @@ export const en = {
     interestsBody: 'Pick at least {min}. This helps us show you the right things.', interestsCount_one: '{count} picked', interestsCount_other: '{count} picked',
     start: 'Start exploring', step: 'Step {current} of {total}', cityError: "We couldn't load the cities.",
     openNow: 'Open now', ageNote: 'We only ask once, and we never show your age.', pickMore_one: 'Pick {count} more', pickMore_other: 'Pick {count} more',
-    cityPicked: '{city} selected', languageLabel: 'Language', interestsError: "We couldn't load the interests.", waitlistError: "Couldn't add you. Check the email and try again.",
+    languageLabel: 'Language', interestsError: "We couldn't load the interests.", waitlistError: "Couldn't add you. Check the email and try again.",
     haveAccount: 'I already have an account', progress: 'Setup progress',
   },
   settings: {
@@ -94,7 +94,7 @@ export const en = {
     signInCta: 'Sign in or create an account', viewProfile: 'View and edit your profile', savedRow: 'Saved', savedRowBody: 'Events you bookmarked',
     guidelines: 'Community guidelines', childSafety: 'Child safety', support: 'Help and support', legal: 'Legal and help',
     openSettings: 'Open phone settings', prefsError: "Couldn't load your notification choices.", saveFailed: "Couldn't save that. Your old choice is still on.",
-    cityTitle: 'Your city', citySearch: 'Pick the city you want to explore', waitlist: 'Notify me', exportTitle: 'Your IRL Around data',
+    exportTitle: 'Your IRL Around data',
     exporting: 'Preparing your data…', deleting: 'Deleting…', deleteFailed: "Couldn't delete your account. Check your connection and try again.",
     signedOutToast: "You're signed out.",
     privacySection: 'Privacy',
@@ -109,8 +109,8 @@ export const en = {
     checking: 'Checking…', upToDate: "You're on the latest version", downloading: 'Downloading an update…', ready: 'Update ready. Restart to use it.',
     error: "Couldn't check for updates. Try again later.", bundleNote: 'Bundle note', disabled: 'Updates are off in development builds', restart: 'Restart now',
     recovered: 'The app recovered from a faulty update and is running the built-in version.', created: 'Update created', none: 'None', debugSection: 'Developer',
-    openDesign: 'Open design kit', openNative: 'Open native check', copyDetails: 'Copy details', detailsCopied: 'Details copied',
-    checkNow: 'Checking for updates', whatIsOta: 'Improvements arrive on their own. You never need to reinstall for them.',
+    openDesign: 'Open design kit', copyDetails: 'Copy details', detailsCopied: 'Details copied',
+    whatIsOta: 'Improvements arrive on their own. You never need to reinstall for them.',
   },
   updates: {
     bannerTitle: 'Update ready', bannerBody: 'Restart to get the latest version.', bannerCta: 'Restart', bannerLater: 'Later',
