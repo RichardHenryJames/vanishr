@@ -22,8 +22,11 @@ export interface FilterSheetProps {
   currency: string;
   onApply: (filters: EventFilters) => void;
   onClose: () => void;
-  /** Asks for location (only ever after a tap); resolves false when it is not available. */
-  ensureLocation: () => Promise<boolean>;
+  /**
+   * Asks for location (only ever after a tap); resolves false when it is not available. Leave it out to hide the distance
+   * and sort choices (the map orders by ranking and has no radius).
+   */
+  ensureLocation?: () => Promise<boolean>;
 }
 
 export function FilterSheet({ visible, onClose, ...props }: FilterSheetProps) {
@@ -51,7 +54,7 @@ function FilterForm({ value, categories, today, currency, onApply, onClose, ensu
   const bounds = calendarBounds(today);
 
   const needsLocation = async (patch: Partial<EventFilters>) => {
-    if (await ensureLocation()) set(patch);
+    if (await ensureLocation?.()) set(patch);
     else showToast({ message: t('discovery.filters.needsLocation'), icon: 'location-outline' });
   };
 
@@ -130,23 +133,27 @@ function FilterForm({ value, categories, today, currency, onApply, onClose, ensu
           ) : null}
         </Animated.View>
 
-        <Group title={t('discovery.filters.distance')} note={t('discovery.filters.distanceNote')}>
-          <Chip label={t('discovery.filters.distanceAny')} selected={draft.radiusKm === null} onPress={() => set({ radiusKm: null })} />
-          {RADIUS_STEPS.map((km) => (
-            <Chip key={km} label={t('discovery.filters.distanceWithin', { km })} selected={draft.radiusKm === km} onPress={() => void needsLocation({ radiusKm: km })} />
-          ))}
-        </Group>
+        {ensureLocation ? (
+          <>
+            <Group title={t('discovery.filters.distance')} note={t('discovery.filters.distanceNote')}>
+              <Chip label={t('discovery.filters.distanceAny')} selected={draft.radiusKm === null} onPress={() => set({ radiusKm: null })} />
+              {RADIUS_STEPS.map((km) => (
+                <Chip key={km} label={t('discovery.filters.distanceWithin', { km })} selected={draft.radiusKm === km} onPress={() => void needsLocation({ radiusKm: km })} />
+              ))}
+            </Group>
 
-        <Group title={t('discovery.filters.sort')}>
-          {sorts.map((s) => (
-            <Chip
-              key={s.value}
-              label={s.label}
-              selected={draft.sort === s.value}
-              onPress={() => (s.value === 'distance' ? void needsLocation({ sort: s.value }) : set({ sort: s.value }))}
-            />
-          ))}
-        </Group>
+            <Group title={t('discovery.filters.sort')}>
+              {sorts.map((s) => (
+                <Chip
+                  key={s.value}
+                  label={s.label}
+                  selected={draft.sort === s.value}
+                  onPress={() => (s.value === 'distance' ? void needsLocation({ sort: s.value }) : set({ sort: s.value }))}
+                />
+              ))}
+            </Group>
+          </>
+        ) : null}
       </ScrollView>
       <View style={styles.footer}>
         <Button

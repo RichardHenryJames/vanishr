@@ -25,7 +25,10 @@ import { cityDisplayName, useCurrentCity } from '@/features/discovery/city';
 import { EventPinCard, SelectedPin, YouDot } from '@/features/discovery/mapBits';
 import { useMapStyle } from '@/features/discovery/maps';
 import { openVenue } from '@/features/discovery/nav';
-import type { WhenFilter } from '@/features/discovery/filters';
+import { activeCount, filtersFromParams, NO_FILTERS, type EventFilters } from '@/features/discovery/filters';
+import { FilterSheet, formatAmount } from '@/features/discovery/FilterSheet';
+import { dayRange, todayKey } from '@/features/discovery/time';
+import { dateParts } from '@/util/dates';
 
 type Mode = 'events' | 'places';
 const CARD_GAP = space[2];
@@ -44,21 +47,23 @@ function areaAround(center: LatLng, km: number): string {
 }
 
 export default function MapScreen() {
-  const params = useLocalSearchParams<{ mode?: string; category?: string; lat?: string; lng?: string; when?: string; free?: string }>();
+  const params = useLocalSearchParams<{ mode?: string; category?: string; lat?: string; lng?: string; when?: string; date?: string; free?: string; priceMax?: string }>();
   const router = useRouter();
   const { colors } = useTheme();
   const { t, tp, lang } = useT();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { slug, city, timezone, meta } = useCurrentCity();
+  const { slug, city, timezone, currency, meta } = useCurrentCity();
   const near = useNearMe();
   const mapStyle = useMapStyle();
 
   const [mode, setMode] = useState<Mode>(params.mode === 'places' ? 'places' : 'events');
   const [listView, setListView] = useState(false);
-  const [when, setWhen] = useState<WhenFilter | null>(['today', 'tomorrow', 'weekend'].includes(params.when ?? '') ? (params.when as WhenFilter) : null);
-  const [free, setFree] = useState(params.free === '1');
-  const [category, setCategory] = useState<string | null>(params.category ?? null);
+  // Date and price apply to events; the category chips also filter places.
+  const [filters, setFilters] = useState<EventFilters>(() => filtersFromParams(params));
+  const [filterSheet, setFilterSheet] = useState(false);
+  const { category, when, date, free, priceMax } = filters;
+  const update = (patch: Partial<EventFilters>) => setFilters((f) => ({ ...f, ...patch }));
   const [area, setArea] = useState<{ city: string; bbox: string } | null>(null);
   const [moved, setMoved] = useState<{ city: string; bounds: LngLatBounds } | null>(null);
   const [selection, setSelection] = useState<{ key: string; id: string } | null>(null);
@@ -82,13 +87,20 @@ export default function MapScreen() {
   const bbox = area && area.city === slug ? area.bbox : origin ? areaAround(origin, focus ? 3 : Math.min(40, city?.radiusKm ?? 25)) : null;
   const movedHere = moved && moved.city === slug ? moved.bounds : null;
   // A selection belongs to one set of results; changing the area or filters starts again at the first card.
-  const resultKey = `${mode}|${bbox}|${when}|${free}|${category}`;
+  const resultKey = `${mode}|${bbox}|${when}|${date}|${free}|${priceMax}|${category}`;
   const selectedId = selection?.key === resultKey ? selection.id : null;
   const setSelectedId = (id: string) => setSelection({ key: resultKey, id });
 
   const eventsQuery = useQuery({
-    queryKey: ['map-events', slug, bbox, when, free, category, lang],
-    queryFn: () => api.events.map({ city: slug!, bbox: bbox!, category: category ?? undefined, when: when ?? undefined, free: free || undefined }),
+    queryKey: ['map-events', slug, bbox, when, date, free, priceMax, category, lang],
+    queryFn: () =>
+      api.events.map({
+        city: slug!,
+        bbox: bbox!,
+        category: category ?? undefined,
+        ...(date ? dayRange(date, timezone) : { when: when ?? undefined }),
+        ...(free ? { free: true } : { priceMax: priceMax ?? undefined }),
+      }),
     enabled: mode === 'events' && Boolean(slug && bbox),
     placeholderData: (previous) => previous,
   });
@@ -166,6 +178,10 @@ export default function MapScreen() {
   };
 
   const categories = meta.data?.categories ?? [];
+  const count = activeCount(filters);
+  // Places only use the category filter.
+  const filtered = mode === 'events' ? count > 0 : category !== null;
+  const clearFilters = () => setFilters(NO_FILTERS);
   const preview = (id: string) =>
     mode === 'events' ? (
       <EventPreview pin={eventsQuery.data?.pins.find((p) => p.id === id)} timezone={timezone} />
@@ -210,14 +226,27 @@ export default function MapScreen() {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
         {mode === 'events' ? (
           <>
+            <Chip
+              testID="map-filters"
+              icon="options-outline"
+              label={count ? t('discovery.common.filtersCount', { count }) : t('discovery.common.filters')}
+              selected={count > 0}
+              onPress={() => setFilterSheet(true)}
+            />
+            {date || when === 'week' ? (
+              <Chip icon="close" label={date ? dateParts(date, lang).long : t('common.thisWeek')} selected onPress={() => update({ date: null, when: null })} />
+            ) : null}
             {(['today', 'tomorrow', 'weekend'] as const).map((w) => (
-              <Chip key={w} label={t(`common.${w}`)} selected={when === w} onPress={() => setWhen(when === w ? null : w)} />
+              <Chip key={w} label={t(`common.${w}`)} selected={!date && when === w} onPress={() => update({ when: !date && when === w ? null : w, date: null })} />
             ))}
-            <Chip label={t('discovery.explore.free')} selected={free} onPress={() => setFree(!free)} />
+            <Chip label={t('discovery.explore.free')} selected={free} onPress={() => update({ free: !free, priceMax: null })} />
+            {!free && priceMax !== null ? (
+              <Chip icon="close" label={t('discovery.filters.priceUnder', { amount: formatAmount(priceMax, currency, lang) })} selected onPress={() => update({ priceMax: null })} />
+            ) : null}
           </>
         ) : null}
         {categories.map((c) => (
-          <Chip key={c.id} label={c.names[lang]} color={c.color} selected={category === c.id} onPress={() => setCategory(category === c.id ? null : c.id)} />
+          <Chip key={c.id} label={c.names[lang]} color={c.color} selected={category === c.id} onPress={() => update({ category: category === c.id ? null : c.id })} />
         ))}
       </ScrollView>
       {!listView && movedHere ? (
@@ -355,7 +384,14 @@ export default function MapScreen() {
               active.isPending ? (
                 <ActivityIndicator color={colors.violet} />
               ) : (
-                <EmptyState illustration="no-results" title={t('discovery.map.emptyTitle')} body={t('discovery.map.emptyBody')} compact />
+                <EmptyState
+                  illustration="no-results"
+                  title={t('discovery.map.emptyTitle')}
+                  body={t('discovery.map.emptyBody')}
+                  actionLabel={filtered ? t('discovery.explore.clearFilters') : undefined}
+                  onAction={filtered ? clearFilters : undefined}
+                  compact
+                />
               )
             }
             renderItem={({ item }) => preview(item.id)}
@@ -412,12 +448,29 @@ export default function MapScreen() {
               <Text variant="secondary" tone="secondary">
                 {t('discovery.map.emptyBody')}
               </Text>
+              {filtered ? (
+                <PressableScale haptic="tick" onPress={clearFilters} accessibilityLabel={t('discovery.explore.clearFilters')} style={styles.clear}>
+                  <Icon name="refresh" size={16} color={colors.violet} />
+                  <Text variant="meta" tone="violet">
+                    {t('discovery.explore.clearFilters')}
+                  </Text>
+                </PressableScale>
+              ) : null}
             </Animated.View>
           ) : null}
         </View>
       ) : null}
 
       {header}
+      <FilterSheet
+        visible={filterSheet}
+        value={filters}
+        categories={categories.map((c) => ({ id: c.id, name: c.names[lang], color: c.color, icon: c.icon }))}
+        today={todayKey(timezone)}
+        currency={currency}
+        onApply={setFilters}
+        onClose={() => setFilterSheet(false)}
+      />
       <CitySheet
         visible={citySheet}
         onClose={() => setCitySheet(false)}
@@ -482,4 +535,5 @@ const styles = StyleSheet.create({
   pager: { paddingHorizontal: space[4], paddingVertical: space[1] },
   venueCard: { borderRadius: radius.card, padding: space[2], minHeight: 100, justifyContent: 'center', elevation: 6 },
   emptyCard: { marginHorizontal: space[4], borderRadius: radius.card, padding: space[4], gap: space[1], elevation: 4 },
+  clear: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, alignSelf: 'flex-start' },
 });

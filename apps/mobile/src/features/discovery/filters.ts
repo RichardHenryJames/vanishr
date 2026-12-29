@@ -22,14 +22,17 @@ export const RADIUS_STEPS = [2, 5, 10, 25];
 const WHEN: WhenFilter[] = ['today', 'tomorrow', 'weekend', 'week'];
 const SORTS: SortOption[] = ['relevance', 'date', 'popular', 'distance'];
 
-export function filtersFromParams(params: { category?: string; when?: string; sort?: string; date?: string; free?: string }): EventFilters {
+export function filtersFromParams(params: { category?: string; when?: string; sort?: string; date?: string; free?: string; priceMax?: string }): EventFilters {
+  const free = params.free === '1' || params.free === 'true';
+  const price = Number(params.priceMax);
   return {
     ...NO_FILTERS,
     category: params.category || null,
     when: WHEN.includes(params.when as WhenFilter) ? (params.when as WhenFilter) : null,
     date: params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : null,
     sort: SORTS.includes(params.sort as SortOption) ? (params.sort as SortOption) : 'relevance',
-    free: params.free === '1' || params.free === 'true',
+    free,
+    priceMax: !free && price > 0 ? price : null,
   };
 }
 

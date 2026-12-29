@@ -106,6 +106,16 @@ export default function ExploreScreen() {
   }, [segment, events.data, places.data]);
 
   const ensureLocation = async () => Boolean(near.coords ?? (await near.request()));
+  // The map opens with the same choices as the list.
+  const openFilteredMap = () =>
+    openMap({
+      mode: segment,
+      category: filters.category ?? undefined,
+      when: filters.date ? undefined : (filters.when ?? undefined),
+      date: filters.date ?? undefined,
+      free: filters.free ? '1' : undefined,
+      priceMax: filters.priceMax ?? undefined,
+    });
   const update = (patch: Partial<EventFilters>) => setFilters((f) => ({ ...f, ...patch }));
   const quick = (when: WhenFilter) => update({ when: filters.when === when && !filters.date ? null : when, date: null });
   const count = activeCount(filters);
@@ -128,7 +138,7 @@ export default function ExploreScreen() {
             <Icon name="chevron-down" size={12} color={colors.violet} />
           </PressableScale>
         </View>
-        <IconButton testID="explore-map" icon="map-outline" label={t('discovery.explore.mapTitle')} onPress={() => openMap({ mode: segment })} background={colors.surfaceRaised} />
+        <IconButton testID="explore-map" icon="map-outline" label={t('discovery.explore.mapTitle')} onPress={openFilteredMap} background={colors.surfaceRaised} />
       </View>
       <View style={styles.pad}>
         <SearchPill label={t('explore.searchPlaceholder', { city: cityDisplayName(city, lang) })} onPress={() => openSearch()} />
@@ -138,7 +148,7 @@ export default function ExploreScreen() {
       ) : null}
       <View style={[styles.pad, styles.features]}>
         <Feature icon="people" title={t('discovery.explore.hangoutsTitle')} body={t('discovery.explore.hangoutsBody')} colors={[colors.violet, '#6E57E0']} onPress={() => openHangouts()} />
-        <Feature icon="map" title={t('discovery.explore.mapTitle')} body={t('discovery.explore.mapBody')} colors={['#2F9E8F', '#1F6F65']} onPress={() => openMap({ mode: segment })} />
+        <Feature icon="map" title={t('discovery.explore.mapTitle')} body={t('discovery.explore.mapBody')} colors={['#2F9E8F', '#1F6F65']} onPress={openFilteredMap} />
       </View>
       <View style={styles.pad}>
         <SegmentedControl
