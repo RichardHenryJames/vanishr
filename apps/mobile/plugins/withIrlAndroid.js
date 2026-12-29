@@ -92,20 +92,21 @@ function withReleaseSigning(config) {
 }
 
 /**
- * This machine builds with Windows long paths off (260 characters). Expo raises CMAKE_OBJECT_PATH_MAX to 1024, which makes ninja
- * fail on deeply nested object files; below 250 CMake hashes long names instead. Only affects where intermediate files are written.
+ * Gradle settings the release build needs: R8 runs out of the default 512 MB metaspace. On Windows with long paths off (260
+ * characters) Expo's CMAKE_OBJECT_PATH_MAX of 1024 makes ninja fail on deeply nested object files; below 250 CMake hashes long
+ * names instead. Neither changes what ends up in the app.
  */
-function withWindowsPathLimit(config) {
-  if (process.platform !== 'win32') return config;
+function withGradleSettings(config) {
   return withGradleProperties(config, (cfg) => {
-    const key = 'expo.android.cmakeObjectPathMax';
-    cfg.modResults = cfg.modResults.filter((item) => !(item.type === 'property' && item.key === key));
-    cfg.modResults.push({ type: 'property', key, value: '240' });
+    const settings = { 'org.gradle.jvmargs': '-Xmx4096m -XX:MaxMetaspaceSize=1024m' };
+    if (process.platform === 'win32') settings['expo.android.cmakeObjectPathMax'] = '240';
+    cfg.modResults = cfg.modResults.filter((item) => !(item.type === 'property' && item.key in settings));
+    for (const [key, value] of Object.entries(settings)) cfg.modResults.push({ type: 'property', key, value });
     return cfg;
   });
 }
 
 module.exports = function withIrlAndroid(config) {
-  const shared = withWindowsPathLimit(withReleaseSigning(withShareTargets(config)));
+  const shared = withGradleSettings(withReleaseSigning(withShareTargets(config)));
   return isStore ? shared : withDevCleartext(shared);
 };
