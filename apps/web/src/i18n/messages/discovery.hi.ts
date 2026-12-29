@@ -56,6 +56,7 @@ export const discoveryHi: typeof discoveryEn = {
     eventsCta: 'सारे इवेंट',
     placesCta: 'सारी जगहें',
     mapCta: 'नक्शा खोलें',
+    breadcrumbs: 'आप यहाँ हैं',
   },
   events: {
     title: '{city} के इवेंट',
@@ -222,6 +223,9 @@ export const discoveryHi: typeof discoveryEn = {
     cancelledReason: 'वजह: {reason}',
     readMore: 'पूरा पढ़ें',
     readLess: 'कम दिखाएँ',
+    pending: 'जाँच बाकी है। तब तक यह सिर्फ़ आपको और आयोजकों को दिखेगा।',
+    draft: 'ड्राफ़्ट है। सिर्फ़ आपको और आयोजकों को दिखता है।',
+    sampleNote: 'यह नमूना इवेंट है, ताकि आप देख सकें कि IRL Around कैसे चलता है। यह असल में नहीं हो रहा।',
   },
   comments: {
     title: 'टिप्पणियाँ',

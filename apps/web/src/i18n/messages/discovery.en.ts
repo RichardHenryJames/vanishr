@@ -55,6 +55,7 @@ export const discoveryEn = {
     eventsCta: 'All events',
     placesCta: 'All places',
     mapCta: 'Open the map',
+    breadcrumbs: 'You are here',
   },
   events: {
     title: 'Events in {city}',
@@ -221,6 +222,9 @@ export const discoveryEn = {
     cancelledReason: 'Reason: {reason}',
     readMore: 'Read more',
     readLess: 'Show less',
+    pending: 'Waiting for review. Only you and the organisers can see it for now.',
+    draft: 'Draft. Only you and the organisers can see it.',
+    sampleNote: 'A sample event, shown so you can see how IRL Around works. It is not happening.',
   },
   comments: {
     title: 'Comments',

@@ -1,0 +1,128 @@
+/* Map chrome, pins and the dark-theme treatment. Imported by MapView; no hard-coded brand colours. */
+
+.irl-map {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-sunken);
+}
+.irl-map .maplibregl-map {
+  position: absolute;
+  inset: 0;
+  font-family: inherit;
+}
+.irl-map .maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--color-fg);
+  outline-offset: -3px;
+}
+.irl-map .maplibregl-ctrl-attrib {
+  font-size: 11px;
+}
+
+/* The tiles are a light style; in the dark theme only the canvas is inverted, pins and controls keep their colours. */
+:root[data-theme='dark'] .irl-map .maplibregl-canvas {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.7);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .irl-map .maplibregl-canvas {
+    filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.7);
+  }
+}
+
+.irl-pin {
+  display: block;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.irl-pin > span {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  margin: 4px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px 999px 999px 4px;
+  border: 2px solid var(--color-raised);
+  box-shadow: var(--shadow-raised);
+  transform: rotate(0deg);
+  transition: transform var(--dur-slow) var(--ease-bouncy);
+  animation: irl-pin-in var(--dur-slow) var(--ease-bouncy) both;
+  animation-delay: var(--delay, 0ms);
+}
+.irl-pin:hover > span {
+  transform: scale(1.08);
+}
+.irl-pin[data-selected='true'] {
+  z-index: 3;
+}
+.irl-pin[data-selected='true'] > span {
+  transform: scale(1.3);
+  border-color: var(--color-accent);
+}
+.irl-pin[data-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 2px solid var(--color-accent);
+  animation: pulse-ring 1.4s var(--ease-standard) infinite;
+  pointer-events: none;
+}
+.irl-cluster {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.irl-cluster > span {
+  display: flex;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-inverse);
+  color: var(--color-inverse-fg);
+  border: 3px solid var(--color-accent);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: var(--shadow-raised);
+  animation: irl-pin-in var(--dur-slow) var(--ease-bouncy) both;
+}
+.irl-me {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-violet);
+  border: 3px solid var(--color-raised);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-violet) 30%, transparent);
+}
+
+/* Pins appear from where their cluster was (--dx, --dy), so splitting reads as one thing becoming several. */
+@keyframes irl-pin-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .irl-pin > span,
+  .irl-cluster > span {
+    animation: none;
+    transition: none;
+  }
+  .irl-pin[data-selected='true']::after {
+    animation: none;
+  }
+}
