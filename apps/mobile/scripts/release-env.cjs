@@ -47,6 +47,8 @@ function releaseEnv({ profile, provider, envFile } = {}) {
     EAS_BUILD_PROFILE: profile,
     EAS_BUILD_PLATFORM: 'android',
     EXPO_UPDATES_WORKFLOW_OVERRIDE: 'managed',
+    // Only this environment counts: a developer's .env files must never leak into a release binary or update.
+    EXPO_NO_DOTENV: '1',
   });
   if (!env.IRL_GOOGLE_SERVICES_JSON && fs.existsSync(path.join(repoRoot, 'google-services.json'))) {
     env.IRL_GOOGLE_SERVICES_JSON = '../../google-services.json';

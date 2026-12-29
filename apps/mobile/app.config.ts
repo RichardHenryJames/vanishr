@@ -14,7 +14,7 @@ const VERSION = '1.0.0';
 const VERSION_CODE = 100; // legacy native chat app was 57; the Expo app replaces it on the same Play listing
 const ANDROID_PACKAGE = 'app.vanishr.android';
 const IOS_BUNDLE_ID = 'app.irlaround.ios';
-const EAS_PROJECT_ID = process.env.IRL_EAS_PROJECT_ID ?? '0689e966-421e-4dcc-a48e-961dbd9233b0'; // @richardhenryjames/irl-around (created with `eas init`)
+const EAS_PROJECT_ID = process.env.IRL_EAS_PROJECT_ID || '0689e966-421e-4dcc-a48e-961dbd9233b0'; // @richardhenryjames/irl-around (created with `eas init`)
 const EAS_OWNER = 'richardhenryjames';
 
 const PLACEHOLDER_HOST = 'irl-web-host.invalid';
@@ -24,21 +24,21 @@ const TEST_ADMOB_APP_ID = { android: 'ca-app-pub-3940256099942544~3347511713', i
 type Profile = 'development' | 'preview' | 'production-play' | 'production-apk';
 
 function resolveProfile(): Profile {
-  const raw = process.env.IRL_BUILD_PROFILE ?? process.env.EAS_BUILD_PROFILE ?? '';
+  const raw = process.env.IRL_BUILD_PROFILE || process.env.EAS_BUILD_PROFILE || '';
   if (raw === 'production-play' || raw === 'production-apk' || raw === 'preview' || raw === 'development') return raw;
   return process.env.EXPO_PUBLIC_APP_ENV === 'production' ? 'production-play' : 'development';
 }
 
 const profile = resolveProfile();
 const isStoreProfile = profile === 'production-play' || profile === 'production-apk';
-const appEnv = process.env.EXPO_PUBLIC_APP_ENV ?? (isStoreProfile ? 'production' : profile === 'preview' ? 'preview' : 'development');
-const channel = process.env.IRL_UPDATES_CHANNEL ?? (isStoreProfile ? (profile === 'production-apk' ? 'production' : 'production-play') : profile);
-const provider = (process.env.IRL_UPDATES_PROVIDER ?? 'self') as 'self' | 'eas';
+const appEnv = process.env.EXPO_PUBLIC_APP_ENV || (isStoreProfile ? 'production' : profile === 'preview' ? 'preview' : 'development');
+const channel = process.env.IRL_UPDATES_CHANNEL || (isStoreProfile ? (profile === 'production-apk' ? 'production' : 'production-play') : profile);
+const provider = (process.env.IRL_UPDATES_PROVIDER || 'self') as 'self' | 'eas';
 const apiRaw = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 /** `mock` means local fixtures (non-production only): there is no server to derive an update URL from. */
 const apiUrl = apiRaw === 'mock' ? '' : apiRaw;
 const webHost = (process.env.IRL_WEB_HOST ?? '').trim().toLowerCase();
-const certPath = process.env.IRL_UPDATES_CERT_PATH ?? './certs/irl-ota.crt';
+const certPath = process.env.IRL_UPDATES_CERT_PATH || './certs/irl-ota.crt';
 
 function fail(message: string): never {
   throw new Error(`[irl app.config] ${message}`);
@@ -70,7 +70,7 @@ if (isStoreProfile) {
 
 const androidAdsAppId = process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_ID || TEST_ADMOB_APP_ID.android;
 const iosAdsAppId = process.env.EXPO_PUBLIC_ADMOB_IOS_APP_ID || TEST_ADMOB_APP_ID.ios;
-if (isStoreProfile && process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_ID === undefined && process.env.EXPO_PUBLIC_FEATURE_ADS !== 'off') {
+if (isStoreProfile && !process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_ID && process.env.EXPO_PUBLIC_FEATURE_ADS !== 'off') {
   fail('EXPO_PUBLIC_ADMOB_ANDROID_APP_ID is not set. A store build must carry the real AdMob application id (or set EXPO_PUBLIC_FEATURE_ADS=off).');
 }
 

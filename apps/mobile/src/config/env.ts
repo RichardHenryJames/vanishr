@@ -7,7 +7,7 @@ import { Platform } from 'react-native';
  * app.config.ts `extra` (it is not an EXPO_PUBLIC_ variable); after an OTA that is the manifest's public config, which ota-gate
  * publishes from the same environment.
  */
-const appEnv = (process.env.EXPO_PUBLIC_APP_ENV ?? 'development') as 'development' | 'preview' | 'production';
+const appEnv = (process.env.EXPO_PUBLIC_APP_ENV || 'development') as 'development' | 'preview' | 'production';
 const rawApi = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 
 const defaultApi = appEnv === 'production' ? '' : 'http://10.0.2.2:8080';
