@@ -59,12 +59,15 @@ set -- "$@" -f infra/compose.yml -f infra/compose.low-memory.yml -f infra/azure/
 if [ -f .secrets/google.env ]; then
     set -- "$@" -f infra/compose.google.yml
 fi
+wait_seconds=240
 # Written by infra/postgres-postgis/migrate.sh. Once the database lives in the PostGIS volume, this overlay must always be last.
 if [ -f .secrets/irl-enabled ]; then
     test "$(stat -c '%u:%g:%a' .secrets/ota/private-key.pem)" = '10001:10001:400'
     set -- "$@" -f infra/compose.irl.yml
+    # The first start loads the places for every city before the relay reports healthy, which is slow on a small burstable VM.
+    wait_seconds=900
 fi
 docker compose "$@" config --quiet
-docker compose "$@" up --build --wait --wait-timeout 240
+docker compose "$@" up --build --wait --wait-timeout "$wait_seconds"
 docker compose "$@" ps --format '{{.Service}} {{.State}} {{.Health}}'
 printf 'Public relay configured: https://%s\n' "$hostname"

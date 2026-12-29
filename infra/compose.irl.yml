@@ -12,6 +12,9 @@ services:
     build:
       context: ./postgres-postgis
     user: "999:999"
+    # The 128 MB of compose.low-memory is not enough with PostGIS: the first start was OOM-killed. Measured live use is about 130 MB.
+    mem_limit: 192m
+    memswap_limit: 192m
     volumes:
       # Same target as the base file, so this replaces the "accounts" volume rather than adding a second mount.
       - accounts_postgis:/var/lib/postgresql/data

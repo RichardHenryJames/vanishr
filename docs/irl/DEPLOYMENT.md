@@ -11,7 +11,7 @@ Costs: [AZURE.md](AZURE.md). Settings: [ENVIRONMENT.md](ENVIRONMENT.md). Updates
 | OTA signing key and publish token | `node scripts\ota-self\gen-signing-key.mjs --out .secrets\ota --with-token`. Commit `irl-ota.crt` as `apps\mobile\certs\irl-ota.crt`. **Back up the private key offline**: without it installed apps can never be updated |
 | Email codes | A free Brevo account, a verified sender and an API key |
 | Google sign-in (optional) | Web and Android OAuth client ids (the existing Firebase project) |
-| VM memory check | The relay now hosts the platform. Measure under `infra/compose.low-memory.yml` before migrating; raise its JVM caps in `compose.irl.yml` if needed (resizing the VM costs money and needs approval) |
+| VM memory check | Measured: it fits, with Postgres capped at 192 MB by `compose.irl.yml` (AZURE.md). After the switch check `free -m` and `check-host.sh`; resizing the VM costs money and needs approval |
 
 The web hostname is baked into the Android App Links, so deploy the web app (step 1) and confirm its hostname before the first store build.
 
@@ -45,7 +45,7 @@ On the VM, as root, in `/opt/vanishr`:
 3. `sh infra/postgres-postgis/migrate.sh`: builds the images, stops the relay, dumps, restores into the PostGIS volume, compares row counts and
    writes `.secrets/irl-enabled`. It never changes the old volume.
 4. First load of places and suggestions: add `IRL_PLACES_IMPORT=all` and `IRL_CURATED_AUTOLOAD=true` to `.secrets/local.env`.
-5. `sh infra/azure/start-host.sh` (it adds `compose.irl.yml` because of the marker).
+5. `sh infra/azure/start-host.sh` (it adds `compose.irl.yml` because of the marker, and waits up to 15 minutes for the first load).
 6. When the log shows the import finished, remove the two lines from step 4 and run `start-host.sh` again.
 
 ## 4. Verify
