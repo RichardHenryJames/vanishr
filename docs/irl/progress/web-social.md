@@ -10,8 +10,8 @@ Owner order: write the code completely first; run tests/emulator later. Verify w
 - [x] 3. Communities: `/communities`, `/[city]/communities/[slug]`.
 - [x] 4. Profiles: `/u/[username]` (+ followers/following), `/profile/**`, `/o/[slug]`.
 - [x] 5. Create: event (+ `?edit=`), plan (prefill from venue/date/event), community, "I'm going"; map pin picker; drafts.
-- [ ] 6. Activity and inbox: `/activity`, `/inbox`, `/inbox/[id]`; shell nav entries.
-- [ ] 7. Organiser tools: `/organizer/**`.
+- [x] 6. Activity (All, Unread, Invites, Requests) and inbox: `/activity`, `/inbox`, `/inbox/[id]`; shell links (side nav, phone header inbox button, profile rows).
+- [x] 7. Organiser tools: `/organizer` (list, create), `/organizer/[id]` (insights with charts, events edit/cancel, updates, settings + verification).
 - [ ] 8. Admin: `/admin/**` (strings `admin.*`).
 - [ ] 9. Final typecheck, lint, unit tests, report.
 
@@ -20,3 +20,6 @@ Owner order: write the code completely first; run tests/emulator later. Verify w
 - `src/lib/routes.ts`: community, plan, user, organizer pages are now available; `routes.plan(id)`; `NAV` entries for plans, communities, inbox, organizer, admin.
 - `src/components/cards/SocialCards.tsx`: `PlanCard` links to the plan.
 - `src/components/shell/{create-actions,CreateSheet}`: every action is built (no "soon" badges); unused `create.soonBody/planFor/planSoonBody` strings removed.
+- `src/components/shell/{Inbox.tsx (new),TopBar,SideNav}`: messages button with unread badge and secondary links.
+- `src/components/activity/ActivityView.tsx`: invites and follow-request tabs; links for plan, conversation and follow-request notifications.
+- `src/components/ui/Tabs.tsx`: tab list scrolls sideways instead of overflowing at 360 px.

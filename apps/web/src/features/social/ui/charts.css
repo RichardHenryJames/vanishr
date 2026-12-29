@@ -1,0 +1,21 @@
+.irl-bar {
+  transform-origin: left center;
+  animation: irl-bar-grow var(--dur-slow) var(--ease-standard) both;
+}
+[dir='rtl'] .irl-bar {
+  transform-origin: right center;
+}
+@keyframes irl-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.irl-series {
+  animation: fade-in var(--dur-slow) var(--ease-standard) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .irl-bar,
+  .irl-series {
+    animation: none;
+  }
+}

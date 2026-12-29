@@ -119,7 +119,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, classNam
   const current = items.find((i) => i.id === value);
   return (
     <div className={className}>
-      <div ref={container} role="tablist" aria-label={label} onKeyDown={onKeyDown} className="relative flex border-b border-line">
+      <div ref={container} role="tablist" aria-label={label} onKeyDown={onKeyDown} className="relative flex overflow-x-auto border-b border-line [scrollbar-width:none]">
         {box ? <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-0.5 rounded-full bg-fg transition-[transform,width] duration-[360ms] [transition-timing-function:var(--ease-snappy)]" style={{ width: box.width, transform: `translateX(${box.left}px)` }} /> : null}
         {items.map((item) => {
           const active = item.id === value;
@@ -134,7 +134,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, classNam
               data-active={active}
               tabIndex={active ? 0 : -1}
               onClick={() => onChange(item.id)}
-              className={cn('min-h-11 px-4 text-meta font-extrabold transition-colors', active ? 'text-fg' : 'text-fg-2 hover:text-fg', !box && active && 'border-b-2 border-fg')}
+              className={cn('min-h-11 shrink-0 whitespace-nowrap px-4 text-meta font-extrabold transition-colors', active ? 'text-fg' : 'text-fg-2 hover:text-fg', !box && active && 'border-b-2 border-fg')}
             >
               {item.label}
             </button>
