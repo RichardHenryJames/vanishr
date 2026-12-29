@@ -1,11 +1,16 @@
 package app.irlaround.api.organizers;
 
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import app.irlaround.api.common.ApiException;
 import app.irlaround.api.common.AuditLog;
+import app.irlaround.api.common.Cursors;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Idempotency;
 import app.irlaround.api.common.RateLimits;
@@ -24,6 +29,7 @@ import app.irlaround.api.model.Dtos.OrganizerDetail;
 import app.irlaround.api.model.Dtos.OrganizerSummary;
 import app.irlaround.api.model.Dtos.VenueSummary;
 import app.irlaround.api.venues.VenueCardsService;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Component;
@@ -33,13 +39,16 @@ import org.springframework.transaction.support.TransactionTemplate;
 /** Organizer profiles, verification requests, announcements and the organizers a user belongs to. */
 @Component
 public class OrganizerService {
-    private static final java.util.Set<String> PATCHABLE = java.util.Set.of("name", "description", "cityId", "website", "instagramHandle", "logoImageId");
+    private static final Set<String> PATCHABLE = Set.of("name", "description", "cityId", "website", "instagramHandle", "logoImageId");
     private static final int MAX_OWNED = 5;
     private static final int MAX_ANNOUNCEMENTS_PER_DAY = 3;
 
     public record Input(String name, String description, UUID cityId, String website, String instagramHandle, UUID logoImageId) { }
 
     public record Announced(int recipients) { }
+
+    /** A team member's view of one event: the card plus where moderation stands. */
+    public record OrganizerEvent(@JsonUnwrapped EventCard card, String reviewStatus, String rejectionReason) { }
 
     private record Row(UUID id, String slug, String name, String description, String website, String instagram, String citySlug, String cityName, String verification,
                        String status, boolean member, java.time.Instant createdAt, OrganizerSummary summary) { }
@@ -224,6 +233,53 @@ public class OrganizerService {
             db.update("UPDATE irl.organizer_announcements SET recipients = :n WHERE id = :id", Db.p("n", sent, "id", announcementId));
             return new Announced(sent);
         });
+    }
+
+    // ------------------------------------------------------------------ the team's events
+
+    private static final Set<String> EVENT_STATUSES = Set.of("draft", "pending_review", "published", "cancelled", "rejected", "removed", "completed");
+
+    /**
+     * Every event of the organiser for its team (and staff), whatever its state, latest start first. Removed ones only when asked
+     * for. The rejection reason is the note the moderator wrote for the organiser.
+     */
+    public Cursors.Page<OrganizerEvent> events(UUID user, UUID id, String status, String cursor, Integer requested) {
+        Caller caller = access.caller(user);
+        requireMember(load(id, "").orElseThrow(ApiException::notFound), caller);
+        String wanted = status == null || status.isBlank() ? null : status;
+        if (wanted != null && !EVENT_STATUSES.contains(wanted)) throw ApiException.invalid("status", "Use an event status, for example pending_review or rejected.");
+        int limit = Cursors.limit(requested);
+        Cursors.TimeKey key = Cursors.decodeTimeId(cursor);
+        MapSqlParameterSource p = Db.p("o", id, "limit", limit + 1);
+        String where = "e.organizer_id = :o AND " + (wanted == null ? "e.status <> 'removed'" : "e.status = :status");
+        if (wanted != null) p.addValue("status", wanted);
+        if (key != null) {
+            where += " AND (coalesce(e.starts_at, e.created_at), e.id) < (cast(:t AS timestamptz), cast(:after AS uuid))";
+            Db.add(p, "t", key.time());
+            p.addValue("after", key.id());
+        }
+        record Ref(UUID id, String status, boolean published, Instant sortAt, String reason) { }
+        List<Ref> rows = db.list("SELECT e.id, e.status, e.published_at IS NOT NULL AS published, coalesce(e.starts_at, e.created_at) AS sort_at, "
+                        + "CASE WHEN e.status = 'rejected' THEN (SELECT ma.reason FROM irl.moderation_actions ma WHERE ma.target_type = 'event' "
+                        + "AND ma.target_id = cast(e.id AS text) AND ma.action = 'reject' ORDER BY ma.created_at DESC LIMIT 1) END AS reason "
+                        + "FROM irl.events e WHERE " + where + " ORDER BY coalesce(e.starts_at, e.created_at) DESC, e.id DESC LIMIT :limit", p,
+                (rs, i) -> new Ref(Db.uuid(rs, "id"), rs.getString("status"), rs.getBoolean("published"), Db.instant(rs, "sort_at"), rs.getString("reason")));
+        return Cursors.page(rows, limit, r -> Cursors.encodeTime(r.sortAt(), r.id()), shown -> {
+            Map<UUID, Ref> refs = new HashMap<>();
+            shown.forEach(r -> refs.put(r.id(), r));
+            return eventCards.load(shown.stream().map(Ref::id).toList(), caller, null, Viewer.lang()).stream()
+                    .map(card -> new OrganizerEvent(card, reviewStatus(refs.get(card.id()).status(), refs.get(card.id()).published()), refs.get(card.id()).reason()))
+                    .toList();
+        });
+    }
+
+    private static String reviewStatus(String status, boolean published) {
+        return switch (status) {
+            case "pending_review" -> "pending";
+            case "rejected" -> "rejected";
+            case "published", "cancelled", "completed" -> "approved";
+            default -> published ? "approved" : null;
+        };
     }
 
     // ------------------------------------------------------------------ reads

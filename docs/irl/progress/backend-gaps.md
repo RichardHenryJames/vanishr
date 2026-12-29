@@ -11,7 +11,7 @@ Source: `mobile-social.md` contract gaps plus lead additions. Verify: `mvn -q -B
 - [x] 4. Plan hosts (and staff in event chats) may remove messages like community moderators; `Conversation.canModerate`. Test in `MessagingTest`.
 - [x] 5. `timeZone` on `PlanSummary`, `PlanDetail`, `PlanPreview`. Tests in `PlanTest`.
 - [x] 6. `PlanOption.createdBy`; creators remove their option only while voting is open (deadline included). Test in `PlanTest`.
-- [ ] 7. `GET /v1/organizers/{id}/events?status=`.
+- [x] 7. `GET /v1/organizers/{id}/events`; `api.organizers.events`. Test in `OrganizersApiTest`.
 - [ ] 8. `CommunityDetail.status` for owner and moderators.
 - [ ] 9. SEO JSON-LD organiser URL `/o/{slug}`.
 - [ ] 10. Events map date and price filters.

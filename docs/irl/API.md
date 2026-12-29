@@ -104,6 +104,7 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 | POST | `/v1/venues` | org | `{ name, description, cityId, address, locality, location, categoryIds, kind, coverImageId, website, instagramHandle, organizerId }`; non-verified organizers: `pending_review`. PATCH `/v1/venues/{id}`. |
 | POST | `/v1/organizers` | user | `{ name, description, cityId, website, instagramHandle, logoImageId }`. Creator becomes owner. |
 | GET/PATCH | `/v1/organizers/{id}` and `/v1/organizers/by-slug/{slug}` | public/org | `OrganizerDetail`. |
+| GET | `/v1/organizers/{id}/events?status=&cursor&limit` | org | `Page<OrganizerEvent>`: the team's events in any state (including `pending_review`, `rejected`, `cancelled`), latest start first. `removed` ones only with `status=removed`. `reviewStatus` is `pending`, `approved` or `rejected`; `rejectionReason` is the moderator's note. Others 403. |
 | POST | `/v1/organizers/{id}/verification-request` | org | `{ evidence }`. |
 | GET | `/v1/organizers/{id}/analytics?days=30` | org | `OrganizerAnalytics`. |
 | POST | `/v1/organizers/{id}/announcements` | org | `{ eventId, message }`. Notifies attendees of that event (`organizer_announcement`), max 3 per event per day. |

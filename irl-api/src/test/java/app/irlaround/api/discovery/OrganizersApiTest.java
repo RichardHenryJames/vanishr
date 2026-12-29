@@ -189,6 +189,47 @@ class OrganizersApiTest extends DiscoveryTestSupport {
     }
 
     @Test
+    void theTeamListsItsEventsInEveryStateWithTheRejectionReason() throws Exception {
+        City city = newCity("orgev");
+        TestUser owner = newUser("owner");
+        TestUser mate = newUser("mate");
+        TestUser staff = newUser("mod", "moderator");
+        UUID id = organizer(owner, unique("Review Crew"), false);
+        addMember(id, mate);
+        Instant now = Instant.now();
+        UUID rejected = event(city).organizer(id).status("rejected").at(now.plus(Duration.ofDays(9))).published(null).save();
+        UUID pending = event(city).organizer(id).status("pending_review").at(now.plus(Duration.ofDays(8))).published(null).save();
+        UUID live = event(city).organizer(id).at(now.plus(Duration.ofDays(7))).save();
+        UUID cancelled = event(city).organizer(id).status("cancelled").at(now.plus(Duration.ofDays(6))).save();
+        UUID removed = event(city).organizer(id).status("removed").at(now.plus(Duration.ofDays(5))).save();
+        event(city).organizer(organizer(owner, unique("Other Crew"), false)).save();
+        db.update("INSERT INTO irl.moderation_actions (moderator_id, action, target_type, target_id, reason) VALUES (:m, 'reject', 'event', :t, 'Add the venue address.')",
+                Db.p("m", staff.id(), "t", rejected.toString()));
+        String path = "/v1/organizers/" + id + "/events";
+
+        var response = get(path, mate);
+        assertEquals(200, response.status(), response.body());
+        assertEquals("private, no-store", response.header("Cache-Control"));
+        JsonNode items = response.json().get("items");
+        assertEquals(List.of(rejected.toString(), pending.toString(), live.toString(), cancelled.toString()), texts(items, "id"));
+        assertEquals(List.of("rejected", "pending", "approved", "approved"), texts(items, "reviewStatus"));
+        assertEquals("Add the venue address.", items.get(0).get("rejectionReason").asText());
+        assertTrue(items.get(1).get("rejectionReason").isNull());
+
+        JsonNode first = get(path + "?limit=3", owner).json();
+        JsonNode second = get(path + "?limit=3&cursor=" + first.get("nextCursor").asText(), owner).json();
+        assertEquals(List.of(cancelled.toString()), texts(second.get("items"), "id"));
+        assertTrue(second.get("nextCursor").isNull());
+        assertEquals(List.of(removed.toString()), texts(get(path + "?status=removed", staff).json().get("items"), "id"));
+        assertEquals(List.of(pending.toString()), texts(get(path + "?status=pending_review", owner).json().get("items"), "id"));
+
+        assertEquals(400, get(path + "?status=lost", owner).status());
+        assertEquals(403, get(path, newUser("stranger")).status());
+        assertEquals(401, get(path, null).status());
+        assertEquals(404, get("/v1/organizers/" + UUID.randomUUID() + "/events", owner).status());
+    }
+
+    @Test
     void myOrganizersListsOnlyTheTeamsIBelongTo() throws Exception {
         TestUser owner = newUser("owner");
         TestUser mate = newUser("mate");

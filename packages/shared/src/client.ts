@@ -208,6 +208,7 @@ export function createApiClient(config: ApiClientConfig) {
       update: (id: string, b: Record<string, unknown>) => patch<T.OrganizerDetail>(`/v1/organizers/${enc(id)}`, b),
       requestVerification: (id: string, evidence: string) => post<void>(`/v1/organizers/${enc(id)}/verification-request`, { evidence }),
       analytics: (id: string, days = 30) => get<T.OrganizerAnalytics>(`/v1/organizers/${enc(id)}/analytics`, { days }),
+      events: (id: string, q: { status?: T.EventStatus; cursor?: string; limit?: number } = {}) => get<T.Page<T.OrganizerEvent>>(`/v1/organizers/${enc(id)}/events`, q),
       announce: (id: string, eventId: string, message: string) => post<void>(`/v1/organizers/${enc(id)}/announcements`, { eventId, message }),
     },
     search: {

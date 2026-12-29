@@ -180,6 +180,14 @@ export interface OrganizerEventStats {
 }
 export interface OrganizerAnalytics { totals: Omit<OrganizerEventStats, 'eventId' | 'title' | 'startsAt' | 'status'>; events: OrganizerEventStats[] }
 
+export type ReviewStatus = 'pending' | 'approved' | 'rejected';
+/** `GET /v1/organizers/{id}/events` (team only): `status` says where the event is, `reviewStatus` whether moderation passed. */
+export interface OrganizerEvent extends EventCard {
+  reviewStatus?: ReviewStatus | null;
+  /** The moderator's note to the organiser; only for `status: 'rejected'`. */
+  rejectionReason?: string | null;
+}
+
 export interface VenueDetail extends VenueSummary {
   description: string | null; images: ImageRef[]; website: string | null; instagramHandle: string | null;
   openingHours: Record<string, string> | null; organizers: OrganizerSummary[]; upcoming: EventCard[]; canEdit: boolean;
