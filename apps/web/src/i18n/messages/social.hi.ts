@@ -205,6 +205,7 @@ export const socialHi: typeof socialEn = {
     metaDescription: 'IRL Around पर विकल्पों पर वोट कीजिए और प्लान में जुड़िए।',
     gone: 'यह न्योता लिंक अब काम नहीं करता।',
     goneBody: 'अपने दोस्त से नया लिंक माँगिए।',
+    alreadyIn: 'पहले से इस प्लान में हैं? इसे खोलें',
   },
   communities: {
     title: 'कम्युनिटी',

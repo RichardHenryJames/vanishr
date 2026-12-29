@@ -204,6 +204,7 @@ export const socialEn = {
     metaDescription: 'Vote on the options and join the plan on IRL Around.',
     gone: 'This invite link does not work any more.',
     goneBody: 'Ask your friend to send a new one.',
+    alreadyIn: 'Already in this plan? Open it',
   },
   communities: {
     title: 'Communities',

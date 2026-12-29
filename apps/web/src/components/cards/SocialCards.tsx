@@ -74,6 +74,7 @@ function PlanStatus({ status }: { status: PlanSummary['status'] }) {
 export function PlanCard({ plan, className, timezone = 'Asia/Kolkata' }: { plan: PlanSummary; className?: string; timezone?: string }) {
   const { locale, t, tn } = useI18n();
   const when = plan.timeLabel ?? (plan.startsAt ? formatEventWhen(plan.startsAt, timezone, locale) : null);
+  const href = routes.plan(plan.id);
   return (
     <article data-vt-card className={cn('press-within relative flex h-full flex-col gap-3 overflow-hidden rounded-card bg-raised p-4 shadow-card', className)}>
       <div className="flex items-start justify-between gap-3">
@@ -81,7 +82,11 @@ export function PlanCard({ plan, className, timezone = 'Asia/Kolkata' }: { plan:
         <span className="text-caption font-bold text-fg-2">{tn('cards.planOptions', plan.optionCount)}</span>
       </div>
       <div className="min-w-0">
-        <h3 className="line-clamp-2 text-event-title">{plan.title}</h3>
+        <h3 className="line-clamp-2 text-event-title">
+          <LinkOrText href={href} id={plan.id} label={t('cards.viewPlan', { title: plan.title })}>
+            {plan.title}
+          </LinkOrText>
+        </h3>
         {when ? <p className="mt-0.5 text-secondary text-fg-2">{when}</p> : null}
       </div>
       <div className="mt-auto flex items-center justify-between gap-2">
