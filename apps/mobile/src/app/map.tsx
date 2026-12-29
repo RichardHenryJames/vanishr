@@ -61,7 +61,7 @@ export default function MapScreen() {
   const [category, setCategory] = useState<string | null>(params.category ?? null);
   const [area, setArea] = useState<{ city: string; bbox: string } | null>(null);
   const [moved, setMoved] = useState<{ city: string; bounds: LngLatBounds } | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selection, setSelection] = useState<{ key: string; id: string } | null>(null);
   const [failed, setFailed] = useState(false);
   const [mapKey, setMapKey] = useState(0);
   const [citySheet, setCitySheet] = useState(false);
@@ -81,6 +81,10 @@ export default function MapScreen() {
   const origin = focus ?? city?.center ?? null;
   const bbox = area && area.city === slug ? area.bbox : origin ? areaAround(origin, focus ? 3 : Math.min(40, city?.radiusKm ?? 25)) : null;
   const movedHere = moved && moved.city === slug ? moved.bounds : null;
+  // A selection belongs to one set of results; changing the area or filters starts again at the first card.
+  const resultKey = `${mode}|${bbox}|${when}|${free}|${category}`;
+  const selectedId = selection?.key === resultKey ? selection.id : null;
+  const setSelectedId = (id: string) => setSelection({ key: resultKey, id });
 
   const eventsQuery = useQuery({
     queryKey: ['map-events', slug, bbox, when, free, category, lang],
@@ -159,7 +163,6 @@ export default function MapScreen() {
   const searchHere = () => {    if (!movedHere || !slug) return;
     setArea({ city: slug, bbox: movedHere.map((n) => n.toFixed(5)).join(',') });
     setMoved(null);
-    setSelectedId(null);
   };
 
   const categories = meta.data?.categories ?? [];
@@ -202,10 +205,7 @@ export default function MapScreen() {
           { value: 'places', label: t('discovery.map.places') },
         ]}
         value={mode}
-        onChange={(m) => {
-          setMode(m);
-          setSelectedId(null);
-        }}
+        onChange={setMode}
       />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
         {mode === 'events' ? (
@@ -382,6 +382,7 @@ export default function MapScreen() {
           {items.length ? (
             <Animated.View key={mode} entering={FadeInDown.springify().damping(20)} exiting={FadeOutDown.duration(160)}>
               <FlatList
+                key={resultKey}
                 ref={pager}
                 testID="map-pager"
                 horizontal
@@ -423,7 +424,6 @@ export default function MapScreen() {
         onPicked={(next) => {
           setMoved(null);
           setArea(null);
-          setSelectedId(null);
           zoom.current = 11;
           router.setParams({ lat: '', lng: '' });
           if (next.slug === slug) camera.current?.flyTo({ center: [next.center.lng, next.center.lat], zoom: 11, duration: 700 });
