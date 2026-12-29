@@ -9,7 +9,7 @@ import { EventCard } from '@/cards/EventCard';
 import { CollectionCard, CommunityCard, GoingPlanCard, HangoutCard, PlanCard, VenueCard } from '@/cards/cards';
 import { CategoryStrip } from './CategoryStrip';
 import { HeroSlide } from './HeroSlide';
-import { openCommunity, openCreatePlan, openEvent, openExplore, openPlan, openVenue, seeAllAction } from './nav';
+import { openCollection, openCommunity, openCreatePlan, openEvent, openExplore, openPlan, openVenue, seeAllAction } from './nav';
 
 export function useRailWidths() {
   const { width } = useWindowDimensions();
@@ -85,7 +85,7 @@ export const HomeSectionView = memo(function HomeSectionView({ section }: { sect
             keyFor={(h) => h.id}
             itemWidth={widths.place}
             accessibilityLabel={section.title}
-            renderItem={(h) => <HangoutCard hangout={h} surface={surface} onPress={() => openVenue(h, surface)} />}
+            renderItem={(h) => <HangoutCard hangout={h} surface={surface} onPress={() => openVenue(h, surface, h.viewerDate ?? undefined)} />}
           />
         </View>
       );
@@ -152,7 +152,13 @@ export const HomeSectionView = memo(function HomeSectionView({ section }: { sect
       return (
         <View>
           {header}
-          <Rail data={section.items} keyFor={(c) => c.id} itemWidth={widths.event} accessibilityLabel={section.title} renderItem={(c) => <CollectionCard collection={c} />} />
+          <Rail
+            data={section.items}
+            keyFor={(c) => c.id}
+            itemWidth={widths.event}
+            accessibilityLabel={section.title}
+            renderItem={(c) => <CollectionCard collection={c} surface={surface} onPress={() => openCollection(c, surface)} />}
+          />
         </View>
       );
     default:

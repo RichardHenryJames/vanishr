@@ -75,6 +75,11 @@ export const discoveryHi: typeof discoveryEn = {
     title: 'अड्डे', subtitle: '{city} में लोग कहाँ जा रहे हैं', allTypes: 'सारी जगहें', sortLabel: 'जगहों का क्रम', sortPopular: 'मशहूर',
     sortNearest: 'सबसे पास', sortGoing: 'सबसे ज़्यादा लोग', date: 'किस दिन', pickDate: 'तारीख़ चुनें', search: 'जगह खोजें', emptyTitle: 'कोई जगह नहीं मिली',
     emptyBody: 'कोई और तरह की जगह चुनें या खोज मिटाएँ।', nobodyTitle: 'इस दिन अभी कोई नहीं जा रहा', nobodyBody: 'पहले आप बनिए: कोई जगह खोलें और बताएँ कि आप जा रहे हैं।',
-    showPopular: 'मशहूर जगहें दिखाएँ', quickGoing: 'मैं जा रहा/रही हूँ', errorTitle: 'जगहें लोड नहीं हो पाईं',
+    showPopular: 'मशहूर जगहें दिखाएँ', quickGoing: 'मैं जा रहा/रही हूँ', errorTitle: 'जगहें लोड नहीं हो पाईं', youreGoingOn: 'आप जा रहे हैं · {day}',
+  },
+  collection: {
+    label: 'चुनिंदा संग्रह', picks_one: '{count} सुझाव', picks_other: '{count} सुझाव', emptyTitle: 'फ़िलहाल यहाँ कुछ नहीं',
+    emptyBody: 'यह सूची अपडेट हो रही है। तब तक “खोजें” में कुछ नया देखिए।', notFoundTitle: 'यह संग्रह अब मौजूद नहीं है',
+    notFoundBody: 'शायद इसे हटा दिया गया है। देखने को और भी बहुत कुछ है।', errorTitle: 'संग्रह लोड नहीं हो पाया', share: 'IRL Around पर {title}',
   },
 };

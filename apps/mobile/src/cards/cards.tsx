@@ -1,13 +1,15 @@
 import { memo } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
-import { aspect, radius, space, type CollectionRef, type CommunitySummary, type GoingPlan, type HangoutCard as Hangout, type PlanSummary, type UserSummary, type VenueSummary } from '@irl/shared';
+import Animated, { ZoomIn } from 'react-native-reanimated';
+import { aspect, radius, space, type CollectionRef, type CommunitySummary, type GoingPlan, type HangoutCard as Hangout, type Lang, type PlanSummary, type UserSummary, type VenueSummary } from '@irl/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
 import { useVenueTypeName } from '@/api/meta';
 import { PressableScale } from '@/motion/PressableScale';
 import { sharedCover } from '@/motion/shared';
 import { useCoverTag } from '@/features/discovery/transition';
+import { DEFAULT_TIMEZONE } from '@/features/discovery/city';
+import { addDays, todayKey } from '@/features/discovery/time';
 import { Text } from '@/ui/Text';
 import { Img } from '@/ui/Img';
 import { PlaceArt } from '@/ui/PlaceArt';
@@ -40,19 +42,49 @@ export interface PlaceCardProps<T> {
   item?: T;
 }
 
-export const HangoutCard = memo(function HangoutCard({ hangout, onPress, onGoing, style, testID, surface = 'list' }: Omit<PlaceCardProps<Hangout>, 'item'> & { hangout: Hangout; onGoing?: () => void }) {
+/** "today", "tomorrow" or "Sat 3 Jan". */
+function shortDay(date: string, lang: Lang, today: string, t: ReturnType<typeof useT>['t']): string {
+  if (date === today) return t('common.today');
+  if (date === addDays(today, 1)) return t('common.tomorrow');
+  const parts = dateParts(date, lang);
+  return `${parts.weekday} ${parts.day} ${parts.month}`;
+}
+
+export const HangoutCard = memo(function HangoutCard({
+  hangout,
+  onPress,
+  onGoing,
+  onMakePlan,
+  style,
+  testID,
+  surface = 'list',
+}: Omit<PlaceCardProps<Hangout>, 'item'> & { hangout: Hangout; onGoing?: () => void; onMakePlan?: () => void }) {
   const { colors } = useTheme();
-  const { t, tp } = useT();
+  const { t, tp, lang } = useT();
   const typeName = useVenueTypeName()(hangout.venueType);
   const distance = distanceText(hangout.distanceKm);
   const coverTag = useCoverTag('venue', hangout.id, surface);
   const count = hangout.going.count;
   const line = [typeName, hangout.locality].filter(Boolean).join(' · ');
+  const going = hangout.viewerGoing === true;
+  const youGoing = going
+    ? hangout.viewerDate
+      ? t('discovery.hangouts.youreGoingOn', { day: shortDay(hangout.viewerDate, lang, todayKey(DEFAULT_TIMEZONE), t) })
+      : t('discovery.event.goingDone')
+    : null;
   return (
     <View style={style}>
-      <PressableScale testID={testID} kind="card" onPress={onPress} accessibilityLabel={[hangout.name, line, distance, tp('going.count', count)].filter(Boolean).join(', ')}>
+      <PressableScale testID={testID} kind="card" onPress={onPress} accessibilityLabel={[hangout.name, youGoing, line, distance, tp('going.count', count)].filter(Boolean).join(', ')}>
         <Animated.View {...coverTag} style={styles.venueCover}>
           <VenueCover venue={hangout} style={StyleSheet.absoluteFill} />
+          {youGoing ? (
+            <Animated.View entering={ZoomIn.springify().damping(14)} style={[styles.youGoing, { backgroundColor: colors.accent }]}>
+              <Icon name="checkmark-circle" size={14} color={colors.textOnAccent} />
+              <Text variant="caption" weight={800} tone="onAccent" numberOfLines={1} maxFontSizeMultiplier={1.4}>
+                {youGoing}
+              </Text>
+            </Animated.View>
+          ) : null}
           <View style={styles.badges}>
             {distance ? <Badge tone="onImage" icon="navigate" label={distance} /> : null}
             {hangout.confidence === 'demo' ? <Badge tone="onImage" label={t('common.sample')} /> : null}
@@ -74,12 +106,18 @@ export const HangoutCard = memo(function HangoutCard({ hangout, onPress, onGoing
           <Attribution text={hangout.attribution} />
         </View>
       </PressableScale>
-      {onGoing ? (
+      {onGoing && !going ? (
         <PressableScale haptic="toggle" onPress={onGoing} accessibilityLabel={`${t('discovery.hangouts.quickGoing')}: ${hangout.name}`} style={[styles.quick, { backgroundColor: colors.accent }]}>
           <Icon name="walk" size={16} color={colors.textOnAccent} />
           <Text variant="meta" tone="onAccent">
             {t('discovery.hangouts.quickGoing')}
           </Text>
+        </PressableScale>
+      ) : null}
+      {onMakePlan && going ? (
+        <PressableScale haptic="tick" onPress={onMakePlan} accessibilityLabel={`${t('going.makePlan')}: ${hangout.name}`} style={[styles.quick, { backgroundColor: colors.violetSoft }]}>
+          <Icon name="people" size={16} color={colors.text} />
+          <Text variant="meta">{t('going.makePlan')}</Text>
         </PressableScale>
       ) : null}
     </View>
@@ -199,23 +237,31 @@ export const GoingPlanCard = memo(function GoingPlanCard({ plan, onPress, onMake
   );
 });
 
-/** Editorial collection. The API has no public list of its items, so it is shown, not opened. */
-export const CollectionCard = memo(function CollectionCard({ collection, style }: { collection: CollectionRef; style?: StyleProp<ViewStyle> }) {
+/** Editorial collection: opens its picks. */
+export const CollectionCard = memo(function CollectionCard({ collection, onPress, style, testID, surface = 'list' }: Omit<PlaceCardProps<CollectionRef>, 'item'> & { collection: CollectionRef }) {
   const { colors } = useTheme();
+  const coverTag = useCoverTag('collection', collection.id, surface);
   return (
-    <View style={[styles.collection, style]} accessible accessibilityLabel={[collection.title, collection.subtitle].filter(Boolean).join(', ')}>
-      {collection.cover ? <Img image={collection.cover} style={StyleSheet.absoluteFill} /> : <PlaceArt seed={collection.id} categoryId="culture" style={StyleSheet.absoluteFill} />}
-      <View style={[styles.collectionText, { backgroundColor: colors.overlay }]}>
-        <Text variant="eventTitle" tone="onDark" numberOfLines={2}>
-          {collection.title}
-        </Text>
-        {collection.subtitle ? (
-          <Text variant="caption" tone="onDark" numberOfLines={1}>
-            {collection.subtitle}
-          </Text>
-        ) : null}
+    <PressableScale testID={testID} kind="card" onPress={onPress} accessibilityLabel={[collection.title, collection.subtitle].filter(Boolean).join(', ')} style={style}>
+      <View style={styles.collection}>
+        <Animated.View {...coverTag} style={StyleSheet.absoluteFill}>
+          {collection.cover ? <Img image={collection.cover} style={StyleSheet.absoluteFill} /> : <PlaceArt seed={collection.id} categoryId="culture" style={StyleSheet.absoluteFill} />}
+        </Animated.View>
+        <View style={[styles.collectionText, { backgroundColor: colors.overlay }]}>
+          <View style={styles.flex}>
+            <Text variant="eventTitle" tone="onDark" numberOfLines={2}>
+              {collection.title}
+            </Text>
+            {collection.subtitle ? (
+              <Text variant="caption" tone="onDark" numberOfLines={1}>
+                {collection.subtitle}
+              </Text>
+            ) : null}
+          </View>
+          <Icon name="arrow-forward" size={20} color={colors.textOnDark} />
+        </View>
       </View>
-    </View>
+    </PressableScale>
   );
 });
 
@@ -246,7 +292,7 @@ export const CommunityCard = memo(function CommunityCard({ community, onPress, s
 export const PlanCard = memo(function PlanCard({ plan, onPress, style, testID }: { plan: PlanSummary; onPress: () => void; style?: StyleProp<ViewStyle>; testID?: string }) {
   const { colors } = useTheme();
   const { t, tp, lang } = useT();
-  const when = plan.startsAt ? eventWhen(plan.startsAt, 'Asia/Kolkata', lang) : (plan.timeLabel ?? '');
+  const when = plan.startsAt ? eventWhen(plan.startsAt, plan.timeZone ?? 'Asia/Kolkata', lang) : (plan.timeLabel ?? '');
   const statusTone = plan.status === 'finalized' ? 'accent' : plan.status === 'cancelled' ? 'danger' : 'violet';
   return (
     <PressableScale testID={testID} kind="card" onPress={onPress} accessibilityLabel={`${plan.title}, ${when}, ${t(`plans.status_${plan.status}`)}`} style={[styles.boxed, styles.plan, { backgroundColor: colors.surfaceRaised }, style]}>
@@ -316,5 +362,6 @@ const styles = StyleSheet.create({
   goingBottom: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[3], paddingBottom: space[2], minHeight: 44 },
   planLink: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, justifyContent: 'center' },
   collection: { aspectRatio: 4 / 3, borderRadius: radius.card, overflow: 'hidden', justifyContent: 'flex-end' },
-  collectionText: { padding: space[3], gap: 2 },
+  collectionText: { flexDirection: 'row', alignItems: 'center', gap: space[2], padding: space[3] },
+  youGoing: { position: 'absolute', top: space[2], left: space[2], maxWidth: '92%', flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: radius.pill, paddingHorizontal: space[3], paddingVertical: 4 },
 });

@@ -49,6 +49,7 @@ export function useVenueGoing(venueId: string | undefined, range: { from?: strin
       client.setQueryData<VenueGoing>(key, (current) => mergeGoing(current, data));
       void client.invalidateQueries({ queryKey: ['me'] });
       void client.invalidateQueries({ queryKey: ['home'] });
+      void client.invalidateQueries({ queryKey: ['hangouts'] });
       if (visibility) {
         haptics.success();
         void maybeAskForPush();

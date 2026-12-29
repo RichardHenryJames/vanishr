@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { radius, space, type HangoutCard as Hangout } from '@irl/shared';
 import { api } from '@/api/client';
+import { queryClient } from '@/api/queryClient';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fontFor } from '@/theme/fonts';
 import { useT } from '@/i18n/useT';
@@ -33,7 +34,7 @@ import { cityDisplayName, useCurrentCity } from '@/features/discovery/city';
 import { calendarBounds, DateCalendar } from '@/features/discovery/DateCalendar';
 import { apiIcon } from '@/features/discovery/icons';
 import { CardSkeletons, PageFooter } from '@/features/discovery/listBits';
-import { openCreateGoing, openMap, openVenue } from '@/features/discovery/nav';
+import { openCreateGoing, openCreatePlan, openMap, openVenue } from '@/features/discovery/nav';
 import { addDays, todayKey } from '@/features/discovery/time';
 import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 
@@ -74,6 +75,17 @@ export default function HangoutsScreen() {
   useEffect(() => {
     track('hangouts_view', { surface: 'hangouts' });
   }, []);
+
+  // The "I'm going" flow is another screen; refresh the cards' going state when it closes.
+  const quickGoing = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (!quickGoing.current) return;
+      quickGoing.current = false;
+      void queryClient.invalidateQueries({ queryKey: ['hangouts'] });
+      void queryClient.invalidateQueries({ queryKey: ['home'] });
+    }, []),
+  );
 
   useEffect(() => {
     const timer = setTimeout(() => setQ(input.trim()), 300);
@@ -261,7 +273,13 @@ export default function HangoutsScreen() {
                     surface="hangouts"
                     testID={`hangout-${place.id}`}
                     onPress={() => openVenue(place, 'hangouts', selectedDate === today ? undefined : selectedDate)}
-                    onGoing={() => requireSignIn('going', () => openCreateGoing({ venueId: place.id, date: selectedDate }))}
+                    onGoing={() =>
+                      requireSignIn('going', () => {
+                        quickGoing.current = true;
+                        openCreateGoing({ venueId: place.id, date: selectedDate });
+                      })
+                    }
+                    onMakePlan={() => openCreatePlan({ venueId: place.id, date: place.viewerDate ?? selectedDate })}
                   />
                 </Entrance>
               ) : (

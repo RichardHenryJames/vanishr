@@ -74,6 +74,11 @@ export const discoveryEn = {
     title: 'Hangouts', subtitle: 'Places people are heading in {city}', allTypes: 'All places', sortLabel: 'Sort places', sortPopular: 'Popular',
     sortNearest: 'Nearest', sortGoing: 'Most going', date: 'Going on', pickDate: 'Pick a date', search: 'Search places', emptyTitle: 'No places match',
     emptyBody: 'Try another type or clear your search.', nobodyTitle: 'Nobody yet on this day', nobodyBody: 'Be the first: open a place and say you are going.',
-    showPopular: 'Show popular places', quickGoing: "I'm going", errorTitle: "Couldn't load places",
+    showPopular: 'Show popular places', quickGoing: "I'm going", errorTitle: "Couldn't load places", youreGoingOn: "You're going · {day}",
+  },
+  collection: {
+    label: 'Curated collection', picks_one: '{count} pick', picks_other: '{count} picks', emptyTitle: 'Nothing here right now',
+    emptyBody: 'This list is being refreshed. Have a look around in Explore.', notFoundTitle: "This collection isn't available",
+    notFoundBody: 'It may have been taken down. There is plenty more to see.', errorTitle: "Couldn't load this collection", share: '{title} on IRL Around',
   },
 };

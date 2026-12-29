@@ -8,11 +8,13 @@ import type { SharedKind } from '@/motion/shared';
  */
 const store = createStore<{ claim: string | null }>({ claim: null });
 
-export function claimCover(kind: SharedKind, id: string, surface: string) {
+type CoverKind = SharedKind | 'collection';
+
+export function claimCover(kind: CoverKind, id: string, surface: string) {
   store.set({ claim: `${kind}:${id}:${surface}` });
 }
 
-export function useCoverTag(kind: SharedKind, id: string, surface: string): { sharedTransitionTag?: string } {
+export function useCoverTag(kind: CoverKind, id: string, surface: string): { sharedTransitionTag?: string } {
   const reduced = useReducedMotionPref();
   const yielded = store.use((s) => s.claim !== null && s.claim.startsWith(`${kind}:${id}:`) && s.claim !== `${kind}:${id}:${surface}`);
   return reduced || yielded ? {} : { sharedTransitionTag: `${kind}-cover-${id}` };

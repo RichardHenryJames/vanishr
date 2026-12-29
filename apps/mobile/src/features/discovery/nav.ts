@@ -1,5 +1,5 @@
 import { router, type Href } from 'expo-router';
-import type { EventCard, VenueSummary } from '@irl/shared';
+import type { CollectionRef, EventCard, VenueSummary } from '@irl/shared';
 import { queryClient } from '@/api/queryClient';
 import { track } from '@/analytics/track';
 import { parseLink } from '@/linking/parse';
@@ -10,6 +10,13 @@ const seg = encodeURIComponent;
 /** Cards seed this so the detail screen can draw its cover and title at once, before the full record arrives. */
 export const eventPreviewKey = (citySlug: string, slug: string) => ['eventPreview', citySlug, slug] as const;
 export const venuePreviewKey = (citySlug: string, slug: string) => ['venuePreview', citySlug, slug] as const;
+export const collectionPreviewKey = (id: string) => ['collectionPreview', id] as const;
+
+export function openCollection(collection: CollectionRef, surface: string) {
+  claimCover('collection', collection.id, surface);
+  queryClient.setQueryData(collectionPreviewKey(collection.id), collection);
+  router.push(`/collection/${seg(collection.id)}` as Href);
+}
 
 export function openEvent(event: EventCard, surface: string) {
   claimCover('event', event.id, surface);
@@ -51,7 +58,7 @@ export function openSearch(params: { q?: string; tab?: string } = {}) {
   router.push({ pathname: '/search', params: clean(params) } as unknown as Href);
 }
 
-export function openMap(params: { mode?: 'events' | 'places'; category?: string; lat?: number; lng?: number; when?: string; free?: string } = {}) {
+export function openMap(params: { mode?: 'events' | 'places'; category?: string; lat?: number; lng?: number; when?: string; date?: string; free?: string; priceMax?: number } = {}) {
   router.push({ pathname: '/map', params: clean(params) } as unknown as Href);
 }
 

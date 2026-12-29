@@ -2,9 +2,9 @@ import type { TargetRef } from '@irl/shared';
 
 /**
  * Maps every way into the app (https App Links on the IRL web host, irlaround:// links, notification targets) to a route.
- * Public web paths: /:city/events|venues|communities/:slug, /p/:token, /u/:username, /o/:slug. App routes (/plan/:id,
- * /inbox/:id, /event/:city/:slug ...) are accepted too. The root becomes "/" so the index route decides where to go.
- * Unknown input returns null.
+ * Public web paths: /:city/events|venues|communities/:slug, /collections/:id, /p/:token, /u/:username, /o/:slug. App routes
+ * (/plan/:id, /inbox/:id, /event/:city/:slug ...) are accepted too. The root becomes "/" so the index route decides where
+ * to go. Unknown input returns null.
  */
 const SEGMENT = /^[A-Za-z0-9][A-Za-z0-9_.~-]{0,199}$/;
 const COLLECTION: Record<string, string> = { events: 'event', venues: 'venue', communities: 'community' };
@@ -48,6 +48,7 @@ export function parseLink(input: string, opts: { webHost?: string } = {}): strin
   if (segments.length === 0) return '/';
   if (APP_PATHS.has(segments.join('/'))) return `/${segments.join('/')}`;
   if (segments.length === 2 && SHORT.has(segments[0]!)) return `/${first}/${second}`;
+  if (segments.length === 2 && (segments[0] === 'collections' || segments[0] === 'collection')) return `/collection/${second}`;
   if (segments.length === 3 && APP_DETAIL.has(segments[0]!)) return `/${first}/${second}/${third}`;
   if (segments.length === 3 && COLLECTION[segments[1]!]) return `/${COLLECTION[segments[1]!]}/${first}/${third}`;
   return null;
