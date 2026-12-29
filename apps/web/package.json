@@ -7,7 +7,9 @@
     "node": ">=22.12"
   },
   "scripts": {
+    "predev": "node scripts/copy-maplibre-worker.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-maplibre-worker.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -23,6 +25,7 @@
     "@irl/shared": "file:../../packages/shared",
     "@tanstack/react-query": "^5.108.9",
     "lucide-react": "^1.94.0",
+    "maplibre-gl": "^6.23.1",
     "motion": "^15.0.3",
     "next": "^16.5.3",
     "react": "^19.3.1",

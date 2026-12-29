@@ -5,7 +5,7 @@ import nextTs from 'eslint-config-next/typescript';
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'node_modules/**', 'e2e/mock-api/**', 'playwright-report/**', 'test-results/**', '.scratch/**', 'public/sw.js']),
+  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'node_modules/**', 'e2e/mock-api/**', 'playwright-report/**', 'test-results/**', '.scratch/**', 'public/sw.js', 'public/vendor/**']),
   {
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
