@@ -12,7 +12,7 @@ Owner order: write the code completely first; run tests/emulator later. Verify w
 - [x] 5. Create: event (+ `?edit=`), plan (prefill from venue/date/event), community, "I'm going"; map pin picker; drafts.
 - [x] 6. Activity (All, Unread, Invites, Requests) and inbox: `/activity`, `/inbox`, `/inbox/[id]`; shell links (side nav, phone header inbox button, profile rows).
 - [x] 7. Organiser tools: `/organizer` (list, create), `/organizer/[id]` (insights with charts, events edit/cancel, updates, settings + verification).
-- [ ] 8. Admin: `/admin/**` (strings `admin.*`).
+- [x] 8. Admin: `/admin/**` (overview, people, events queue/featured/duplicates/merge + staff edit at `/admin/events/[id]`, places, organisers, communities, reports, cities, sources + CSV import dry run/apply, collections, analytics, audit); strings `admin.*`; 404 for non-staff (cities admin only).
 - [ ] 9. Final typecheck, lint, unit tests, report.
 
 ## Changes to shared foundation files (small, additive)

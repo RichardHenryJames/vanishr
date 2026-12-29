@@ -20,6 +20,9 @@ interface ConfirmDialogProps {
   onConfirm: () => Promise<unknown> | unknown;
 }
 
+/** Thrown by `onConfirm` when the fields inside the dialog already show what is wrong: stay open, add no message. */
+export class InvalidFields extends Error {}
+
 /** "Are you sure?" with a busy state and the server's answer shown in place when it refuses. */
 export function ConfirmDialog(props: ConfirmDialogProps) {
   return props.open ? <Inner {...props} /> : null;
@@ -38,7 +41,7 @@ function Inner({ onClose, title, body, confirmLabel, danger, children, disabled,
       await onConfirm();
       onClose();
     } catch (e) {
-      setError(errorText(e));
+      setError(e instanceof InvalidFields ? null : errorText(e));
       setBusy(false);
     }
   };

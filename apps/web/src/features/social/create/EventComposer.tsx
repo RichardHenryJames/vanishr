@@ -1,7 +1,7 @@
 'use client';
 
 import { eventPath, type City, type EventDetail, type EventInput, type ImageRef } from '@irl/shared';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Clock, Eye, Globe, Link2, MapPin, PartyPopper, Share2, Trash2, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useState, type FormEvent } from 'react';
@@ -133,7 +133,7 @@ export function fromEvent(event: EventDetail, cityId: string): EventValues {
   };
 }
 
-function useValidate(city: City, unchangedStart: string | null) {
+function useValidate(city: City, unchangedStart: string | null, locationOptional: boolean) {
   const { t } = useI18n();
   return (v: EventValues): Record<string, string> => {
     const e: Record<string, string> = {};
@@ -151,10 +151,11 @@ function useValidate(city: City, unchangedStart: string | null) {
     }
     const loc = v.location;
     if (loc.mode === 'place') {
-      if (!loc.venue) e.venueId = t('social.event.errorLocation');
+      if (!loc.venue && !locationOptional) e.venueId = t('social.event.errorLocation');
     } else {
-      if (!loc.point) e.location = t('social.event.errorLocation');
-      else if (!insideCity(loc.point, city)) e.location = t('social.location.tooFar', { city: city.name });
+      if (!loc.point) {
+        if (!locationOptional) e.location = t('social.event.errorLocation');
+      } else if (!insideCity(loc.point, city)) e.location = t('social.location.tooFar', { city: city.name });
       if (loc.locationName.trim().length > 120) e.locationName = t('social.event.errorName');
       if (loc.address.trim().length > 300) e.address = t('social.event.errorAddress');
     }
@@ -252,17 +253,19 @@ interface FormProps {
   patch: (change: Partial<EventValues>) => void;
   editing: EventDetail | null;
   restored: boolean;
+  /** Staff editing from the dashboard: only the fields the admin endpoint takes. */
+  staff?: boolean;
   onDiscard: () => void;
   onSubmit: (input: EventInput) => Promise<void>;
 }
 
-function Form({ values, patch, editing, restored, onDiscard, onSubmit }: FormProps) {
+function Form({ values, patch, editing, restored, staff = false, onDiscard, onSubmit }: FormProps) {
   const { t, locale } = useI18n();
   const { meta, city: current } = useMeta();
   const localName = useLocalName();
   const errorText = useApiErrorText();
   const city = meta.cities.find((c) => c.id === values.cityId) ?? current;
-  const validate = useValidate(city, editing?.startsAt ?? null);
+  const validate = useValidate(city, editing?.startsAt ?? null, editing !== null && !editing.venueDetail && !editing.location);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -329,19 +332,21 @@ function Form({ values, patch, editing, restored, onDiscard, onSubmit }: FormPro
               </Select>
             </Field>
           </div>
-          <div data-field="extraCategoryIds">
-            <p className="mb-2 text-meta font-extrabold">{t('social.event.moreCategories')}</p>
-            <div className="flex flex-wrap gap-2">
-              {meta.categories
-                .filter((c) => c.id !== values.categoryId)
-                .map((c) => (
-                  <Chip key={c.id} selected={values.extraCategoryIds.includes(c.id)} onSelectedChange={(on) => toggleExtra(c.id, on)} disabled={!values.extraCategoryIds.includes(c.id) && values.extraCategoryIds.length >= 3} icon={<ApiIcon name={c.icon} size={14} />}>
-                    {localName(c.names)}
-                  </Chip>
-                ))}
+          {staff ? null : (
+            <div data-field="extraCategoryIds">
+              <p className="mb-2 text-meta font-extrabold">{t('social.event.moreCategories')}</p>
+              <div className="flex flex-wrap gap-2">
+                {meta.categories
+                  .filter((c) => c.id !== values.categoryId)
+                  .map((c) => (
+                    <Chip key={c.id} selected={values.extraCategoryIds.includes(c.id)} onSelectedChange={(on) => toggleExtra(c.id, on)} disabled={!values.extraCategoryIds.includes(c.id) && values.extraCategoryIds.length >= 3} icon={<ApiIcon name={c.icon} size={14} />}>
+                      {localName(c.names)}
+                    </Chip>
+                  ))}
+              </div>
             </div>
-          </div>
-          {organizers.data && organizers.data.length > 0 ? (
+          )}
+          {!staff && organizers.data && organizers.data.length > 0 ? (
             <div data-field="organizerId">
               <Field label={t('social.event.postAs')} error={errors.organizerId}>
                 <Select value={values.organizerId} onChange={(e) => patch({ organizerId: e.target.value })}>
@@ -428,31 +433,33 @@ function Form({ values, patch, editing, restored, onDiscard, onSubmit }: FormPro
           </div>
         </FormSection>
 
-        <FormSection title={t('social.event.photos')}>
-          <div data-field="coverImageId">
-            <ImageUploader label={t('social.event.cover')} aspect={4 / 3} value={values.cover} onChange={(cover) => patch({ cover })} error={errors.coverImageId} />
-          </div>
-          <div data-field="imageIds">
-            <p className="mb-2 text-meta font-extrabold">{t('social.event.gallery', { max: MAX_IMAGES })}</p>
-            {values.images.length > 0 ? (
-              <ul className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {values.images.map((image, i) => (
-                  <li key={image.id} className="relative">
-                    <Img image={image} sizes="160px" ratio={1} credit="none" alt={image.alt ?? t('social.event.photoNumber', { n: i + 1 })} className="rounded-control" />
-                    <IconButton label={`${t('social.upload.remove')} ${i + 1}`} variant="glass" className="absolute end-1 top-1" onClick={() => patch({ images: values.images.filter((x) => x.id !== image.id) })}>
-                      <X size={16} aria-hidden="true" />
-                    </IconButton>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {values.images.length < MAX_IMAGES ? (
-              <div className="max-w-52">
-                <ImageUploader label={t('social.event.addPhoto')} aspect={1} value={null} onChange={(image) => image && patch({ images: [...values.images, image] })} error={errors.imageIds} />
-              </div>
-            ) : null}
-          </div>
-        </FormSection>
+        {staff ? null : (
+          <FormSection title={t('social.event.photos')}>
+            <div data-field="coverImageId">
+              <ImageUploader label={t('social.event.cover')} aspect={4 / 3} value={values.cover} onChange={(cover) => patch({ cover })} error={errors.coverImageId} />
+            </div>
+            <div data-field="imageIds">
+              <p className="mb-2 text-meta font-extrabold">{t('social.event.gallery', { max: MAX_IMAGES })}</p>
+              {values.images.length > 0 ? (
+                <ul className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                  {values.images.map((image, i) => (
+                    <li key={image.id} className="relative">
+                      <Img image={image} sizes="160px" ratio={1} credit="none" alt={image.alt ?? t('social.event.photoNumber', { n: i + 1 })} className="rounded-control" />
+                      <IconButton label={`${t('social.upload.remove')} ${i + 1}`} variant="glass" className="absolute end-1 top-1" onClick={() => patch({ images: values.images.filter((x) => x.id !== image.id) })}>
+                        <X size={16} aria-hidden="true" />
+                      </IconButton>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {values.images.length < MAX_IMAGES ? (
+                <div className="max-w-52">
+                  <ImageUploader label={t('social.event.addPhoto')} aspect={1} value={null} onChange={(image) => image && patch({ images: [...values.images, image] })} error={errors.imageIds} />
+                </div>
+              ) : null}
+            </div>
+          </FormSection>
+        )}
 
         <FormSection title={t('social.event.visibility')}>
           <div data-field="visibility">
@@ -549,11 +556,15 @@ function NewEvent({ organizerId }: { organizerId?: string }) {
   );
 }
 
-function EditLoaded({ event }: { event: EventDetail }) {
+/** What `PATCH /v1/admin/events/{id}` accepts. */
+const STAFF_FIELDS: ReadonlySet<string> = new Set(['title', 'description', 'categoryId', 'venueId', 'organizerId', 'locationName', 'address', 'location', 'startsAt', 'endsAt', 'priceMin', 'priceMax', 'currency', 'isFree', 'bookingUrl', 'visibility']);
+
+function EditLoaded({ event, staff }: { event: EventDetail; staff: boolean }) {
   const { t } = useI18n();
   const { meta, city } = useMeta();
   const router = useRouter();
   const toast = useToast();
+  const client = useQueryClient();
   const eventCity = meta.cities.find((c) => c.slug === event.citySlug) ?? city;
   const [base] = useState(() => fromEvent(event, eventCity.id));
   const [values, setValues] = useState(base);
@@ -563,36 +574,44 @@ function EditLoaded({ event }: { event: EventDetail }) {
       patch={(change) => setValues((v) => ({ ...v, ...change }))}
       editing={event}
       restored={false}
+      staff={staff}
       onDiscard={() => setValues(base)}
       onSubmit={async (input) => {
         const change = eventChanges(toEventInput(base, eventCity), input);
-        if (Object.keys(change).length > 0) await browserApi().events.update(event.id, change);
+        if (staff) {
+          const allowed = Object.fromEntries(Object.entries(change).filter(([key]) => STAFF_FIELDS.has(key)));
+          if (Object.keys(allowed).length > 0) await browserApi().admin.updateEvent(event.id, allowed);
+          await client.invalidateQueries({ queryKey: ['admin'] });
+        } else if (Object.keys(change).length > 0) {
+          await browserApi().events.update(event.id, change);
+        }
         toast({ tone: 'success', title: t('social.event.saved') });
-        router.push(eventPath(event.citySlug, event.slug));
+        router.push(staff ? '/admin/events' : eventPath(event.citySlug, event.slug));
         router.refresh();
       }}
     />
   );
 }
 
-function EditEvent({ id }: { id: string }) {
+function EditEvent({ id, staff }: { id: string; staff: boolean }) {
   const { t } = useI18n();
   const query = useQuery({ queryKey: ['edit-event', id], queryFn: () => browserApi().events.get(id), refetchOnMount: 'always', gcTime: 0 });
   if (query.isPending || query.isFetching) return <RowsSkeleton rows={4} height="h-40" />;
   if (query.isError) return <ErrorState onRetry={() => void query.refetch()} />;
   if (!query.data.canEdit) return <ErrorState title={t('social.event.cannotEdit')} body="" />;
-  return <EditLoaded event={query.data} />;
+  return <EditLoaded event={query.data} staff={staff} />;
 }
 
-/** `/create?type=event` (and `&edit=<id>` to change an event you manage). */
-export function EventComposer({ editId, organizerId }: { editId?: string; organizerId?: string }) {
+/** `/create?type=event` (and `&edit=<id>` to change an event you manage, or `/admin/events/<id>` for staff). */
+export function EventComposer({ editId, organizerId, staff = false }: { editId?: string; organizerId?: string; staff?: boolean }) {
   const { t } = useI18n();
   const isClient = useIsClient();
+  const back = staff ? { href: '/admin/events', label: t('admin.events.title') } : editId ? { href: '/organizer', label: t('social.organizer.title') } : { href: '/create', label: t('create.backToCreate') };
   return (
     <div className="mx-auto max-w-5xl">
-      <BackLink href={editId ? '/organizer' : '/create'}>{editId ? t('social.organizer.title') : t('create.backToCreate')}</BackLink>
+      <BackLink href={back.href}>{back.label}</BackLink>
       <PageHeader title={editId ? t('social.event.editTitle') : t('social.event.newTitle')} />
-      {!isClient ? <RowsSkeleton rows={4} height="h-40" /> : editId ? <EditEvent id={editId} /> : <NewEvent organizerId={organizerId} />}
+      {!isClient ? <RowsSkeleton rows={4} height="h-40" /> : editId ? <EditEvent id={editId} staff={staff} /> : <NewEvent organizerId={organizerId} />}
     </div>
   );
 }
