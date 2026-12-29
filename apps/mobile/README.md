@@ -9,7 +9,8 @@ Android and iOS app (Expo SDK 59, React Native 0.89, Expo Router, TypeScript). S
 cd apps\mobile
 npm ci
 Copy-Item .env.example .env.local     # edit: API URL (emulator http://10.0.2.2:8080, or "mock" for sample data)
-npm run typecheck; npm run lint; npm test
+npm run typecheck; npm run lint
+npm test                              # Jest is set up but there are no tests yet (they come in the test phase)
 npx expo run:android                  # development build on an emulator or device (the first run takes a while)
 npx expo start                        # then open the installed development build
 ```

@@ -5,9 +5,16 @@ Owner: mobile engineer. Updated after every step; read top to bottom to continue
 ## Resume state (read first)
 
 * Session 7 (mobile shell, 28 Dec ~21:30 PT). Owner's order: write all code first (no prebuild/Gradle/emulator/installs; disk ~7 GB), verify with
-  `npm run typecheck` + `npm run lint`. Plan: config/session/linking fixes -> i18n -> `features/shell` -> `_layout`, tabs, index, auth (commit) ->
-  onboarding, settings, about, `_design` -> OTA tooling (`ota-gate.cjs`, `ota-rollback.cjs`, `verify-aab.ps1`, `scripts/ota-update.ps1`) -> docs.
-  Start state: typecheck PASS; `src/app` only stubs. Two other agents work in parallel (`features/discovery`, `features/social` and their routes).
+  `npm run typecheck` + `npm run lint`. Two other agents work in parallel (`features/discovery`, `features/social` and their routes).
+  - SHELL + OTA CODE COMPLETE and committed: root `_layout`, `(tabs)` with the animated tab bar, `index`, `+native-intent` (deep links),
+    `auth`, `onboarding`, `settings/index`, `settings/about`, `_design` (+ native checks), force update, OTA banner, offline banner, brand
+    splash, error boundary, token priming at cold start, push token rotation, OTA tooling (`scripts/ota-gate.cjs`, `ota-rollback.cjs`,
+    `verify-aab.ps1`, repo `scripts/ota-update.ps1`), `docs/irl/OTA.md`, README, `.env.example`.
+  - Checked: typecheck (also with generated typed routes) + lint; production `expo export` bundles; no dev fixtures in that bundle.
+  - NEXT (test phase, later): emulator run, Jest tests (none yet: parse.ts, updates, i18n parity), Gradle build + `verify-aab.ps1`,
+    UX-BAR measurements, OTA proof run (appendix in OTA.md), iOS config check.
+  - Before the first store build: generate the OTA signing key and commit `apps/mobile/certs/irl-ota.crt`; set the final `IRL_WEB_HOST`
+    (and `IRL_ANDROID_CERT_SHA256` / `IRL_APPLE_TEAM_ID` on web for assetlinks/AASA).
 * Session 6 (resume, 28 Dec ~23:15). Session 5 had started the first typecheck/fix pass (last edits 23:03). `src/app` still stubs; no `scripts/ota-*`, no tests,
   no APK. Now: typecheck -> fix -> screens -> tests -> debug build -> emulator -> OTA tooling + proof -> docs -> cleanup.
   - 23:20 typecheck PASSES (68 src files). Lint: 18 errors (React Compiler rules) -> fixing.
@@ -38,19 +45,18 @@ Owner: mobile engineer. Updated after every step; read top to bottom to continue
 | Step | State |
 |---|---|
 | 0 Read briefs, API, shared contract, RefOpen tooling | done |
-| 1 package.json, tsconfig, metro, jest, eslint | done (files written; typecheck/lint not yet run) |
-| 2 app.config.ts (+ plugins, providers, links, signing), eas.json, ota-runtimes.json | written; `expo config` evaluated; prebuild android OK (4 min) |
-| 2b Native build 1 (preview profile, x86_64, release) with minimal JS | RUNNING in shell `gradle1`, log `apps/mobile/gradle-first.log` |
-| 3 Core libs (config, api client, session, i18n, theme, storage) | not started |
-| 4 Design system + motion kit + `/_design` | not started |
-| 5 Navigation shell, auth, onboarding, settings, About/OTA, force update | not started |
-| 6 OTA runtime (`src/updates`) + tests | not started |
-| 7 OTA tooling (ota-gate.cjs, ota-update.ps1, build-aab-local, verify-aab) | not started |
-| 8 Native smoke screen `/_native`, ads (UMP, AdSlot) | not started |
-| 9 Prebuild, Gradle debug build, emulator driving, screenshots | not started |
+| 1 package.json, tsconfig, metro, jest, eslint | done; typecheck + lint pass |
+| 2 app.config.ts (+ plugins, providers, links, signing), eas.json, ota-runtimes.json | done (runtimes list empty until the first release) |
+| 3 Core libs (config, api client, session, i18n, theme, storage) | done |
+| 4 Design system + motion kit + `/_design` | done |
+| 5 Navigation shell, auth, onboarding, settings, About/OTA, force update | done |
+| 6 OTA runtime (`src/updates`) | done; tests in the test phase |
+| 7 OTA tooling (ota-gate, ota-rollback, ota-update.ps1, build-aab-local, verify-aab) | done; never run against a real artifact or server publish |
+| 8 Native checks (inside `/_design`), ads (UMP, AdSlot) | done; not run on a device |
+| 9 Prebuild, Gradle debug build, emulator driving, screenshots | not started (owner: after all code) |
 | 10 UX-BAR measurements | not started |
-| 11 OTA proof run (EAS `preview`), fingerprint refusal check | not started |
-| 12 Docs (README, OTA.md) | not started |
+| 11 OTA proof run, fingerprint refusal check | not started |
+| 12 Docs (README, OTA.md) | done |
 
 ## Decisions
 
@@ -69,8 +75,15 @@ Owner: mobile engineer. Updated after every step; read top to bottom to continue
 
 ## Verified
 
-(nothing yet)
+* `npm run typecheck` and `npm run lint` pass; typecheck also passes with generated typed routes.
+* Production-mode `expo export` bundles (2803 modules); the bundle has no fixtures, mock fetch, design kit or emulator URL.
+* Fingerprint computes; `ota-update.ps1` refuses a dirty tree; a store config without `IRL_WEB_HOST` fails on purpose.
+* Nothing has run on an emulator or device yet.
 
 ## Gotchas
 
-(none yet)
+* Runtime (fingerprint) covers `package.json` scripts, `.gitignore`, the evaluated Expo config (so `EXPO_PUBLIC_API_URL` changes it
+  through `updates.url`), google-services.json, plugins, icons and fonts.
+* `Dialog` text fields: use `DialogFrame` inside a stateful component in a `Portal`, or typing lags.
+* Never call `getDevicePushTokenAsync` inside `addPushTokenListener` (it loops).
+* `City.nameLocal` is the city's own script, not Hindi: use `cityName()` from `src/state/cities.ts`.
