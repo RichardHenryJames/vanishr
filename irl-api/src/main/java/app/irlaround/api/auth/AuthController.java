@@ -26,6 +26,12 @@ public class AuthController {
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
     private static final Pattern CODE = Pattern.compile("[0-9]{6}");
     private static final String BAD_CODE = "That code is not right or has expired. Request a new one.";
+    private static final int DAY = 86_400;
+    // Daily ceilings for sign-in email: per network (many phones share one behind carrier NAT), per address, and in total
+    // (the free mail plan sends 300 a day).
+    static final int CODES_PER_NETWORK_PER_DAY = 100;
+    static final int CODES_PER_ADDRESS_PER_DAY = 10;
+    static final int CODES_PER_DAY = 280;
 
     public record EmailStart(String email) { }
 
@@ -61,14 +67,20 @@ public class AuthController {
     /** Always 204 for a well-formed address, so nobody can tell which addresses have accounts or are rate limited. */
     @PostMapping("/email/start")
     ResponseEntity<Void> start(@RequestBody EmailStart body, HttpServletRequest request) {
-        limits.require("otp-ip:" + IrlSecurity.clientKey(request), 10, 60);
+        String client = IrlSecurity.clientKey(request);
+        limits.require("otp-ip:" + client, 10, 60);
+        limits.require("otp-ip-day:" + client, CODES_PER_NETWORK_PER_DAY, DAY);
         String email = Text.email(body.email());
         if (review.covers(email)) return noContent();
         try {
-            limits.require("otp-addr:" + java.util.HexFormat.of().formatHex(Tokens.sha256(email)), 3, 600);
+            String address = java.util.HexFormat.of().formatHex(Tokens.sha256(email));
+            limits.require("otp-addr:" + address, 3, 600);
+            // With five tries per code this also bounds guessing to 50 a day for any address.
+            limits.require("otp-addr-day:" + address, CODES_PER_ADDRESS_PER_DAY, DAY);
         } catch (ApiException limited) {
             return noContent();
         }
+        limits.require("otp-all", CODES_PER_DAY, DAY);
         String code = otps.issue(email);
         try {
             mail.sendLoginCode(email, code);

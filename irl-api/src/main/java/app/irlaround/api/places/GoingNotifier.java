@@ -48,6 +48,9 @@ public class GoingNotifier {
                         + "EXISTS (SELECT 1 FROM irl.venue_visits mv WHERE mv.venue_id = :venue AND mv.user_id = f.follower_id AND mv.visit_date = :date) AS has_entry "
                         + "FROM irl.follows f JOIN irl.users u ON u.id = f.follower_id AND u.status = 'active' "
                         + "WHERE f.followee_id = :viewer AND f.status = 'accepted' AND " + Users.notBlocked("f.follower_id", visitor)
+                        // Followers the visitor does not follow back hear only about public entries.
+                        + " AND (" + Users.followsBack(":viewer", "f.follower_id") + " OR EXISTS (SELECT 1 FROM irl.venue_visits vv LEFT JOIN irl.user_profiles op "
+                        + "ON op.user_id = vv.user_id WHERE vv.user_id = :viewer AND vv.venue_id = :venue AND vv.visit_date = :date AND " + GoingSql.PUBLIC_ENTRY + "))"
                         + " ORDER BY f.created_at DESC LIMIT " + MAX_RECIPIENTS,
                 Db.p("dayStart", dayStart, "venue", venue.id(), "date", date, "viewer", visitor),
                 (rs, i) -> new Recipient(Db.uuid(rs, "follower_id"), rs.getString("locale"), rs.getInt("friend_today"), rs.getInt("match_today"),

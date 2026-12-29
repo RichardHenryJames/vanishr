@@ -21,7 +21,7 @@ export const socialHi: typeof socialEn = {
   picker: {
     venueTitle: 'जगह चुनें', venueSearch: '{city} में जगह खोजें', venueEmpty: 'ऐसी कोई जगह नहीं मिली। दूसरा नाम लिखें या मैप पर पिन लगाएँ।',
     eventTitle: 'इवेंट चुनें', eventSearch: '{city} में इवेंट खोजें', eventEmpty: 'कोई इवेंट नहीं मिला। दूसरा नाम आज़माएँ।', peopleTitle: 'लोगों को बुलाएँ',
-    peopleSearch: 'नाम या यूज़रनेम से खोजें', peopleEmpty: 'लोगों को फ़ॉलो करें तो वे यहाँ दिखेंगे, या नाम से खोजें।',
+    peopleSearch: 'अपने फ़ॉलोअर्स में खोजें', peopleEmpty: 'जो आपको फ़ॉलो करते हैं, वे यहाँ दिखेंगे। अपनी प्रोफ़ाइल शेयर कीजिए, ताकि दोस्त आपको फ़ॉलो कर सकें।',
     selected_one: '{count} चुना', selected_other: '{count} चुने', limit: 'एक बार में ज़्यादा से ज़्यादा {max} लोग चुन सकते हैं।',
     invite_one: '{count} न्योता भेजें', invite_other: '{count} न्योते भेजें', mapTitle: 'पिन लगाएँ', mapHint: 'मैप खिसकाकर पिन को सही जगह पर लाएँ',
     useSpot: 'यही जगह चुनें', myLocation: 'मेरी जगह पर जाएँ', loadFailed: 'नतीजे लोड नहीं हो पाए। इंटरनेट जाँचें।',

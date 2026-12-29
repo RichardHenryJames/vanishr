@@ -122,6 +122,22 @@ describe('session BFF', () => {
     const down = await refresh(request('/refresh', { cookie: 'irl_rt=rt-down' }));
     expect(down.status).toBe(502);
     expect(down.headers.getSetCookie()).toEqual([]);
+
+    api.mockResolvedValueOnce(Response.json({ error: { code: 'rate_limited', message: 'slow down' } }, { status: 429 }));
+    const limited = await refresh(request('/refresh', { cookie: 'irl_rt=rt-limited' }));
+    expect(limited.status).toBe(429);
+    expect(limited.headers.getSetCookie()).toEqual([]);
+  });
+
+  it('forwards the visitor address our ingress added, with the shared secret', async () => {
+    vi.stubEnv('API_PROXY_SECRET', 's'.repeat(40));
+    api.mockResolvedValue(Response.json(authResult()));
+    const req = request('/refresh', { cookie: 'irl_rt=rt-ip' });
+    req.headers.set('x-forwarded-for', '10.9.9.9, 203.0.113.7');
+    await refresh(req);
+    const sent = api.mock.calls[0]![1]!.headers as Record<string, string>;
+    expect(sent['X-Irl-Client-Ip']).toBe('203.0.113.7');
+    expect(sent['X-Irl-Proxy-Secret']).toBe('s'.repeat(40));
   });
 
   it('clears the cookies on sign-out even if the API cannot be reached', async () => {

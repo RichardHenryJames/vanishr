@@ -26,6 +26,11 @@ export function serverApi(options: ServerApiOptions = {}): ApiClient {
     fetchImpl: (input, init) => {
       const headers = new Headers(init?.headers);
       if (clientIp) headers.set('X-Forwarded-For', clientIp);
+      const secret = serverEnv().apiProxySecret;
+      if (secret) {
+        headers.set('X-Irl-Proxy-Secret', secret);
+        if (clientIp) headers.set('X-Irl-Client-Ip', clientIp);
+      }
       const base = { ...init, headers };
       return fetch(input, noStore ? { ...base, cache: 'no-store' } : { ...base, next: { revalidate: revalidate as number, tags } });
     },

@@ -37,6 +37,7 @@ database has been moved (`.secrets/irl-enabled` is missing) the stack starts exa
 On the VM, as root, in `/opt/vanishr`:
 
 1. Append to `.secrets/local.env` (values from ENVIRONMENT.md): `IRL_JWT_SECRET` (`openssl rand -base64 48`),
+   `IRL_PROXY_SECRET` (`openssl rand -hex 32`; give the web deploy the same value with `-ProxySecret`),
    `IRL_WEB_BASE_URL=https://<web-hostname>`, `IRL_CORS_ORIGINS=https://<web-hostname>`, `IRL_MAIL_FROM`, `IRL_MAIL_BREVO_API_KEY`,
    `IRL_OTA_PUBLISH_TOKEN_SHA256` (from `publish-token.sha256`), and optionally `IRL_GOOGLE_CLIENT_IDS`.
 2. Copy `private-key.pem` to `.secrets/ota/private-key.pem`, then `chown 10001:10001` and `chmod 400`. Transfer it over SSH or an Azure run

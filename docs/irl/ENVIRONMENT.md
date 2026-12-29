@@ -14,6 +14,7 @@ Secrets come from the environment only. Never commit values.
 | `irl.api-base-url` | `IRL_API_BASE_URL` | `https://localhost` | API origin used in media URLs | **required**, public https |
 | `irl.cors.allowed-origins` | `IRL_CORS_ORIGINS` | empty | Comma-separated browser origins for `/v1/**` | **required**, all https |
 | `irl.jwt.secret` | `IRL_JWT_SECRET` | empty | HMAC key for access tokens and code hashes | **required**, at least 32 bytes |
+| `irl.proxy.secret` | `IRL_PROXY_SECRET` (web: `API_PROXY_SECRET`) | empty | With it, the visitor address the web server forwards is trusted for rate limits; ignored below 32 characters | **required** by `compose.irl.yml` |
 | `irl.mail.provider` | `IRL_MAIL_PROVIDER` | `none` | `brevo`, `console` (dev only) or `none` | **required**: `brevo` |
 | `irl.mail.from` | `IRL_MAIL_FROM` | empty | Sender, `Name <address>` | **required** |
 | `irl.mail.brevo-api-key` | `IRL_MAIL_BREVO_API_KEY` | empty | Brevo API key (secret) | **required** |
@@ -56,7 +57,7 @@ relay's `DataSource`, so the database at `DATABASE_URL` must have PostGIS.
 ## Azure / compose variables
 
 Set in the host's private env file (`/opt/vanishr/.secrets/local.env`): `VANISHR_HOSTNAME`, `VANISHR_CERT_EMAIL`, `DATABASE_PASSWORD`,
-`REDIS_PASSWORD`, `TLS_KEYSTORE_PASSWORD`, plus for the platform (`infra/compose.irl.yml`): `IRL_JWT_SECRET`, `IRL_WEB_BASE_URL`,
+`REDIS_PASSWORD`, `TLS_KEYSTORE_PASSWORD`, plus for the platform (`infra/compose.irl.yml`): `IRL_JWT_SECRET`, `IRL_PROXY_SECRET`, `IRL_WEB_BASE_URL`,
 `IRL_CORS_ORIGINS`, `IRL_MAIL_FROM`, `IRL_MAIL_BREVO_API_KEY`, `IRL_OTA_PUBLISH_TOKEN_SHA256`, and optionally `IRL_API_BASE_URL` (default
 `https://$VANISHR_HOSTNAME`), `IRL_GOOGLE_CLIENT_IDS`, `IRL_APPLE_CLIENT_ID`, `IRL_REVIEW_EMAIL`, `IRL_REVIEW_CODE`. The OTA signing key is a
 file, `/opt/vanishr/.secrets/ota/private-key.pem` (readable by UID 10001), see OTA-SERVER.md section 6.

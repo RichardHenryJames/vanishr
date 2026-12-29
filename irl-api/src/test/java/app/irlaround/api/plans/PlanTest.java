@@ -147,6 +147,7 @@ class PlanTest extends SocialTest {
         JsonNode plan = createPlan(host, "Trek weekend", "Nandi Hills", "Savandurga");
         UUID id = id(plan);
         join(id, member);
+        followDirect(invitee, host);
         ok(post("/v1/plans/" + id + "/invitations", host, m("userIds", List.of(invitee.id()))));
 
         JsonNode asMember = ok(get("/v1/plans/" + id, member));
@@ -230,6 +231,7 @@ class PlanTest extends SocialTest {
         JsonNode plan = createPlan(host, "Option party", "First");
         UUID id = id(plan);
         join(id, member);
+        followDirect(invitee, host);
         ok(post("/v1/plans/" + id + "/invitations", host, m("userIds", List.of(invitee.id()))));
         String path = "/v1/plans/" + id + "/options";
 
@@ -287,6 +289,7 @@ class PlanTest extends SocialTest {
         UUID id = id(plan);
         assertEquals(host.id().toString(), plan.at("/options/0/createdBy").asText());
         join(id, member);
+        followDirect(invitee, host);
         ok(post("/v1/plans/" + id + "/invitations", host, m("userIds", List.of(invitee.id()))));
         ok(post("/v1/plans/" + id + "/options", member, m("title", "Lake walk")));
         JsonNode seen = ok(post("/v1/plans/" + id + "/options", member, m("title", "Bookshop")));
@@ -350,6 +353,7 @@ class PlanTest extends SocialTest {
         JsonNode plan = createPlan(host, "Votes only from members", "A", "B");
         JsonNode other = createPlan(newUser("elsewhere"), "Different plan", "Z");
         UUID id = id(plan);
+        followDirect(invitee, host);
         ok(post("/v1/plans/" + id + "/invitations", host, m("userIds", List.of(invitee.id()))));
         String path = "/v1/plans/" + id + "/votes";
         expectError(403, "forbidden", put(path, invitee, m("optionIds", List.of(option(plan, 0)))));
@@ -459,6 +463,7 @@ class PlanTest extends SocialTest {
         JsonNode plan = createPlan(host, "Doomed plan", "A");
         UUID id = id(plan);
         join(id, member);
+        followDirect(invitee, host);
         ok(post("/v1/plans/" + id + "/invitations", host, m("userIds", List.of(invitee.id()))));
         expectError(403, "forbidden", post("/v1/plans/" + id + "/cancel", member, null));
         expectError(404, "not_found", post("/v1/plans/" + id + "/cancel", newUser("stranger"), null));
@@ -563,12 +568,15 @@ class PlanTest extends SocialTest {
         blockDirect(blockedMe, host);
         db.update("UPDATE irl.users SET status = 'deleted' WHERE id = :id", Db.p("id", ghost.id()));
         String path = "/v1/plans/" + id + "/invitations";
+        followDirect(ana, host);
+        var stranger = newUser("notfollowing");
 
-        JsonNode result = ok(post(path, host, m("userIds", List.of(ana.id(), ana.id(), host.id(), blocked.id(), blockedMe.id(), already.id(), ghost.id(), UUID.randomUUID()), "message", "Join us!")));
+        JsonNode result = ok(post(path, host, m("userIds", List.of(ana.id(), ana.id(), host.id(), blocked.id(), blockedMe.id(), already.id(), ghost.id(), stranger.id(), UUID.randomUUID()), "message", "Join us!")));
         assertEquals(1, result.get("invited").asInt());
-        assertEquals(6, result.get("skipped").asInt());
+        assertEquals(7, result.get("skipped").asInt());
         assertEquals(1, notificationCount(ana, "invitation"));
         assertEquals(0, notificationCount(blocked, "invitation"));
+        assertEquals(0, notificationCount(stranger, "invitation"), "only people who follow the inviter can be invited");
         assertEquals("invited", db.value("SELECT status FROM irl.squad_plan_members WHERE plan_id = :p AND user_id = :u", Db.p("p", id, "u", ana.id()), String.class));
         assertEquals(0, ok(post(path, member, m("userIds", List.of(ana.id())))).get("invited").asInt(), "a pending invitation is not repeated");
 
@@ -591,6 +599,24 @@ class PlanTest extends SocialTest {
     }
 
     @Test
+    void blockingTakesTheOtherOutOfPlansYouHostAndNobodyCanBringThemBack() throws Exception {
+        var host = newUser("host");
+        var member = newUser("member");
+        var ana = newUser("ana");
+        JsonNode plan = createPlan(host, "Block flow", "A");
+        UUID id = id(plan);
+        join(id, member);
+        join(id, ana);
+
+        expect(204, put("/v1/users/" + ana.id() + "/block", host, null));
+        assertEquals("left", db.value("SELECT status FROM irl.squad_plan_members WHERE plan_id = :p AND user_id = :u", Db.p("p", id, "u", ana.id()), String.class));
+        expectError(404, "not_found", get("/v1/plans/" + id, ana));
+        followDirect(ana, member);
+        assertEquals(0, ok(post("/v1/plans/" + id + "/invitations", member, m("userIds", List.of(ana.id())))).get("invited").asInt());
+        assertEquals(2, joined(id));
+    }
+
+    @Test
     void invitedOnlyPlansAreInvitedByTheHostAndJoinedByInvitationOnly() throws Exception {
         var host = newUser("host");
         var member = newUser("member");
@@ -600,6 +626,7 @@ class PlanTest extends SocialTest {
         db.update("INSERT INTO irl.squad_plan_members (plan_id, user_id) VALUES (:p, :u)", Db.p("p", id, "u", member.id()));
         String path = "/v1/plans/" + id + "/invitations";
         expectError(403, "forbidden", post(path, member, m("userIds", List.of(ana.id()))));
+        followDirect(ana, host);
         assertEquals(1, ok(post(path, host, m("userIds", List.of(ana.id())))).get("invited").asInt());
         String token = db.value("SELECT share_token FROM irl.squad_plans WHERE id = :id", Db.p("id", id), String.class);
         expectError(403, "forbidden", post("/v1/plans/shared/" + token + "/join", newUser("walkin"), null));
@@ -616,6 +643,8 @@ class PlanTest extends SocialTest {
         var ben = newUser("ben");
         JsonNode plan = createPlan(host, "Answer me", "A");
         UUID id = id(plan);
+        followDirect(ana, host);
+        followDirect(ben, host);
         ok(post("/v1/plans/" + id + "/invitations", host, m("userIds", List.of(ana.id(), ben.id()))));
         JsonNode list = ok(get("/v1/me/invitations", ana));
         UUID anaInvite = UUID.fromString(list.at("/items/0/id").asText());
@@ -646,6 +675,8 @@ class PlanTest extends SocialTest {
         var ben = newUser("ben");
         JsonNode plan = ok(post("/v1/plans", host, m("title", "Tiny plan", "maxMembers", 2, "options", List.of(m("title", "Option A")))));
         UUID id = id(plan);
+        followDirect(ana, host);
+        followDirect(ben, host);
         ok(post("/v1/plans/" + id + "/invitations", host, m("userIds", List.of(ana.id(), ben.id()))));
         UUID anaInvite = UUID.fromString(ok(get("/v1/me/invitations", ana)).at("/items/0/id").asText());
         UUID benInvite = UUID.fromString(ok(get("/v1/me/invitations", ben)).at("/items/0/id").asText());
@@ -722,6 +753,7 @@ class PlanTest extends SocialTest {
         JsonNode created = ok(post("/v1/communities", owner, m("name", "Gated Club", "cityId", cityId("blr"), "visibility", "private", "joinPolicy", "approval")));
         UUID community = id(created);
         db.update("UPDATE irl.communities SET status = 'active' WHERE id = :id", Db.p("id", community));
+        followDirect(invited, owner);
         assertEquals(1, ok(post("/v1/communities/" + community + "/invitations", owner, m("userIds", List.of(invited.id()), "message", "Welcome"))).get("invited").asInt());
         JsonNode seen = ok(get("/v1/me/invitations", invited));
         assertEquals("community", seen.at("/items/0/kind").asText());
@@ -815,6 +847,7 @@ class PlanTest extends SocialTest {
             if (i < 3) join(plan, ana);
             Thread.sleep(5);
         }
+        followDirect(ana, host);
         ok(post("/v1/plans/" + made.get(3) + "/invitations", host, m("userIds", List.of(ana.id()))));
         JsonNode first = ok(get("/v1/me/plans?limit=3", ana));
         assertEquals(3, first.get("items").size());
@@ -831,7 +864,7 @@ class PlanTest extends SocialTest {
     }
 
     @Test
-    void planCardsShowMembersAndPlansOfPeopleTheViewerFollows() throws Exception {
+    void planCardsShowMembersAndPlansOfFriends() throws Exception {
         var host = newUser("host");
         var member = newUser("member");
         var fan = newUser("fan");
@@ -839,9 +872,11 @@ class PlanTest extends SocialTest {
         UUID plan = id(createPlan(host, "Cards plan", "A"));
         join(plan, member);
         followDirect(fan, host);
+        assertTrue(planCards.load(List.of(plan), fan.id()).isEmpty(), "following alone does not show someone's plans");
+        followDirect(host, fan);
         assertEquals(1, planCards.load(List.of(plan), member.id()).size());
         assertEquals("joined", planCards.load(List.of(plan), member.id()).get(0).me().status());
-        assertEquals(1, planCards.load(List.of(plan), fan.id()).size(), "open voting plans of followed people may be offered in the feed");
+        assertEquals(1, planCards.load(List.of(plan), fan.id()).size(), "open voting plans of friends may be offered in the feed");
         assertTrue(planCards.load(List.of(plan), fan.id()).get(0).me() == null);
         assertTrue(planCards.load(List.of(plan), stranger.id()).isEmpty());
         assertTrue(planCards.load(List.of(plan), null).isEmpty());
@@ -849,7 +884,8 @@ class PlanTest extends SocialTest {
         assertTrue(planCards.load(List.of(plan), fan.id()).isEmpty());
         db.update("UPDATE irl.squad_plans SET status = 'cancelled' WHERE id = :id", Db.p("id", plan));
         followDirect(stranger, host);
-        assertTrue(planCards.load(List.of(plan), stranger.id()).isEmpty(), "only voting plans are offered to followers");
+        followDirect(host, stranger);
+        assertTrue(planCards.load(List.of(plan), stranger.id()).isEmpty(), "only voting plans are offered to friends");
         assertEquals(1, planCards.load(List.of(plan), member.id()).size());
     }
 

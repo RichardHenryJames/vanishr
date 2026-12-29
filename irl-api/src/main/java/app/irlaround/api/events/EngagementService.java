@@ -203,7 +203,7 @@ public class EngagementService {
 
     // ------------------------------------------------------------------ invite
 
-    /** Invites up to 20 people the caller follows or who follow the caller; each gets an invitation row and a notification. */
+    /** Invites up to 20 people who follow the caller; each gets an invitation row and a notification. */
     @Transactional
     public int invite(UUID user, UUID id, List<UUID> requested) {
         List<UUID> ids = new ArrayList<>(new LinkedHashSet<>(requested == null ? List.<UUID>of() : requested.stream().filter(java.util.Objects::nonNull).toList()));
@@ -215,10 +215,10 @@ public class EngagementService {
         if (!"published".equals(event.status())) throw ApiException.conflict("You can only invite people to upcoming events.");
         limits.require("event-invite:" + user, 100, 86400);
         List<UUID> related = db.column("SELECT u.id FROM irl.users u WHERE u.id IN (:ids) AND u.status = 'active' AND EXISTS (SELECT 1 FROM irl.follows f WHERE f.status = 'accepted' "
-                + "AND ((f.follower_id = :me AND f.followee_id = u.id) OR (f.followee_id = :me AND f.follower_id = u.id)))", Db.p("ids", ids, "me", user), UUID.class);
+                + "AND f.followee_id = :me AND f.follower_id = u.id)", Db.p("ids", ids, "me", user), UUID.class);
         if (related.size() != ids.size()) {
             for (UUID other : ids) if (users.blockedEither(user, other)) throw ApiException.blocked();
-            throw ApiException.invalid("userIds", "You can only invite people you follow or who follow you.");
+            throw ApiException.invalid("userIds", "You can only invite people who follow you.");
         }
         UserSummary inviter = users.summary(user);
         TargetRef target = new TargetRef("event", id, event.citySlug(), event.slug(), null);
@@ -247,7 +247,8 @@ public class EngagementService {
         MapSqlParameterSource p = EventAccess.bind(Db.p("e", id, "limit", limit + 1, "offset", offset, "s", status), caller);
         String followed = caller.signedIn() ? "LEFT JOIN irl.follows f ON f.follower_id = :viewer AND f.followee_id = a.user_id AND f.status = 'accepted'" : "";
         String visibleActivity = caller.signedIn()
-                ? "(a.user_id = :viewer OR coalesce(p.activity_visibility, 'followers') = 'public' OR (coalesce(p.activity_visibility, 'followers') = 'followers' AND f.followee_id IS NOT NULL))"
+                ? "(a.user_id = :viewer OR coalesce(p.activity_visibility, 'followers') = 'public' OR (coalesce(p.activity_visibility, 'followers') = 'followers' AND f.followee_id IS NOT NULL AND "
+                + Users.followsBack("a.user_id", ":viewer") + "))"
                 : "coalesce(p.activity_visibility, 'followers') = 'public'";
         String order = caller.signedIn() ? "(f.followee_id IS NOT NULL) DESC, a.updated_at DESC, a.user_id" : "a.updated_at DESC, a.user_id";
         List<UUID> rows = db.column("SELECT a.user_id FROM irl.event_attendees a JOIN irl.users u ON u.id = a.user_id AND u.status = 'active' "

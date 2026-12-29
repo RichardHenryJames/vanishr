@@ -120,7 +120,7 @@ export function EditProfileForm({ me }: { me: Me }) {
       <Field label={label} hint={hint} error={errors[id]}>
         <Select value={values[id]} onChange={(e) => patch({ [id]: e.target.value as Visibility3 })}>
           <option value="public">{t('social.edit.everyone')}</option>
-          <option value="followers">{t('social.edit.followers')}</option>
+          <option value="followers">{t(id === 'visibility' ? 'social.edit.followers' : 'going.visibility.followers')}</option>
           <option value="private">{t('social.edit.onlyMe')}</option>
         </Select>
       </Field>

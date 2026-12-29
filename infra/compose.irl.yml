@@ -20,6 +20,8 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: irl
       IRL_JWT_SECRET: ${IRL_JWT_SECRET:?At least 32 random bytes, see docs/irl/ENVIRONMENT.md}
+      # Shared with the web app (API_PROXY_SECRET) so visitors, not the web server, are rate limited.
+      IRL_PROXY_SECRET: ${IRL_PROXY_SECRET:?At least 32 random characters, the same value the web app gets}
       IRL_WEB_BASE_URL: ${IRL_WEB_BASE_URL:?The public https origin of the web app is required}
       IRL_API_BASE_URL: ${IRL_API_BASE_URL:-https://${VANISHR_HOSTNAME:?A public hostname is required}}
       IRL_CORS_ORIGINS: ${IRL_CORS_ORIGINS:?The https web origins are required}

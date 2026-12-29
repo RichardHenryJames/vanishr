@@ -39,6 +39,27 @@ class AuthEmailFlowTest extends CoreIntegrationTest {
     }
 
     @Test
+    void theWebServerVouchesForTheVisitorOnlyWithItsSecret() throws Exception {
+        for (int i = 0; i < 10; i++) assertEquals(204, startAs("203.0.113.1", PROXY_SECRET).status());
+        assertEquals(429, startAs("203.0.113.1", PROXY_SECRET).status());
+        assertEquals(204, startAs("203.0.113.2", PROXY_SECRET).status(), "each visitor has their own allowance");
+
+        for (int i = 0; i < 10; i++) assertEquals(204, start(uniqueEmail("direct")).status());
+        assertEquals(429, startAs("203.0.113.3", "not-the-secret-not-the-secret-not-the").status(), "a wrong secret counts as the caller's own address");
+    }
+
+    private Result startAs(String visitor, String secret) throws Exception {
+        return call(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/v1/auth/email/start")
+                .header("X-Irl-Client-Ip", visitor).header("X-Irl-Proxy-Secret", secret), null, Map.of("email", uniqueEmail("web")));
+    }
+
+    @Test
+    void theDailyMailBudgetStopsNewCodesForEveryone() throws Exception {
+        for (int i = 0; i < AuthController.CODES_PER_DAY; i++) rateLimits.require("otp-all", AuthController.CODES_PER_DAY, 86_400);
+        assertEquals(429, start(uniqueEmail("budget")).status());
+    }
+
+    @Test
     void startRejectsAMalformedAddressButNothingElse() throws Exception {
         for (String bad : List.of("", "not-an-email", "a@b", "two@@test.invalid", "spaces in@test.invalid")) {
             Result result = start(bad);

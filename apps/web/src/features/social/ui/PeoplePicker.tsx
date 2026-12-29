@@ -1,6 +1,6 @@
 'use client';
 
-import type { InviteResult, UserSummary } from '@irl/shared';
+import type { InviteResult } from '@irl/shared';
 import { useQuery } from '@tanstack/react-query';
 import { Check, Search } from 'lucide-react';
 import { useId, useState } from 'react';
@@ -29,7 +29,7 @@ interface PeoplePickerProps {
   onInvited?: () => void;
 }
 
-/** Invite sheet: your followers and the people you follow, searchable, up to 20 at once. */
+/** Invite sheet: the people who follow you (only they can be invited), searchable, up to 20 at once. */
 export function PeoplePicker(props: PeoplePickerProps) {
   const { t } = useI18n();
   return (
@@ -53,12 +53,7 @@ function List({ onClose, exclude, invite, withNote, onInvited }: PeoplePickerPro
   const people = useQuery({
     queryKey: ['invite-people', user?.id],
     enabled: Boolean(user),
-    queryFn: async () => {
-      const [followers, following] = await Promise.all([browserApi().users.followers(user!.id), browserApi().users.following(user!.id)]);
-      const byId = new Map<string, UserSummary>();
-      for (const person of [...following.items, ...followers.items]) byId.set(person.id, person);
-      return [...byId.values()];
-    },
+    queryFn: async () => (await browserApi().users.followers(user!.id)).items,
   });
   const needle = q.trim().toLowerCase().replace(/^@/, '');
   const list = (people.data ?? []).filter((p) => !exclude.includes(p.id) && (!needle || p.displayName.toLowerCase().includes(needle) || p.username.includes(needle)));

@@ -24,7 +24,7 @@ DISCOVER
 SEE WHO'S GOING
 • Tap "I'm going" for a place or event on a date
 • See which of the people you follow will be there too
-• Your plans are visible to your followers only unless you choose otherwise
+• Your plans are visible to your friends only (people you follow back) unless you choose otherwise
 
 MAKE IT HAPPEN
 • Squad Plans: put up a few options, invite friends with a link, vote and lock one in

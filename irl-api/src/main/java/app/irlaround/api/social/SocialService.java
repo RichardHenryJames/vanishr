@@ -119,6 +119,14 @@ public class SocialService {
                 + "AND ((i.inviter_id = :a AND i.invitee_id = :b) OR (i.inviter_id = :b AND i.invitee_id = :a))", Db.p("a", me, "b", target));
         db.update("UPDATE irl.invitations SET status = 'revoked', responded_at = now() WHERE status = 'pending' "
                 + "AND ((inviter_id = :a AND invitee_id = :b) OR (inviter_id = :b AND invitee_id = :a))", Db.p("a", me, "b", target));
+        // Neither stays in a plan the other hosts: their votes, place in the plan chat and membership go, in both directions.
+        String guests = "(SELECT m.plan_id, m.user_id FROM irl.squad_plan_members m JOIN irl.squad_plan_members h ON h.plan_id = m.plan_id AND h.role = 'host' "
+                + "WHERE m.role = 'member' AND m.status IN ('joined', 'invited') AND ((h.user_id = :a AND m.user_id = :b) OR (h.user_id = :b AND m.user_id = :a)))";
+        var pair = Db.p("a", me, "b", target);
+        db.update("DELETE FROM irl.squad_plan_votes v USING " + guests + " g WHERE v.plan_id = g.plan_id AND v.user_id = g.user_id", pair);
+        db.update("UPDATE irl.conversation_members cm SET left_at = now() FROM irl.conversations c, " + guests + " g WHERE cm.conversation_id = c.id "
+                + "AND c.kind = 'plan' AND c.plan_id = g.plan_id AND cm.user_id = g.user_id AND cm.left_at IS NULL", pair);
+        db.update("UPDATE irl.squad_plan_members m SET status = 'left' FROM " + guests + " g WHERE m.plan_id = g.plan_id AND m.user_id = g.user_id", pair);
     }
 
     @Transactional

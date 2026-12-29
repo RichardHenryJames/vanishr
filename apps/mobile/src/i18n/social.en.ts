@@ -19,7 +19,7 @@ export const socialEn = {
   picker: {
     venueTitle: 'Choose a place', venueSearch: 'Search places in {city}', venueEmpty: 'No places match. Try another name or drop a pin instead.',
     eventTitle: 'Choose an event', eventSearch: 'Search events in {city}', eventEmpty: 'No events match. Try another name.', peopleTitle: 'Invite people',
-    peopleSearch: 'Search by name or username', peopleEmpty: 'Follow people to invite them from here, or search by name.',
+    peopleSearch: 'Search your followers', peopleEmpty: 'People who follow you show up here. Share your profile so friends can follow you.',
     selected_one: '{count} selected', selected_other: '{count} selected', limit: 'You can pick up to {max} people at a time.',
     invite_one: 'Send {count} invite', invite_other: 'Send {count} invites', mapTitle: 'Drop a pin', mapHint: 'Move the map until the pin sits on the spot',
     useSpot: 'Use this spot', myLocation: 'Go to my location', loadFailed: "Couldn't load results. Check your connection.",

@@ -158,7 +158,7 @@ class HangoutsApiTest extends PlacesIntegrationTest {
         TestUser privatePal = newUser("privatepal");
         TestUser blockedPal = newUser("blockedpal");
         TestUser stranger = newUser("stranger");
-        for (TestUser f : List.of(pal, privatePal, blockedPal)) follow(viewer, f);
+        for (TestUser f : List.of(pal, privatePal, blockedPal)) friends(viewer, f);
         block(viewer, blockedPal);
         visit(pal, venue, today, "followers");
         visit(privatePal, venue, today, "private");

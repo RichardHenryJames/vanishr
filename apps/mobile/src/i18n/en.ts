@@ -99,7 +99,7 @@ export const en = {
     privacySection: 'Privacy',
   },
   visibility: {
-    followers: 'Followers', followersBody: 'Only people who follow you can see it.', public: 'Public', publicBody: 'Anyone on IRL Around can see it.',
+    followers: 'Friends', followersBody: 'Only people you follow back can see it.', profileFollowers: 'Followers', profileFollowersBody: 'Only people who follow you can see your details.', public: 'Public', publicBody: 'Anyone on IRL Around can see it.',
     private: 'Only me', privateBody: 'Counted in the total, but nobody sees your name.', sheetTitle: 'Who can see this?',
   },
   about: {

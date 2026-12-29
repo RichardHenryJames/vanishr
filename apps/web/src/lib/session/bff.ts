@@ -25,9 +25,10 @@ export function errorResponse(status: number, code: ApiErrorBody['error']['code'
   return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
+// The last entry is the one our own ingress appended; earlier ones are whatever the browser sent.
 function clientIp(req: NextRequest): string | undefined {
   const chain = req.headers.get('x-forwarded-for');
-  return chain?.split(',')[0]?.trim() || undefined;
+  return chain?.split(',').at(-1)?.trim() || undefined;
 }
 
 /** POSTs JSON to the API from the server. Bodies and tokens are never logged. */
@@ -37,7 +38,12 @@ export async function callApi(req: NextRequest, path: string, body: unknown): Pr
   if (lang === 'en' || lang === 'hi') headers['Accept-Language'] = lang;
   const ip = clientIp(req);
   if (ip) headers['X-Forwarded-For'] = ip;
-  return fetch(`${serverEnv().apiInternalUrl}${path}`, { method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store' });
+  const { apiInternalUrl, apiProxySecret } = serverEnv();
+  if (apiProxySecret) {
+    headers['X-Irl-Proxy-Secret'] = apiProxySecret;
+    if (ip) headers['X-Irl-Client-Ip'] = ip;
+  }
+  return fetch(`${apiInternalUrl}${path}`, { method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store' });
 }
 
 /** Passes an API error (status, code, message, field errors) through to the browser without echoing anything else. */

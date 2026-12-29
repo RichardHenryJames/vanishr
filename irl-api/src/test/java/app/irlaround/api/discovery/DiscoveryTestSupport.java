@@ -55,6 +55,12 @@ public abstract class DiscoveryTestSupport extends IrlIntegrationTest {
         db.update("INSERT INTO irl.follows (follower_id, followee_id, status) VALUES (:a, :b, 'accepted') ON CONFLICT DO NOTHING", Db.p("a", follower.id(), "b", followee.id()));
     }
 
+    /** Each follows the other: what opens followers-only activity. */
+    protected void friends(TestUser one, TestUser other) {
+        follow(one, other);
+        follow(other, one);
+    }
+
     protected void block(TestUser blocker, TestUser blocked) {
         db.update("INSERT INTO irl.blocks (blocker_id, blocked_id) VALUES (:a, :b) ON CONFLICT DO NOTHING", Db.p("a", blocker.id(), "b", blocked.id()));
     }

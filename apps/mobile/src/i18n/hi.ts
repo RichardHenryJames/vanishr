@@ -101,7 +101,7 @@ export const hi: Catalog = {
     privacySection: 'प्राइवेसी',
   },
   visibility: {
-    followers: 'फ़ॉलोअर', followersBody: 'सिर्फ़ वही लोग देख पाएँगे जो आपको फ़ॉलो करते हैं।', public: 'सबके लिए', publicBody: 'IRL Around पर कोई भी इसे देख सकता है।',
+    followers: 'दोस्त', followersBody: 'सिर्फ़ वही देख पाएँगे जो आपको फ़ॉलो करते हैं और जिन्हें आप भी फ़ॉलो करते हैं।', profileFollowers: 'फ़ॉलोअर', profileFollowersBody: 'आपकी पूरी जानकारी सिर्फ़ फ़ॉलोअर देख पाएँगे।', public: 'सबके लिए', publicBody: 'IRL Around पर कोई भी इसे देख सकता है।',
     private: 'सिर्फ़ मैं', privateBody: 'गिनती में जुड़ेगा, पर आपका नाम किसी को नहीं दिखेगा।', sheetTitle: 'इसे कौन देख सकता है?',
   },
   about: {

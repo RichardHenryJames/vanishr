@@ -139,8 +139,8 @@ Saying "I'm going to this place on this date" tells people where you will be, so
 
 | Choice | Who sees your name | Counted in "N going" |
 |---|---|---|
-| Followers (the default) | people you have accepted as followers | yes |
-| Public (you have to pick it) | anyone, even without signing in; if your profile is not public, only your followers | yes |
+| Friends (the default; `followers` in the API) | people who follow you and whom you follow back | yes |
+| Public (you have to pick it) | anyone, even without signing in; if your profile is not public, only your friends | yes |
 | Private | nobody but you | yes |
 
 * If you block someone, or they block you, neither of you sees the other.
@@ -153,9 +153,9 @@ Saying "I'm going to this place on this date" tells people where you will be, so
   notifications that announced them.
 * You can change or remove a plan at any time. Notifications already sent are not recalled by removing a plan.
 
-**Who gets notified.** When you share a plan that is not private, your followers may be told ("Aanya is going to Toit on Saturday"):
-at most 3 such messages per person per day. A follower who already plans the same place and day is told "You are both going. Make it a
-plan?" (at most 5 a day). Each plan is announced once, to at most 500 followers. Private plans are never announced.
+**Who gets notified.** When you share a plan that is not private, your friends may be told ("Aanya is going to Toit on Saturday"); for a
+public plan, all your followers. At most 3 such messages per person per day. A recipient who already plans the same place and day is told
+"You are both going. Make it a plan?" (at most 5 a day). Each plan is announced once, to at most 500 people. Private plans are never announced.
 
 **Limits against abuse.** 10 places per day, plans on at most 30 different future days, 60 changes per hour. Accounts are 18+ (checked
 at sign-up). Anyone seen in a list can be reported or blocked from their profile.

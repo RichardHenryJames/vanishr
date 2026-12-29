@@ -41,10 +41,10 @@ describe('GoingPanel', () => {
   const panel = (client: GoingApi) => <GoingPanel venueId={venueId} timezone="Asia/Kolkata" initial={initial} client={client} viewer={me} />;
   const client = (set: GoingApi['set']): GoingApi => ({ load: async () => initial, set, clear: async () => initial });
 
-  it('shares with followers by default, says so, and confirms optimistically', async () => {
+  it('shares with friends by default, says so, and confirms optimistically', async () => {
     const set = vi.fn<GoingApi['set']>(() => new Promise(() => undefined));
     renderApp(panel(client(set)));
-    expect(screen.getByText(/visible to: followers/i)).toBeInTheDocument();
+    expect(screen.getByText(/visible to: friends/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /^i'm going$/i }));
     expect(await screen.findByRole('button', { name: /not going anymore/i })).toBeInTheDocument();
     await waitFor(() => expect(set).toHaveBeenCalledWith(today, { visibility: 'followers', window: null }));

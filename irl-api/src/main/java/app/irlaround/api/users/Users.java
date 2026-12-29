@@ -68,12 +68,20 @@ public class Users {
                 Db.p("a", follower, "b", followee));
     }
 
-    /** Visibility rule shared by profiles and activity: public, followers (accepted), or private (only self). */
+    /**
+     * SQL condition: {@code owner} follows {@code viewer} back. Public profiles accept followers automatically, so whereabouts shared
+     * with "followers" open only to people the owner follows too; a stranger cannot unlock them by following.
+     */
+    public static String followsBack(String owner, String viewer) {
+        return "EXISTS (SELECT 1 FROM irl.follows fb WHERE fb.follower_id = " + owner + " AND fb.followee_id = " + viewer + " AND fb.status = 'accepted')";
+    }
+
+    /** Visibility rule for activity: public, followers (followed back, see {@link #followsBack}), or private (only self). */
     public boolean allows(String visibility, UUID owner, UUID viewer) {
         if (owner.equals(viewer)) return true;
         return switch (visibility) {
             case "public" -> true;
-            case "followers" -> follows(viewer, owner);
+            case "followers" -> follows(viewer, owner) && follows(owner, viewer);
             default -> false;
         };
     }

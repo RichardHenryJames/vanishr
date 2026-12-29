@@ -471,6 +471,7 @@ public class CommunityService {
         String name = notifier.displayName(inviter);
         for (UUID invitee : new LinkedHashSet<>(userIds)) {
             if (invitee == null || invitee.equals(inviter) || users.blockedEither(inviter, invitee)) continue;
+            if (!staff(inviter) && !users.follows(invitee, inviter)) continue;
             if (!db.exists("SELECT 1 FROM irl.users WHERE id = :id AND status = 'active'", Db.p("id", invitee))) continue;
             if (db.exists("SELECT 1 FROM irl.community_members WHERE community_id = :c AND user_id = :u AND status IN ('active', 'banned')", Db.p("c", id, "u", invitee))) continue;
             UUID invitation = UUID.randomUUID();

@@ -565,6 +565,7 @@ public class PlanService {
     }
 
     private void join(Plan plan, UUID user) {
+        if (users.blockedEither(user, hostId(plan.id(), plan.creatorId()))) throw ApiException.notFound();
         long joined = db.count("SELECT count(*) FROM irl.squad_plan_members WHERE plan_id = :p AND status = 'joined'", Db.p("p", plan.id()));
         if (joined >= plan.maxMembers()) throw ApiException.conflict("This plan is full.");
         db.update("INSERT INTO irl.squad_plan_members (plan_id, user_id, role, status) VALUES (:p, :u, 'member', 'joined') "
@@ -601,8 +602,11 @@ public class PlanService {
         Set<UUID> unique = new LinkedHashSet<>(userIds);
         int invited = 0;
         String name = notifier.displayName(user);
+        UUID host = hostId(id, plan.creatorId());
         for (UUID invitee : unique) {
-            if (invitee == null || invitee.equals(user) || users.blockedEither(user, invitee)) continue;
+            if (invitee == null || invitee.equals(user) || users.blockedEither(user, invitee) || users.blockedEither(host, invitee)) continue;
+            // Only people who follow the inviter: an invitation carries the inviter's own words to their phone.
+            if (!users.follows(invitee, user)) continue;
             if (!db.exists("SELECT 1 FROM irl.users WHERE id = :id AND status = 'active'", Db.p("id", invitee))) continue;
             if (db.exists("SELECT 1 FROM irl.squad_plan_members WHERE plan_id = :p AND user_id = :u AND status = 'joined'", Db.p("p", id, "u", invitee))) continue;
             UUID invitation = UUID.randomUUID();

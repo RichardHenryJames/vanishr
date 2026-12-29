@@ -33,11 +33,14 @@ class GoingNotificationsTest extends PlacesIntegrationTest {
         TestUser english = newUser("english");
         TestUser hindi = newUser("hindi");
         TestUser stranger = newUser("stranger");
-        follow(english, aanya);
-        follow(hindi, aanya);
+        TestUser fan = newUser("fan");
+        friends(english, aanya);
+        friends(hindi, aanya);
+        follow(fan, aanya);
         setLocale(hindi, "hi");
         LocalDate date = today(IST).plusDays(1);
         assertEquals(200, going(aanya, venue, date, "followers").status());
+        assertEquals(0, notes(fan, "going_friend").size(), "a follower who is not followed back hears nothing about a friends-only plan");
 
         List<Note> en = notes(english, "going_friend");
         assertEquals(1, en.size());
@@ -61,7 +64,7 @@ class GoingNotificationsTest extends PlacesIntegrationTest {
         UUID venue = newVenue(newCity(IST), "Quiet Notify", "cafe", 0.5);
         TestUser person = newUser("quietperson");
         TestUser follower = newUser("follower");
-        follow(follower, person);
+        friends(follower, person);
         LocalDate date = today(IST).plusDays(3);
         assertEquals(200, going(person, venue, date, "private").status());
         assertEquals(0, notes(follower, "going_friend").size(), "private is counted but never announced");
@@ -82,8 +85,8 @@ class GoingNotificationsTest extends PlacesIntegrationTest {
         db.update("UPDATE irl.users SET display_name = 'Aanya' WHERE id = :u", Db.p("u", aanya.id()));
         TestUser rohan = newUser("rohan");
         TestUser meera = newUser("meera");
-        follow(rohan, aanya);
-        follow(meera, aanya);
+        friends(rohan, aanya);
+        friends(meera, aanya);
         setLocale(meera, "hi");
         LocalDate date = today(IST).plusDays(2);
         assertEquals(200, going(rohan, venue, date, "private").status());
@@ -112,7 +115,7 @@ class GoingNotificationsTest extends PlacesIntegrationTest {
         List<TestUser> visitors = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
             TestUser visitor = newUser("visitor");
-            follow(follower, visitor);
+            friends(follower, visitor);
             visitors.add(visitor);
             assertEquals(200, going(visitor, newVenue(city, "Cap Cafe " + i, "cafe", 0.5), date, "followers").status());
         }
@@ -127,7 +130,7 @@ class GoingNotificationsTest extends PlacesIntegrationTest {
         LocalDate date = today(IST).plusDays(2);
         for (int i = 0; i < 4; i++) {
             TestUser visitor = newUser("v");
-            follow(follower, visitor);
+            friends(follower, visitor);
             assertEquals(200, going(visitor, newVenue(city, "Day One Cafe " + i, "cafe", 0.5), date, "followers").status());
         }
         assertEquals(3, notes(follower, "going_friend").size());
@@ -135,13 +138,13 @@ class GoingNotificationsTest extends PlacesIntegrationTest {
         // yesterday evening in Kolkata: the allowance for the new day is back
         db.update("UPDATE irl.notifications SET created_at = :t WHERE user_id = :u", Db.p("t", cityDayStart.minusSeconds(1), "u", follower.id()));
         TestUser fifth = newUser("fifth");
-        follow(follower, fifth);
+        friends(follower, fifth);
         assertEquals(200, going(fifth, newVenue(city, "Day Two Cafe", "cafe", 0.5), date, "followers").status());
         assertEquals(4, notes(follower, "going_friend").size());
         // everything at the very start of the city's day counts towards today
         db.update("UPDATE irl.notifications SET created_at = :t WHERE user_id = :u", Db.p("t", cityDayStart, "u", follower.id()));
         TestUser sixth = newUser("sixth");
-        follow(follower, sixth);
+        friends(follower, sixth);
         assertEquals(200, going(sixth, newVenue(city, "Day Three Cafe", "cafe", 0.5), date, "followers").status());
         assertEquals(4, notes(follower, "going_friend").size());
     }

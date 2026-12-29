@@ -103,7 +103,7 @@ class EventListApiTest extends DiscoveryTestSupport {
         City city = newCity("lint");
         TestUser ana = newUser("ana");
         TestUser friend = newUser("friend");
-        follow(ana, friend);
+        friends(ana, friend);
         String interest = db.value("SELECT id FROM irl.interests WHERE category_id = 'comedy' ORDER BY id LIMIT 1", Db.p(), String.class);
         db.update("INSERT INTO irl.user_interests (user_id, interest_id) VALUES (:u, :i)", Db.p("u", ana.id(), "i", interest));
         UUID music = event(city).category("music-concerts").at(days(3)).save();

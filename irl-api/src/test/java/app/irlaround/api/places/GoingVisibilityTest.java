@@ -11,7 +11,7 @@ import app.irlaround.api.common.Db;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 
-/** Who may see whose "I'm going": public, followers and private entries against anonymous, follower, stranger, self and blocked viewers. */
+/** Who may see whose "I'm going": public, friends-only and private entries against anonymous, one-way follower, friend, stranger, self and blocked viewers. */
 class GoingVisibilityTest extends PlacesIntegrationTest {
     record Seen(boolean friend, boolean person) { }
 
@@ -29,22 +29,25 @@ class GoingVisibilityTest extends PlacesIntegrationTest {
         for (String visibility : List.of("public", "followers", "private")) {
             TestUser owner = newUser("owner" + visibility);
             TestUser follower = newUser("follower");
+            TestUser friend = newUser("friend");
             TestUser stranger = newUser("stranger");
             TestUser blockedByOwner = newUser("blockedbyowner");
             TestUser blockerOfOwner = newUser("blockerofowner");
             follow(follower, owner);
-            follow(blockedByOwner, owner);   // follows, but the owner blocked them
-            follow(blockerOfOwner, owner);   // follows, but blocked the owner
+            friends(friend, owner);
+            friends(blockedByOwner, owner);   // friends, but the owner blocked them
+            friends(blockerOfOwner, owner);   // friends, but blocked the owner
             block(owner, blockedByOwner);
             block(blockerOfOwner, owner);
             assertEquals(200, going(owner, venue, date, visibility).status());
             String path = "/v1/venues/" + venue + "/going?from=" + date + "&days=1";
 
             boolean listedToPublic = visibility.equals("public");
-            boolean listedToFollowers = !visibility.equals("private");
+            boolean listedToFriends = !visibility.equals("private");
             assertEquals(new Seen(false, listedToPublic), seen(get(path, null), date, owner), visibility + " / anonymous");
             assertEquals(new Seen(false, listedToPublic), seen(get(path, stranger), date, owner), visibility + " / stranger");
-            assertEquals(new Seen(listedToFollowers, false), seen(get(path, follower), date, owner), visibility + " / follower");
+            assertEquals(new Seen(listedToPublic, false), seen(get(path, follower), date, owner), visibility + " / follower not followed back");
+            assertEquals(new Seen(listedToFriends, false), seen(get(path, friend), date, owner), visibility + " / friend");
             assertEquals(new Seen(false, false), seen(get(path, blockedByOwner), date, owner), visibility + " / blocked by the owner");
             assertEquals(new Seen(false, false), seen(get(path, blockerOfOwner), date, owner), visibility + " / blocked the owner");
 
@@ -72,13 +75,13 @@ class GoingVisibilityTest extends PlacesIntegrationTest {
     }
 
     @Test
-    void aPublicEntryOfAPrivateProfileIsOnlyListedToFollowers() throws Exception {
+    void aPublicEntryOfAPrivateProfileIsOnlyListedToFriends() throws Exception {
         UUID venue = newVenue(newCity(IST), "Shy Cafe", "cafe", 0.5);
         LocalDate date = today(IST).plusDays(1);
         TestUser owner = newUser("shy");
         profile(owner, "private", "public");
         TestUser follower = newUser("follower");
-        follow(follower, owner);
+        friends(follower, owner);
         TestUser stranger = newUser("stranger");
         assertEquals(200, going(owner, venue, date, "public").status());
         String path = "/v1/venues/" + venue + "/going?from=" + date + "&days=1";
@@ -118,7 +121,7 @@ class GoingVisibilityTest extends PlacesIntegrationTest {
         List<TestUser> followed = new java.util.ArrayList<>();
         for (int i = 0; i < 8; i++) {
             TestUser friend = newUser("friend");
-            follow(viewer, friend);
+            friends(viewer, friend);
             followed.add(friend);
             assertEquals(200, going(friend, venue, date, i % 2 == 0 ? "followers" : "public").status());
         }

@@ -34,7 +34,7 @@ class MyGoingTest extends PlacesIntegrationTest {
         TestUser quiet = newUser("quietfriend");
         TestUser stranger = newUser("stranger");
         TestUser blocked = newUser("blockedfriend");
-        for (TestUser f : List.of(friend, quiet, blocked)) follow(me, f);
+        for (TestUser f : List.of(friend, quiet, blocked)) friends(me, f);
         block(me, blocked);
         visit(me, lake, today.plusDays(10), "followers");
         visit(me, cafe, today.plusDays(3), "public");

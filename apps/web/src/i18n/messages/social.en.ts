@@ -88,10 +88,10 @@ export const socialEn = {
   },
   people: {
     pickTitle: 'Invite people',
-    pickHint: 'People you follow and people who follow you.',
+    pickHint: 'People who follow you.',
     search: 'Search by name or @username',
     none: 'No one matches that search.',
-    empty: 'Follow people to invite them here.',
+    empty: 'People who follow you show up here.',
     selected_one: '{count} selected',
     selected_other: '{count} selected',
     max: 'You can invite up to {max} people at a time.',

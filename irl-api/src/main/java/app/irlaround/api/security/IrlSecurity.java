@@ -2,6 +2,8 @@ package app.irlaround.api.security;
 
 import java.io.IOException;
 import java.net.InetAddress;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.List;
 import java.util.UUID;
 import app.irlaround.api.IrlProperties;
@@ -38,6 +40,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Configuration
 public class IrlSecurity {
     private static final String API_CSP = "default-src 'none'; frame-ancestors 'none'";
+    private static final String WEB_VISITOR = "irl.web-visitor";
+    private static final String WEB_SERVER = "web-server";
 
     static final String[] PUBLIC_GET = {
             "/v1/meta", "/v1/cities", "/v1/cities/*", "/v1/cities/*/home", "/v1/cities/*/events/*", "/v1/cities/*/venues/*",
@@ -79,7 +83,7 @@ public class IrlSecurity {
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint((req, res, ex) -> ApiErrorHandler.write(res, 401, "unauthorized", "Sign in to continue."))
                         .accessDeniedHandler((req, res, ex) -> ApiErrorHandler.write(res, 403, "forbidden", "You don't have permission to do that.")))
-                .addFilterBefore(new BearerFilter(tokens, accounts, limits), UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(new BearerFilter(tokens, accounts, limits, properties.proxy().secret()), UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 
@@ -92,17 +96,24 @@ public class IrlSecurity {
         private final Tokens tokens;
         private final Accounts accounts;
         private final RateLimits limits;
+        private final byte[] proxySecret;
 
-        BearerFilter(Tokens tokens, Accounts accounts, RateLimits limits) {
+        BearerFilter(Tokens tokens, Accounts accounts, RateLimits limits, String proxySecret) {
             this.tokens = tokens;
             this.accounts = accounts;
             this.limits = limits;
+            this.proxySecret = proxySecret.length() < 32 ? null : proxySecret.getBytes(StandardCharsets.UTF_8);
         }
 
         @Override
         protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
                 throws ServletException, IOException {
             try {
+                String offered = request.getHeader("X-Irl-Proxy-Secret");
+                if (proxySecret != null && offered != null && MessageDigest.isEqual(proxySecret, offered.getBytes(StandardCharsets.UTF_8))) {
+                    String visitor = request.getHeader("X-Irl-Client-Ip");
+                    request.setAttribute(WEB_VISITOR, visitor == null || visitor.isBlank() || visitor.length() > 64 ? WEB_SERVER : visitor.strip());
+                }
                 String path = request.getRequestURI();
                 int bodyLimit = path.equals("/v1/uploads/images") ? IMAGE_LIMIT : path.startsWith("/v1/admin/imports/") ? CSV_LIMIT : JSON_LIMIT;
                 if (request.getContentLengthLong() > bodyLimit) {
@@ -122,7 +133,8 @@ public class IrlSecurity {
                     if (write) limits.require("write:" + userId, 90, 60);
                 } else {
                     String client = clientKey(request);
-                    limits.require("ip:" + client, 600, 60);
+                    // Server-rendered pages read through one address: that gets its own, larger bucket.
+                    limits.require("ip:" + client, WEB_SERVER.equals(request.getAttribute(WEB_VISITOR)) ? 3000 : 600, 60);
                     if (write) limits.require("ip-write:" + client, 60, 60);
                 }
                 if (userId != null) {
@@ -141,11 +153,13 @@ public class IrlSecurity {
         }
     }
 
-    /** Hashed client address. Behind the Caddy proxy the real address is the last X-Forwarded-For entry. Never stored. */
+    /** Hashed client address: the visitor the web server vouches for, else behind Caddy the last X-Forwarded-For entry. Never stored. */
     public static String clientKey(HttpServletRequest request) {
         String address = request.getRemoteAddr();
         String forwarded = request.getHeader("X-Forwarded-For");
-        if (forwarded != null && isPrivate(address)) {
+        if (request.getAttribute(WEB_VISITOR) instanceof String visitor) {
+            address = visitor;
+        } else if (forwarded != null && isPrivate(address)) {
             String[] hops = forwarded.split(",");
             address = hops[hops.length - 1].strip();
         }

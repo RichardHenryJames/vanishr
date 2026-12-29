@@ -51,7 +51,7 @@ function initialValues(me: Me) {
   };
 }
 
-function AudienceField({ label, value, onChange }: { label: string; value: Visibility3; onChange: (v: Visibility3) => void }) {
+function AudienceField({ label, value, onChange, profile }: { label: string; value: Visibility3; onChange: (v: Visibility3) => void; profile?: boolean }) {
   const { t } = useT();
   return (
     <Field label={label}>
@@ -60,7 +60,7 @@ function AudienceField({ label, value, onChange }: { label: string; value: Visib
         onChange={onChange}
         options={[
           { value: 'public', icon: 'globe-outline', title: t('visibility.public'), body: t('visibility.publicBody') },
-          { value: 'followers', icon: 'people', title: t('visibility.followers'), body: t('visibility.followersBody') },
+          { value: 'followers', icon: 'people', title: t(profile ? 'visibility.profileFollowers' : 'visibility.followers'), body: t(profile ? 'visibility.profileFollowersBody' : 'visibility.followersBody') },
           { value: 'private', icon: 'lock-closed', title: t('visibility.private'), body: t('visibility.privateBody') },
         ]}
       />
@@ -196,7 +196,7 @@ function EditForm({ me }: { me: Me }) {
       />
       <TextField label={t('social.profile.website')} placeholder="https://" value={values.website} autoCapitalize="none" keyboardType="url" maxLength={200} onChangeText={(v) => set('website', v)} error={errors.website} />
       <TextField label={t('social.profile.instagram')} placeholder="@" value={values.instagramHandle} autoCapitalize="none" autoCorrect={false} maxLength={40} onChangeText={(v) => set('instagramHandle', v)} error={errors.instagramHandle} />
-      <AudienceField label={t('social.profile.whoProfile')} value={values.visibility} onChange={(v) => set('visibility', v)} />
+      <AudienceField profile label={t('social.profile.whoProfile')} value={values.visibility} onChange={(v) => set('visibility', v)} />
       <AudienceField label={t('social.profile.whoActivity')} value={values.activityVisibility} onChange={(v) => set('activityVisibility', v)} />
       <AudienceField label={t('social.profile.whoGoing')} value={values.goingVisibility} onChange={(v) => set('goingVisibility', v)} />
       <View style={[styles.switchRow, { backgroundColor: colors.surfaceRaised }]}>

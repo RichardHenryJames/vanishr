@@ -1,6 +1,7 @@
 package app.irlaround.api.places;
 
 import java.util.UUID;
+import app.irlaround.api.users.Users;
 
 /**
  * The one definition of who may see whose "I'm going" entry, as SQL. Aliases: {@code vv} = irl.venue_visits, {@code op} = the owner's
@@ -9,7 +10,7 @@ import java.util.UUID;
  * <ul>
  *   <li>{@code private} entries are never shown to anyone but the owner (they are only counted);</li>
  *   <li>{@code public} entries are shown to everyone, except when the owner's whole profile is not public (then only to followers);</li>
- *   <li>{@code followers} entries are shown to accepted followers;</li>
+ *   <li>{@code followers} entries are shown to accepted followers the owner follows back (see {@code Users.followsBack});</li>
  *   <li>people who blocked each other never see one another.</li>
  * </ul>
  */
@@ -19,13 +20,14 @@ final class GoingSql {
 
     private GoingSql() { }
 
-    /** True when the viewer is an accepted follower of the entry's owner. Needs :viewer. */
-    static final String VIEWER_FOLLOWS_OWNER = "EXISTS (SELECT 1 FROM irl.follows vf WHERE vf.follower_id = :viewer AND vf.followee_id = vv.user_id AND vf.status = 'accepted')";
+    /** True when the viewer follows the entry's owner and is followed back. Needs :viewer. */
+    static final String VIEWER_IS_FRIEND = "(EXISTS (SELECT 1 FROM irl.follows vf WHERE vf.follower_id = :viewer AND vf.followee_id = vv.user_id AND vf.status = 'accepted') AND "
+            + Users.followsBack("vv.user_id", ":viewer") + ")";
 
     /** Condition for "this entry may be shown to the viewer" (the viewer's own entries are handled separately by callers). */
     static String visibleTo(UUID viewer) {
         if (viewer == null) return PUBLIC_ENTRY;
-        return "(vv.visibility <> 'private' AND (" + PUBLIC_ENTRY + " OR " + VIEWER_FOLLOWS_OWNER + ") AND NOT EXISTS (SELECT 1 FROM irl.blocks bx "
+        return "(vv.visibility <> 'private' AND (" + PUBLIC_ENTRY + " OR " + VIEWER_IS_FRIEND + ") AND NOT EXISTS (SELECT 1 FROM irl.blocks bx "
                 + "WHERE (bx.blocker_id = :viewer AND bx.blocked_id = vv.user_id) OR (bx.blocker_id = vv.user_id AND bx.blocked_id = :viewer)))";
     }
 

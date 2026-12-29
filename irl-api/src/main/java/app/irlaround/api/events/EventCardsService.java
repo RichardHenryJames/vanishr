@@ -136,7 +136,8 @@ public class EventCardsService implements Spi.EventCards {
                 + "count(*) OVER (PARTITION BY a.event_id) AS total "
                 + "FROM irl.event_attendees a JOIN irl.follows f ON f.follower_id = :viewer AND f.followee_id = a.user_id AND f.status = 'accepted' "
                 + "JOIN irl.users u ON u.id = a.user_id AND u.status = 'active' LEFT JOIN irl.user_profiles p ON p.user_id = u.id "
-                + "WHERE a.event_id IN (:ids) AND coalesce(p.activity_visibility, 'followers') <> 'private' AND " + Users.notBlocked("a.user_id", viewer)
+                + "WHERE a.event_id IN (:ids) AND (coalesce(p.activity_visibility, 'followers') = 'public' OR (coalesce(p.activity_visibility, 'followers') = 'followers' AND "
+                + Users.followsBack("a.user_id", ":viewer") + ")) AND " + Users.notBlocked("a.user_id", viewer)
                 + ") x WHERE x.rn <= 3 ORDER BY x.event_id, x.rn", Db.p("viewer", viewer, "ids", eventIds),
                 (rs, i) -> new Hit(Db.uuid(rs, "event_id"), Db.uuid(rs, "user_id"), rs.getInt("total")));
         Map<UUID, UserSummary> summaries = users.summaries(hits.stream().map(Hit::user).toList());

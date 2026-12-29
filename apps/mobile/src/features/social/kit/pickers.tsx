@@ -199,24 +199,17 @@ function PeopleSearch({ exclude, onSubmit }: { exclude: string[]; onSubmit: (ids
   const [text, setText] = useState('');
   const [picked, setPicked] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
-  const q = useDebounced(text.trim());
-  const network = useQuery({
+  // Invitations reach only people who follow you (the server enforces it), so only they are offered.
+  const followers = useQuery({
     queryKey: ['pickPeople', me?.id],
     enabled: Boolean(me),
-    queryFn: async () => {
-      const load = (kind: 'following' | 'followers') => api.request<Page<UserSummary>>('GET', `/v1/users/${encodeURIComponent(me!.id)}/${kind}`, { query: { limit: 50 } });
-      const [following, followers] = await Promise.all([load('following'), load('followers')]);
-      const byId = new Map<string, UserSummary>();
-      [...following.items, ...followers.items].forEach((u) => byId.set(u.id, u));
-      return [...byId.values()];
-    },
+    queryFn: () => api.request<Page<UserSummary>>('GET', `/v1/users/${encodeURIComponent(me!.id)}/followers`, { query: { limit: 50 } }),
   });
-  const search = useQuery({ queryKey: ['pickPeopleSearch', q], enabled: q.length >= 2, queryFn: () => api.search.all({ q, types: ['users'], limit: 20 }), placeholderData: keepPreviousData });
 
-  const needle = q.toLowerCase();
-  const fromNetwork = (network.data ?? []).filter((u) => !needle || u.displayName.toLowerCase().includes(needle) || u.username.includes(needle));
-  const found = q.length >= 2 ? (search.data?.users ?? []).filter((u) => !fromNetwork.some((n) => n.id === u.id)) : [];
-  const people = [...fromNetwork, ...found].filter((u) => u.id !== me?.id && !exclude.includes(u.id));
+  const needle = text.trim().toLowerCase().replace(/^@/, '');
+  const people = (followers.data?.items ?? []).filter(
+    (u) => !exclude.includes(u.id) && (!needle || u.displayName.toLowerCase().includes(needle) || u.username.includes(needle)),
+  );
 
   const toggle = (id: string) => {
     if (picked.includes(id)) setPicked(picked.filter((p) => p !== id));
@@ -227,7 +220,7 @@ function PeopleSearch({ exclude, onSubmit }: { exclude: string[]; onSubmit: (ids
   return (
     <View style={styles.fill}>
       <SearchInput testID="picker-search" value={text} onChange={setText} placeholder={t('social.picker.peopleSearch')} style={styles.search} />
-      {network.isPending && me ? (
+      {followers.isPending && me ? (
         <RowsSkeleton />
       ) : (
         <FlatList
@@ -238,7 +231,7 @@ function PeopleSearch({ exclude, onSubmit }: { exclude: string[]; onSubmit: (ids
           extraData={picked}
           ListEmptyComponent={
             <Text tone="secondary" align="center" style={styles.message}>
-              {search.isFetching ? t('common.loading') : t('social.picker.peopleEmpty')}
+              {t('social.picker.peopleEmpty')}
             </Text>
           }
           renderItem={({ item, index }) => {

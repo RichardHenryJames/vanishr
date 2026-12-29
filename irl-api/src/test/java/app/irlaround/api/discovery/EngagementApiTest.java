@@ -232,22 +232,25 @@ class EngagementApiTest extends DiscoveryTestSupport {
     // ------------------------------------------------------------------ invite
 
     @Test
-    void invitesGoOnlyToFollowersAndFollowingAndNotifyThem() throws Exception {
+    void invitesGoOnlyToFollowersAndNotifyThem() throws Exception {
         City city = newCity("inv");
         UUID id = event(city).save();
         TestUser ana = newUser("ana");
         TestUser follower = newUser("follower");
+        TestUser second = newUser("second");
         TestUser followed = newUser("followed");
         TestUser stranger = newUser("stranger");
         follow(follower, ana);
+        follow(second, ana);
         follow(ana, followed);
-        var ok = post("/v1/events/" + id + "/invite", ana, map("userIds", List.of(follower.id(), followed.id())));
+        var ok = post("/v1/events/" + id + "/invite", ana, map("userIds", List.of(follower.id(), second.id())));
         assertEquals(204, ok.status(), ok.body());
         assertEquals(1, intOf("SELECT count(*) FROM irl.notifications WHERE user_id = :u AND type = 'invitation'", "u", follower.id()));
-        assertEquals(1, intOf("SELECT count(*) FROM irl.notifications WHERE user_id = :u AND type = 'invitation'", "u", followed.id()));
+        assertEquals(1, intOf("SELECT count(*) FROM irl.notifications WHERE user_id = :u AND type = 'invitation'", "u", second.id()));
         assertEquals(2, intOf("SELECT count(*) FROM irl.invitations WHERE event_id = :e AND inviter_id = :u", "e", id, "u", ana.id()));
         assertEquals(204, post("/v1/events/" + id + "/invite", ana, map("userIds", List.of(follower.id()))).status(), "inviting again is harmless");
         assertEquals(1, intOf("SELECT count(*) FROM irl.notifications WHERE user_id = :u AND type = 'invitation'", "u", follower.id()), "no second notification");
+        assertEquals(400, post("/v1/events/" + id + "/invite", ana, map("userIds", List.of(followed.id()))).status(), "following someone is not enough to message them");
         var rejected = post("/v1/events/" + id + "/invite", ana, map("userIds", List.of(stranger.id())));
         assertEquals(400, rejected.status());
         assertTrue(rejected.json().get("error").get("fields").has("userIds"));
@@ -293,8 +296,12 @@ class EngagementApiTest extends DiscoveryTestSupport {
         setProfile(followersOnly, "public", "followers");
         setProfile(privateOne, "public", "private");
         setProfile(followedPal, "public", "followers");
-        follow(viewer, followedPal);
-        follow(viewer, followersOnly);
+        friends(viewer, followedPal);
+        friends(viewer, followersOnly);
+        TestUser oneWay = newUser("oneway");
+        attend(id, oneWay, "going");
+        setProfile(oneWay, "public", "followers");
+        follow(viewer, oneWay);
         setProfile(blocked, "public", "public");
         block(blocked, viewer);
         // anonymous: only public activity (blocks only matter for signed-in viewers)
@@ -307,9 +314,10 @@ class EngagementApiTest extends DiscoveryTestSupport {
         assertTrue(asViewer.contains(publicOne.id().toString()) && asViewer.contains(followersOnly.id().toString()) && asViewer.contains(followedPal.id().toString()));
         assertFalse(asViewer.contains(privateOne.id().toString()));
         assertFalse(asViewer.contains(blocked.id().toString()));
+        assertFalse(asViewer.contains(oneWay.id().toString()), "following someone does not reveal where they will be");
         assertTrue(List.of(followersOnly.id().toString(), followedPal.id().toString()).contains(asViewer.get(0)), "people you follow come first");
         // the totals still count everybody
-        assertEquals(5, get("/v1/events/" + id, null).json().get("goingCount").asInt());
+        assertEquals(6, get("/v1/events/" + id, null).json().get("goingCount").asInt());
         // self always sees self even when private
         assertTrue(texts(get("/v1/events/" + id + "/attendees", privateOne).json().get("items"), "id").contains(privateOne.id().toString()));
         assertEquals(400, get("/v1/events/" + id + "/attendees?status=maybe", null).status());

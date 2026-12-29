@@ -32,6 +32,8 @@ param(
     # Play Console > App integrity > App signing key certificate SHA-256 (colon separated). Enables Android App Links.
     [string]$AndroidCertSha256,
     [string]$AppleTeamId,
+    # The API's IRL_PROXY_SECRET (32+ characters). Stored as a Container Apps secret, never printed.
+    [string]$ProxySecret = $env:IRL_PROXY_SECRET,
     [switch]$Apply
 )
 $ErrorActionPreference = 'Stop'
@@ -68,17 +70,21 @@ $env = @(
     "NEXT_PUBLIC_APPLE_CLIENT_ID=$AppleClientId",
     "IRL_ANDROID_CERT_SHA256=$AndroidCertSha256",
     "IRL_APPLE_TEAM_ID=$AppleTeamId",
+    "API_PROXY_SECRET=secretref:api-proxy-secret",
     "NODE_OPTIONS=--max-old-space-size=192"
 ) | Where-Object { $_ -notmatch '=$' }
+if ($Apply -and $ProxySecret.Length -lt 32) { throw 'Pass -ProxySecret (or set IRL_PROXY_SECRET): the same 32+ characters the API has.' }
 
 Step "Create or update container app $AppName (scale to zero, 0.25 vCPU, 0.5 GiB, external ingress on 3000)" {
     $exists = az containerapp show --subscription $subscription -g $ResourceGroup -n $AppName --query name -o tsv 2>$null
     if ($exists) {
+        az containerapp secret set --subscription $subscription -g $ResourceGroup -n $AppName --secrets "api-proxy-secret=$ProxySecret" | Out-Null
         az containerapp update --subscription $subscription -g $ResourceGroup -n $AppName --image $Image --set-env-vars @env `
             --min-replicas 0 --max-replicas 2 --cpu 0.25 --memory 0.5Gi | Out-Null
     } else {
         az containerapp create --subscription $subscription -g $ResourceGroup -n $AppName --environment $Environment --image $Image `
-            --ingress external --target-port 3000 --min-replicas 0 --max-replicas 2 --cpu 0.25 --memory 0.5Gi --env-vars @env `
+            --ingress external --target-port 3000 --min-replicas 0 --max-replicas 2 --cpu 0.25 --memory 0.5Gi `
+            --secrets "api-proxy-secret=$ProxySecret" --env-vars @env `
             --revision-suffix ("r" + (Get-Date -Format 'yyyyMMddHHmm')) | Out-Null
     }
 }

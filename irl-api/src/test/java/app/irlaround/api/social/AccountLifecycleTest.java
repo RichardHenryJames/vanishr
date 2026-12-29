@@ -79,6 +79,8 @@ class AccountLifecycleTest extends SocialTest {
         joinPlan(theirs, leaver);
         String option = ok(get("/v1/plans/" + theirs, friend)).at("/options/0/id").asText();
         ok(put("/v1/plans/" + theirs + "/votes", leaver, m("optionIds", List.of(option))));
+        followDirect(heir, leaver);
+        followDirect(friend, leaver);
         ok(post("/v1/plans/" + theirs + "/invitations", leaver, m("userIds", List.of(heir.id()))));
         ok(post("/v1/plans/" + withMember + "/invitations", leaver, m("userIds", List.of(friend.id()))));
 

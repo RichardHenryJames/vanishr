@@ -35,7 +35,7 @@ Base URL in development: `http://localhost:8080` (profile `irl`, TLS off in dev)
 
 | Method | Path | Body | Result |
 |---|---|---|---|
-| POST | `/v1/auth/email/start` | `{ email }` | 204. Sends a 6-digit code (10 min, 5 attempts). Always 204 so addresses cannot be probed. |
+| POST | `/v1/auth/email/start` | `{ email }` | 204. Sends a 6-digit code (10 min, 5 attempts). Always 204 so addresses cannot be probed; per address 3 per 10 min and 10 a day. 429 past the per-network daily cap (100) or the total mail budget (280 a day). |
 | POST | `/v1/auth/email/verify` | `{ email, code, referralCode?, adultConfirmed? }` | `AuthResult`. Creates the user on first use. |
 | POST | `/v1/auth/google` | `{ idToken, referralCode?, adultConfirmed? }` | `AuthResult`. Verifies audience (web and Android client ids from config), signature, expiry. |
 | POST | `/v1/auth/apple` | `{ identityToken, fullName?, referralCode?, adultConfirmed? }` | `AuthResult`. Verifies against Apple JWKS, audience = bundle id. |
@@ -74,8 +74,8 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 | GET | `/v1/users/{id}/followers`, `/following` | public | `Page<UserSummary>`. Hidden when the profile is private to the viewer. |
 | PUT/DELETE | `/v1/users/{id}/follow` | user | Private profiles create a `pending` follow. |
 | GET | `/v1/me/follow-requests` | user | `UserSummary[]`; `POST /v1/me/follow-requests/{userId}/accept\|decline`. |
-| PUT/DELETE | `/v1/users/{id}/block` | user | Block also removes follows both ways. |
-| POST | `/v1/events/{id}/invite` | user | `{ userIds: Uuid[] }` (max 20, only followers/following). Sends `invitation` notifications. |
+| PUT/DELETE | `/v1/users/{id}/block` | user | Block also removes follows both ways and takes each out of plans the other hosts. |
+| POST | `/v1/events/{id}/invite` | user | `{ userIds: Uuid[] }` (max 20, only your followers). Sends `invitation` notifications. Plan and community invitations skip non-followers too. |
 
 ## Discovery
 
@@ -119,6 +119,7 @@ Every live city starts with real places (restaurants, cafes, bars, parks, lakes,
 People can say **"I'm going to this place on this date"** and see who else is going. This reveals a person's future whereabouts, so it is built to be safe by default:
 
 * Each entry has a `visibility`: `followers` (default, from `user_profiles.going_visibility`), `public` (explicit opt-in) or `private` (counted in totals, never listed). Identities are listed only as far as each entry's visibility allows; blocked pairs never see each other.
+* `followers` (shown as "Friends") means people who follow the owner **and whom the owner follows back**: public profiles accept followers automatically, so a follow alone never reveals whereabouts. The same rule applies to event activity and plan discovery.
 * Places only (public venues, never a home address), dates from today to +60 days in the venue's city time zone, max 10 entries per user per day, 30 per rolling 30 days of future plans.
 * Totals (`count`) include every visibility; very small totals are shown as is (never "someone you know is here" for a stranger).
 * 18+ only (already enforced at sign-up). Reports on any person work from these lists.

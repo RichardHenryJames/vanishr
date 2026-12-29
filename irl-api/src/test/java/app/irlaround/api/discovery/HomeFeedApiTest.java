@@ -167,8 +167,8 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
         TestUser friend = newUser("friend");
         TestUser privateFriend = newUser("shy");
         TestUser troll = newUser("troll");
-        follow(ana, friend);
-        follow(ana, privateFriend);
+        friends(ana, friend);
+        friends(ana, privateFriend);
         setProfile(privateFriend, "public", "private");
         List<String> interests = db.column("SELECT DISTINCT ON (category_id) id FROM irl.interests WHERE category_id IN ('comedy', 'music-concerts') ORDER BY category_id, id", Db.p(), String.class);
         for (String interest : interests) db.update("INSERT INTO irl.user_interests (user_id, interest_id) VALUES (:u, :i)", Db.p("u", ana.id(), "i", interest));
@@ -264,8 +264,8 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
         TestUser friend = newUser("friend");
         TestUser stranger = newUser("stranger");
         TestUser blocked = newUser("blocked");
-        follow(ana, friend);
-        follow(ana, blocked);
+        friends(ana, friend);
+        friends(ana, blocked);
         block(blocked, ana);
         UUID open = community(city, "public", null);
         community(city, "private", null);

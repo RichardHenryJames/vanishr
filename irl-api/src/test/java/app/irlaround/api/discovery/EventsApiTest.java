@@ -456,7 +456,7 @@ class EventsApiTest extends DiscoveryTestSupport {
         TestUser blocked = newUser("blocked");
         TestUser stranger = newUser("stranger");
         for (TestUser pal : List.of(pal1, pal2, hidden, blocked)) {
-            follow(me, pal);
+            friends(me, pal);
             attend(id, pal, pal == pal2 ? "interested" : "going");
         }
         attend(id, stranger, "going");

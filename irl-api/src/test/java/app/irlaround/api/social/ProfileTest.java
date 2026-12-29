@@ -94,15 +94,19 @@ class ProfileTest extends SocialTest {
         var owner = newUser("owner");
         var follower = newUser("follower");
         var stranger = newUser("stranger");
+        var fan = newUser("fan");
         followDirect(follower, owner);
+        followDirect(owner, follower);
+        followDirect(fan, owner);
         UUID soon = insertEvent("Rooftop jam", Instant.now().plus(Duration.ofDays(3)));
         attend(owner, soon, "going");
         for (var level : List.of("public", "followers", "private")) {
             setProfile(owner, "public", level, false);
             int expectedStranger = level.equals("public") ? 1 : 0;
-            int expectedFollower = level.equals("private") ? 0 : 1;
+            int expectedFriend = level.equals("private") ? 0 : 1;
             assertEquals(expectedStranger, ok(get("/v1/users/" + owner.id(), stranger)).get("upcoming").size(), level + " stranger");
-            assertEquals(expectedFollower, ok(get("/v1/users/" + owner.id(), follower)).get("upcoming").size(), level + " follower");
+            assertEquals(expectedStranger, ok(get("/v1/users/" + owner.id(), fan)).get("upcoming").size(), level + " follower not followed back");
+            assertEquals(expectedFriend, ok(get("/v1/users/" + owner.id(), follower)).get("upcoming").size(), level + " friend");
             assertEquals(1, ok(get("/v1/users/" + owner.id(), owner)).get("upcoming").size(), level + " self");
         }
         setProfile(owner, "public", "public", false);
@@ -115,6 +119,7 @@ class ProfileTest extends SocialTest {
         var follower = newUser("follower");
         var stranger = newUser("stranger");
         followDirect(follower, owner);
+        followDirect(owner, follower);
         UUID past = insertEvent("Last month's gig", Instant.now().minus(Duration.ofDays(20)));
         attend(owner, past, "going");
 

@@ -28,7 +28,7 @@ Answer the questionnaire for user generated content, messaging and social featur
 * Tracking (if used): "Allow tracking to show ads that are more relevant to you."
 
 ## Review notes
-Provide the review sign-in email and code (see the Play document). Explain: browsing needs no account; "I'm going" is followers-only by default; reporting and blocking are on every profile, message and post; content moderation is in place; account deletion is in Settings.
+Provide the review sign-in email and code (see the Play document). Explain: browsing needs no account; "I'm going" is friends-only by default; reporting and blocking are on every profile, message and post; content moderation is in place; account deletion is in Settings.
 
 ## TestFlight
 Build with `eas build --platform ios --profile production` (needs the owner's Apple account and certificates), then upload with `eas submit`. Start with internal testers.

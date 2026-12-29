@@ -126,7 +126,7 @@ class PlacesHomeSectionsTest extends PlacesIntegrationTest {
         TestUser pal = newUser("pal");
         TestUser secretive = newUser("secretive");
         TestUser blocked = newUser("blocked");
-        for (TestUser f : List.of(pal, secretive, blocked)) follow(me, f);
+        for (TestUser f : List.of(pal, secretive, blocked)) friends(me, f);
         block(blocked, me);
         visit(me, park, TODAY.plusDays(1), "followers");
         visit(me, park, TODAY.minusDays(1), "followers");

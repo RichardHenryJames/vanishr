@@ -16,6 +16,8 @@ export interface ServerEnv {
   siteUrl: string;
   apiUrl: string;
   apiInternalUrl: string;
+  /** Shared with the API so it trusts the visitor address this server forwards (rate limits). */
+  apiProxySecret: string | null;
   googleClientId: string | null;
   appleClientId: string | null;
   mapStyleUrl: string;
@@ -33,6 +35,7 @@ export function serverEnv(): ServerEnv {
     siteUrl: stripSlash(read('NEXT_PUBLIC_SITE_URL') ?? 'http://localhost:3000'),
     apiUrl,
     apiInternalUrl: stripSlash(read('API_INTERNAL_URL') ?? apiUrl),
+    apiProxySecret: read('API_PROXY_SECRET') ?? null,
     googleClientId: read('NEXT_PUBLIC_GOOGLE_CLIENT_ID') ?? null,
     appleClientId: read('NEXT_PUBLIC_APPLE_CLIENT_ID') ?? null,
     mapStyleUrl: read('NEXT_PUBLIC_MAP_STYLE_URL') ?? 'https://tiles.openfreemap.org/styles/liberty',

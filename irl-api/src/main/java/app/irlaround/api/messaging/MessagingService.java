@@ -352,7 +352,8 @@ public class MessagingService {
         if (existing.isPresent()) {
             id = existing.get();
         } else {
-            boolean related = users.follows(me, other) || users.follows(other, me);
+            // Only the recipient's follow counts: following someone is one tap and must not lift the sender's own limit.
+            boolean related = users.follows(other, me);
             if (!related) {
                 long recent = db.count("SELECT count(*) FROM irl.conversations WHERE kind = 'dm' AND outreach AND created_by = :u AND created_at > now() - interval '24 hours'", Db.p("u", me));
                 if (recent >= NEW_THREADS_PER_DAY) throw ApiException.rateLimited(3600);

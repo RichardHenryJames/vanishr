@@ -242,7 +242,8 @@ public class HomeFeedService {
         Spi.PlanCards provider = planCards.getIfAvailable();
         if (provider == null || !caller.signedIn()) return null;
         List<UUID> ids = db.column("SELECT p.id FROM irl.squad_plans p WHERE p.city_id = :city AND p.status = 'voting' AND (p.creator_id = :viewer OR (EXISTS (SELECT 1 FROM irl.follows f "
-                        + "WHERE f.follower_id = :viewer AND f.followee_id = p.creator_id AND f.status = 'accepted') AND " + app.irlaround.api.users.Users.notBlocked("p.creator_id", caller.id())
+                        + "WHERE f.follower_id = :viewer AND f.followee_id = p.creator_id AND f.status = 'accepted') AND " + app.irlaround.api.users.Users.followsBack("p.creator_id", ":viewer")
+                        + " AND " + app.irlaround.api.users.Users.notBlocked("p.creator_id", caller.id())
                         + ")) ORDER BY p.created_at DESC, p.id LIMIT " + MAX_ITEMS, EventAccess.bind(Db.p("city", city.id()), caller), UUID.class);
         if (ids.isEmpty()) return null;
         return new HomeSection("spontaneous-plans", "plans", "carousel", t(hi, "Spontaneous plans", "अचानक बने प्लान"), null, null, provider.load(ids, caller.id()));

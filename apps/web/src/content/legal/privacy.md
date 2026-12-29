@@ -10,7 +10,7 @@ Questions, requests and complaints: **richardhenryjames64@gmail.com**.
 
 * You can browse events and places without an account.
 * We never show your live location to anyone and we do not store it.
-* "I'm going" plans are visible to your followers only, unless you choose otherwise.
+* "I'm going" plans are visible to your friends only (people who follow you and whom you follow back), unless you choose otherwise.
 * We do not sell your personal data.
 * The mobile app shows Google AdMob ads. The website does not.
 * Messages are protected in transit but are **not end-to-end encrypted**.
@@ -38,7 +38,7 @@ We also process technical data needed to run a secure service (for example, your
 
 ## Who can see what
 
-* **Profile:** public, followers only, or private. **Activity** and **"I'm going" plans** have their own settings. "I'm going" is **followers only** by default. A private plan is counted in totals but your name is not shown.
+* **Profile:** public, followers only, or private. **Activity** and **"I'm going" plans** have their own settings: public, friends (people you follow back) or only you. "I'm going" is **friends only** by default. A private plan is counted in totals but your name is not shown.
 * **Public content** (public events, public communities, public profiles) can be seen without an account and can appear in search engines.
 * **Blocking** hides you and the other person from each other.
 * **Messages** are visible to their participants. If someone reports a message or conversation, our moderators can read what is needed to act.

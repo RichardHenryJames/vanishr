@@ -10,7 +10,7 @@
 
 ## "I'm going"
 
-* **Who can see that I'm going?** By default, only your followers. You can choose Public or Only me for each plan, or change the default in Settings.
+* **Who can see that I'm going?** By default, only your friends: people who follow you and whom you follow back. You can choose Public or Only me for each plan, or change the default in Settings.
 * **Can people see where I live?** No. Only public places can be chosen, and your live location is never shown.
 * **How do I remove a plan?** Open the place, pick the date and tap **I'm not going**.
 

@@ -19,9 +19,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public abstract class CoreIntegrationTest extends IrlIntegrationTest {
     protected static final String REVIEW_EMAIL = "store-review@test.invalid";
     protected static final String REVIEW_CODE = "424242";
+    protected static final String PROXY_SECRET = "test-web-proxy-secret-0123456789abcdef";
 
     @DynamicPropertySource
     static void coreProperties(DynamicPropertyRegistry registry) {
+        registry.add("irl.proxy.secret", () -> PROXY_SECRET);
         registry.add("irl.review.email", () -> REVIEW_EMAIL);
         registry.add("irl.review.code", () -> REVIEW_CODE);
         registry.add("irl.google.client-ids", () -> CoreTestConfig.GOOGLE_WEB_CLIENT + "," + CoreTestConfig.GOOGLE_ANDROID_CLIENT);

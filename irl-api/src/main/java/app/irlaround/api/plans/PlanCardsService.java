@@ -51,7 +51,7 @@ public class PlanCardsService implements Spi.PlanCards {
         String visibility = filter
                 ? " AND (me.status IN ('joined', 'invited') OR (p.status = 'voting' AND p.join_policy = 'link' AND EXISTS (SELECT 1 FROM irl.follows f "
                 + "WHERE f.follower_id = :viewer AND f.followee_id = coalesce(host.user_id, p.creator_id) AND f.status = 'accepted') AND "
-                + Users.notBlocked("p.creator_id", viewer) + "))"
+                + Users.followsBack("coalesce(host.user_id, p.creator_id)", ":viewer") + " AND " + Users.notBlocked("p.creator_id", viewer) + "))"
                 : "";
         List<Row> rows = db.list("SELECT p.id, p.title, p.time_label, p.starts_at, ci.timezone AS time_zone, p.status, "
                         + "(SELECT count(*) FROM irl.squad_plan_members m WHERE m.plan_id = p.id AND m.status = 'joined') AS members, "

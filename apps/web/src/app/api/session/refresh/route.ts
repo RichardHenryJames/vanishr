@@ -40,8 +40,9 @@ export async function POST(req: NextRequest) {
   });
 
   if (outcome.ok) return signedIn(req, outcome.auth);
-  // A network problem must not sign the user out; only a refusal does.
-  if (outcome.status === 502 || outcome.status >= 500) return errorResponse(502, 'internal', outcome.message);
+  // A network problem or a rate limit must not sign the user out; only a refusal of the token does.
+  if (outcome.status === 429) return errorResponse(429, 'rate_limited', outcome.message);
+  if (outcome.status >= 500) return errorResponse(502, 'internal', outcome.message);
   return respondSignedOut(req);
 }
 

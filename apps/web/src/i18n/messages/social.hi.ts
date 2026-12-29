@@ -89,10 +89,10 @@ export const socialHi: typeof socialEn = {
   },
   people: {
     pickTitle: 'लोगों को बुलाएँ',
-    pickHint: 'जिन्हें आप फ़ॉलो करते हैं और जो आपको फ़ॉलो करते हैं।',
+    pickHint: 'जो लोग आपको फ़ॉलो करते हैं।',
     search: 'नाम या @username से खोजें',
     none: 'ऐसा कोई नहीं मिला।',
-    empty: 'यहाँ बुलाने के लिए पहले लोगों को फ़ॉलो कीजिए।',
+    empty: 'जो आपको फ़ॉलो करते हैं, वे यहाँ दिखेंगे।',
     selected_one: '{count} चुना गया',
     selected_other: '{count} चुने गए',
     max: 'एक बार में ज़्यादा से ज़्यादा {max} लोगों को बुला सकते हैं।',

@@ -20,10 +20,16 @@ public record IrlProperties(
         @DefaultValue Push push,
         @DefaultValue DemoData demoData,
         @DefaultValue Review review,
+        @DefaultValue Proxy proxy,
         @DefaultValue("60") int analyticsRetentionDays) {
 
     public record Jwt(@DefaultValue("") String secret) {
         @Override public String toString() { return "Jwt[redacted]"; }
+    }
+
+    /** The web server's shared secret: with it, the visitor address it forwards is trusted for rate limits. */
+    public record Proxy(@DefaultValue("") String secret) {
+        @Override public String toString() { return "Proxy[redacted]"; }
     }
 
     public record Cors(@DefaultValue List<String> allowedOrigins) { }

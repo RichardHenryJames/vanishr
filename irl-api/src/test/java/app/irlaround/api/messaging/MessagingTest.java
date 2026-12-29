@@ -104,7 +104,7 @@ class MessagingTest extends SocialTest {
         assertNotEquals(null, dm(ana, follower), "people who follow you are not outreach");
         var followed = newUser("followed");
         followDirect(ana, followed);
-        assertNotEquals(null, dm(ana, followed));
+        expectError(429, "rate_limited", post("/v1/conversations/dm", ana, m("userId", followed.id())));
         assertNotEquals(null, dm(strangers.get(5), ana), "the limit is per person who starts threads");
     }
 
@@ -529,6 +529,7 @@ class MessagingTest extends SocialTest {
         var stranger = newUser("stranger");
         UUID plan = plan(host, "Chat plan");
         joinPlan(plan, member);
+        followDirect(invitee, host);
         ok(post("/v1/plans/" + plan + "/invitations", host, m("userIds", List.of(invitee.id()))));
         String path = "/v1/plans/" + plan + "/conversation";
 
