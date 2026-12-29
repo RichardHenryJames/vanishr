@@ -63,7 +63,8 @@ Push-Location $root
 try {
     $allowedFiles = @('.dockerignore', 'infra/Dockerfile', 'infra/compose.yml', 'infra/compose.low-memory.yml', 'infra/pg_hba.conf',
         'infra/postgres-entrypoint.sh', 'infra/azure/compose.public.yml', 'infra/azure/Caddyfile', 'infra/azure/start-host.sh',
-        'infra/compose.google.yml', 'relay/target/relay-0.1.0-SNAPSHOT.jar')
+        'infra/compose.google.yml', 'infra/compose.irl.yml', 'infra/postgres-postgis/Dockerfile', 'infra/postgres-postgis/migrate.sh',
+        'relay/target/relay-0.1.0-SNAPSHOT.jar')
     & tar -czf $archive @allowedFiles
     if ($LASTEXITCODE -ne 0) { throw 'Could not package the explicitly allowed deployment files.' }
     $packaged = & tar -tzf $archive

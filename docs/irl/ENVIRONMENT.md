@@ -57,8 +57,9 @@ relay's `DataSource`, so the database at `DATABASE_URL` must have PostGIS.
 
 Set in the host's private env file (`/opt/vanishr/.secrets/local.env`): `VANISHR_HOSTNAME`, `VANISHR_CERT_EMAIL`, `DATABASE_PASSWORD`,
 `REDIS_PASSWORD`, `TLS_KEYSTORE_PASSWORD`, plus for the platform (`infra/compose.irl.yml`): `IRL_JWT_SECRET`, `IRL_WEB_BASE_URL`,
-`IRL_CORS_ORIGINS`, `IRL_MAIL_FROM`, `IRL_MAIL_BREVO_API_KEY`, and optionally `IRL_API_BASE_URL` (default `https://$VANISHR_HOSTNAME`),
-`IRL_GOOGLE_CLIENT_IDS`, `IRL_APPLE_CLIENT_ID`, `IRL_REVIEW_EMAIL`, `IRL_REVIEW_CODE`.
+`IRL_CORS_ORIGINS`, `IRL_MAIL_FROM`, `IRL_MAIL_BREVO_API_KEY`, `IRL_OTA_PUBLISH_TOKEN_SHA256`, and optionally `IRL_API_BASE_URL` (default
+`https://$VANISHR_HOSTNAME`), `IRL_GOOGLE_CLIENT_IDS`, `IRL_APPLE_CLIENT_ID`, `IRL_REVIEW_EMAIL`, `IRL_REVIEW_CODE`. The OTA signing key is a
+file, `/opt/vanishr/.secrets/ota/private-key.pem` (readable by UID 10001), see OTA-SERVER.md section 6.
 
 ## Development (`scripts/irl-dev.ps1`)
 

@@ -22,6 +22,11 @@ if docker inspect vanishr-https-1 >/dev/null 2>&1; then
     set -- "$@" -f infra/compose.yml -f infra/compose.low-memory.yml -f infra/azure/compose.public.yml
     if [ -f .secrets/google.env ]; then
         set -- "$@" -f infra/compose.google.yml
+    fi
+    if [ -f .secrets/irl-enabled ]; then
+        set -- "$@" -f infra/compose.irl.yml
+    fi
+    if [ -f .secrets/google.env ]; then
         docker compose "$@" exec -T relay sh -c \
             'test "$FCM_ENABLED" = true && test "$FCM_PROJECT_ID" = vanishr-b7616 && test "$GOOGLE_APPLICATION_CREDENTIALS" = /credentials/fcm.json && test -r /credentials/fcm.json && test ! -w /credentials/fcm.json'
         printf '%s\n' 'Provider runtime configuration and private read-only credential checks passed.'

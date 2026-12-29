@@ -1,0 +1,11 @@
+**
+!packages/shared/**
+!apps/web/**
+**/node_modules
+**/.next
+**/.scratch
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+apps/web/.env
+apps/web/.env.*

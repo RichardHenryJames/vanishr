@@ -70,6 +70,7 @@ if [ "$before" != "$after" ]; then
     fail "row counts differ. Do not start the relay on the new volume; start the old stack again and remove volume $volume"
 fi
 
+touch .secrets/irl-enabled
 printf '%s\n' "$after"
 printf 'migrate: done, every table matches. The dump %s contains personal data: delete it once the new stack is verified.\n' "$backup"
-printf 'migrate: now start the stack with "-f infra/compose.irl.yml" added after the other files.\n'
+printf 'migrate: now start the stack with "-f infra/compose.irl.yml" added after the other files (infra/azure/start-host.sh does this).\n'

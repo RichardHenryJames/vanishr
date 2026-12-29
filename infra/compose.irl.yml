@@ -32,9 +32,17 @@ services:
       IRL_APPLE_CLIENT_ID:
       IRL_REVIEW_EMAIL:
       IRL_REVIEW_CODE:
+      # Self-hosted OTA updates (docs/irl/OTA-SERVER.md). The signing key is generated once on the owner's computer.
+      IRL_OTA_DIRECTORY: /data/irl-ota
+      IRL_OTA_BASE_URL: ${IRL_API_BASE_URL:-https://${VANISHR_HOSTNAME:?A public hostname is required}}
+      IRL_OTA_SIGNING_KEY_PATH: /run/irl-ota/private-key.pem
+      IRL_OTA_PUBLISH_TOKEN_SHA256: ${IRL_OTA_PUBLISH_TOKEN_SHA256:?From publish-token.sha256, see docs/irl/OTA-SERVER.md}
     volumes:
       - irl_media:/data/irl-media
+      - irl_ota:/data/irl-ota
+      - ../.secrets/ota/private-key.pem:/run/irl-ota/private-key.pem:ro
 
 volumes:
   accounts_postgis:
   irl_media:
+  irl_ota:

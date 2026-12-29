@@ -1,0 +1,36 @@
+name: IRL web image
+
+# Manual only: publishes ghcr.io/<owner>/irl-web:<tag> for scripts/deploy-irl-web.ps1.
+# After the first run, make the package public once (GitHub > Packages > irl-web > Package settings).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version tag, for example 1.0.0
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate tag
+        run: '[[ "$TAG" =~ ^[0-9A-Za-z][0-9A-Za-z._-]{0,62}$ && "$TAG" != latest ]]'
+        env:
+          TAG: ${{ inputs.tag }}
+      - name: Log in to GHCR
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/irl-web:$TAG"
+          docker build -f apps/web/Dockerfile -t "$image" .
+          docker push "$image"
+        env:
+          TAG: ${{ inputs.tag }}
+          DOCKER_BUILDKIT: "1"
