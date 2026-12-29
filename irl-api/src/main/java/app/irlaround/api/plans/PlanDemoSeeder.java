@@ -1,7 +1,13 @@
 package app.irlaround.api.plans;
 
+import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
@@ -22,25 +28,38 @@ import org.springframework.transaction.annotation.Transactional;
 public class PlanDemoSeeder implements Spi.DemoSeeder {
     private static final Logger log = LoggerFactory.getLogger(PlanDemoSeeder.class);
 
-    private record Sample(String title, String description, String timeLabel, String status, String policy, int max, int startsInHours, int votingHours, int members,
+    /** When a sample happens, in India time: the next (or, for past plans, the previous) such weekday. */
+    private record When(DayOfWeek day, LocalTime time, int weeksBack) {
+        Instant resolve(ZonedDateTime now) {
+            LocalDate today = now.toLocalDate();
+            LocalDate date = weeksBack == 0 ? today.with(TemporalAdjusters.next(day)) : today.with(TemporalAdjusters.previous(day)).minusWeeks(weeksBack - 1);
+            return date.atTime(time).atZone(now.getZone()).toInstant();
+        }
+    }
+
+    private record Sample(String title, String description, String timeLabel, String status, String policy, int max, When when, int votingHours, int members,
                           List<String> options, int[] votes) { }
 
+    private static When next(DayOfWeek day, int hour, int minute) {
+        return new When(day, LocalTime.of(hour, minute), 0);
+    }
+
     private static final List<Sample> SAMPLES = List.of(
-            new Sample("Saturday brunch and a walk", "Somewhere with good dosa, then a stroll.", "Saturday morning", "voting", "link", 8, 60, 40, 5,
+            new Sample("Saturday brunch and a walk", "Somewhere with good dosa, then a stroll.", "Saturday morning", "voting", "link", 8, next(DayOfWeek.SATURDAY, 10, 30), 40, 5,
                     List.of("Filter coffee and dosa", "Brunch cafe", "Park walk first"), new int[]{3, 1, 2}),
-            new Sample("Friday night out", "Dinner, then see what is on.", "Friday evening", "voting", "link", 10, 34, 20, 4,
+            new Sample("Friday night out", "Dinner, then see what is on.", "Friday evening", "voting", "link", 10, next(DayOfWeek.FRIDAY, 19, 30), 20, 4,
                     List.of("Rooftop dinner", "Live music venue", "Board game cafe"), new int[]{2, 3, 0}),
-            new Sample("Birthday trek, invitation only", "Sunrise trek followed by breakfast.", "Next Sunday", "voting", "invited_only", 6, 120, 72, 3,
+            new Sample("Birthday trek, invitation only", "Sunrise trek followed by breakfast.", "Next Sunday", "voting", "invited_only", 6, next(DayOfWeek.SUNDAY, 6, 0), 72, 3,
                     List.of("Nandi Hills", "Savandurga"), new int[]{1, 1}),
-            new Sample("Comedy night crew", "Settled: we are going.", "Thursday 8pm", "finalized", "link", 12, 30, 0, 6,
+            new Sample("Comedy night crew", "Settled: we are going.", "Thursday 8pm", "finalized", "link", 12, next(DayOfWeek.THURSDAY, 20, 0), 0, 6,
                     List.of("Stand-up at the club", "Open mic downtown"), new int[]{4, 2}),
-            new Sample("Weekend lake cycling", "Decided: Hesaraghatta lake loop.", "Sunday 6am", "finalized", "link", 8, 80, 0, 4,
+            new Sample("Weekend lake cycling", "Decided: Hesaraghatta lake loop.", "Sunday 6am", "finalized", "link", 8, next(DayOfWeek.SUNDAY, 6, 0), 0, 4,
                     List.of("Lake loop", "Cubbon Park laps"), new int[]{3, 1}),
-            new Sample("Last month's street food walk", "It happened, and it was good.", "Last month", "completed", "link", 10, -400, 0, 5,
+            new Sample("Last month's street food walk", "It happened, and it was good.", "Last month", "completed", "link", 10, new When(DayOfWeek.SATURDAY, LocalTime.of(18, 0), 4), 0, 5,
                     List.of("Old city lanes"), new int[]{4}),
-            new Sample("Cancelled: rooftop movie", "Rain stopped play.", "Last Friday", "cancelled", "link", 10, -100, 0, 3,
+            new Sample("Cancelled: rooftop movie", "Rain stopped play.", "Last Friday", "cancelled", "link", 10, new When(DayOfWeek.FRIDAY, LocalTime.of(19, 0), 1), 0, 3,
                     List.of("Rooftop screening", "Indoor movie"), new int[]{2, 1}),
-            new Sample("Small dinner for four", "Quiet dinner, four seats.", "Tuesday night", "voting", "link", 4, 100, 60, 2,
+            new Sample("Small dinner for four", "Quiet dinner, four seats.", "Tuesday night", "voting", "link", 4, next(DayOfWeek.TUESDAY, 20, 30), 60, 2,
                     List.of("Italian", "South Indian thali"), new int[]{0, 0}));
 
     private final Db db;
@@ -70,12 +89,14 @@ public class PlanDemoSeeder implements Spi.DemoSeeder {
             UUID host = people.get(i % people.size());
             if (db.exists("SELECT 1 FROM irl.squad_plans WHERE creator_id = :h AND title = :t", Db.p("h", host, "t", s.title()))) continue;
             Instant now = Instant.now();
-            Instant starts = now.plus(Duration.ofHours(s.startsInHours()));
+            Instant starts = s.when().resolve(now.atZone(ZoneId.of("Asia/Kolkata")));
+            Instant closes = now.plus(Duration.ofHours(s.votingHours()));
+            if (closes.isAfter(starts.minus(Duration.ofHours(1)))) closes = starts.minus(Duration.ofHours(1));
             UUID plan = UUID.randomUUID();
             db.update("INSERT INTO irl.squad_plans (id, creator_id, city_id, title, description, time_label, starts_at, status, share_token, join_policy, max_members, voting_closes_at, closed_at, created_at) "
                             + "VALUES (:id, :h, (SELECT city_id FROM irl.users WHERE id = :h), :title, :d, :label, :starts, :status, :token, :policy, :max, :closes, :closed, :created)",
                     Db.p("id", plan, "h", host, "title", s.title(), "d", s.description(), "label", s.timeLabel(), "starts", starts, "status", s.status(), "token", token(),
-                            "policy", s.policy(), "max", s.max(), "closes", s.votingHours() > 0 ? now.plus(Duration.ofHours(s.votingHours())) : null,
+                            "policy", s.policy(), "max", s.max(), "closes", s.votingHours() > 0 ? closes : null,
                             "closed", s.status().equals("completed") || s.status().equals("cancelled") ? now.minus(Duration.ofDays(2)) : null, "created", now.minus(Duration.ofDays(1))));
             db.update("INSERT INTO irl.squad_plan_members (plan_id, user_id, role, status) VALUES (:p, :u, 'host', 'joined')", Db.p("p", plan, "u", host));
             List<UUID> joined = new ArrayList<>(List.of(host));
