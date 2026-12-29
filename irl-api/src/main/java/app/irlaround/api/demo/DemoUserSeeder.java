@@ -1,6 +1,9 @@
 package app.irlaround.api.demo;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -106,7 +109,7 @@ public class DemoUserSeeder implements Spi.DemoSeeder {
         }
     }
 
-    /** Initials on a coloured square, drawn from a built-in 5x7 pixel font so it needs no system fonts (works in any container). */
+    /** Initials on a coloured square, drawn as strokes from a built-in 5x7 grid font so it needs no system fonts (works in any container). */
     static final class Avatars {
         private static final Map<Character, String> GLYPHS = Map.ofEntries(
                 Map.entry('A', "01110,10001,10001,11111,10001,10001,10001"), Map.entry('B', "11110,10001,10001,11110,10001,10001,11110"),
@@ -144,24 +147,49 @@ public class DemoUserSeeder implements Spi.DemoSeeder {
             String initials = initials(name);
             BufferedImage image = new BufferedImage(SIZE, SIZE, BufferedImage.TYPE_INT_RGB);
             boolean light = (background.getRed() * 299 + background.getGreen() * 587 + background.getBlue() * 114) / 1000 > 150;
-            Color ink = light ? MIDNIGHT : IVORY;
             int width = initials.length() * 5 * CELL + (initials.length() - 1) * CELL;
             int left = (SIZE - width) / 2;
             int top = (SIZE - 7 * CELL) / 2 - 16;
-            for (int y = 0; y < SIZE; y++) for (int x = 0; x < SIZE; x++) image.setRGB(x, y, background.getRGB());
-            for (int y = SIZE - 28; y < SIZE; y++) for (int x = 0; x < SIZE; x++) image.setRGB(x, y, LIME.getRGB());
-            for (int letter = 0; letter < initials.length(); letter++) {
-                String[] rows = GLYPHS.get(initials.charAt(letter)).split(",");
-                int originX = left + letter * 6 * CELL;
-                for (int row = 0; row < 7; row++)
-                    for (int column = 0; column < 5; column++)
-                        if (rows[row].charAt(column) == '1')
-                            for (int y = 0; y < CELL; y++) for (int x = 0; x < CELL; x++)
-                                image.setRGB(originX + column * CELL + x, top + row * CELL + y, ink.getRGB());
+            Graphics2D g = image.createGraphics();
+            try {
+                g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g.setColor(background);
+                g.fillRect(0, 0, SIZE, SIZE);
+                g.setColor(LIME);
+                g.fillRect(0, SIZE - 28, SIZE, 28);
+                g.setColor(light ? MIDNIGHT : IVORY);
+                g.setStroke(new BasicStroke(CELL, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                for (int letter = 0; letter < initials.length(); letter++) {
+                    stroke(g, GLYPHS.get(initials.charAt(letter)).split(","), left + letter * 6 * CELL + CELL / 2, top + CELL / 2);
+                }
+            } finally {
+                g.dispose();
             }
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             ImageIO.write(image, "png", out);
             return out.toByteArray();
+        }
+
+        /** Joins neighbouring lit cells with round strokes (diagonals only where no straight path does) for smooth letters. */
+        private static void stroke(Graphics2D g, String[] rows, int left, int top) {
+            for (int row = 0; row < 7; row++) {
+                for (int column = 0; column < 5; column++) {
+                    if (!lit(rows, row, column)) continue;
+                    int x = left + column * CELL, y = top + row * CELL;
+                    g.fillOval(x - CELL / 2, y - CELL / 2, CELL, CELL);
+                    if (lit(rows, row, column + 1)) g.drawLine(x, y, x + CELL, y);
+                    if (lit(rows, row + 1, column)) g.drawLine(x, y, x, y + CELL);
+                    for (int side : new int[]{-1, 1}) {
+                        if (lit(rows, row + 1, column + side) && !lit(rows, row, column + side) && !lit(rows, row + 1, column)) {
+                            g.drawLine(x, y, x + side * CELL, y + CELL);
+                        }
+                    }
+                }
+            }
+        }
+
+        private static boolean lit(String[] rows, int row, int column) {
+            return row < rows.length && column >= 0 && column < rows[row].length() && rows[row].charAt(column) == '1';
         }
     }
 }

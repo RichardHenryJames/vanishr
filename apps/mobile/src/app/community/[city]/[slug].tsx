@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { StyleSheet, useWindowDimensions, View, type FlatList } from 'react-native';
+import { useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useMutation, useQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query';
-import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated';
+import Animated, { FadeInDown, LinearTransition, useAnimatedReaction, useAnimatedRef, useScrollOffset } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
+import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { radius, space, type CommunityDetail, type CommunityMember, type CommunityPost, type EventCard as Event, type Page, type UserSummary } from '@irl/shared';
@@ -108,6 +110,19 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
   const moderator = c.canModerate;
   const cityId = meta.data?.cities.find((x) => x.slug === c.citySlug)?.id ?? null;
   const detailKey = keys.community(c.citySlug, c.slug);
+
+  // Light status icons while the dark cover is behind them; the theme's own style once it has scrolled away.
+  const listRef = useAnimatedRef<FlatList<Row>>();
+  const offset = useScrollOffset(listRef);
+  const coverBottom = (useWindowDimensions().width * 10) / 16 - insets.top;
+  const focused = useIsFocused();
+  const [overCover, setOverCover] = useState(true);
+  useAnimatedReaction(
+    () => offset.value < coverBottom,
+    (next, previous) => {
+      if (next !== previous) scheduleOnRN(setOverCover, next);
+    },
+  );
 
   const posts = useInfinitePage(keys.communityPosts(c.id), (cursor) => api.communities.posts(c.id, cursor), { enabled: isMember || (signedIn && moderator) });
   const events = useInfinitePage(keys.communityEvents(c.id), (cursor) => api.communities.events(c.id, cursor), { enabled: tab === 'events' });
@@ -490,7 +505,9 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
 
   return (
     <View testID="community-detail" style={[styles.screen, { backgroundColor: colors.background }]}>
+      {focused && overCover ? <StatusBar style="light" /> : null}
       <RefreshList
+        listRef={listRef}
         data={rows}
         keyExtractor={(row, i) => (row.type === 'post' ? row.post.id : row.type === 'event' ? row.event.id : row.type === 'member' ? row.member.user.id : `${row.type}-${i}`)}
         ListHeaderComponent={header}
