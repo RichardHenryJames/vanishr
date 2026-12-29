@@ -17,7 +17,11 @@ device or emulator yet. Verify with `npm run typecheck` and `npm run lint` in `a
 * Activity (invitations, follow requests, notifications, messages), inbox and chat thread (optimistic send, polling, mute,
   report, block).
 * Organiser tools: create/edit, verification, events (cancel), announcements, analytics with SVG charts; public `/o/:slug`.
-* All strings in `i18n/social.en.ts` and `social.hi.ts` (598 keys each).
+* All strings in `i18n/social.en.ts` and `social.hi.ts` (624 keys each).
+* Backend gap fixes wired: decline/remove members without ban (ban stays separate), `conversations.get`/`unreadCount`,
+  moderator message removal, plan `timeZone`, option removal by its creator, community review status, organiser events
+  with status filters and rejection reason (edit resubmits), typed follow/announce/invite results, invite-link reset,
+  analytics rows open the event.
 
 ## Notes for mobile-shell
 
@@ -26,14 +30,15 @@ device or emulator yet. Verify with `npm run typecheck` and `npm run lint` in `a
 * Settings could link to `/profile/people?mode=blocked` for the blocked list (profile menu already does).
 * `paths.myPlans` etc. live in `features/social/kit/nav.ts`; push/notification targets use `routeForTarget` unchanged.
 
-## Contract gaps found
+## Notes for mobile-discovery
 
-1. `PlanOption` has no `createdBy`, so only the host is offered "remove option".
-2. Community create/detail returns no review status; the app checks visibility anonymously after creating.
-3. A join request cannot be declined without banning (members `PUT` accepts only `active|banned`).
-4. No `GET /v1/conversations/{id}`; the thread finds it by paging the list.
-5. `UserSummary` has no follow relationship; the app loads the viewer's following list, pending requests are unknown.
-6. `PlanSummary`/`PlanPreview` have no timezone; `Asia/Kolkata` is assumed there.
-7. No endpoint lists an organiser's pending or rejected events.
-8. `Conversation` has no member role, so community moderators cannot remove others' chat messages from the app.
-9. No read receipts; a sent message shows only "Sent".
+* `cards/cards.tsx` `PlanCard` now uses `plan.timeZone` (one line, left uncommitted next to your work in that file; please
+  include it when you commit).
+
+## Remaining gaps
+
+1. `UserSummary` has no follow relationship; the app loads the viewer's following list, pending requests are unknown.
+2. No read receipts; a sent message shows only "Sent".
+3. Plan, community and organiser creates use `api.request` to keep one idempotency key across retries, and follower
+   lists use it for `limit=50` (the client methods have neither option).
+4. Community cards (`/v1/me/communities`) carry no review status; only the detail screen shows it.
