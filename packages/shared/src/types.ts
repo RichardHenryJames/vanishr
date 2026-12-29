@@ -82,6 +82,10 @@ export interface AuthResult {
 }
 
 export type FollowState = 'none' | 'accepted' | 'pending';
+/** `PUT /v1/users/{id}/follow`: private profiles answer `pending`. */
+export interface FollowResult { following: 'accepted' | 'pending' }
+/** Sending invitations: people who couldn't be invited (blocked, already in, unknown) are counted in `skipped`. */
+export interface InviteResult { invited: number; skipped: number }
 export interface UserProfile extends UserSummary {
   bio: string | null; website: string | null; instagramHandle: string | null;
   city: { slug: string; name: string } | null;
@@ -179,6 +183,8 @@ export interface OrganizerEventStats {
   impressions: number; views: number; saves: number; interested: number; going: number; shares: number;
 }
 export interface OrganizerAnalytics { totals: Omit<OrganizerEventStats, 'eventId' | 'title' | 'startsAt' | 'status'>; events: OrganizerEventStats[] }
+/** `POST /v1/organizers/{id}/announcements`: how many attendees were told. */
+export interface AnnouncementResult { recipients: number }
 
 export type ReviewStatus = 'pending' | 'approved' | 'rejected';
 /** `GET /v1/organizers/{id}/events` (team only): `status` says where the event is, `reviewStatus` whether moderation passed. */
@@ -292,6 +298,8 @@ export interface CommunityDetail extends CommunitySummary {
   status?: CommunityStatus | null;
 }
 export interface CommunityMember { user: UserSummary; role: 'owner' | 'moderator' | 'member'; status: 'active' | 'pending' | 'banned'; joinedAt: IsoTime }
+/** `PUT /v1/communities/{id}/membership`: `pending` when the community approves members. */
+export type CommunityMembership = NonNullable<CommunitySummary['me']>;
 export interface CommunityPost {
   id: Uuid; author: UserSummary; body: string; image: ImageRef | null; event: EventCard | null;
   pinned: boolean; createdAt: IsoTime; canDelete: boolean;

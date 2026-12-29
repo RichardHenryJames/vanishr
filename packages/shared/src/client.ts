@@ -157,7 +157,7 @@ export function createApiClient(config: ApiClientConfig) {
       get: (usernameOrId: string) => get<T.UserProfile>(`/v1/users/${enc(usernameOrId)}`),
       followers: (id: string, cursor?: string) => get<T.Page<T.UserSummary>>(`/v1/users/${enc(id)}/followers`, { cursor }),
       following: (id: string, cursor?: string) => get<T.Page<T.UserSummary>>(`/v1/users/${enc(id)}/following`, { cursor }),
-      follow: (id: string) => put<void>(`/v1/users/${enc(id)}/follow`),
+      follow: (id: string) => put<T.FollowResult>(`/v1/users/${enc(id)}/follow`),
       unfollow: (id: string) => del<void>(`/v1/users/${enc(id)}/follow`),
       block: (id: string) => put<void>(`/v1/users/${enc(id)}/block`),
       unblock: (id: string) => del<void>(`/v1/users/${enc(id)}/block`),
@@ -209,7 +209,7 @@ export function createApiClient(config: ApiClientConfig) {
       requestVerification: (id: string, evidence: string) => post<void>(`/v1/organizers/${enc(id)}/verification-request`, { evidence }),
       analytics: (id: string, days = 30) => get<T.OrganizerAnalytics>(`/v1/organizers/${enc(id)}/analytics`, { days }),
       events: (id: string, q: { status?: T.EventStatus; cursor?: string; limit?: number } = {}) => get<T.Page<T.OrganizerEvent>>(`/v1/organizers/${enc(id)}/events`, q),
-      announce: (id: string, eventId: string, message: string) => post<void>(`/v1/organizers/${enc(id)}/announcements`, { eventId, message }),
+      announce: (id: string, eventId: string, message: string) => post<T.AnnouncementResult>(`/v1/organizers/${enc(id)}/announcements`, { eventId, message }),
     },
     search: {
       all: (q: { q: string; city?: string; types?: T.SearchType[]; lat?: number; lng?: number; limit?: number }) => get<T.SearchResults>('/v1/search', { ...q, types: q.types?.join(',') }),
@@ -221,16 +221,22 @@ export function createApiClient(config: ApiClientConfig) {
       bySlug: (citySlug: string, slug: string) => get<T.CommunityDetail>(`/v1/cities/${enc(citySlug)}/communities/${enc(slug)}`),
       create: (b: T.CommunityInput) => post<T.CommunityDetail>('/v1/communities', b, { idempotencyKey: newIdempotencyKey() }),
       update: (id: string, b: Partial<T.CommunityInput>) => patch<T.CommunityDetail>(`/v1/communities/${enc(id)}`, b),
-      join: (id: string) => put<void>(`/v1/communities/${enc(id)}/membership`),
-      leave: (id: string) => del<void>(`/v1/communities/${enc(id)}/membership`),
+      // leave is typed `undefined` (not void) so `join ? join(id) : leave(id)` infers `CommunityMembership | undefined`.
+      join: (id: string) => put<T.CommunityMembership>(`/v1/communities/${enc(id)}/membership`),
+      leave: (id: string) => del<undefined>(`/v1/communities/${enc(id)}/membership`),
       members: (id: string, q: { status?: 'pending'; cursor?: string } = {}) => get<T.Page<T.CommunityMember>>(`/v1/communities/${enc(id)}/members`, q),
-      setMember: (id: string, userId: string, b: { role?: 'moderator' | 'member'; status?: 'active' | 'banned' | 'removed' }) => put<void>(`/v1/communities/${enc(id)}/members/${enc(userId)}`, b),
+      setMember: (id: string, userId: string, b: { role?: 'owner' | 'moderator' | 'member'; status?: 'active' | 'banned' | 'removed' }) => put<void>(`/v1/communities/${enc(id)}/members/${enc(userId)}`, b),
       /** Declines a join request or removes a member without banning them. */
       removeMember: (id: string, userId: string) => put<void>(`/v1/communities/${enc(id)}/members/${enc(userId)}`, { status: 'removed' }),
       posts: (id: string, cursor?: string) => get<T.Page<T.CommunityPost>>(`/v1/communities/${enc(id)}/posts`, { cursor }),
       post: (id: string, b: { body: string; imageId?: string; eventId?: string }) => post<T.CommunityPost>(`/v1/communities/${enc(id)}/posts`, b, { idempotencyKey: newIdempotencyKey() }),
       removePost: (id: string, postId: string) => del<void>(`/v1/communities/${enc(id)}/posts/${enc(postId)}`),
       events: (id: string, cursor?: string) => get<T.Page<T.EventCard>>(`/v1/communities/${enc(id)}/events`, { cursor }),
+      attachEvent: (id: string, eventId: string) => post<void>(`/v1/communities/${enc(id)}/events`, { eventId }),
+      detachEvent: (id: string, eventId: string) => del<void>(`/v1/communities/${enc(id)}/events/${enc(eventId)}`),
+      pinPost: (id: string, postId: string) => put<void>(`/v1/communities/${enc(id)}/posts/${enc(postId)}/pin`),
+      unpinPost: (id: string, postId: string) => del<void>(`/v1/communities/${enc(id)}/posts/${enc(postId)}/pin`),
+      invite: (id: string, userIds: string[], message?: string) => post<T.InviteResult>(`/v1/communities/${enc(id)}/invitations`, { userIds, message }),
       conversation: (id: string) => get<T.Conversation>(`/v1/communities/${enc(id)}/conversation`),
     },
     plans: {
@@ -244,7 +250,9 @@ export function createApiClient(config: ApiClientConfig) {
       cancel: (id: string) => post<T.PlanDetail>(`/v1/plans/${enc(id)}/cancel`),
       complete: (id: string) => post<T.PlanDetail>(`/v1/plans/${enc(id)}/complete`),
       leave: (id: string) => del<void>(`/v1/plans/${enc(id)}/membership`),
-      invite: (id: string, userIds: string[], message?: string) => post<void>(`/v1/plans/${enc(id)}/invitations`, { userIds, message }),
+      invite: (id: string, userIds: string[], message?: string) => post<T.InviteResult>(`/v1/plans/${enc(id)}/invitations`, { userIds, message }),
+      /** Host only: a new share link; the old one stops working. */
+      rotateShareToken: (id: string) => post<T.PlanDetail>(`/v1/plans/${enc(id)}/share-token/rotate`),
       preview: (token: string) => get<T.PlanPreview>(`/v1/plans/shared/${enc(token)}`, undefined, { auth: 'none' }),
       joinShared: (token: string) => post<T.PlanDetail>(`/v1/plans/shared/${enc(token)}/join`),
       conversation: (id: string) => get<T.Conversation>(`/v1/plans/${enc(id)}/conversation`),
@@ -305,13 +313,23 @@ export function createApiClient(config: ApiClientConfig) {
       reports: (q: { status?: string; targetType?: string; cursor?: string }) => get<T.Page<T.AdminReport>>('/v1/admin/reports', q),
       resolveReport: (id: string, action: 'dismiss' | 'hide' | 'remove' | 'warn' | 'suspend', note?: string) => post<void>(`/v1/admin/reports/${enc(id)}/resolve`, { action, note }),
       cities: (q: { status?: string; q?: string; cursor?: string } = {}) => get<T.Page<T.City>>('/v1/admin/cities', q),
-      saveCity: (b: Partial<T.City> & { id?: string }) => (b.id ? patch<T.City>(`/v1/admin/cities/${enc(b.id)}`, b) : post<T.City>('/v1/admin/cities', b)),
+      // The API rejects unknown fields, so the id goes in the path only.
+      saveCity: (b: Partial<T.City> & { id?: string; sortOrder?: number }) => {
+        const { id, ...body } = b;
+        return id ? patch<T.City>(`/v1/admin/cities/${enc(id)}`, body) : post<T.City>('/v1/admin/cities', body);
+      },
       collections: (q: { city?: string; status?: string; cursor?: string } = {}) => get<T.Page<T.AdminCollection>>('/v1/admin/collections', q),
-      saveCollection: (b: { id?: string; cityId: string; title: string; subtitle?: string | null; coverImageId?: string | null; position?: number; status: 'draft' | 'published'; items: { type: 'event' | 'venue' | 'community'; id: string }[] }) =>
-        (b.id ? patch<T.AdminCollection>(`/v1/admin/collections/${enc(b.id)}`, b) : post<T.AdminCollection>('/v1/admin/collections', b)),
+      saveCollection: (b: { id?: string; cityId: string; title: string; subtitle?: string | null; coverImageId?: string | null; position?: number; status: 'draft' | 'published'; items: { type: 'event' | 'venue' | 'community'; id: string }[] }) => {
+        const { id, ...body } = b;
+        return id ? patch<T.AdminCollection>(`/v1/admin/collections/${enc(id)}`, body) : post<T.AdminCollection>('/v1/admin/collections', body);
+      },
       removeCollection: (id: string) => del<void>(`/v1/admin/collections/${enc(id)}`),
       sources: (q: { kind?: string; enabled?: boolean; permission?: string; cursor?: string } = {}) => get<T.Page<T.EventSourceRow>>('/v1/admin/sources', q),
-      saveSource: (b: Record<string, unknown> & { id?: string }) => (b.id ? patch<T.EventSourceRow>(`/v1/admin/sources/${enc(String(b.id))}`, b) : post<T.EventSourceRow>('/v1/admin/sources', b)),
+      saveSource: (b: Record<string, unknown> & { id?: string }) => {
+        const { id, ...body } = b;
+        return id ? patch<T.EventSourceRow>(`/v1/admin/sources/${enc(id)}`, body) : post<T.EventSourceRow>('/v1/admin/sources', body);
+      },
+      removeSource: (id: string) => del<void>(`/v1/admin/sources/${enc(id)}`),
       sourceRuns: (id: string, cursor?: string) => get<T.Page<T.SourceRun>>(`/v1/admin/sources/${enc(id)}/runs`, { cursor }),
       importCsv: (csv: string, q: { sourceId: string; cityId: string; dryRun: boolean }) => request<T.ImportResult>('POST', '/v1/admin/imports/csv', { rawBody: csv, headers: { 'Content-Type': 'text/csv' }, query: q }),
       analytics: (q: { from?: string; to?: string; city?: string }) => get<T.AnalyticsSummary>('/v1/admin/analytics', q),

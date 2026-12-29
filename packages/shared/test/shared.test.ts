@@ -64,3 +64,20 @@ test('client maps error bodies to ApiError and signs out when refresh fails', as
   const invalid = createApiClient({ baseUrl: 'http://x', fetchImpl: async () => new Response(JSON.stringify({ error: { code: 'validation_failed', message: 'bad', fields: { title: 'too short' } } }), { status: 400 }), getTokens: () => null, setTokens: () => {} });
   await assert.rejects(invalid.events.create({} as never), (e: unknown) => e instanceof ApiError && e.fields?.title === 'too short');
 });
+
+test('admin saves put the id in the path, never in the body', async () => {
+  const sent: { method?: string; url: string; body: unknown }[] = [];
+  const fetchImpl: typeof fetch = async (input, init) => {
+    sent.push({ method: init?.method, url: String(input), body: JSON.parse(String(init?.body)) });
+    return new Response('{}', { status: 200 });
+  };
+  const api = createApiClient({ baseUrl: 'http://x', fetchImpl, getTokens: () => null, setTokens: () => {} });
+  await api.admin.saveCity({ id: 'c1', name: 'Pune' });
+  await api.admin.saveSource({ id: 's1', enabled: false });
+  await api.admin.saveCollection({ id: 'k1', cityId: 'c1', title: 'Picks', status: 'draft', items: [] });
+  await api.admin.saveSource({ kind: 'csv', name: 'New' });
+  assert.deepEqual(sent.map((s) => `${s.method} ${s.url.replace('http://x', '')}`), [
+    'PATCH /v1/admin/cities/c1', 'PATCH /v1/admin/sources/s1', 'PATCH /v1/admin/collections/k1', 'POST /v1/admin/sources',
+  ]);
+  assert.ok(sent.every((s) => !('id' in (s.body as object))));
+});

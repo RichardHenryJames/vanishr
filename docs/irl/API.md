@@ -191,12 +191,13 @@ freshness  = 1 for published < 3 days ago, decaying linearly to 0 over 30 days
 | GET | `/v1/communities/{id}` and `/v1/cities/{city}/communities/{slug}` | public | `CommunityDetail`. Private: members only (others 404). `status` (`active`, `pending_review`, `hidden`, `removed`) is sent only to the owner, moderators and staff; null for others. |
 | POST | `/v1/communities` | user | `CommunityInput`. Creator is owner. Verified organizers and admins publish immediately; others `pending_review` for the first community, later ones publish (max 3 communities per user). |
 | PATCH | `/v1/communities/{id}` | owner/mod | |
-| PUT | `/v1/communities/{id}/membership` | user | Join. `join_policy=approval` creates `pending`. DELETE leaves (the owner cannot leave without transferring). |
+| PUT | `/v1/communities/{id}/membership` | user | Join; returns `{ role, status }` (`join_policy=approval` gives `pending`). DELETE leaves, 204 (the owner cannot leave without transferring). |
 | GET | `/v1/communities/{id}/members?status=pending` | member/mod | `Page<CommunityMember>`; pending only for mods. |
 | PUT | `/v1/communities/{id}/members/{userId}` | mod | `{ role?, status? }`. `status`: `active` approves a request or lifts a ban; `banned` bans; `removed` declines a join request or removes a member **without** banning (they may ask to join again; on a banned person it lifts the ban). Only the owner changes roles or acts on a moderator; the owner can't be changed; you can't ban or remove yourself (leave instead). 204. |
 | GET/POST | `/v1/communities/{id}/posts` | member | `Page<CommunityPost>`; POST `{ body, imageId?, eventId? }`. |
-| DELETE | `/v1/communities/{id}/posts/{postId}` | author/mod | Soft remove. `PUT .../pin` mod. |
-| GET | `/v1/communities/{id}/events` | public | `Page<EventCard>`. `POST /v1/communities/{id}/events {eventId}` (mod) attaches an event. |
+| DELETE | `/v1/communities/{id}/posts/{postId}` | author/mod | Soft remove. `PUT`/`DELETE .../pin` mod (at most 3 pinned). |
+| GET | `/v1/communities/{id}/events` | public | `Page<EventCard>`. `POST /v1/communities/{id}/events {eventId}` (mod) attaches an event, `DELETE .../events/{eventId}` detaches it. |
+| POST | `/v1/communities/{id}/invitations` | member | `{ userIds, message? }` (max 20; closed or approval communities: mods only). Returns `{ invited, skipped }`. |
 | GET | `/v1/communities/{id}/conversation` | member | `Conversation`. |
 
 ## Squad Plans
@@ -216,7 +217,8 @@ Voting is **approval voting**: each member can vote for any number of options; t
 | POST | `/v1/plans/{id}/cancel` | host | Notifies members (`plan_cancelled`). |
 | POST | `/v1/plans/{id}/complete` | host or job | After `starts_at`. |
 | DELETE | `/v1/plans/{id}/membership` | member | Leave (host cannot leave a plan that has other members: cancel or hand over by finalising). |
-| POST | `/v1/plans/{id}/invitations` | member | `{ userIds, message? }` (max 20, `invited_only` plans: host only). Creates `Invitation`s. |
+| POST | `/v1/plans/{id}/invitations` | member | `{ userIds, message? }` (max 20, `invited_only` plans: host only). Creates `Invitation`s; returns `{ invited, skipped }`. |
+| POST | `/v1/plans/{id}/share-token/rotate` | host | New share link; the old one stops working. Returns `PlanDetail`. |
 | POST | `/v1/invitations/{id}/accept` and `/decline` | invitee | Accept joins the plan, event interest, or community. |
 | GET | `/v1/plans/shared/{token}` | public | `PlanPreview`. |
 | POST | `/v1/plans/shared/{token}/join` | user | Joins when `joinable`; returns `PlanDetail`. |

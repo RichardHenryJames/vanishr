@@ -16,6 +16,6 @@ Source: `mobile-social.md` contract gaps plus lead additions. Verify: `mvn -q -B
 - [x] 9. SEO JSON-LD (and the admin report preview) link organisers at `/o/{slug}`. Test in `SeoApiTest`.
 - [x] 10. Events map takes `when`, `from`, `to`, `free`, `priceMax` like the list. Test in `EventListApiTest`.
 - [x] 11. `HangoutCard.viewerGoing`/`viewerDate` (batched). Tests in `HangoutsApiTest`, `PlacesHomeSectionsTest`.
-- [ ] 12. Shared client fixes: `id` not sent in admin save bodies; `removeSource`, community invite/pin/attach, plan token rotate; `setMember` role `owner`; real response types.
+- [x] 12. Shared client: admin saves no longer send `id`; `admin.removeSource`, community `invite`/`pinPost`/`unpinPost`/`attachEvent`/`detachEvent`, `plans.rotateShareToken`, `setMember` role `owner`, typed `follow`/`join`/`announce`/`plans.invite`. Test in `packages/shared/test`. Web and mobile typecheck.
 - [ ] 13. `EventSourceRow`: `cityId`, `termsUrl`, `refreshIntervalMinutes`.
 - [ ] 14. `GET /v1/conversations/unread-count`; `slug`/`citySlug` on organiser analytics rows.
