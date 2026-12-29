@@ -85,25 +85,30 @@ export default function ExploreScreen() {
     enabled: segment === 'events' && Boolean(slug),
   });
 
+  const count = activeCount(filters);
+  const filtered = count > 0;
+  // Nothing scheduled yet (production starts this way): show places instead of an empty list.
+  const meanwhile = segment === 'events' && count === (filters.category ? 1 : 0) && events.data?.pages[0]?.items.length === 0;
+  const showEvents = segment === 'events' && !meanwhile;
+
   const placeQuery = { city: slug ?? undefined, category: filters.category ?? undefined, ...(near.coords ?? {}), ...(near.coords && filters.radiusKm ? { radiusKm: filters.radiusKm } : {}) };
   const places = useInfiniteQuery({
     queryKey: ['explore-places', lang, placeQuery],
     queryFn: ({ pageParam }) => api.venues.list({ ...placeQuery, cursor: pageParam }),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.nextCursor ?? undefined,
-    enabled: segment === 'places' && Boolean(slug),
+    enabled: !showEvents && Boolean(slug),
   });
 
-  const list = segment === 'events' ? events : places;
+  const list = showEvents ? events : places;
 
   const rows = useMemo<Row[]>(() => {
-    const out: Row[] =
-      segment === 'events'
-        ? (events.data?.pages.flatMap((p) => p.items) ?? []).map((event) => ({ key: event.id, event }))
-        : (places.data?.pages.flatMap((p) => p.items) ?? []).map((venue) => ({ key: venue.id, venue }));
+    const out: Row[] = showEvents
+      ? (events.data?.pages.flatMap((p) => p.items) ?? []).map((event) => ({ key: event.id, event }))
+      : (places.data?.pages.flatMap((p) => p.items) ?? []).map((venue) => ({ key: venue.id, venue }));
     if (out.length > 4) out.splice(4, 0, { key: 'ad', ad: true });
     return out;
-  }, [segment, events.data, places.data]);
+  }, [showEvents, events.data, places.data]);
 
   const ensureLocation = async () => Boolean(near.coords ?? (await near.request()));
   // The map opens with the same choices as the list.
@@ -118,10 +123,8 @@ export default function ExploreScreen() {
     });
   const update = (patch: Partial<EventFilters>) => setFilters((f) => ({ ...f, ...patch }));
   const quick = (when: WhenFilter) => update({ when: filters.when === when && !filters.date ? null : when, date: null });
-  const count = activeCount(filters);
-  const filtered = count > 0;
 
-  const { pulling, refresh } = usePullRefresh(() => list.refetch());
+  const { pulling, refresh } = usePullRefresh(() => (meanwhile ? Promise.all([events.refetch(), places.refetch()]) : list.refetch()));
 
   const header = (
     <View style={styles.header}>
@@ -180,6 +183,16 @@ export default function ExploreScreen() {
         ) : null}
         {filtered ? <Chip icon="refresh" label={t('discovery.explore.clearFilters')} onPress={() => setFilters(NO_FILTERS)} /> : null}
       </ScrollView>
+      {meanwhile ? (
+        <View style={styles.pad}>
+          <Text variant="section" accessibilityRole="header">
+            {t('explore.noneYetTitle')}
+          </Text>
+          <Text variant="secondary" tone="secondary">
+            {t('explore.noneYetBody')}
+          </Text>
+        </View>
+      ) : null}
     </View>
   );
 

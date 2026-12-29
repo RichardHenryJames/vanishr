@@ -12,14 +12,18 @@ export function CityRoute({ slug, pathFor }: { slug: string; pathFor: string }) 
   const { city, setCity } = useCity();
   const router = useRouter();
   const adopted = useRef<string | null>(null);
+  const seen = useRef<string | null>(null);
 
   useEffect(() => {
+    const previous = seen.current;
+    seen.current = city.slug;
     if (adopted.current !== slug) {
       adopted.current = slug;
       if (city.slug !== slug) setCity(slug);
       return;
     }
-    if (city.slug !== slug) router.push(pathFor.replace('{city}', city.slug));
+    // Only a change of city means the visitor picked another one (effects can run twice before the adopted city arrives).
+    if (previous !== city.slug && city.slug !== slug) router.push(pathFor.replace('{city}', city.slug));
   }, [city.slug, slug, pathFor, router, setCity]);
 
   return null;

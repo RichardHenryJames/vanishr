@@ -2,7 +2,7 @@
 
 import type { ImageRef } from '@irl/shared';
 import { ImagePlus, Trash2 } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { Img } from '@/components/motion/Img';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
@@ -20,7 +20,6 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
  */
 function Cropper({ file, aspect, round, onCancel, onDone }: { file: File; aspect: number; round?: boolean; onCancel: () => void; onDone: (blob: Blob) => void }) {
   const { t } = useT();
-  const [url] = useState(() => URL.createObjectURL(file));
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -32,7 +31,17 @@ function Cropper({ file, aspect, round, onCancel, onDone }: { file: File; aspect
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const sliderId = useId();
 
-  useEffect(() => () => URL.revokeObjectURL(url), [url]);
+  // The object URL lives exactly as long as the element shows it, even when React mounts it twice.
+  const attach = useCallback(
+    (el: HTMLImageElement | null) => {
+      image.current = el;
+      if (!el) return;
+      const url = URL.createObjectURL(file);
+      el.src = url;
+      return () => URL.revokeObjectURL(url);
+    },
+    [file],
+  );
   useEffect(() => {
     const el = frame.current;
     if (!el) return;
@@ -117,8 +126,7 @@ function Cropper({ file, aspect, round, onCancel, onDone }: { file: File; aspect
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- local object URL */}
         <img
-          ref={image}
-          src={url}
+          ref={attach}
           alt=""
           draggable={false}
           onLoad={(e) => setNatural({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}

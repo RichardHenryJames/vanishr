@@ -22,6 +22,7 @@ import { filtersHref, needsLocation, parseFilters, type DiscoveryFilters } from 
 import { SearchBox } from '../search/SearchBox';
 import { EventResults, useEventResults, type EventsInitial } from '../shared/EventResults';
 import { FilterBar } from '../shared/FilterBar';
+import { PlacesMeanwhile } from '../shared/PlacesMeanwhile';
 import { replaceUrl } from '../shared/client';
 
 export const EXPLORE_TABS = ['events', 'places', 'communities'] as const;
@@ -162,6 +163,24 @@ export function ExploreScreen({ city, initial }: { city: City; initial: EventsIn
   const events = useEventResults(city.slug, city.timezone, filters, initial);
   const cityName = cityLabel(city, locale);
   const filtered = Object.keys(filters).length > 0;
+  const browsing = Object.keys(filters).every((k) => k === 'category');
+  const noMatch = (
+    <EmptyState
+      art="no-events"
+      title={t('discovery.events.none')}
+      body={t('discovery.events.noneBody')}
+      action={
+        <div className="flex flex-wrap justify-center gap-2">
+          {filtered ? (
+            <Button variant="secondary" onClick={() => go({})}>
+              {t('discovery.filters.clearAll')}
+            </Button>
+          ) : null}
+          <Button onClick={() => go(filters, 'places')}>{t('discovery.city.placesCta')}</Button>
+        </div>
+      }
+    />
+  );
 
   return (
     <div className="flex flex-col gap-5">
@@ -189,26 +208,7 @@ export function ExploreScreen({ city, initial }: { city: City; initial: EventsIn
             panel: (
               <div className="flex flex-col gap-4">
                 <FilterBar filters={filters} onChange={(next) => go(next)} timezone={city.timezone} currency={city.currency} />
-                <EventResults
-                  query={events}
-                  empty={
-                    <EmptyState
-                      art="no-events"
-                      title={t('discovery.events.none')}
-                      body={t('discovery.events.noneBody')}
-                      action={
-                        <div className="flex flex-wrap justify-center gap-2">
-                          {filtered ? (
-                            <Button variant="secondary" onClick={() => go({})}>
-                              {t('discovery.filters.clearAll')}
-                            </Button>
-                          ) : null}
-                          <Button onClick={() => go(filters, 'places')}>{t('discovery.city.placesCta')}</Button>
-                        </div>
-                      }
-                    />
-                  }
-                />
+                <EventResults query={events} empty={browsing ? <PlacesMeanwhile city={city.slug} category={filters.category} fallback={noMatch} /> : noMatch} />
               </div>
             ),
           },

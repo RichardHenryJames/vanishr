@@ -32,6 +32,7 @@ export const hi: Catalog = {
     title: 'खोजें', searchPlaceholder: '{city} में खोजें', allCategories: 'सभी', emptyTitle: 'कोई इवेंट नहीं मिला',
     emptyBody: 'कोई और दिन या श्रेणी आज़माएँ। नए इवेंट जुड़ते रहते हैं।', errorTitle: 'इवेंट लोड नहीं हो पाए', places: 'जगहें', events: 'इवेंट',
     placesEmptyTitle: 'अभी कोई जगह नहीं', placesEmptyBody: 'लोगों की पसंदीदा जगहें शहर-दर-शहर जुड़ रही हैं। थोड़े दिन बाद देखिए।',
+    noneYetTitle: 'अभी कोई इवेंट नहीं है', noneYetBody: 'आयोजक जैसे-जैसे इवेंट जोड़ेंगे, वे यहाँ दिखेंगे। तब तक ये जगहें आज़माइए।',
   },
   create: {
     sheetTitle: 'बनाएँ', event: 'इवेंट', eventSub: 'जो हो रहा है उसे लिस्ट करें', plan: 'प्लान', planSub: 'दोस्तों के साथ प्लान बनाएँ, वोट से तय करें',

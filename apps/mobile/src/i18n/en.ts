@@ -30,6 +30,7 @@ export const en = {
     title: 'Explore', searchPlaceholder: 'Search in {city}', allCategories: 'All', emptyTitle: 'No events match',
     emptyBody: 'Try another day or category. New events are added all the time.', errorTitle: "Couldn't load events", places: 'Places', events: 'Events',
     placesEmptyTitle: 'No places yet', placesEmptyBody: 'Places people love are added city by city. Check back soon.',
+    noneYetTitle: 'No events listed yet', noneYetBody: 'New events appear here as organisers add them. Meanwhile, try these places.',
   },
   create: {
     sheetTitle: 'Create', event: 'Event', eventSub: 'List something that is happening', plan: 'Plan', planSub: 'Plan something with friends and let them vote',
