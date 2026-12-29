@@ -7,7 +7,7 @@ Source: `mobile-social.md` contract gaps plus lead additions. Verify: `mvn -q -B
 
 - [x] 1. `GET /v1/collections/{id}` (public) -> `CollectionDetail`; `api.collections.get`. `feed/CollectionService`, test in `HomeFeedApiTest`.
 - [x] 2. `PUT .../members/{userId}` status `removed` declines a request or removes without banning; `api.communities.removeMember`. Test in `CommunityTest`.
-- [ ] 3. `GET /v1/conversations/{id}`.
+- [x] 3. `GET /v1/conversations/{id}`; `api.conversations.get`. Test in `MessagingTest`.
 - [ ] 4. Chat moderation for community moderators and plan hosts; `Conversation.canModerate`.
 - [ ] 5. `timeZone` on plan summary, detail and preview.
 - [ ] 6. `createdBy` on plan options; creator may remove while voting is open.
@@ -16,3 +16,6 @@ Source: `mobile-social.md` contract gaps plus lead additions. Verify: `mvn -q -B
 - [ ] 9. SEO JSON-LD organiser URL `/o/{slug}`.
 - [ ] 10. Events map date and price filters.
 - [ ] 11. `viewerGoing`/`viewerDate` on hangout cards.
+- [ ] 12. Shared client fixes: `id` not sent in admin save bodies; `removeSource`, community invite/pin/attach, plan token rotate; `setMember` role `owner`; real response types.
+- [ ] 13. `EventSourceRow`: `cityId`, `termsUrl`, `refreshIntervalMinutes`.
+- [ ] 14. `GET /v1/conversations/unread-count`; `slug`/`citySlug` on organiser analytics rows.

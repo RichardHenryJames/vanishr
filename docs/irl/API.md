@@ -229,6 +229,7 @@ Voting is **approval voting**: each member can vote for any number of options; t
 | POST | `/v1/notifications/read` | user | `{ ids?: Uuid[], all?: boolean }`. |
 | GET | `/v1/conversations` | user | `Page<Conversation>` by last message. |
 | POST | `/v1/conversations/dm` | user | `{ userId }`. Allowed unless blocked either way. Non-followers: max 5 new threads per day. |
+| GET | `/v1/conversations/{id}` | member | `Conversation`, the same shape as in the list; 404 if you can't read it. A member who has not opened a group chat yet is added to it, as when opening it from the event, plan or community. |
 | GET | `/v1/conversations/{id}/messages?before=<id>&after=<id>&limit` | member | `{ items: Message[], hasMore }` ascending; clients poll with `after`. |
 | POST | `/v1/conversations/{id}/messages` | member | `{ body, replyToId?, clientMsgId }` (idempotent on `clientMsgId`). |
 | POST | `/v1/conversations/{id}/read` | member | `{ lastMessageId }`. |

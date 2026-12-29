@@ -328,6 +328,31 @@ class MessagingTest extends SocialTest {
         expectError(401, "unauthorized", delete(base + mine, null));
     }
 
+    @Test
+    void oneConversationCanBeFetchedByItsMembersOnly() throws Exception {
+        var ana = newUser("ana");
+        var ben = newUser("ben");
+        var spy = newUser("spy");
+        String thread = dm(ana, ben);
+        send(ana, thread, "hi");
+        JsonNode listed = find(conversationsOf(ben), thread);
+        assertEquals(listed, ok(get("/v1/conversations/" + thread, ben)));
+        expectError(404, "not_found", get("/v1/conversations/" + thread, spy));
+        expectError(404, "not_found", get("/v1/conversations/" + UUID.randomUUID(), ana));
+        expectError(401, "unauthorized", get("/v1/conversations/" + thread, null));
+        blockDirect(ben, ana);
+        expectError(404, "not_found", get("/v1/conversations/" + thread, ana));
+
+        var owner = newUser("owner");
+        var member = newUser("member");
+        UUID community = publishedCommunity(owner, "Fetch Club");
+        ok(put("/v1/communities/" + community + "/membership", member, null));
+        String chat = ok(get("/v1/communities/" + community + "/conversation", owner)).get("id").asText();
+        assertEquals("Fetch Club", ok(get("/v1/conversations/" + chat, member)).get("title").asText());
+        assertNotEquals(null, find(conversationsOf(member), chat), "fetching it adds the member, like opening it");
+        expectError(404, "not_found", get("/v1/conversations/" + chat, spy));
+    }
+
     // ------------------------------------------------------------------ notifications
 
     @Test

@@ -202,7 +202,15 @@ public class MessagingService {
     private Conversation view(UUID me, UUID conversation) {
         var params = Db.p("me", me, "staff", accounts.isStaff(me), "id", conversation);
         Row row = db.one(SELECT_ROWS + " AND c.id = :id", params, (rs, i) -> rowMapper(rs)).orElseThrow(ApiException::notFound);
-        return views(me, List.of(row)).get(0);
+        return views(me, List.of(row)).stream().findFirst().orElseThrow(ApiException::notFound);
+    }
+
+    /** One conversation in the shape of the list. A member who has not opened a group chat yet is added to it, as when opening it. */
+    @Transactional
+    public Conversation get(UUID me, UUID conversation) {
+        readable(me, conversation);
+        conversations.enter(conversation, me);
+        return view(me, conversation);
     }
 
     private List<Conversation> views(UUID me, List<Row> rows) {
