@@ -36,14 +36,17 @@ export async function registerPush({ ask }: { ask: boolean }): Promise<boolean> 
     let granted = (await Notifications.getPermissionsAsync()).granted;
     if (!granted && ask) granted = (await Notifications.requestPermissionsAsync()).granted;
     if (!granted) return false;
-    const token = String((await Notifications.getDevicePushTokenAsync()).data);
-    await api.me.addPushToken({ token, platform: Platform.OS === 'ios' ? 'ios' : 'android', deviceLabel: Device.modelName ?? undefined });
-    await kv.set('pushToken', token);
+    await saveToken(String((await Notifications.getDevicePushTokenAsync()).data));
     return true;
   } catch {
     // No Google services or offline: push stays off and is retried on the next launch.
     return false;
   }
+}
+
+async function saveToken(token: string) {
+  await api.me.addPushToken({ token, platform: Platform.OS === 'ios' ? 'ios' : 'android', deviceLabel: Device.modelName ?? undefined });
+  await kv.set('pushToken', token);
 }
 
 /** A gentle in-app explanation shown once, after the person first saves or says they are going (never at launch). */
@@ -62,7 +65,17 @@ export function usePush(ready: boolean) {
   const response = Notifications.useLastNotificationResponse();
 
   useEffect(() => {
-    if (ready && signedIn) void registerPush({ ask: false });
+    // Exists before the first push arrives, so background messages use it instead of a generic channel.
+    void ensureChannel().catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    if (!ready || !signedIn) return;
+    void registerPush({ ask: false });
+    // FCM and APNs can rotate the device token while the app runs. Use the token from the event: asking for it again here
+    // would emit another event and loop.
+    const sub = Notifications.addPushTokenListener((token) => void saveToken(String(token.data)).catch(() => undefined));
+    return () => sub.remove();
   }, [ready, signedIn]);
 
   useEffect(() => {
