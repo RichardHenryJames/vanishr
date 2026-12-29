@@ -35,7 +35,6 @@ export const hi: Catalog = {
   create: {
     sheetTitle: 'बनाएँ', event: 'इवेंट', eventSub: 'जो हो रहा है उसे लिस्ट करें', plan: 'प्लान', planSub: 'दोस्तों के साथ प्लान बनाएँ, वोट से तय करें',
     community: 'कम्युनिटी', communitySub: 'एक जैसे शौक़ वालों को एक जगह जोड़ें', going: 'मैं जा रहा/रही हूँ', goingSub: 'अपने लोगों को बताएँ कि आप कहाँ होंगे',
-    comingTitle: '{what} जल्द आ रहा है', comingBody: 'IRL Around का यह हिस्सा अपडेट में आएगा। अपडेट अपने आप आ जाते हैं, आपको कुछ इंस्टॉल नहीं करना।',
     open: 'बनाएँ मेन्यू खोलें', closeMenu: 'बनाएँ मेन्यू बंद करें',
   },
   activity: {
@@ -46,7 +45,7 @@ export const hi: Catalog = {
   profile: {
     title: 'प्रोफ़ाइल', signInTitle: 'आपकी IRL Around प्रोफ़ाइल', signInBody: 'इवेंट सेव करने, लोगों को फ़ॉलो करने और प्लान बनाने के लिए साइन इन करें।',
     settings: 'सेटिंग', followers: 'फ़ॉलोअर', following: 'फ़ॉलो कर रहे', editProfile: 'प्रोफ़ाइल बदलें', saved: 'सेव किए हुए', goingTo: 'जा रहे हैं',
-    plans: 'प्लान', communities: 'कम्युनिटी', comingSection: 'अपडेट में आएगा', errorTitle: 'आपकी प्रोफ़ाइल लोड नहीं हो पाई',
+    plans: 'प्लान', communities: 'कम्युनिटी', errorTitle: 'आपकी प्रोफ़ाइल लोड नहीं हो पाई',
   },
   auth: {
     title: 'IRL Around में स्वागत है', subtitle: 'अपने लोग ढूँढें। अपना शहर जानें। असली प्लान बनाएँ।', email: 'ईमेल', emailPlaceholder: 'aap@example.com',
@@ -145,7 +144,7 @@ export const hi: Catalog = {
     directions: 'रास्ता देखें', join: 'शामिल हों', joined: 'शामिल हैं', requested: 'अनुरोध भेज दिया', follow: 'फ़ॉलो करें', followingAction: 'फ़ॉलो कर रहे हैं', requestedFollow: 'अनुरोध भेजा',
     notFoundTitle: 'यह हमें नहीं मिला', notFoundBody: 'हो सकता है इसे हटा दिया गया हो, या लिंक पुराना हो।', goHome: 'होम पर जाएँ', errorTitle: 'यह पेज लोड नहीं हो पाया',
     interestedCount: '{count} को दिलचस्पी है', savedCount: '{count} ने सेव किया', verified: 'वेरिफ़ाइड', restricted: 'यह प्रोफ़ाइल निजी है।', hours: 'खुलने का समय',
-    noUpcoming: 'अभी कुछ तय नहीं है। थोड़े दिन बाद फिर देखिए।', previewNote: 'पूरा पेज एक अपडेट में आ रहा है। कुछ इंस्टॉल करने की ज़रूरत नहीं।', book: 'बुकिंग या जानकारी',
+    noUpcoming: 'अभी कुछ तय नहीं है। थोड़े दिन बाद फिर देखिए।', book: 'बुकिंग या जानकारी',
   },
   ads: { why: 'विज्ञापनों से IRL Around मुफ़्त रह पाता है।', label: 'विज्ञापन' },
   push: { title: 'ख़बर में बने रहिए', body: 'न्योते, प्लान के अपडेट और इवेंट की याद पाने के लिए नोटिफ़िकेशन चालू करें।', enable: 'चालू करें', notNow: 'अभी नहीं' },

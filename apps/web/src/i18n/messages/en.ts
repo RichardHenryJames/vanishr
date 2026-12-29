@@ -109,7 +109,6 @@ export const en = {
     apiDownBody: 'This page needs the IRL Around service and it is not answering. Try again in a moment.',
     signInTitle: 'Sign in to see this',
     signInBody: 'Your activity, plans and settings live in your account.',
-    comingTitle: 'On its way',
   },
   offline: {
     title: 'You are offline',

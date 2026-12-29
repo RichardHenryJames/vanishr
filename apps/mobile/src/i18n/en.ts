@@ -34,7 +34,6 @@ export const en = {
   create: {
     sheetTitle: 'Create', event: 'Event', eventSub: 'List something that is happening', plan: 'Plan', planSub: 'Plan something with friends and let them vote',
     community: 'Community', communitySub: 'Bring people with a shared interest together', going: "I'm going", goingSub: 'Tell your people where you will be',
-    comingTitle: '{what} is on its way', comingBody: 'This part of IRL Around arrives in an update. Updates reach you automatically, so there is nothing to install.',
     open: 'Open create menu', closeMenu: 'Close create menu',
   },
   activity: {
@@ -45,7 +44,7 @@ export const en = {
   profile: {
     title: 'Profile', signInTitle: 'Your IRL Around profile', signInBody: 'Sign in to save events, follow people and make plans.', settings: 'Settings',
     followers: 'Followers', following: 'Following', editProfile: 'Edit profile', saved: 'Saved', goingTo: 'Going', plans: 'Plans', communities: 'Communities',
-    comingSection: 'Arrives in an update', errorTitle: "Couldn't load your profile",
+    errorTitle: "Couldn't load your profile",
   },
   auth: {
     title: 'Welcome to IRL Around', subtitle: 'Find your people. Discover your city. Make real plans.', email: 'Email', emailPlaceholder: 'you@example.com',
@@ -143,7 +142,7 @@ export const en = {
     directions: 'Directions', join: 'Join', joined: 'Joined', requested: 'Request sent', follow: 'Follow', followingAction: 'Following', requestedFollow: 'Requested',
     notFoundTitle: "We couldn't find that", notFoundBody: 'It may have been removed, or the link is old.', goHome: 'Go to Home', errorTitle: "Couldn't load this page",
     interestedCount: '{count} interested', savedCount: '{count} saved', verified: 'Verified', restricted: 'This profile is private.', hours: 'Opening hours',
-    noUpcoming: 'Nothing scheduled yet. Check back soon.', previewNote: 'The full page arrives in an update. No install needed.', book: 'Book or get details',
+    noUpcoming: 'Nothing scheduled yet. Check back soon.', book: 'Book or get details',
   },
   ads: { why: 'Ads help keep IRL Around free.', label: 'Ad' },
   push: { title: 'Stay in the loop', body: 'Turn on notifications to hear about invites, plan updates and event reminders.', enable: 'Turn on', notNow: 'Not now' },

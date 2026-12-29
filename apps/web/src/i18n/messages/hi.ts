@@ -110,7 +110,6 @@ export const hi: Dictionary = {
     apiDownBody: 'इस पेज के लिए IRL Around की सेवा चाहिए और वह अभी जवाब नहीं दे रही। थोड़ी देर बाद फिर कोशिश करें।',
     signInTitle: 'देखने के लिए साइन इन करें',
     signInBody: 'आपकी गतिविधि, प्लान और सेटिंग्स आपके खाते में रहती हैं।',
-    comingTitle: 'जल्द आ रहा है',
   },
   offline: {
     title: 'आप ऑफ़लाइन हैं',
