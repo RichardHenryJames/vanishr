@@ -98,7 +98,8 @@ export const hi: Catalog = {
     openSettings: 'फ़ोन की सेटिंग खोलें', prefsError: 'आपकी नोटिफ़िकेशन पसंद लोड नहीं हो पाई।', saveFailed: 'यह सेव नहीं हो पाया। पुरानी पसंद ही लागू है।',
     cityTitle: 'आपका शहर', citySearch: 'जिस शहर को घूमना है, उसे चुनिए', waitlist: 'मुझे बताएँ', exportTitle: 'IRL Around पर आपका डेटा',
     exporting: 'आपका डेटा तैयार हो रहा है…', deleting: 'मिटाया जा रहा है…', deleteFailed: 'खाता मिट नहीं पाया। इंटरनेट जाँचकर फिर कोशिश करें।',
-    signedOutToast: 'आप साइन आउट हो गए हैं।', followRequestsNote: 'ये पसंद आपके खाते पर हर फ़ोन में लागू होती है।', chooseVisibility: 'चुनिए कि कौन देखे',
+    signedOutToast: 'आप साइन आउट हो गए हैं।',
+    privacySection: 'प्राइवेसी',
   },
   visibility: {
     followers: 'फ़ॉलोअर', followersBody: 'सिर्फ़ वही लोग देख पाएँगे जो आपको फ़ॉलो करते हैं।', public: 'सबके लिए', publicBody: 'IRL Around पर कोई भी इसे देख सकता है।',

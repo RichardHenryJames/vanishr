@@ -96,7 +96,8 @@ export const en = {
     openSettings: 'Open phone settings', prefsError: "Couldn't load your notification choices.", saveFailed: "Couldn't save that. Your old choice is still on.",
     cityTitle: 'Your city', citySearch: 'Pick the city you want to explore', waitlist: 'Notify me', exportTitle: 'Your IRL Around data',
     exporting: 'Preparing your data…', deleting: 'Deleting…', deleteFailed: "Couldn't delete your account. Check your connection and try again.",
-    signedOutToast: "You're signed out.", followRequestsNote: 'Choices apply to this account on every device.', chooseVisibility: 'Choose who can see',
+    signedOutToast: "You're signed out.",
+    privacySection: 'Privacy',
   },
   visibility: {
     followers: 'Followers', followersBody: 'Only people who follow you can see it.', public: 'Public', publicBody: 'Anyone on IRL Around can see it.',
