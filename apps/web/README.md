@@ -46,6 +46,7 @@ Without the Java API, `npm run mock-api` serves fixture data on port 4010 (set `
 | `/explore`, `/search`, `/map` | Filtered lists, search with suggestions, clustered map. Filters live in the URL |
 | `/{city}/events`, `/{city}/events/c/{category}`, `/{city}/events/{slug}` | Event list, category guide, event |
 | `/{city}/places`, `/{city}/venues/{slug}` | Hangouts and place |
+| `/collections/{id}` | Curated list (linked from the home feed) |
 | `/calendar/events/{city}/{slug}` | `.ics` download |
 | `/privacy`, `/terms`, `/community-guidelines`, `/child-safety`, `/delete-account`, `/support` | Legal and help |
 
@@ -59,7 +60,7 @@ whether to try a refresh. POSTs are checked against `NEXT_PUBLIC_SITE_URL` (orig
 ## SEO
 
 - Canonical URLs use `NEXT_PUBLIC_SITE_URL`. Filtered, searched, sorted and thin pages are `noindex`.
-- `/sitemap.xml` lists `static`, `landing` (city lists, place types and categories with content) and the API's
+- `/sitemap.xml` lists `static`, `landing` (city lists, place types, categories and curated lists with content) and the API's
   `cities`, `events`, `venues` and `communities` sitemaps.
 - Events, places and breadcrumbs carry JSON-LD; sample (`demo`) data never does. Events and places have OG images.
 
