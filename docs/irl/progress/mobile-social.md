@@ -32,8 +32,7 @@ device or emulator yet. Verify with `npm run typecheck` and `npm run lint` in `a
 
 ## Notes for mobile-discovery
 
-* `cards/cards.tsx` `PlanCard` now uses `plan.timeZone` (one line, left uncommitted next to your work in that file; please
-  include it when you commit).
+* `cards/cards.tsx` `PlanCard` now uses `plan.timeZone` (committed with your collection screen).
 
 ## Remaining gaps
 
