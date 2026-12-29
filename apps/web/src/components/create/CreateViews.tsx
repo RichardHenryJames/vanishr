@@ -6,16 +6,11 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { GoingPanel } from '@/components/cards/GoingPanel';
 import { PlaceCover, useVenueTypeInfo } from '@/components/cards/PlaceCards';
-import { useMeta } from '@/components/providers/MetaProvider';
 import { CREATE_ACTIONS, createHref, type CreateAction } from '@/components/shell/create-actions';
-import { StatusBadge } from '@/components/ui/Badge';
-import { LinkButton } from '@/components/ui/Button';
-import { EmptyState } from '@/components/ui/EmptyState';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { useI18n } from '@/i18n/client';
 import { cn } from '@/lib/cn';
-import { dayPhrase } from '@/lib/dates';
-import { NAV, routes } from '@/lib/routes';
+import { routes } from '@/lib/routes';
 
 function BackLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -26,10 +21,10 @@ function BackLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-/** The four things you can start. "I'm going" works today; the rest say they are coming. */
+/** The four things you can start. "I'm going" leads because it takes one tap. */
 export function CreateHome() {
   const { t } = useI18n();
-  const ordered = [...CREATE_ACTIONS].sort((a, b) => Number(b.built) - Number(a.built));
+  const ordered = [...CREATE_ACTIONS].sort((a, b) => Number(b.id === 'going') - Number(a.id === 'going'));
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader title={t('create.title')} subtitle={t('create.subtitle')} />
@@ -56,48 +51,11 @@ function ActionCard({ action, hero }: { action: CreateAction; hero: boolean }) {
         <Icon size={24} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-2 text-subsection">
-          {t(action.title)}
-          {action.built ? null : <StatusBadge kind="soon" />}
-        </span>
+        <span className="block text-subsection">{t(action.title)}</span>
         <span className={cn('mt-0.5 block text-secondary', hero ? 'opacity-80' : 'text-fg-2')}>{t(action.hint)}</span>
       </span>
       <ChevronRight size={20} aria-hidden="true" className="shrink-0 rtl:rotate-180" />
     </Link>
-  );
-}
-
-/** Event and community composers arrive in the next wave; say so and offer what works. */
-export function CreateSoon({ type }: { type: 'event' | 'community' }) {
-  const { t } = useI18n();
-  return (
-    <div className="mx-auto max-w-2xl">
-      <BackLink href={NAV.create}>{t('create.backToCreate')}</BackLink>
-      <PageHeader title={t(type === 'event' ? 'create.event' : 'create.community')} subtitle={t(type === 'event' ? 'create.eventHint' : 'create.communityHint')} />
-      <EmptyState
-        art={type === 'event' ? 'no-events' : 'no-communities'}
-        title={t('states.comingTitle')}
-        body={t('create.soonBody')}
-        action={<LinkButton href={createHref('going')}>{t('create.going')}</LinkButton>}
-      />
-    </div>
-  );
-}
-
-/** Where "Make it a plan" lands until squad plans are built: the place and day are kept in the address. */
-export function PlanSoon({ venue, date }: { venue: VenueDetail | null; date: string | null }) {
-  const { t, locale } = useI18n();
-  const { meta, city } = useMeta();
-  const timezone = (venue && meta.cities.find((c) => c.slug === venue.citySlug)?.timezone) || city.timezone;
-  const href = venue ? routes.venue(venue.citySlug, venue.slug) : null;
-  const when = date ? dayPhrase(date, timezone, locale, { today: t('time.today'), tomorrow: t('time.tomorrow') }) : null;
-  return (
-    <div className="mx-auto max-w-2xl">
-      <BackLink href={href ?? NAV.create}>{href ? t('create.backToPlace') : t('create.backToCreate')}</BackLink>
-      <PageHeader title={t('create.plan')} subtitle={t('create.planHint')} />
-      {venue && when ? <p className="mb-4 rounded-card bg-accent-soft p-4 text-body font-extrabold">{t('create.planFor', { place: venue.name, date: when })}</p> : null}
-      <EmptyState art="no-plans" title={t('states.comingTitle')} body={t('create.planSoonBody')} action={<LinkButton href={href ?? createHref('going')}>{href ? t('create.backToPlace') : t('create.going')}</LinkButton>} />
-    </div>
   );
 }
 

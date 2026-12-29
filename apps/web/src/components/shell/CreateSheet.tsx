@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { Sheet } from '@/components/motion/Sheet';
-import { StatusBadge } from '@/components/ui/Badge';
 import { useT } from '@/i18n/client';
 import { cn } from '@/lib/cn';
 import { CREATE_ACTIONS, createHref } from './create-actions';
@@ -22,7 +21,6 @@ export default function CreateSheet({ open, onClose }: { open: boolean; onClose:
               </span>
               <span className="mt-3 block text-body font-extrabold">{t(action.title)}</span>
               <span className="mt-0.5 block text-caption text-fg-2">{t(action.hint)}</span>
-              {!action.built ? <StatusBadge kind="soon" className="mt-2" /> : null}
             </>
           );
           return (
