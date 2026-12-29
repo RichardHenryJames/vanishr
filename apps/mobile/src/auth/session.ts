@@ -1,3 +1,4 @@
+import * as Notifications from 'expo-notifications';
 import type { AuthResult, Me } from '@irl/shared';
 import { ApiError } from '@irl/shared';
 import { createStore } from '@/state/createStore';
@@ -30,6 +31,7 @@ export const session = {
     tokens.onSignedOut(() => {
       sessionStore.set({ status: 'signedOut', user: null, notice: 'forced' });
       resetUserQueries();
+      void dropPushToken();
     });
     const has = await tokens.loadFromKeystore();
     if (!has) {
@@ -47,7 +49,9 @@ export const session = {
         const me = await api.me.get();
         session.adoptUser(me);
       } catch (error) {
-        if (error instanceof ApiError && error.status === 401) sessionStore.set({ status: 'signedOut', user: null });
+        // Signed out only when the server refused the refresh token (the client then dropped it). A 401 while the refresh
+        // could not be tried (server busy, network blip) keeps the session for the next attempt.
+        if (error instanceof ApiError && error.status === 401 && !tokens.hasRefresh()) sessionStore.set({ status: 'signedOut', user: null });
         // Any other failure (offline, server down): stay signed in and retry on the next foreground or reconnect.
       } finally {
         refreshingUser = null;
@@ -98,7 +102,9 @@ export const session = {
   async signOut() {
     const pushToken = await kv.get<string | null>('pushToken', null);
     if (pushToken) {
-      await api.me.removePushToken(pushToken).catch(() => undefined);
+      const removed = await api.me.removePushToken(pushToken).then(() => true, () => false);
+      // Offline: make the device token itself invalid, so no more pushes for this account reach the phone.
+      if (!removed) await Notifications.unregisterForNotificationsAsync().catch(() => undefined);
       await kv.remove('pushToken');
     }
     await session.endSession();
@@ -123,6 +129,13 @@ export const session = {
     sessionStore.set({ notice: null });
   },
 };
+
+/** A revoked session cannot remove its push token from the server, so the device token is invalidated instead. */
+async function dropPushToken() {
+  if (!(await kv.get<string | null>('pushToken', null))) return;
+  await Notifications.unregisterForNotificationsAsync().catch(() => undefined);
+  await kv.remove('pushToken');
+}
 
 /** Drops everything fetched for the previous person and reloads what is on screen. Public reference data stays. */
 function resetUserQueries() {
