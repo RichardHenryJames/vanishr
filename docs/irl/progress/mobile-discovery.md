@@ -14,11 +14,14 @@ Order from the owner: code first, emulator later, tests last. Do not run prebuil
 - [x] 7. Place detail (`venue/[city]/[slug].tsx`) incl. GoingPanel
 - [x] 8. Hangouts (`hangouts.tsx`)
 - [x] 9. typecheck + lint clean (`npm run typecheck`, `npm run lint` both exit 0), final report
+- [x] 10. Backend gaps: collection screen (`collection/[id].tsx`, deep link `/collections/{id}`, share), date and price filters on the map (Explore passes its filters in), "You're going" state on hangout cards
 
 ## Notes
 
 - Routes pushed to other streams: `/create/plan?venueId=&eventId=&date=`, `/create/going?venueId=&date=`, `/create/event?editId=`, `/plan/{id}`, `/community/{city}/{slug}`, `/communities`, `/u/{username}`, `/o/{slug}`, `/inbox/{conversationId}` (event chat), `/profile` (my going), `/auth` (via `requireSignIn`).
 - Reused from mobile-social: `features/social/kit/{ReportSheet,pickers (PeoplePicker),time}`.
+- `create/going` (social) does not refresh `['hangouts']`/`['home']`; the hangouts screen does it when it regains focus.
+- For mobile-shell: `app.config.ts` intent filters need `{ pathPrefix: '/collections/' }` for App Links to open collections.
 
 ## Not verified (needs the emulator)
 
@@ -26,7 +29,6 @@ Shared-element transitions, MapLibre rendering and clusters, story-card capture 
 
 ## Contract gaps
 
-- No public endpoint for a curated collection's items, so collection cards are display-only.
 - No agreed event edit route; "Edit" opens social's `create/event?editId`.
 - `venues.bySlug` takes no coordinates, so place detail shows distance only when opened from a list card.
 - `venues.list` in the shared client has no `limit`; the map calls `api.request` with `limit=50`.
