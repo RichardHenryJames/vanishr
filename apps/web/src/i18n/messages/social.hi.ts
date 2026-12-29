@@ -274,6 +274,8 @@ export const socialHi: typeof socialEn = {
     noRequests: 'कोई अनुरोध बाकी नहीं।',
     approve: 'मंज़ूर करें',
     decline: 'मना करें',
+    declineTitle: '{name} का अनुरोध मना करें?',
+    declineBody: 'जब तक आप "निकाले गए लोग" से वापस आने न दें, वे दोबारा अनुरोध नहीं कर पाएँगे।',
     makeModerator: 'मॉडरेटर बनाएँ',
     removeModerator: 'मॉडरेटर पद हटाएँ',
     ban: 'निकालें और रोकें',

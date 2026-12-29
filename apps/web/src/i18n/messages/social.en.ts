@@ -273,6 +273,8 @@ export const socialEn = {
     noRequests: 'No requests waiting.',
     approve: 'Approve',
     decline: 'Decline',
+    declineTitle: 'Decline {name}?',
+    declineBody: 'They cannot ask again unless you allow them back under "Removed people".',
     makeModerator: 'Make moderator',
     removeModerator: 'Remove moderator role',
     ban: 'Remove and block',
