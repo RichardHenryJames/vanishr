@@ -7,7 +7,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { withAndroidManifest, withAppBuildGradle, withDangerousMod, AndroidConfig } = require('expo/config-plugins');
+const { withAndroidManifest, withAppBuildGradle, withDangerousMod, withGradleProperties, AndroidConfig } = require('expo/config-plugins');
 
 const profile = process.env.IRL_BUILD_PROFILE || process.env.EAS_BUILD_PROFILE || '';
 const isStore = profile === 'production-play' || profile === 'production-apk' || process.env.EXPO_PUBLIC_APP_ENV === 'production';
@@ -91,7 +91,21 @@ function withReleaseSigning(config) {
   });
 }
 
+/**
+ * This machine builds with Windows long paths off (260 characters). Expo raises CMAKE_OBJECT_PATH_MAX to 1024, which makes ninja
+ * fail on deeply nested object files; below 250 CMake hashes long names instead. Only affects where intermediate files are written.
+ */
+function withWindowsPathLimit(config) {
+  if (process.platform !== 'win32') return config;
+  return withGradleProperties(config, (cfg) => {
+    const key = 'expo.android.cmakeObjectPathMax';
+    cfg.modResults = cfg.modResults.filter((item) => !(item.type === 'property' && item.key === key));
+    cfg.modResults.push({ type: 'property', key, value: '240' });
+    return cfg;
+  });
+}
+
 module.exports = function withIrlAndroid(config) {
-  const shared = withReleaseSigning(withShareTargets(config));
+  const shared = withWindowsPathLimit(withReleaseSigning(withShareTargets(config)));
   return isStore ? shared : withDevCleartext(shared);
 };
