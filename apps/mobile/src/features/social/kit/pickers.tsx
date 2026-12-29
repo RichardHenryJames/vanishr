@@ -8,6 +8,7 @@ import { useSession } from '@/auth/session';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
 import { prefs } from '@/state/prefs';
+import { cityName } from '@/state/cities';
 import { PressableScale } from '@/motion/PressableScale';
 import { Entrance } from '@/motion/Entrance';
 import { Text } from '@/ui/Text';
@@ -66,14 +67,14 @@ function Results<T>({ query, empty, keyFor, render }: { query: { data?: Page<T>;
 
 function VenueSearch({ city, onPick }: { city: City; onPick: (venue: VenueSummary) => void }) {
   const { colors } = useTheme();
-  const { t } = useT();
+  const { t, lang } = useT();
   const typeName = useVenueTypeName();
   const [text, setText] = useState('');
   const q = useDebounced(text.trim());
   const query = useQuery({ queryKey: ['pickVenue', city.slug, q], queryFn: () => api.venues.list({ city: city.slug, q: q || undefined }), placeholderData: keepPreviousData });
   return (
     <View style={styles.fill}>
-      <SearchInput testID="picker-search" value={text} onChange={setText} placeholder={t('social.picker.venueSearch', { city: city.name })} autoFocus style={styles.search} />
+      <SearchInput testID="picker-search" value={text} onChange={setText} placeholder={t('social.picker.venueSearch', { city: cityName(city, lang) })} autoFocus style={styles.search} />
       <Results
         query={query}
         empty={t('social.picker.venueEmpty')}
@@ -140,7 +141,7 @@ function EventSearch({ city, onPick }: { city: City; onPick: (event: Event) => v
   const query = useQuery({ queryKey: ['pickEvent', city.slug, q], queryFn: () => api.events.list({ city: city.slug, q: q || undefined, sort: q ? 'relevance' : 'date' }), placeholderData: keepPreviousData });
   return (
     <View style={styles.fill}>
-      <SearchInput testID="picker-search" value={text} onChange={setText} placeholder={t('social.picker.eventSearch', { city: city.name })} style={styles.search} />
+      <SearchInput testID="picker-search" value={text} onChange={setText} placeholder={t('social.picker.eventSearch', { city: cityName(city, lang) })} style={styles.search} />
       <Results
         query={query}
         empty={t('social.picker.eventEmpty')}

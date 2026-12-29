@@ -8,6 +8,7 @@ export const goBack = (fallback = '/home') => (router.canGoBack() ? router.back(
 const seg = encodeURIComponent;
 export const paths = {
   plan: (id: string) => `/plan/${seg(id)}`,
+  myPlans: '/plans',
   community: (city: string, slug: string) => `/community/${seg(city)}/${seg(slug)}`,
   event: (city: string, slug: string) => `/event/${seg(city)}/${seg(slug)}`,
   venue: (city: string, slug: string) => `/venue/${seg(city)}/${seg(slug)}`,

@@ -189,6 +189,7 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
           });
           setSending((s) => s.filter((p) => p.id !== temp.id));
           haptics.success();
+          showToast({ message: tNow('social.community.posted'), icon: 'checkmark-circle' });
         })
         .catch((error) => {
           setSending((s) => s.filter((p) => p.id !== temp.id));
@@ -370,7 +371,7 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
     <View>
       <Animated.View {...sharedCover('community', c.id)} style={[styles.cover, { paddingTop: insets.top }]}>
         {c.cover ? <Img image={c.cover} size="lg" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={c.id} categoryId={c.category?.id} style={StyleSheet.absoluteFill} />}
-        <LinearGradient colors={['rgba(23,26,44,0.45)', 'transparent']} style={styles.scrim} />
+        <LinearGradient colors={[colors.overlay, 'transparent']} style={styles.scrim} />
       </Animated.View>
       <View style={styles.info}>
         <View style={styles.badges}>

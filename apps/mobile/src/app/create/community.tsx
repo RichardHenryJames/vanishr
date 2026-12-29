@@ -14,6 +14,8 @@ import { Chip } from '@/ui/Chip';
 import { TextField } from '@/ui/TextField';
 import { showToast } from '@/ui/Toast';
 import { haptics } from '@/util/haptics';
+import { onFlowCompleted } from '@/ads/ads';
+import { cityName } from '@/state/cities';
 import { keys } from '@/features/social/kit/keys';
 import { failToast, fieldErrors, isStatus } from '@/features/social/kit/errors';
 import { goBack, paths, replaceWith } from '@/features/social/kit/nav';
@@ -158,8 +160,22 @@ function CommunityForm({ existing }: { existing: CommunityDetail | null }) {
           icon={live ? undefined : 'hourglass-outline'}
           title={live ? t('social.community.createdTitle') : t('social.community.pendingTitle')}
           body={live ? t('social.community.createdBody') : t('social.community.pendingBody')}>
-          <Button testID="community-view" label={t('social.community.view')} onPress={() => replaceWith(paths.community(community.citySlug, community.slug))} />
-          <Button label={t('common.done')} variant="ghost" onPress={() => goBack()} />
+          <Button
+            testID="community-view"
+            label={t('social.community.view')}
+            onPress={() => {
+              replaceWith(paths.community(community.citySlug, community.slug));
+              setTimeout(onFlowCompleted, 600);
+            }}
+          />
+          <Button
+            label={t('common.done')}
+            variant="ghost"
+            onPress={() => {
+              goBack();
+              setTimeout(onFlowCompleted, 600);
+            }}
+          />
         </SuccessPanel>
       </Screen>
     );
@@ -206,7 +222,7 @@ function CommunityForm({ existing }: { existing: CommunityDetail | null }) {
         <Field label={t('social.event.city')} error={errors.cityId}>
           <View style={styles.chips}>
             {cities.map((c) => (
-              <Chip key={c.id} label={lang === 'hi' ? (c.nameLocal ?? c.name) : c.name} selected={city === c.id} onPress={() => setCityId(c.id)} />
+              <Chip key={c.id} label={cityName(c, lang)} selected={city === c.id} onPress={() => setCityId(c.id)} />
             ))}
           </View>
         </Field>

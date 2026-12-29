@@ -21,6 +21,8 @@ import { TextField } from '@/ui/TextField';
 import { showToast } from '@/ui/Toast';
 import { haptics } from '@/util/haptics';
 import { shareLink } from '@/util/share';
+import { onFlowCompleted } from '@/ads/ads';
+import { cityName } from '@/state/cities';
 import { keys } from '@/features/social/kit/keys';
 import { fieldErrors, failToast } from '@/features/social/kit/errors';
 import { goBack, paths, replaceWith } from '@/features/social/kit/nav';
@@ -170,6 +172,7 @@ function EventFlow({ meta, existing, organizerId, onAgain }: { meta: MetaRespons
   const { celebrate, confetti } = useConfetti();
   const cover = useImageUpload(existing?.cover ?? null, { aspect: [16, 9] });
   const gallery = useGallery(existing?.images.filter((i) => i.id !== existing.cover?.id) ?? []);
+  const [initialGallery] = useState(() => gallery.items.map((i) => i.key).join());
   const organisers = useQuery({ queryKey: keys.myOrganizers, queryFn: () => api.me.organizers() });
 
   const cities = meta.cities.filter((c) => c.status === 'live' || c.id === form.cityId);
@@ -181,7 +184,7 @@ function EventFlow({ meta, existing, organizerId, onAgain }: { meta: MetaRespons
   const trusted = Boolean(organiser?.verified) || user?.role === 'admin' || user?.role === 'moderator';
   const min = form.isFree ? null : num(form.priceMin);
   const max = form.isFree ? null : num(form.priceMax);
-  const dirty = !result && (JSON.stringify(form) !== JSON.stringify(initial) || Boolean(cover.preview));
+  const dirty = !result && (JSON.stringify(form) !== JSON.stringify(initial) || Boolean(cover.preview) || gallery.items.map((i) => i.key).join() !== initialGallery);
   const { guard, release } = useDiscardGuard(dirty);
 
   const update = (patch: Partial<Form>) => {
@@ -339,7 +342,15 @@ function EventFlow({ meta, existing, organizerId, onAgain }: { meta: MetaRespons
           icon={inReview ? 'hourglass-outline' : undefined}
           title={inReview ? t('social.event.reviewTitle') : result.visibility === 'unlisted' ? t('social.event.unlistedTitle') : existing ? t('social.event.updated') : t('social.event.liveTitle')}
           body={inReview ? t('social.event.reviewBody') : result.visibility === 'unlisted' ? t('social.event.unlistedBodyDone') : t('social.event.liveBody')}>
-          <Button testID="event-view" label={t('social.event.viewEvent')} onPress={() => replaceWith(paths.event(result.citySlug, result.slug))} />
+          <Button
+            testID="event-view"
+            label={t('social.event.viewEvent')}
+            onPress={() => {
+              replaceWith(paths.event(result.citySlug, result.slug));
+              // The interstitial (frequency capped) only comes once the celebration is over and the next screen is up.
+              if (!existing) setTimeout(onFlowCompleted, 600);
+            }}
+          />
           {!inReview ? <Button label={t('social.event.shareEvent')} variant="secondary" icon="share-outline" onPress={() => void shareLink(result.title, path)} /> : null}
           {!existing ? (
             <Button label={t('social.event.createAnother')} variant="ghost" onPress={onAgain} />
@@ -440,7 +451,7 @@ function EventFlow({ meta, existing, organizerId, onAgain }: { meta: MetaRespons
             <Field label={t('social.event.city')} error={errors.cityId}>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cityRow}>
                 {(existing ? cities.filter((c) => c.id === form.cityId) : cities).map((c) => (
-                  <Chip key={c.id} label={lang === 'hi' ? (c.nameLocal ?? c.name) : c.name} selected={c.id === form.cityId} onPress={() => update({ cityId: c.id, venue: null, pin: null })} />
+                  <Chip key={c.id} label={cityName(c, lang)} selected={c.id === form.cityId} onPress={() => update({ cityId: c.id, venue: null, pin: null })} />
                 ))}
               </ScrollView>
             </Field>

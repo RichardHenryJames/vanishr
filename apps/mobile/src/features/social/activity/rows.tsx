@@ -41,7 +41,7 @@ export const NotificationRow = memo(function NotificationRow({ item, onPress }: 
         )}
         {item.actor ? (
           <View style={[styles.typeBadge, { backgroundColor: warn ? colors.danger : colors.violet, borderColor: colors.background }]}>
-            <Icon name={ICONS[item.type] ?? 'notifications'} size={11} color="#FFFFFF" />
+            <Icon name={ICONS[item.type] ?? 'notifications'} size={11} color={colors.textOnDark} />
           </View>
         ) : null}
       </View>

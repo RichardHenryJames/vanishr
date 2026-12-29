@@ -9,6 +9,7 @@ import { useSession } from '@/auth/session';
 import { requireSignIn } from '@/auth/gate';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
+import { cityName } from '@/state/cities';
 import { CommunityCard } from '@/cards/cards';
 import { PressableScale } from '@/motion/PressableScale';
 import { Entrance } from '@/motion/Entrance';
@@ -78,7 +79,7 @@ export default function Communities() {
     enabled: Boolean(citySlug) || meta.isError,
   });
   const mine = useQuery({ queryKey: keys.myCommunities, queryFn: () => api.me.communities(), enabled: signedIn });
-  const cityName = city ? (lang === 'hi' ? (city.nameLocal ?? city.name) : city.name) : '';
+  const cityLabel = city ? cityName(city, lang) : '';
   const create = () => requireSignIn('create', () => go('/create/community'));
 
   const header = (
@@ -86,7 +87,7 @@ export default function Communities() {
       {!q && !category && mine.data && mine.data.length > 0 ? <YourCommunities communities={mine.data} /> : null}
       <Text variant="subsection" style={styles.pad} accessibilityRole="header">
         {t('social.community.discover')}
-        {cityName ? ` · ${cityName}` : ''}
+        {cityLabel ? ` · ${cityLabel}` : ''}
       </Text>
     </View>
   );
@@ -118,7 +119,7 @@ export default function Communities() {
             q || category ? (
               <EmptyState compact illustration="no-results" title={t('social.community.searchEmptyTitle')} body={t('social.community.searchEmptyBody')} />
             ) : (
-              <EmptyState illustration="no-communities" title={t('social.community.emptyTitle')} body={t('social.community.emptyBody', { city: cityName })} actionLabel={t('social.community.new')} onAction={create} />
+              <EmptyState illustration="no-communities" title={t('social.community.emptyTitle')} body={t('social.community.emptyBody', { city: cityLabel })} actionLabel={t('social.community.new')} onAction={create} />
             )
           }
           ListFooterComponent={

@@ -14,6 +14,7 @@ import { Chip } from '@/ui/Chip';
 import { TextField } from '@/ui/TextField';
 import { showToast } from '@/ui/Toast';
 import { haptics } from '@/util/haptics';
+import { cityName } from '@/state/cities';
 import { keys } from '@/features/social/kit/keys';
 import { failToast, fieldErrors, isStatus } from '@/features/social/kit/errors';
 import { goBack, replaceWith } from '@/features/social/kit/nav';
@@ -153,7 +154,7 @@ function Form({ existing }: { existing: OrganizerDetail | null }) {
       <Field label={t('social.event.city')} error={errors.cityId}>
         <View style={styles.chips}>
           {cities.map((c) => (
-            <Chip key={c.id} label={lang === 'hi' ? (c.nameLocal ?? c.name) : c.name} selected={city === c.id} onPress={() => setCityId(c.id)} />
+            <Chip key={c.id} label={cityName(c, lang)} selected={city === c.id} onPress={() => setCityId(c.id)} />
           ))}
         </View>
       </Field>

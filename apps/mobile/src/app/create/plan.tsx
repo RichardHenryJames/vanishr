@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Animated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
-import { radius, space, type PlanDetail, type PlanInput, type PlanOptionInput } from '@irl/shared';
+import { radius, space, ApiError, type PlanDetail, type PlanInput, type PlanOptionInput } from '@irl/shared';
 import { api } from '@/api/client';
 import { useMeta, useVenueTypeName } from '@/api/meta';
 import { useSession } from '@/auth/session';
@@ -21,9 +21,10 @@ import { IconButton } from '@/ui/IconButton';
 import { showToast } from '@/ui/Toast';
 import { dateParts, eventWhen } from '@/util/dates';
 import { haptics } from '@/util/haptics';
+import { onFlowCompleted } from '@/ads/ads';
 import { keys } from '@/features/social/kit/keys';
 import { errorText, failToast, fieldErrors } from '@/features/social/kit/errors';
-import { goBack, paths, replaceWith } from '@/features/social/kit/nav';
+import { goBack, go, paths, replaceWith } from '@/features/social/kit/nav';
 import { useSubmissionKey } from '@/features/social/kit/data';
 import { ChoiceCards, Field, FormScreen, Stepper } from '@/features/social/kit/form';
 import { DateTimeField } from '@/features/social/kit/DateTimeField';
@@ -193,6 +194,8 @@ function PlanForm({ existing, venueId, eventId, date }: { existing: PlanDetail |
         track('plan_created', { entityType: 'plan', entityId: plan.id });
         if (venueId && date) track('plan_from_going', { entityType: 'plan', entityId: plan.id });
         replaceWith(`${paths.plan(plan.id)}?created=1`);
+        // Well after the confetti on the plan screen; the interstitial itself is frequency capped.
+        setTimeout(onFlowCompleted, 2500);
       }
     },
     onError: (error) => {
@@ -202,6 +205,12 @@ function PlanForm({ existing, venueId, eventId, date }: { existing: PlanDetail |
         haptics.error();
         const optionError = Object.entries(fields).find(([k]) => k.startsWith('options'));
         showToast({ message: optionError?.[1] ?? t('social.common.fixErrors'), icon: 'alert-circle' });
+        return;
+      }
+      // The server's 409 for this endpoint is the open-plan limit (duplicates are reported as `duplicate`).
+      if (!existing && error instanceof ApiError && error.status === 409 && error.code === 'conflict') {
+        haptics.warning();
+        showToast({ message: t('social.plan.openPlans'), icon: 'alert-circle', actionLabel: t('social.plan.openPlans2'), onAction: () => go(paths.myPlans) });
         return;
       }
       failToast(error, () => submit.mutate(), errorText(error));

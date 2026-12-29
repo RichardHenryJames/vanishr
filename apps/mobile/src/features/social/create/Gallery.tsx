@@ -58,12 +58,12 @@ export function Gallery({ gallery }: { gallery: ReturnType<typeof useGallery> })
           <Image source={{ uri: item.uri }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
           {!item.ref ? (
             <View style={[styles.overlay, { backgroundColor: colors.overlay }]} accessibilityLabel={t('social.common.uploading')}>
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={colors.textOnDark} />
             </View>
           ) : (
             <PressableScale haptic="tick" onPress={() => gallery.remove(item.key)} accessibilityLabel={t('social.common.removePhoto')} style={styles.remove}>
               <View style={[styles.removeDot, { backgroundColor: colors.overlay }]}>
-                <Icon name="close" size={16} color="#FFFFFF" />
+                <Icon name="close" size={16} color={colors.textOnDark} />
               </View>
             </PressableScale>
           )}

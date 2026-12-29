@@ -159,6 +159,10 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
     if (justCreated || justJoined) celebrate();
   }, [justCreated, justJoined, celebrate]);
 
+  useEffect(() => {
+    if (justCreated) showToast({ message: tNow('social.plan.created'), icon: 'sparkles' });
+  }, [justCreated]);
+
   // The first time a member sees the decision, celebrate it once.
   useEffect(() => {
     const seenKey = `plan-final-${id}`;

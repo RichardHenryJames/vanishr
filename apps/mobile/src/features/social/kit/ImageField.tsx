@@ -103,12 +103,12 @@ export function ImageField({ upload, aspectRatio = 16 / 9, hint, style, testID }
         ) : null}
         {upload.busy ? (
           <Animated.View entering={FadeIn} exiting={FadeOut} style={[styles.overlay, { backgroundColor: colors.overlay }]} accessibilityLiveRegion="polite" accessibilityLabel={t('social.common.uploading')}>
-            <ActivityIndicator color="#FFFFFF" size="large" />
+            <ActivityIndicator color={colors.textOnDark} size="large" />
           </Animated.View>
         ) : null}
         {upload.error && !upload.busy ? (
           <View style={[styles.overlay, { backgroundColor: colors.overlay }]}>
-            <Icon name="refresh" size={28} color="#FFFFFF" />
+            <Icon name="refresh" size={28} color={colors.textOnDark} />
             <Text variant="meta" tone="onDark" align="center">
               {upload.error}
             </Text>

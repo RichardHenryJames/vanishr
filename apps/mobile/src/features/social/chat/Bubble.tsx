@@ -62,20 +62,20 @@ export const Bubble = memo(function Bubble({ message, mine, showName, showAvatar
           accessibilityHint={message.deleted ? undefined : t('social.common.more')}
           style={[
             styles.bubble,
-            { backgroundColor: mine ? colors.violet : colors.surfaceRaised },
+            { backgroundColor: mine ? colors.accent : colors.surfaceRaised },
             mine ? styles.bubbleMine : styles.bubbleTheirs,
             message.deleted ? { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border } : null,
           ]}>
-          <Text variant="body" style={{ color: mine && !message.deleted ? '#FFFFFF' : message.deleted ? colors.textTertiary : colors.text, fontStyle: message.deleted ? 'italic' : 'normal' }}>
+          <Text variant="body" style={{ color: message.deleted ? colors.textTertiary : mine ? colors.textOnAccent : colors.text, fontStyle: message.deleted ? 'italic' : 'normal' }}>
             {body}
           </Text>
-          <Text variant="caption" style={[styles.time, { color: mine && !message.deleted ? 'rgba(255,255,255,0.75)' : colors.textTertiary }]}>
+          <Text variant="caption" style={[styles.time, mine && !message.deleted ? [styles.timeMine, { color: colors.textOnAccent }] : { color: colors.textTertiary }]}>
             {time}
           </Text>
         </PressableScale>
         {showSent ? (
           <Animated.View entering={FadeIn.duration(160)} style={styles.status}>
-            <Icon name="checkmark-done" size={14} color={colors.violet} />
+            <Icon name="checkmark" size={14} color={colors.violet} />
             <Text variant="caption" tone="secondary">
               {t('social.chat.sent')}
             </Text>
@@ -98,8 +98,8 @@ export function PendingBubble({ body, failed, onRetry, onDiscard }: { body: stri
           onPress={onRetry}
           onLongPress={onDiscard}
           accessibilityLabel={failed ? `${body}. ${t('social.chat.failed')}` : `${body}. ${t('social.chat.sending')}`}
-          style={[styles.bubble, styles.bubbleMine, { backgroundColor: failed ? colors.dangerSoft : colors.violet, opacity: failed ? 1 : 0.7 }]}>
-          <Text variant="body" style={{ color: failed ? colors.text : '#FFFFFF' }}>
+          style={[styles.bubble, styles.bubbleMine, { backgroundColor: failed ? colors.dangerSoft : colors.accent, opacity: failed ? 1 : 0.7 }]}>
+          <Text variant="body" style={{ color: failed ? colors.text : colors.textOnAccent }}>
             {body}
           </Text>
         </PressableScale>
@@ -129,5 +129,6 @@ const styles = StyleSheet.create({
   bubbleMine: { borderBottomRightRadius: radius.xs, alignSelf: 'flex-end' },
   bubbleTheirs: { borderBottomLeftRadius: radius.xs, alignSelf: 'flex-start' },
   time: { alignSelf: 'flex-end', fontSize: 11, lineHeight: 14 },
+  timeMine: { opacity: 0.65 },
   status: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-end', paddingTop: 2 },
 });

@@ -152,7 +152,7 @@ function EditForm({ me }: { me: Me }) {
           )}
           {avatar.busy ? (
             <View style={[styles.avatar, styles.overlay, { backgroundColor: colors.overlay }]}>
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={colors.textOnDark} />
             </View>
           ) : null}
           <View style={[styles.camera, { backgroundColor: colors.accent, borderColor: colors.background }]}>

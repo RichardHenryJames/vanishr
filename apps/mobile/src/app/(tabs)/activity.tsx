@@ -23,7 +23,7 @@ import { haptics } from '@/util/haptics';
 import { keys } from '@/features/social/kit/keys';
 import { useActivePoll, useInfinitePage } from '@/features/social/kit/data';
 import { go, paths } from '@/features/social/kit/nav';
-import { errorText, failToast } from '@/features/social/kit/errors';
+import { errorText, failToast, isStatus } from '@/features/social/kit/errors';
 import { RefreshList } from '@/features/social/kit/RefreshList';
 import { RowsSkeleton, SignedOut } from '@/features/social/kit/states';
 import { useConfetti } from '@/features/social/kit/Confetti';
@@ -135,6 +135,11 @@ function Activity() {
     },
     onError: (error, variables) => {
       void client.invalidateQueries({ queryKey: keys.invitations });
+      if (isStatus(error, 409) || isStatus(error, 410) || isStatus(error, 404)) {
+        haptics.warning();
+        showToast({ message: tNow('social.activity.expired'), icon: 'time' });
+        return;
+      }
       failToast(error, () => answer.mutate(variables), errorText(error));
     },
   });

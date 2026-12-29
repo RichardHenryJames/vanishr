@@ -100,7 +100,7 @@ export default function Inbox() {
                       {item.muted ? <Icon name="notifications-off-outline" size={16} color={colors.textTertiary} /> : null}
                       {unread ? (
                         <View style={[styles.badge, { backgroundColor: item.muted ? colors.borderStrong : colors.violet }]}>
-                          <Text variant="caption" weight={800} style={styles.badgeText} maxFontSizeMultiplier={1.2}>
+                          <Text variant="caption" weight={800} style={{ color: item.muted ? colors.text : colors.textOnDark }} maxFontSizeMultiplier={1.2}>
                             {item.unreadCount > 99 ? '99+' : item.unreadCount}
                           </Text>
                         </View>
@@ -134,5 +134,4 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space[3], paddingHorizontal: space[4], minHeight: 76, paddingVertical: space[2] },
   line: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   badge: { minWidth: 22, height: 22, borderRadius: radius.pill, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center' },
-  badgeText: { color: '#FFFFFF' },
 });

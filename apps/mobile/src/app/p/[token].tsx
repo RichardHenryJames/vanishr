@@ -19,6 +19,7 @@ import { Icon } from '@/ui/Icon';
 import { Avatar } from '@/ui/Avatar';
 import { Badge } from '@/ui/Badge';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
+import { showToast } from '@/ui/Toast';
 import { eventWhen } from '@/util/dates';
 import { keys } from '@/features/social/kit/keys';
 import { errorText, failToast, isStatus } from '@/features/social/kit/errors';
@@ -47,6 +48,7 @@ export default function SharedPlan() {
       client.setQueryData(keys.plan(plan.id), plan);
       void client.invalidateQueries({ queryKey: keys.myPlans });
       track('plan_joined', { entityType: 'plan', entityId: plan.id });
+      showToast({ message: t('social.plan.joinedToast'), icon: 'sparkles' });
       replaceWith(`${paths.plan(plan.id)}?joined=1`);
     },
     onError: (error) => {
@@ -80,7 +82,7 @@ export default function SharedPlan() {
     <Screen back testID="plan-preview">
       <Animated.ScrollView contentContainerStyle={styles.body}>
         <Animated.View entering={FadeInDown.springify().damping(18)} style={styles.hero}>
-          <LinearGradient colors={[brand.violet, '#5B47C9']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={[brand.violet, brand.midnight]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
           <Animated.View entering={ZoomIn.delay(120).springify().damping(12)}>
             <Avatar user={p.host} size={76} ring />
           </Animated.View>
