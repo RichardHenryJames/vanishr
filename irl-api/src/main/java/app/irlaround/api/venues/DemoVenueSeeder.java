@@ -61,6 +61,11 @@ public class DemoVenueSeeder implements Spi.DemoSeeder {
             new String[]{"ccu", "Adda Nights Collective", "nightlife"}, new String[]{"ccu", "Old Town Heritage Walkers", "free-activities"},
             new String[]{"amd", "Riverfront Cycle Club", "sports-fitness"}, new String[]{"amd", "Old City Food Explorers", "food-cafes"});
 
+    /** The event category a sample organiser runs, or null for any other organiser. */
+    public static String organizerCategory(String name) {
+        return ORGANIZERS.stream().filter(o -> o[1].equals(name)).map(o -> o[2]).findFirst().orElse(null);
+    }
+
     private final Db db;
     private final DemoCovers covers;
     private final TransactionTemplate tx;

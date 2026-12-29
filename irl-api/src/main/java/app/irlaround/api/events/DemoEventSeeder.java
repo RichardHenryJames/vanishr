@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -107,8 +106,9 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
         ZoneId zone = ZoneId.of((String) city[1]);
         List<Venue> venues = db.list("SELECT v.id, v.name, v.venue_type, v.category_ids[1] AS category, v.address FROM irl.venues v WHERE v.city_id = :c AND v.source = 'demo' AND v.status = 'active' ORDER BY v.slug",
                 Db.p("c", cityId), (rs, i) -> new Venue(Db.uuid(rs, "id"), rs.getString("name"), rs.getString("venue_type"), rs.getString("category"), rs.getString("address")));
-        List<UUID[]> organizers = new ArrayList<>(db.list("SELECT o.id, o.verification_status = 'verified' AS verified FROM irl.organizers o WHERE o.slug LIKE 'demo-%' AND o.city_id = :c ORDER BY o.slug",
-                Db.p("c", cityId), (rs, i) -> new UUID[]{Db.uuid(rs, "id"), rs.getBoolean("verified") ? Db.uuid(rs, "id") : null}));
+        record Organizer(UUID id, String category) { }
+        List<Organizer> organizers = db.list("SELECT o.id, o.name FROM irl.organizers o WHERE o.slug LIKE 'demo-%' AND o.city_id = :c ORDER BY o.slug",
+                Db.p("c", cityId), (rs, i) -> new Organizer(Db.uuid(rs, "id"), DemoVenueSeeder.organizerCategory(rs.getString("name"))));
         if (venues.isEmpty()) return 0;
         Random random = new Random(slug.hashCode() * 31L + 7);
         Instant now = clock.instant();
@@ -136,8 +136,9 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
             boolean free = random.nextInt(100) < 40 || category.equals("free-activities");
             BigDecimal min = free ? null : BigDecimal.valueOf(100L * (1 + random.nextInt(25)) - 1);
             BigDecimal max = free || random.nextInt(3) != 0 ? null : min.add(BigDecimal.valueOf(500L * (1 + random.nextInt(4))));
-            int[] organizerPick = organizers.isEmpty() || random.nextInt(4) == 0 ? null : new int[]{random.nextInt(organizers.size())};
-            UUID organizer = organizerPick == null ? null : organizers.get(organizerPick[0])[0];
+            String eventCategory = category;
+            List<Organizer> fitting = organizers.stream().filter(o -> eventCategory.equals(o.category())).toList();
+            UUID organizer = fitting.isEmpty() || random.nextInt(4) == 0 ? null : fitting.get(random.nextInt(fitting.size())).id();
             UUID cover = covers.coverFor(category, colors.getOrDefault(category, "#6B7280"), host, n);
             boolean recent = random.nextInt(100) < 35;
             int shares = random.nextInt(20);
