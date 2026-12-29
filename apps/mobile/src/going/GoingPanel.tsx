@@ -80,6 +80,8 @@ export function GoingPanel({ days, timezone, defaultVisibility, loading, error, 
   const friends = day.friends;
   const others = day.people.filter((p) => !friends.some((f) => f.id === p.id));
   const listed = friends.length + others.length;
+  // Counted but not named: they share only with followers or nobody.
+  const hidden = day.count - listed - (mine ? 1 : 0);
   const parts = dateParts(day.date, lang);
 
   return (
@@ -129,7 +131,7 @@ export function GoingPanel({ days, timezone, defaultVisibility, loading, error, 
         {/* A plan can start before anyone has said they are going. */}
         <Button testID="going-plan" label={t('going.makePlan')} variant="secondary" icon="people-circle-outline" onPress={() => onMakePlan(day.date)} />
 
-        {listed === 0 ? (
+        {listed === 0 && hidden <= 0 ? (
           <Text tone="secondary" variant="secondary" align="center" style={styles.nobody}>
             {day.count === 0 ? t('going.nobody') : tp('going.count', day.count)}
           </Text>
@@ -146,6 +148,11 @@ export function GoingPanel({ days, timezone, defaultVisibility, loading, error, 
             {others.map((u) => (
               <UserRow key={u.id} user={u} onPress={onOpenUser ? () => onOpenUser(u) : undefined} />
             ))}
+            {hidden > 0 ? (
+              <Text variant="caption" tone="tertiary" align="center" style={styles.nobody}>
+                {t('discovery.event.privateNote')}
+              </Text>
+            ) : null}
           </Animated.View>
         )}
       </Animated.View>
