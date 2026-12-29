@@ -17,10 +17,10 @@ export function useRailWidths() {
   return { event: Math.min(280, Math.round(usable * 0.72)), place: Math.min(250, Math.round(usable * 0.66)), small: Math.min(220, Math.round(usable * 0.58)) };
 }
 
-/** Phone hero is 4:5 (UX-BAR 3.1), shorter on short screens so its "I'm going" button stays above the tab bar. */
+/** Phone hero is 4:5 (UX-BAR 3.1), capped so the next section still peeks on short screens. */
 export function useHeroHeight() {
   const { width, height } = useWindowDimensions();
-  return Math.round(Math.max(320, Math.min((width - space[4] * 2) * 1.25, height * (height < 700 ? 0.5 : 0.62), 560)));
+  return Math.round(Math.max(320, Math.min((width - space[4] * 2) * 1.25, height * 0.62, 560)));
 }
 
 export const HomeSectionView = memo(function HomeSectionView({ section }: { section: HomeSection }) {
