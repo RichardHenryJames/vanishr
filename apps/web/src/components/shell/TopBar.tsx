@@ -9,6 +9,7 @@ import { useT } from '@/i18n/client';
 import { NAV } from '@/lib/routes';
 import { CitySelector } from './CitySelector';
 import { GlobalSearch } from './GlobalSearch';
+import { InboxButton } from './Inbox';
 import { NotificationsBell } from './NotificationsBell';
 import { LanguageToggle, ThemeToggle } from './Toggles';
 
@@ -33,6 +34,7 @@ export function TopBar() {
           </Link>
           <LanguageToggle className="hidden sm:flex" />
           <ThemeToggle className="hidden sm:flex" />
+          <InboxButton className="sm:hidden" />
           <NotificationsBell />
           {status === 'authenticated' && user ? (
             <Link href={NAV.profile} aria-label={t('nav.account')} className="press ms-1 hidden h-11 w-11 items-center justify-center rounded-full sm:flex lg:hidden">

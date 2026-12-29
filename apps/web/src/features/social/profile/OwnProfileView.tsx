@@ -2,7 +2,7 @@
 
 import { userPath, type GoingPlan, type Me, type ReferralInfo } from '@irl/shared';
 import { useQuery } from '@tanstack/react-query';
-import { Ban, Bookmark, ChevronRight, Copy, Gift, MapPin, Pencil, Settings, Share2, Store, UserPlus } from 'lucide-react';
+import { Ban, Bookmark, ChevronRight, Copy, Gift, MapPin, MessageCircle, Pencil, Settings, Share2, ShieldCheck, Store, UserPlus } from 'lucide-react';
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { EventCard } from '@/components/cards/EventCard';
@@ -245,12 +245,14 @@ export function OwnProfileView({ initialUser, going, referral }: { initialUser: 
       ) : null}
 
       <div className="flex flex-col gap-3">
+        <RowLink href="/inbox" icon={<MessageCircle size={20} aria-hidden="true" />} title={t('social.nav.inbox')} />
         <RowLink
           href="/organizer"
           icon={<Store size={20} aria-hidden="true" />}
           title={user.organizerIds.length > 0 ? t('social.profile.organizerOpen') : t('social.profile.organizerCta')}
           body={user.organizerIds.length > 0 ? undefined : t('social.profile.organizerCtaBody')}
         />
+        {user.role !== 'user' ? <RowLink href="/admin" icon={<ShieldCheck size={20} aria-hidden="true" />} title={t('social.nav.admin')} /> : null}
         <RowLink href="/profile/blocked" icon={<Ban size={20} aria-hidden="true" />} title={t('social.profile.blockedTitle')} />
       </div>
     </div>

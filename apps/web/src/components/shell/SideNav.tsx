@@ -1,6 +1,6 @@
 'use client';
 
-import { Plus, Settings } from 'lucide-react';
+import { MessageCircle, Plus, Settings, ShieldCheck, Store, Users, Vote } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSession } from '@/components/providers/SessionProvider';
@@ -10,6 +10,7 @@ import { useT } from '@/i18n/client';
 import { cn } from '@/lib/cn';
 import { isActiveRoute, NAV } from '@/lib/routes';
 import { useCreateMenu } from './CreateMenu';
+import { UnreadBadge, useUnreadMessages } from './Inbox';
 import { NAV_ITEMS } from './nav-items';
 
 /**
@@ -17,10 +18,18 @@ import { NAV_ITEMS } from './nav-items';
  * content is offset by the same widths in AppShell. Create is a lime button that opens the same quick-action sheet as on mobile.
  */
 export function SideNav() {
-  const { t } = useT();
+  const { t, tn } = useT();
   const pathname = usePathname();
   const { status, user } = useSession();
   const create = useCreateMenu();
+  const unread = useUnreadMessages();
+  const secondary = [
+    { href: NAV.plans, icon: Vote, label: t('social.nav.plans'), badge: 0 },
+    { href: NAV.communities, icon: Users, label: t('social.nav.communities'), badge: 0 },
+    ...(status === 'authenticated' ? [{ href: NAV.inbox, icon: MessageCircle, label: t('social.nav.inbox'), badge: unread }] : []),
+    ...(user && user.organizerIds.length > 0 ? [{ href: NAV.organizer, icon: Store, label: t('social.nav.organizer'), badge: 0 }] : []),
+    ...(user && user.role !== 'user' ? [{ href: NAV.admin, icon: ShieldCheck, label: t('social.nav.admin'), badge: 0 }] : []),
+  ];
   const link = (active: boolean) =>
     cn('press flex min-h-12 items-center justify-center gap-3 rounded-control px-3 text-body font-bold transition-colors lg:justify-start', active ? 'bg-accent-soft text-fg' : 'text-fg-2 hover:bg-sunken hover:text-fg');
 
@@ -55,6 +64,18 @@ export function SideNav() {
           <Plus size={22} strokeWidth={2.6} aria-hidden="true" className={cn('transition-transform duration-[360ms] [transition-timing-function:var(--ease-bouncy)]', create.open && 'rotate-[135deg]')} />
           <span className="hidden lg:inline">{t('nav.create')}</span>
         </button>
+        <div className="mt-3 flex flex-col gap-1 border-t border-line pt-3">
+          {secondary.map(({ href, icon: Icon, label, badge }) => {
+            const active = isActiveRoute(pathname, href);
+            return (
+              <Link key={href} href={href} aria-current={active ? 'page' : undefined} aria-label={badge ? tn('social.nav.inboxUnread', badge) : label} title={label} className={cn(link(active), 'relative min-h-11')}>
+                <Icon size={22} strokeWidth={active ? 2.5 : 2} aria-hidden="true" />
+                <span className="hidden lg:inline">{label}</span>
+                {badge ? <UnreadBadge count={badge} className="absolute end-1 top-1 lg:static lg:ms-auto" /> : null}
+              </Link>
+            );
+          })}
+        </div>
       </nav>
       <div className="flex flex-col gap-1 border-t border-line pt-3">
         <Link href={NAV.settings} aria-label={t('nav.settings')} title={t('nav.settings')} aria-current={isActiveRoute(pathname, NAV.settings) ? 'page' : undefined} className={link(isActiveRoute(pathname, NAV.settings))}>
