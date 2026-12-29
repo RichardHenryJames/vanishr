@@ -19,18 +19,17 @@ Branch: `irl-around` (not pushed). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IM
 
 | Area | State | Verified by |
 |---|---|---|
-| Schema (V1000-V1005, V1100-V1500, 13 migrations) | done | fresh database migrates on start; test suite |
-| Backend (auth, events, venues, places and going, social, communities, plans, messaging, notifications, admin, safety, analytics, SEO, ingestion, self-hosted OTA server) | done | `mvn -pl irl-api,relay -am test`: client-core 38, irl-api 676, relay 132 (2 skipped), all green |
-| Contract (API.md, `@irl/shared`) | done, every endpoint implemented | contract check script, typecheck, 7 shared tests |
-| Data: about 14,200 places (8 metros), 139 licensed photos, 112 curated suggestions | done | import on a fresh database with the production compose files |
-| Web app (discovery, social, organiser, admin) | done | typecheck, lint, 43 unit tests, 3 browser tests (public pages, "I'm going", Hindi), also in CI |
-| Mobile app (shell, discovery, social, organiser) | done | typecheck, lint, 7 unit tests; release build walked through on the emulator (sign-in, going, plans, voting, chat, Hindi, dark mode, small screen) |
-| OTA updates | done | proven on the emulator: publish, apply, native-change refusal, rollback (docs/irl/OTA.md appendix) |
-| Security review | done, all 5 findings fixed | tests for each fix |
-| VM memory | done: fits, Postgres capped at 192 MB | real compose stack, fresh first start and load (docs/irl/AZURE.md) |
+| Schema (V1000-V1005, V1100-V1601) | done | fresh database migrates on start; test suite |
+| Backend (auth, events, venues, places and going, social, communities, plans, messaging, notifications, admin, safety, analytics, SEO, ingestion, self-hosted OTA server) | done | API 681 and relay 132 tests (2 skipped) green; OTA tests need >2 GB free disk or `IRL_OTA_MINFREESPACE=200MB` |
+| Photos: every place, event, community and plan shows a picture; visitors add their own | done | 464 reviewed, openly licensed photos (`verify-photos.mjs`); fresh no-demo start: no place without a picture |
+| Runs without daily admin work | done | auto-publish, report threshold hiding, `IRL_ADMIN_EMAILS`, ten-year internal certs, nightly DB dump (`start-host.sh`) |
+| Data: about 14,200 places (8 metros), 112 curated suggestions | done | import on a fresh database |
+| Web app (discovery, social, organiser, admin) | done | typecheck, lint, 43 unit tests, build, 3 browser tests; page audit on a fresh no-demo start |
+| Mobile app (shell, discovery, social, organiser) | done; photo and explore changes not yet run on a device | typecheck, lint, 7 unit tests |
+| OTA updates | done; production key generated (`.secrets/ota`, **back up `private-key.pem`**), public cert in `apps/mobile/certs` | proven on the emulator earlier |
 | Deployment (DEPLOYMENT.md, web image and workflow, VM overlay, PostGIS migration) | written | **not run**: needs the owner's approval |
 | Store assets | icon, feature graphic, 5 screenshots in English and Hindi | map and privacy screenshots wait for a real phone and the next build |
-| Store release build | not started | needs the owner's upload key and Play Console |
+| Store release build | not started | needs more free disk (old `.etl` files in %TEMP%) |
 
 ## Still to verify on a real phone
 
@@ -39,4 +38,4 @@ Branch: `irl-around` (not pushed). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IM
 
 ## Not available / needs the owner
 
-* macOS (no iOS build), a domain, Brevo key, Apple Developer account, Play Console upload, the production OTA signing key (generate and back it up offline), any Azure change (VM image swap, Container Apps) without approval.
+* macOS (no iOS build), a domain, Apple Developer account, approval for the live deploy (database move takes the old chat offline for a few minutes), an admin prompt to delete the old `.etl` files.
