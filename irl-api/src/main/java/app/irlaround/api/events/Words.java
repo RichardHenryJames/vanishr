@@ -44,7 +44,7 @@ public final class Words {
     }
 
     public static String reminderBody(String lang, Instant startsAt, String zone, String place) {
-        Locale locale = "hi".equals(lang) ? Locale.forLanguageTag("hi-IN") : Locale.ENGLISH;
+        Locale locale = Locale.forLanguageTag("hi".equals(lang) ? "hi-IN" : "en-IN");
         String when = DateTimeFormatter.ofPattern("EEE d MMM, h:mm a", locale).withZone(ZoneId.of(zone)).format(startsAt);
         String line = "hi".equals(lang) ? when + " को शुरू" : "Starts " + when;
         return place == null || place.isBlank() ? line : line + " · " + place;

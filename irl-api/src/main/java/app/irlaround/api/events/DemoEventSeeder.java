@@ -86,10 +86,8 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
         Map<String, String> colors = new HashMap<>();
         db.list("SELECT id, color FROM irl.categories", Db.p(), (rs, i) -> new String[]{rs.getString("id"), rs.getString("color")}).forEach(c -> colors.put(c[0], c[1]));
         List<String> categories = db.column("SELECT id FROM irl.categories ORDER BY sort_order", Db.p(), String.class);
-        List<UUID> people = db.column("SELECT u.id FROM irl.users u WHERE u.username LIKE 'demo.%' AND u.username <> :host AND u.status = 'active' ORDER BY u.username LIMIT 40",
-                Db.p("host", DemoVenueSeeder.HOST_USERNAME), UUID.class);
         int added = 0;
-        for (var entry : PER_CITY.entrySet()) added += seedCity(entry.getKey(), entry.getValue(), host, source, categories, colors, people);
+        for (var entry : PER_CITY.entrySet()) added += seedCity(entry.getKey(), entry.getValue(), host, source, categories, colors);
         log.info("Demo events added: {}", added);
     }
 
@@ -101,7 +99,7 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
                 + "AND e.status IN ('published', 'completed') AND e.starts_at < now() AND e.ends_at IS NOT NULL", Db.p()));
     }
 
-    private int seedCity(String slug, int total, UUID host, UUID source, List<String> categories, Map<String, String> colors, List<UUID> people) {
+    private int seedCity(String slug, int total, UUID host, UUID source, List<String> categories, Map<String, String> colors) {
         var city = db.one("SELECT id, timezone, ST_Y(center::geometry) AS lat, ST_X(center::geometry) AS lng FROM irl.cities WHERE slug = :s", Db.p("s", slug),
                 (rs, i) -> new Object[]{Db.uuid(rs, "id"), rs.getString("timezone")}).orElse(null);
         if (city == null) return 0;
@@ -155,6 +153,10 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
                     zone, free, min, max, cover, status, recent, shares, random)));
             if (inserted) added++;
         }
+        // Demo people go to events in their own city only, so reminders and friends stay local.
+        List<UUID> people = db.column("SELECT u.id FROM irl.users u WHERE u.username LIKE 'demo.%' AND u.username <> :host AND u.status = 'active' "
+                        + "AND (u.city_id = :c OR u.city_id IS NULL) ORDER BY u.username LIMIT 40",
+                Db.p("host", DemoVenueSeeder.HOST_USERNAME, "c", cityId), UUID.class);
         if (!people.isEmpty()) activity(cityId, people, random);
         return added;
     }
