@@ -32,6 +32,9 @@ services:
       IRL_APPLE_CLIENT_ID:
       IRL_REVIEW_EMAIL:
       IRL_REVIEW_CODE:
+      # One-time loads of the shipped data (docs/irl/DEPLOYMENT.md): set in the env file for one start, then remove.
+      IRL_PLACES_IMPORT:
+      IRL_CURATED_AUTOLOAD:
       # Self-hosted OTA updates (docs/irl/OTA-SERVER.md). The signing key is generated once on the owner's computer.
       IRL_OTA_DIRECTORY: /data/irl-ota
       IRL_OTA_BASE_URL: ${IRL_API_BASE_URL:-https://${VANISHR_HOSTNAME:?A public hostname is required}}
@@ -41,6 +44,8 @@ services:
       - irl_media:/data/irl-media
       - irl_ota:/data/irl-ota
       - ../.secrets/ota/private-key.pem:/run/irl-ota/private-key.pem:ro
+      # The working directory is /app, so the importers find data/places and data/curated (with data/photos).
+      - ../data:/app/data:ro
 
 volumes:
   accounts_postgis:

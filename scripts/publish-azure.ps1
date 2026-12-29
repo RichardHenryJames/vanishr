@@ -65,6 +65,10 @@ try {
         'infra/postgres-entrypoint.sh', 'infra/azure/compose.public.yml', 'infra/azure/Caddyfile', 'infra/azure/start-host.sh',
         'infra/compose.google.yml', 'infra/compose.irl.yml', 'infra/postgres-postgis/Dockerfile', 'infra/postgres-postgis/migrate.sh',
         'relay/target/relay-0.1.0-SNAPSHOT.jar')
+    # IRL's places datasets, curated suggestions and their photos (mounted by infra/compose.irl.yml). Tracked files only.
+    $dataFiles = @(& git -C $root ls-files -- data/places data/curated data/photos)
+    if ($LASTEXITCODE -ne 0 -or -not $dataFiles) { throw 'Could not list the tracked data files.' }
+    $allowedFiles += $dataFiles
     & tar -czf $archive @allowedFiles
     if ($LASTEXITCODE -ne 0) { throw 'Could not package the explicitly allowed deployment files.' }
     $packaged = & tar -tzf $archive

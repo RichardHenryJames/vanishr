@@ -27,6 +27,11 @@ param(
     [string]$AppName = 'irl-web',
     [string]$ApiBaseUrl,
     [string]$SiteUrl,
+    [string]$GoogleClientId,
+    [string]$AppleClientId,
+    # Play Console > App integrity > App signing key certificate SHA-256 (colon separated). Enables Android App Links.
+    [string]$AndroidCertSha256,
+    [string]$AppleTeamId,
     [switch]$Apply
 )
 $ErrorActionPreference = 'Stop'
@@ -59,6 +64,10 @@ $env = @(
     "NEXT_PUBLIC_SITE_URL=$SiteUrl",
     "NEXT_PUBLIC_API_URL=$ApiBaseUrl",
     "API_INTERNAL_URL=$ApiBaseUrl",
+    "NEXT_PUBLIC_GOOGLE_CLIENT_ID=$GoogleClientId",
+    "NEXT_PUBLIC_APPLE_CLIENT_ID=$AppleClientId",
+    "IRL_ANDROID_CERT_SHA256=$AndroidCertSha256",
+    "IRL_APPLE_TEAM_ID=$AppleTeamId",
     "NODE_OPTIONS=--max-old-space-size=192"
 ) | Where-Object { $_ -notmatch '=$' }
 
