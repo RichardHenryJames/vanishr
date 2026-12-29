@@ -10,11 +10,12 @@ Order from the owner: code first, emulator later, tests last. Do not run prebuil
 - [x] 3. Explore (`(tabs)/explore.tsx`) + filter sheet
 - [x] 4. Search (`search.tsx`)
 - [x] 5. Map (`map.tsx`)
-- [ ] 6. Event detail (`event/[city]/[slug].tsx`) incl. share, story card, calendar, comments, report
+- [x] 6. Event detail (`event/[city]/[slug].tsx`) incl. share, story card, calendar, comments, report
 - [ ] 7. Place detail (`venue/[city]/[slug].tsx`) incl. GoingPanel
 - [ ] 8. Hangouts (`hangouts.tsx`)
 - [ ] 9. typecheck + lint clean, final report
 
 ## Notes
 
-- Routes pushed to other streams: `/create/plan?venueId=&eventId=&date=`, `/create/going?venueId=&date=`, `/plan/{id}`, `/community/{city}/{slug}`, `/u/{username}`, `/o/{slug}`, `/auth` (via `requireSignIn`).
+- Routes pushed to other streams: `/create/plan?venueId=&eventId=&date=`, `/create/going?venueId=&date=`, `/create/event?editId=`, `/plan/{id}`, `/community/{city}/{slug}`, `/u/{username}`, `/o/{slug}`, `/inbox/{conversationId}` (event chat), `/auth` (via `requireSignIn`).
+- Reused from mobile-social: `features/social/kit/{ReportSheet,pickers (PeoplePicker),time}`.

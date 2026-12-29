@@ -53,7 +53,7 @@ export const discoveryHi: typeof discoveryEn = {
     cancelledTitle: 'यह इवेंट रद्द हो गया है', completedTitle: 'यह इवेंट हो चुका है', pendingTitle: 'जाँच बाक़ी है। अभी सिर्फ़ आप और मॉडरेटर इसे देख सकते हैं।',
     suggestionNote: 'यह एक सुझाव है, पक्का इवेंट नहीं। जाने से पहले जानकारी जाँच लें।', sampleNote: 'यह सिर्फ़ नमूना इवेंट है, असली नहीं।',
     planWithFriends: 'दोस्तों के साथ प्लान बनाएँ', unlisted: 'निजी लिंक: जिसके पास लिंक है वही देख सकता है।', placeLink: 'जगह देखें',
-    scrollTop: 'ऊपर जाएँ',
+    scrollTop: 'ऊपर जाएँ', invite: 'दोस्तों को बुलाएँ', invited: 'न्योते भेज दिए', chat: 'इवेंट चैट',
   },
   comments: {
     title: 'बातचीत', count_one: '{count} कमेंट', count_other: '{count} कमेंट', placeholder: 'कुछ पूछें या टिप दें', send: 'कमेंट भेजें',
@@ -65,12 +65,6 @@ export const discoveryHi: typeof discoveryEn = {
     title: 'शेयर करें', link: 'लिंक भेजें', copy: 'लिंक कॉपी करें', story: 'Instagram स्टोरी', storyTitle: 'आपका स्टोरी कार्ड',
     storyBody: 'शेयर मेन्यू में Instagram चुनें, फिर Stories।', storyShare: 'कार्ड शेयर करें', storyFailed: 'कार्ड नहीं बन पाया। फिर कोशिश करें।',
     storyUnavailable: 'इस फ़ोन पर फ़ाइल शेयर नहीं हो सकती।', storyCta: 'IRL Around पर देखिए', storyPreparing: 'आपका कार्ड बन रहा है…',
-  },
-  report: {
-    title: 'शिकायत करें', body: 'बताइए क्या गड़बड़ है। शिकायत निजी रहती है।', details: 'और बताना चाहें तो (ज़रूरी नहीं)', submit: 'शिकायत भेजें',
-    sent: 'शुक्रिया, हम इसे देखेंगे।', already: 'आप इसकी शिकायत पहले ही कर चुके हैं।', failed: 'शिकायत नहीं भेज पाए। फिर कोशिश करें।',
-    spam: 'स्पैम', misleading: 'ग़लत या भ्रामक जानकारी', scam: 'धोखाधड़ी', hate: 'नफ़रत फैलाने वाली बात', harassment: 'परेशान करना या धमकाना', sexual: 'अश्लील सामग्री',
-    violence: 'हिंसा या ख़तरा', illegal: 'ग़ैरक़ानूनी बात', duplicate: 'एक ही चीज़ दो बार', underage: '18 से कम उम्र का कोई', other: 'कुछ और',
   },
   venue: {
     goingWeek_one: 'इस हफ़्ते {count} व्यक्ति जा रहा है', goingWeek_other: 'इस हफ़्ते {count} लोग जा रहे हैं', events: 'यहाँ होने वाले इवेंट', hours: 'खुलने का समय',

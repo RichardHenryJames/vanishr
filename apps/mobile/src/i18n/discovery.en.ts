@@ -52,7 +52,7 @@ export const discoveryEn = {
     cancelledTitle: 'This event was cancelled', completedTitle: 'This event has ended', pendingTitle: 'Waiting for review. Only you and moderators can see it.',
     suggestionNote: 'A curated idea, not a confirmed event. Check the details before you go.', sampleNote: 'Sample event for demonstration. It is not real.',
     planWithFriends: 'Plan this with friends', unlisted: 'Unlisted: only people with the link can see it.', placeLink: 'View place',
-    scrollTop: 'Back to top',
+    scrollTop: 'Back to top', invite: 'Invite friends', invited: 'Invites sent', chat: 'Event chat',
   },
   comments: {
     title: 'Comments', count_one: '{count} comment', count_other: '{count} comments', placeholder: 'Ask something or share a tip', send: 'Post comment',
@@ -64,12 +64,6 @@ export const discoveryEn = {
     title: 'Share', link: 'Share link', copy: 'Copy link', story: 'Instagram Story', storyTitle: 'Your story card',
     storyBody: 'In the share menu, choose Instagram, then Stories.', storyShare: 'Share the card', storyFailed: "Couldn't make the card. Try again.",
     storyUnavailable: 'Sharing files is not available on this phone.', storyCta: 'Find it on IRL Around', storyPreparing: 'Making your card…',
-  },
-  report: {
-    title: 'Report', body: "Tell us what's wrong. Reports are private.", details: 'Details (optional)', submit: 'Send report',
-    sent: "Thanks. We'll take a look.", already: 'You have already reported this.', failed: "Couldn't send the report. Try again.",
-    spam: 'Spam', misleading: 'Wrong or misleading', scam: 'Scam or fraud', hate: 'Hate', harassment: 'Harassment or bullying', sexual: 'Sexual content',
-    violence: 'Violence or danger', illegal: 'Something illegal', duplicate: 'Duplicate listing', underage: 'Someone under 18', other: 'Something else',
   },
   venue: {
     goingWeek_one: '{count} person going this week', goingWeek_other: '{count} people going this week', events: 'Events here', hours: 'Opening hours',
