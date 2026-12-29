@@ -25,10 +25,16 @@ export function applyGoing(going: VenueGoing, date: string, visibility: Visibili
   };
 }
 
-export function useVenueGoing(venueId: string | undefined) {
+/** A write returns its own window of days; merge it so the days on screen keep their range. */
+export function mergeGoing(current: VenueGoing | undefined, next: VenueGoing): VenueGoing {
+  if (!current) return next;
+  return { ...current, days: current.days.map((d) => next.days.find((n) => n.date === d.date) ?? d) };
+}
+
+export function useVenueGoing(venueId: string | undefined, range: { from?: string; days: number } = { days: 14 }) {
   const client = useQueryClient();
-  const key = ['venueGoing', venueId];
-  const query = useQuery({ queryKey: key, queryFn: () => api.venues.going(venueId!, { days: 14 }), enabled: Boolean(venueId) });
+  const key = ['venueGoing', venueId, range.from ?? null, range.days];
+  const query = useQuery({ queryKey: key, queryFn: () => api.venues.going(venueId!, range), enabled: Boolean(venueId) });
 
   const mutation = useMutation({
     mutationFn: ({ date, visibility }: { date: string; visibility: Visibility3 | null }) =>
@@ -40,7 +46,9 @@ export function useVenueGoing(venueId: string | undefined) {
       return { previous };
     },
     onSuccess: (data, { visibility }) => {
-      client.setQueryData(key, data);
+      client.setQueryData<VenueGoing>(key, (current) => mergeGoing(current, data));
+      void client.invalidateQueries({ queryKey: ['me'] });
+      void client.invalidateQueries({ queryKey: ['home'] });
       if (visibility) {
         haptics.success();
         void maybeAskForPush();
@@ -56,9 +64,9 @@ export function useVenueGoing(venueId: string | undefined) {
 
   return {
     days: query.data?.days,
-    loading: query.isPending,
-    error: query.isError,
-    refetch: () => void query.refetch(),
+    loading: query.isPending && !query.isPaused,
+    error: query.isError || (query.isPaused && !query.data),
+    refetch: () => query.refetch(),
     set: (date: string, visibility: Visibility3) => requireSignIn('going', () => mutation.mutate({ date, visibility })),
     clear: (date: string) => requireSignIn('going', () => mutation.mutate({ date, visibility: null })),
   };

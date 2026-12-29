@@ -11,7 +11,7 @@ Order from the owner: code first, emulator later, tests last. Do not run prebuil
 - [x] 4. Search (`search.tsx`)
 - [x] 5. Map (`map.tsx`)
 - [x] 6. Event detail (`event/[city]/[slug].tsx`) incl. share, story card, calendar, comments, report
-- [ ] 7. Place detail (`venue/[city]/[slug].tsx`) incl. GoingPanel
+- [x] 7. Place detail (`venue/[city]/[slug].tsx`) incl. GoingPanel
 - [ ] 8. Hangouts (`hangouts.tsx`)
 - [ ] 9. typecheck + lint clean, final report
 

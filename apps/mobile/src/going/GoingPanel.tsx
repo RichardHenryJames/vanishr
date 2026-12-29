@@ -48,14 +48,16 @@ export interface GoingPanelProps {
   onMakePlan: (date: string) => void;
   onOpenUser?: (user: UserSummary) => void;
   now?: Date;
+  /** Date to open on (YYYY-MM-DD), for example from a "your plans" card. */
+  initialDate?: string;
 }
 
 /** "I'm going": pick a day, see who else is going (friends first, lime ring), confirm, and turn it into a plan. */
-export function GoingPanel({ days, timezone, defaultVisibility, loading, error, onRetry, onSet, onClear, onMakePlan, onOpenUser, now }: GoingPanelProps) {
+export function GoingPanel({ days, timezone, defaultVisibility, loading, error, onRetry, onSet, onClear, onMakePlan, onOpenUser, now, initialDate }: GoingPanelProps) {
   const { colors } = useTheme();
   const { t, tp, lang } = useT();
   const today = upcomingDates(1, timezone, now)[0]!;
-  const [selected, setSelected] = useState(today);
+  const [selected, setSelected] = useState(initialDate && initialDate >= today ? initialDate : today);
   const [chosen, setChosen] = useState<{ date: string; visibility: Visibility3 } | null>(null);
   const [sheet, setSheet] = useState(false);
 
@@ -124,7 +126,8 @@ export function GoingPanel({ days, timezone, defaultVisibility, loading, error, 
           <Icon name="chevron-down" size={14} color={colors.textSecondary} />
         </PressableScale>
 
-        {mine ? <Button testID="going-plan" label={t('going.makePlan')} variant="secondary" icon="people-circle-outline" onPress={() => onMakePlan(day.date)} /> : null}
+        {/* A plan can start before anyone has said they are going. */}
+        <Button testID="going-plan" label={t('going.makePlan')} variant="secondary" icon="people-circle-outline" onPress={() => onMakePlan(day.date)} />
 
         {listed === 0 ? (
           <Text tone="secondary" variant="secondary" align="center" style={styles.nobody}>

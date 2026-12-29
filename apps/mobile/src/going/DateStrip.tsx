@@ -17,6 +17,8 @@ export function DateStrip({ days, selected, onSelect, today }: { days: GoingDay[
   const { colors } = useTheme();
   const { t, tp, lang } = useT();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const placed = useRef(false);
+  const offsetFor = (index: number) => Math.max(0, index - 1) * (CHIP + GAP);
 
   return (
     <ScrollView
@@ -26,6 +28,12 @@ export function DateStrip({ days, selected, onSelect, today }: { days: GoingDay[
       snapToInterval={CHIP + GAP}
       decelerationRate="fast"
       contentContainerStyle={styles.row}
+      onContentSizeChange={() => {
+        if (placed.current) return;
+        placed.current = true;
+        const index = days.findIndex((d) => d.date === selected);
+        if (index > 1) scroll.current?.scrollTo({ x: offsetFor(index), animated: false });
+      }}
       accessibilityLabel={t('going.pickDate')}>
       {days.map((day, index) => {
         const parts = dateParts(day.date, lang);
@@ -42,7 +50,7 @@ export function DateStrip({ days, selected, onSelect, today }: { days: GoingDay[
             haptic="selection"
             onPress={() => {
               onSelect(day.date);
-              scroll.current?.scrollTo({ x: Math.max(0, index - 1) * (CHIP + GAP), animated: true });
+              scroll.current?.scrollTo({ x: offsetFor(index), animated: true });
             }}
             accessibilityLabel={`${parts.long}, ${tp('going.count', day.count)}${mine ? `, ${t('going.youreGoing')}` : ''}`}
             accessibilityState={{ selected: isSelected }}
