@@ -57,6 +57,7 @@ export const discoveryHi: typeof discoveryEn = {
     placesCta: 'सारी जगहें',
     mapCta: 'नक्शा खोलें',
     breadcrumbs: 'आप यहाँ हैं',
+    notLive: '{city} में हम अभी शुरू नहीं हुए हैं',
   },
   events: {
     title: '{city} के इवेंट',

@@ -48,8 +48,8 @@ export interface MapViewProps {
   userLocation?: LatLng | null;
   /** False for the small maps on detail pages: no dragging, pins are not buttons. */
   interactive?: boolean;
-  /** Zoom out to show every item once, when they first arrive. */
-  fitOnLoad?: boolean;
+  /** Zoom to show every item whenever this changes (once the items for it are there). */
+  fitKey?: string;
   label: string;
   className?: string;
   controllerRef?: Ref<MapController>;
@@ -113,7 +113,7 @@ function offsetFrom(frame: Frame, cluster: Cluster<MapItem>): CSSProperties {
  * A MapLibre map (OpenFreeMap tiles by default) with our own HTML pins: they pop in, cluster and split with motion, pulse when
  * selected, and are real buttons for keyboard and screen-reader users. If WebGL or the tiles are unavailable it says so.
  */
-export function MapView({ items, center, zoom = 12, selectedId = null, onSelect, onMove, userLocation, interactive = true, fitOnLoad, label, className, controllerRef }: MapViewProps) {
+export function MapView({ items, center, zoom = 12, selectedId = null, onSelect, onMove, userLocation, interactive = true, fitKey, label, className, controllerRef }: MapViewProps) {
   const { t, tn } = useI18n();
   const { mapStyleUrl } = useConfig();
   const container = useRef<HTMLDivElement>(null);
@@ -123,7 +123,7 @@ export function MapView({ items, center, zoom = 12, selectedId = null, onSelect,
   const [currentZoom, setZoom] = useState(zoom);
   const initial = useRef({ center, zoom, t });
   const moveRef = useRef(onMove);
-  const fitted = useRef(false);
+  const fitted = useRef<string | null>(null);
 
   useEffect(() => {
     moveRef.current = onMove;
@@ -199,12 +199,13 @@ export function MapView({ items, center, zoom = 12, selectedId = null, onSelect,
   }, [engine, centerKey]);
 
   useEffect(() => {
-    if (!engine || !fitOnLoad || fitted.current || items.length === 0) return;
-    fitted.current = true;
+    if (!engine || fitKey === undefined || fitted.current === fitKey || items.length === 0) return;
+    const first = fitted.current === null;
+    fitted.current = fitKey;
     const bounds = new engine.lib.LngLatBounds();
     for (const item of items) bounds.extend([item.lng, item.lat]);
-    engine.map.fitBounds(bounds, { padding: 56, maxZoom: 15, duration: 0 });
-  }, [engine, fitOnLoad, items]);
+    engine.map.fitBounds(bounds, { padding: 56, maxZoom: 15, duration: first ? 0 : 500 });
+  }, [engine, fitKey, items]);
 
   useImperativeHandle(
     controllerRef,

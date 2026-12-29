@@ -56,6 +56,7 @@ export const discoveryEn = {
     placesCta: 'All places',
     mapCta: 'Open the map',
     breadcrumbs: 'You are here',
+    notLive: 'We are not open in {city} yet',
   },
   events: {
     title: 'Events in {city}',
