@@ -176,10 +176,10 @@ public class PlanService {
     private PlanDetail assemble(Plan plan, UUID viewer) {
         PlanSummary summary = summaries.summaries(List.of(plan.id()), viewer).stream().findFirst().orElseThrow(ApiException::notFound);
         boolean member = plan.joined();
-        record Raw(UUID id, String title, String note, UUID event, UUID venue, int position) { }
-        List<Raw> options = db.list("SELECT id, title, note, event_id, venue_id, position FROM irl.squad_plan_options WHERE plan_id = :p ORDER BY position, created_at, id",
+        record Raw(UUID id, String title, String note, UUID event, UUID venue, int position, UUID creator) { }
+        List<Raw> options = db.list("SELECT id, title, note, event_id, venue_id, position, created_by FROM irl.squad_plan_options WHERE plan_id = :p ORDER BY position, created_at, id",
                 Db.p("p", plan.id()), (rs, i) -> new Raw(Db.uuid(rs, "id"), rs.getString("title"), rs.getString("note"), Db.uuid(rs, "event_id"),
-                        Db.uuid(rs, "venue_id"), rs.getInt("position")));
+                        Db.uuid(rs, "venue_id"), rs.getInt("position"), Db.uuid(rs, "created_by")));
         record Vote(UUID option, UUID user) { }
         List<Vote> votes = db.list("SELECT v.option_id, v.user_id FROM irl.squad_plan_votes v JOIN irl.squad_plan_members m ON m.plan_id = v.plan_id AND m.user_id = v.user_id "
                         + "AND m.status = 'joined' WHERE v.plan_id = :p ORDER BY v.created_at, v.user_id", Db.p("p", plan.id()),
@@ -195,6 +195,9 @@ public class PlanService {
         Map<UUID, UserSummary> people = users.summaries(userIds);
         Map<UUID, EventCard> events = cards.eventMap(options.stream().map(Raw::event).filter(java.util.Objects::nonNull).toList(), viewer);
         Map<UUID, VenueSummary> venues = venues(options.stream().map(Raw::venue).filter(java.util.Objects::nonNull).toList());
+        List<UUID> creators = member ? options.stream().map(Raw::creator).filter(java.util.Objects::nonNull).distinct().toList() : List.of();
+        Set<UUID> shownCreators = creators.isEmpty() ? Set.of() : new LinkedHashSet<>(db.column("SELECT u.id FROM irl.users u WHERE u.id IN (:ids) AND "
+                + Users.notBlocked("u.id", viewer), Db.p("ids", creators, "viewer", viewer), UUID.class));
 
         List<PlanOption> optionViews = new ArrayList<>();
         for (Raw o : options) {
@@ -202,7 +205,7 @@ public class PlanService {
             boolean byMe = viewer != null && voterIds.contains(viewer);
             List<UserSummary> voters = member ? voterIds.stream().limit(VOTERS_SHOWN).map(people::get).filter(java.util.Objects::nonNull).toList() : List.of();
             optionViews.add(new PlanOption(o.id(), o.title(), o.note(), o.event() == null ? null : events.get(o.event()), o.venue() == null ? null : venues.get(o.venue()),
-                    o.position(), voterIds.size(), voters, byMe));
+                    o.position(), voterIds.size(), voters, byMe, o.creator() != null && shownCreators.contains(o.creator()) ? o.creator() : null));
         }
         CityRef city = plan.cityId() == null ? null : db.one("SELECT slug, name FROM irl.cities WHERE id = :id", Db.p("id", plan.cityId()),
                 (rs, i) -> new CityRef(rs.getString("slug"), rs.getString("name"))).orElse(null);
@@ -429,7 +432,10 @@ public class PlanService {
         requireVoting(plan);
         UUID creator = db.one("SELECT created_by FROM irl.squad_plan_options WHERE id = :o AND plan_id = :p", Db.p("o", optionId, "p", id), (rs, i) -> Db.uuid(rs, "created_by"))
                 .orElseThrow(ApiException::notFound);
-        if (!plan.host() && !user.equals(creator)) throw ApiException.forbidden("Only the host or the person who added it can remove an option.");
+        if (!plan.host()) {
+            if (!user.equals(creator)) throw ApiException.forbidden("Only the host or the person who added it can remove an option.");
+            if (plan.votingClosesAt() != null && !plan.votingClosesAt().isAfter(clock.instant())) throw ApiException.conflict("Voting has closed. Only the host can change the options now.");
+        }
         db.update("DELETE FROM irl.squad_plan_options WHERE id = :o", Db.p("o", optionId));
         db.update("UPDATE irl.squad_plans SET updated_at = now() WHERE id = :id", Db.p("id", id));
     }

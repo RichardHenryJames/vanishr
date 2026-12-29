@@ -142,7 +142,7 @@ public final class Dtos {
                               int optionCount, UserSummary host, ImageRef cover, PlanMembership me) { }
 
     public record PlanOption(UUID id, String title, String note, EventCard event, VenueSummary venue, int position, int votes,
-                             List<UserSummary> voters, boolean votedByMe) { }
+                             List<UserSummary> voters, boolean votedByMe, UUID createdBy) { }
 
     public record PlanMember(UserSummary user, String role, String status, Instant joinedAt) { }
 

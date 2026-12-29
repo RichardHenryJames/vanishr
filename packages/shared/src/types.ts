@@ -299,6 +299,8 @@ export interface PlanSummary {
 export interface PlanOption {
   id: Uuid; title: string; note: string | null; event: EventCard | null; venue: VenueSummary | null;
   position: number; votes: number; voters: UserSummary[]; votedByMe: boolean;
+  /** Who added it (members only; null for blocked or deleted people). That person and the host may remove it while voting. */
+  createdBy?: Uuid | null;
 }
 export interface PlanMember { user: UserSummary; role: 'host' | 'member'; status: 'invited' | 'joined' | 'declined' | 'left'; joinedAt: IsoTime }
 export interface PlanDetail extends PlanSummary {

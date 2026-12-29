@@ -209,7 +209,7 @@ Voting is **approval voting**: each member can vote for any number of options; t
 | GET | `/v1/plans/{id}` | member | `PlanDetail`. Non-members (including invitees) get the same for `invited`, else 404. |
 | PATCH | `/v1/plans/{id}` | host | Title, description, time, joinPolicy, maxMembers, votingClosesAt (only while `voting`). |
 | POST | `/v1/plans/{id}/options` | member | `PlanOptionInput`; max 8 options; members may add if the plan is `voting`. |
-| DELETE | `/v1/plans/{id}/options/{optionId}` | host / option creator | Removes votes for it. |
+| DELETE | `/v1/plans/{id}/options/{optionId}` | host / option creator | Removes votes for it. Only while `voting`; after `votingClosesAt` only the host may. Options carry `createdBy` (members only). |
 | PUT | `/v1/plans/{id}/votes` | member | `{ optionIds: Uuid[] }` replaces the caller's votes. Notifies the host once per voter per day (`plan_vote`). |
 | POST | `/v1/plans/{id}/finalize` | host | `{ optionId }`; status `finalized`; copies option time to the plan if set; notifies members (`plan_finalized`); posts a system message. |
 | POST | `/v1/plans/{id}/cancel` | host | Notifies members (`plan_cancelled`). |

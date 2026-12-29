@@ -278,6 +278,27 @@ class PlanTest extends SocialTest {
         expectError(409, "conflict", post("/v1/plans/" + id + "/options", host, m("title", "Late addition")));
     }
 
+    @Test
+    void optionsSayWhoAddedThemAndCreatorsCanRemoveThemWhileVotingIsOpen() throws Exception {
+        var host = newUser("host");
+        var member = newUser("member");
+        var invitee = newUser("invitee");
+        JsonNode plan = createPlan(host, "Who added what", "Cafe");
+        UUID id = id(plan);
+        assertEquals(host.id().toString(), plan.at("/options/0/createdBy").asText());
+        join(id, member);
+        ok(post("/v1/plans/" + id + "/invitations", host, m("userIds", List.of(invitee.id()))));
+        ok(post("/v1/plans/" + id + "/options", member, m("title", "Lake walk")));
+        JsonNode seen = ok(post("/v1/plans/" + id + "/options", member, m("title", "Bookshop")));
+        assertEquals(member.id().toString(), seen.at("/options/1/createdBy").asText());
+        assertTrue(ok(get("/v1/plans/" + id, invitee)).at("/options/1/createdBy").isNull());
+
+        ok(delete("/v1/plans/" + id + "/options/" + option(seen, 1), member));
+        db.update("UPDATE irl.squad_plans SET voting_closes_at = now() - interval '1 minute' WHERE id = :id", Db.p("id", id));
+        expectError(409, "conflict", delete("/v1/plans/" + id + "/options/" + option(seen, 2), member));
+        ok(delete("/v1/plans/" + id + "/options/" + option(seen, 2), host));
+    }
+
     // ------------------------------------------------------------------ voting
 
     @Test
