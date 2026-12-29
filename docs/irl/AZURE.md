@@ -37,8 +37,8 @@ The Vanishr group is the VM (B2pts v2, INR 335), a **static public IPv4 (INR 297
 | Mobile updates (OTA) | EAS Update on the existing Expo account | **0 up to 1,000 monthly updated users shared with RefOpen**, then USD 19 | See ARCHITECTURE.md 3a |
 | Maps | MapLibre + OpenFreeMap | 0 | No key, no limit, commercial use allowed |
 | Push | FCM (existing Firebase project) and Expo push | 0 | |
-| Email codes | Brevo free (300 a day) | 0 | Azure Communication Services email costs INR 333 a month in RefOpen alone and has tight send limits on its managed domain |
-| Backups | Nightly `pg_dump` kept on the VM disk and copied once a day to a Blob container with a 7-day lifecycle rule | under 5 | One upload a day: per-operation charges stay negligible |
+| Email codes | Azure Communication Services email, Azure-managed domain | about 0 (a fraction of a paisa per email) | No new account to manage. Managed domains allow about 10 emails an hour, fine while Google sign-in is the main way in; switch to Brevo (300 a day free) if email sign-ups grow |
+| Backups | Nightly `pg_dump` on the VM disk, last seven kept (`start-host.sh`) | 0 | Managed disks are already triple-replicated; this covers mistakes and bad migrations |
 | Monitoring | Free Azure metrics and budget alerts. **No Log Analytics, no Application Insights** | 0 | Log Analytics is the third biggest line in the bill (INR 705) |
 
 **Hard rules for anything created for IRL** (they are the reason the estimate holds):

@@ -38,7 +38,8 @@ On the VM, as root, in `/opt/vanishr`:
 
 1. Append to `.secrets/local.env` (values from ENVIRONMENT.md): `IRL_JWT_SECRET` (`openssl rand -base64 48`),
    `IRL_PROXY_SECRET` (`openssl rand -hex 32`; give the web deploy the same value with `-ProxySecret`),
-   `IRL_WEB_BASE_URL=https://<web-hostname>`, `IRL_CORS_ORIGINS=https://<web-hostname>`, `IRL_MAIL_FROM`, `IRL_MAIL_BREVO_API_KEY`,
+   `IRL_WEB_BASE_URL=https://<web-hostname>`, `IRL_CORS_ORIGINS=https://<web-hostname>`, `IRL_MAIL_FROM`, `IRL_MAIL_ACS_ENDPOINT`,
+   `IRL_MAIL_ACS_ACCESS_KEY` (Azure Communication Services email), `IRL_ADMIN_EMAILS` (the owner),
    `IRL_OTA_PUBLISH_TOKEN_SHA256` (from `publish-token.sha256`), and optionally `IRL_GOOGLE_CLIENT_IDS`.
 2. Copy `private-key.pem` to `.secrets/ota/private-key.pem`, then `chown 10001:10001` and `chmod 400`. Transfer it over SSH or an Azure run
    command with **protected** parameters, never inside a plain script.
@@ -58,6 +59,12 @@ curl.exe -s https://<web-hostname>/healthz
 
 Then open the web app, sign in with an email code, check a city's places and run `sh infra/azure/check-host.sh` for memory and restarts. The legacy
 Vanishr chat must still connect. Delete the database dump afterwards (it holds personal data).
+
+## Running it
+
+`start-host.sh` (every deploy runs it) keeps two things automatic: internal certificates are issued for ten years (older one-year ones are replaced
+on the next run), and `/etc/cron.daily/vanishr-db-backup` dumps the database nightly to `/opt/vanishr/backups`, keeping seven days. The public
+HTTPS certificate renews itself (Caddy). To restore a dump: `docker exec -i <postgres container> pg_restore -U vanishr -d vanishr --clean < dump`.
 
 ## Roll back
 
