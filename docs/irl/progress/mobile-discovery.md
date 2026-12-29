@@ -8,7 +8,7 @@ Order from the owner: code first, emulator later, tests last. Do not run prebuil
 - [x] 1. Strings `discovery.*` (en + hi), shared pieces (city, transitions, filters, sheets)
 - [x] 2. Home (`(tabs)/home.tsx`)
 - [x] 3. Explore (`(tabs)/explore.tsx`) + filter sheet
-- [ ] 4. Search (`search.tsx`)
+- [x] 4. Search (`search.tsx`)
 - [ ] 5. Map (`map.tsx`)
 - [ ] 6. Event detail (`event/[city]/[slug].tsx`) incl. share, story card, calendar, comments, report
 - [ ] 7. Place detail (`venue/[city]/[slug].tsx`) incl. GoingPanel
