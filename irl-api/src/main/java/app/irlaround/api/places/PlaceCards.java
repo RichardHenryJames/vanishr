@@ -51,7 +51,7 @@ public class PlaceCards {
                         + "WHERE vv.venue_id = v.id AND vv.visit_date BETWEEN " + today + " AND " + today + " + 6) AS going_week, "
                         + "(SELECT count(*) FROM irl.events e WHERE e.venue_id = v.id AND e.status = 'published' AND e.visibility = 'public' "
                         + "AND coalesce(e.ends_at, e.starts_at + interval '6 hours') >= CAST(:now AS timestamptz)) AS upcoming "
-                        + "FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id LEFT JOIN irl.media_assets cm ON cm.id = v.cover_media_id AND cm.status = 'ready' "
+                        + "FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id LEFT JOIN irl.media_assets cm ON cm.id = irl.venue_cover(v.cover_media_id, v.id, v.venue_type, v.category_ids) AND cm.status = 'ready' "
                         + "WHERE v.id IN (:ids) AND v.status = 'active'", params,
                 (rs, i) -> new VenueSummary(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("city_slug"), rs.getString("name"), rs.getString("locality"),
                         rs.getString("address"), Geo.read(rs, "loc"), images.read(rs, "cover"), Db.strings(rs, "category_ids"), rs.getString("kind"),

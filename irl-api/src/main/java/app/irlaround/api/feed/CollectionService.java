@@ -57,7 +57,7 @@ public class CollectionService {
         LatLng near = Geo.optional("lat", lat, lng);
         CollectionDetail head = db.one("SELECT k.id, k.slug, k.title, k.subtitle, ci.slug AS city_slug, " + Images.columns("m", "cover")
                         + " FROM irl.curated_collections k JOIN irl.cities ci ON ci.id = k.city_id "
-                        + "LEFT JOIN irl.media_assets m ON m.id = k.cover_media_id AND m.status = 'ready' "
+                        + "LEFT JOIN irl.media_assets m ON m.id = coalesce(k.cover_media_id, irl.stock_cover(k.id, 'default')) AND m.status = 'ready' "
                         + "WHERE k.id = :id AND k.status = 'published' AND ci.status <> 'hidden'", Db.p("id", id),
                 (rs, i) -> new CollectionDetail(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("title"), rs.getString("subtitle"),
                         images.read(rs, "cover"), rs.getString("city_slug"), List.of()))

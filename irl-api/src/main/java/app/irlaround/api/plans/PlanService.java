@@ -228,7 +228,7 @@ public class PlanService {
         Map<UUID, VenueSummary> fallback = new LinkedHashMap<>();
         db.list("SELECT v.id, v.slug, c.slug AS city_slug, v.name, v.locality, v.address, ST_Y(v.location::geometry) AS lat, ST_X(v.location::geometry) AS lng, "
                         + "v.category_ids, v.kind, v.confidence, v.venue_type, v.attribution, " + Images.columns("m", "cover") + " FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id "
-                        + "LEFT JOIN irl.media_assets m ON m.id = v.cover_media_id AND m.status = 'ready' WHERE v.id IN (:ids)", Db.p("ids", ids),
+                        + "LEFT JOIN irl.media_assets m ON m.id = irl.venue_cover(v.cover_media_id, v.id, v.venue_type, v.category_ids) AND m.status = 'ready' WHERE v.id IN (:ids)", Db.p("ids", ids),
                 (rs, i) -> new VenueSummary(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("city_slug"), rs.getString("name"), rs.getString("locality"),
                         rs.getString("address"), new LatLng(rs.getDouble("lat"), rs.getDouble("lng")), images.read(rs, "cover"), Db.strings(rs, "category_ids"),
                         rs.getString("kind"), null, rs.getString("confidence"), 0, rs.getString("venue_type"), rs.getString("attribution"), 0))
@@ -258,7 +258,10 @@ public class PlanService {
         UserSummary host = users.summary(hostId(plan.id(), plan.creatorId()));
         int joined = (int) db.count("SELECT count(*) FROM irl.squad_plan_members WHERE plan_id = :p AND status = 'joined'", Db.p("p", plan.id()));
         List<PreviewOption> options = db.list("SELECT o.title, " + Images.columns("m", "cover") + " FROM irl.squad_plan_options o LEFT JOIN irl.events e ON e.id = o.event_id "
-                        + "LEFT JOIN irl.venues v ON v.id = o.venue_id LEFT JOIN irl.media_assets m ON m.id = coalesce(e.cover_media_id, v.cover_media_id) AND m.status = 'ready' "
+                        + "LEFT JOIN irl.venues v ON v.id = o.venue_id LEFT JOIN irl.media_assets m ON m.id = coalesce("
+                        + "CASE WHEN e.id IS NOT NULL THEN irl.event_cover(e.cover_media_id, e.venue_id, e.id, e.primary_category_id) END, "
+                        + "CASE WHEN v.id IS NOT NULL THEN irl.venue_cover(v.cover_media_id, v.id, v.venue_type, v.category_ids) END, "
+                        + "irl.stock_cover(o.id, 'default')) AND m.status = 'ready' "
                         + "WHERE o.plan_id = :p ORDER BY o.position, o.id LIMIT " + MAX_OPTIONS, Db.p("p", plan.id()),
                 (rs, i) -> {
                     var cover = images.read(rs, "cover");

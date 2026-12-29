@@ -1,8 +1,10 @@
 package app.irlaround.api.auth;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import app.irlaround.api.IrlProperties;
 import app.irlaround.api.common.ApiException;
 import app.irlaround.api.common.AuditLog;
 import app.irlaround.api.common.Db;
@@ -43,9 +45,10 @@ public class AuthService {
     private final ObjectMapper json;
     private final AuditLog audit;
     private final TransactionTemplate transaction;
+    private final List<String> adminEmails;
 
     public AuthService(Db db, Tokens tokens, RefreshTokens refreshTokens, EmailOtps otps, Users users, ObjectMapper json,
-                       AuditLog audit, PlatformTransactionManager transactions) {
+                       AuditLog audit, IrlProperties properties, PlatformTransactionManager transactions) {
         this.db = db;
         this.tokens = tokens;
         this.refreshTokens = refreshTokens;
@@ -53,6 +56,7 @@ public class AuthService {
         this.users = users;
         this.json = json;
         this.audit = audit;
+        this.adminEmails = properties.adminEmails().stream().map(String::strip).filter(e -> !e.isEmpty()).toList();
         this.transaction = new TransactionTemplate(transactions);
     }
 
@@ -112,8 +116,16 @@ public class AuthService {
         }
         if (otpId != null && !otps.consume(otpId)) throw ApiException.invalid("code", "That code is not right or has expired. Request a new one.");
         db.update("UPDATE irl.users SET last_seen_at = now() WHERE id = :id", Db.p("id", userId));
+        if (!review) promoteAdmin(userId, credential);
         if (review) audit.record(userId, "auth.review_sign_in", "user", userId.toString(), Map.of("created", created));
         return new Outcome(userId, created, refreshTokens.start(userId, request.deviceLabel()));
+    }
+
+    /** The owner's addresses (IRL_ADMIN_EMAILS) become admins when they prove the address by signing in: the only way to get the first one. */
+    private void promoteAdmin(UUID userId, Credential c) {
+        if (!c.emailVerified() || c.email() == null || adminEmails.stream().noneMatch(c.email()::equalsIgnoreCase)) return;
+        if (db.update("UPDATE irl.users SET role = 'admin', updated_at = now() WHERE id = :id AND role <> 'admin' AND status = 'active'", Db.p("id", userId)) == 1)
+            audit.record(userId, "user.role", "user", userId.toString(), Map.of("role", "admin", "reason", "admin email"));
     }
 
     private Existing findByIdentity(Credential c) {

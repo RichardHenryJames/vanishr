@@ -13,7 +13,7 @@ export const en = {
     skip: 'Skip', continue: 'Continue', loading: 'Loading', seeAll: 'See all', free: 'Free', search: 'Search', clear: 'Clear', share: 'Share',
     remove: 'Remove', edit: 'Edit', delete: 'Delete', signIn: 'Sign in', signOut: 'Sign out', open: 'Open', today: 'Today', tomorrow: 'Tomorrow',
     weekend: 'This weekend', thisWeek: 'This week', anytime: 'Any time', all: 'All', you: 'You', change: 'Change', copy: 'Copy', copied: 'Copied',
-    on: 'On', off: 'Off', sample: 'Sample', suggestion: 'Curated suggestion', adLabel: 'Ad', attribution: 'Photo: {credit}',
+    on: 'On', off: 'Off', sample: 'Sample', suggestion: 'Curated suggestion', adLabel: 'Ad', attribution: 'Photo: {credit}', representative: 'Representative image',
   },
   tabs: { home: 'Home', explore: 'Explore', create: 'Create', activity: 'Activity', profile: 'Profile' },
   shell: { unreadBadge: '{count} unread', signInAction: 'Sign in' },

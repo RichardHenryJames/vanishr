@@ -17,6 +17,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
@@ -37,6 +38,8 @@ import org.testcontainers.utility.DockerImageName;
  */
 @SpringBootTest(classes = IrlDevApplication.class)
 @AutoConfigureMockMvc
+// Most tests exercise the review queues; AutoModerationTest switches automatic publishing on.
+@TestPropertySource(properties = "irl.moderation.auto-publish=false")
 public abstract class IrlIntegrationTest {
     static final PostgreSQLContainer<?> DATABASE = new PostgreSQLContainer<>(
             DockerImageName.parse("postgis/postgis:17-3.5-alpine").asCompatibleSubstituteFor("postgres"))

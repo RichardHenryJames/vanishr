@@ -2,6 +2,7 @@
 
 import type { ImageRef } from '@irl/shared';
 import { useCallback, useState, type CSSProperties, type ReactNode } from 'react';
+import { useI18n } from '@/i18n/client';
 import { cn } from '@/lib/cn';
 
 export interface ImgProps {
@@ -37,6 +38,7 @@ export function srcSetOf(image: ImageRef): string {
  */
 export function Img({ image, sizes, ratio, alt, priority, className, imgClassName, fallback, credit = 'overlay', vtCover, viewTransitionName, style, children }: ImgProps) {
   const [state, setState] = useState<'ready' | 'loading' | 'error'>('ready');
+  const { t } = useI18n();
   const box = ratio ?? (image ? image.width / image.height : 4 / 3);
 
   // A ref callback runs on hydration: pictures that are still downloading start hidden and fade in on `load`.
@@ -51,6 +53,7 @@ export function Img({ image, sizes, ratio, alt, priority, className, imgClassNam
 
   const showImage = image && state !== 'error';
   const tint = image?.color ?? undefined;
+  const caption = [image?.representative ? t('common.representative') : null, image?.attribution].filter(Boolean).join(' · ');
   return (
     <div
       className={cn('relative overflow-hidden bg-sunken', className)}
@@ -78,16 +81,16 @@ export function Img({ image, sizes, ratio, alt, priority, className, imgClassNam
       ) : (
         fallback
       )}
-      {showImage && image.attribution && credit !== 'none' ? (
+      {showImage && (image.attribution || image.representative) && credit !== 'none' ? (
         credit === 'overlay' ? (
           <span className="pointer-events-none absolute bottom-1.5 end-1.5 max-w-[80%] truncate rounded-xs bg-scrim px-1.5 py-0.5 text-[10px] font-semibold leading-tight text-on-dark">
-            {image.attribution}
+            {caption}
           </span>
         ) : (
-          <span className="sr-only">{image.attribution}</span>
+          <span className="sr-only">{caption}</span>
         )
       ) : null}
-      {showImage && image.attribution && credit === 'tooltip' ? <span title={image.attribution} className="absolute inset-0" aria-hidden="true" /> : null}
+      {showImage && caption && credit === 'tooltip' ? <span title={caption} className="absolute inset-0" aria-hidden="true" /> : null}
       {children}
     </div>
   );

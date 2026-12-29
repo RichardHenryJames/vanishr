@@ -25,10 +25,12 @@ export function Img({ image, size = 'md', fit = 'cover', style, showCredit = fal
         accessibilityLabel={image.alt ?? undefined}
         accessible={Boolean(image.alt)}
       />
-      {showCredit && image.attribution ? (
+      {showCredit && (image.attribution || image.representative) ? (
         <View style={[styles.credit, { backgroundColor: colors.overlay }]}>
           <Text variant="caption" tone="onDark" numberOfLines={1}>
-            {t('common.attribution', { credit: image.attribution.replace(/^photo:\s*/i, '') })}
+            {[image.representative ? t('common.representative') : null, image.attribution ? t('common.attribution', { credit: image.attribution.replace(/^photo:\s*/i, '') }) : null]
+              .filter(Boolean)
+              .join(' · ')}
           </Text>
         </View>
       ) : null}

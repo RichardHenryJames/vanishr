@@ -6,6 +6,7 @@
 .EXAMPLE
     .\scripts\irl-dev.ps1 -Start            # build this tree, start, wait until it answers
     .\scripts\irl-dev.ps1 -Start -Places    # the same, and import the OpenStreetMap places in data\places (restarts a running API)
+    .\scripts\irl-dev.ps1 -Start -Places -NoDemo   # what production shows: real places and suggestions, no sample data (separate database)
     .\scripts\irl-dev.ps1 -Status
     .\scripts\irl-dev.ps1 -Stop             # stops the API and the database; data is kept
     .\scripts\irl-dev.ps1 -Reset            # stops both and deletes the database volume and uploaded media
@@ -23,6 +24,7 @@ param(
     [Parameter(ParameterSetName = 'Reset', Mandatory = $true)] [switch]$Reset,
     [Parameter(ParameterSetName = 'Status')] [switch]$Status,
     [Parameter(ParameterSetName = 'Start')] [switch]$Places,
+    [Parameter(ParameterSetName = 'Start')] [switch]$NoDemo,
     [Parameter(ParameterSetName = 'Start')] [switch]$NoBuild,
     [Parameter(ParameterSetName = 'Start')] [switch]$Lan,
     [Parameter(ParameterSetName = 'Start')] [int]$Port = 8080,
@@ -215,14 +217,24 @@ function Start-App {
     if (-not $base) { $base = "http://localhost:$Port" }
     $address = '127.0.0.1'
     if ($Lan) { $address = '0.0.0.0' }
+    $database = 'irl'
+    $media = 'media'
+    if ($NoDemo) {
+        $database = 'irl_nodemo'
+        $media = 'media-nodemo'
+        if (-not (Invoke-Native { docker exec $container psql -U irl -d irl -Atc "SELECT 1 FROM pg_database WHERE datname = 'irl_nodemo'" } 'psql')) {
+            Invoke-Native { docker exec $container createdb -U irl irl_nodemo } 'createdb' | Out-Null
+        }
+    }
     $settings = @{
-        IRL_DATABASE_URL = "jdbc:postgresql://localhost:$databasePort/irl"
+        IRL_DATABASE_URL = "jdbc:postgresql://localhost:$databasePort/$database"
         IRL_DATABASE_USER = 'irl'
         IRL_DATABASE_PASSWORD = $password
-        IRL_DEMO_DATA = 'true'
+        IRL_DEMO_DATA = "$(-not $NoDemo)".ToLower()
+        IRL_CURATED_AUTOLOAD = "$([bool]$NoDemo)".ToLower()
         IRL_JWT_SECRET = Get-LocalSecret 'jwt-secret'
         IRL_MAIL_PROVIDER = 'console'
-        IRL_MEDIA_DIR = (Join-Path $state 'media')
+        IRL_MEDIA_DIR = (Join-Path $state $media)
         IRL_API_BASE_URL = $base
         PORT = "$Port"
         SERVER_ADDRESS = $address
@@ -252,7 +264,7 @@ function Start-App {
         Wait-ForApp $process { Test-LogLine 'Places import finished' } 'the places import' 20
         Get-Content $logFile | Select-String -SimpleMatch 'Places import' | ForEach-Object { Write-Host $_.Line }
     }
-    Wait-ForApp $process { Test-LogLine 'Demo data ready' } 'the demo data' 10
+    if (-not $NoDemo) { Wait-ForApp $process { Test-LogLine 'Demo data ready' } 'the demo data' 10 }
 
     Write-Host ''
     Write-Host "IRL Around API: $base   (try $base/v1/meta)"

@@ -33,7 +33,12 @@ export interface ImageRef {
   alt: string | null;
   /** Required credit for third-party licensed photos. Clients must display it when present. */
   attribution: string | null;
+  /** An illustrative photo for this kind of place, not of this one: label it where it is shown, and never save it as someone's own. */
+  representative?: boolean;
 }
+
+/** The person's own picture, for edit forms: a representative stand-in counts as none. */
+export const ownImage = (image: ImageRef | null | undefined): ImageRef | null => (image && !image.representative ? image : null);
 
 export type CityStatus = 'live' | 'coming_soon' | 'hidden';
 export interface City {

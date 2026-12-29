@@ -15,6 +15,7 @@ export const hi: Catalog = {
     share: 'शेयर करें', remove: 'हटाएँ', edit: 'बदलें', delete: 'मिटाएँ', signIn: 'साइन इन करें', signOut: 'साइन आउट', open: 'खोलें', today: 'आज',
     tomorrow: 'कल', weekend: 'इस वीकेंड', thisWeek: 'इस हफ़्ते', anytime: 'कभी भी', all: 'सभी', you: 'आप', change: 'बदलें', copy: 'कॉपी करें',
     copied: 'कॉपी हो गया', on: 'चालू', off: 'बंद', sample: 'नमूना', suggestion: 'चुना हुआ सुझाव', adLabel: 'विज्ञापन', attribution: 'फ़ोटो: {credit}',
+    representative: 'सांकेतिक तस्वीर',
   },
   tabs: { home: 'होम', explore: 'खोजें', create: 'बनाएँ', activity: 'हलचल', profile: 'प्रोफ़ाइल' },
   shell: { unreadBadge: '{count} नए', signInAction: 'साइन इन' },

@@ -4,7 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 import Animated, { FadeInRight } from 'react-native-reanimated';
-import { ApiError, radius, space, type City, type EventDetail, type EventInput, type LatLng, type MetaResponse, type OrganizerDetail } from '@irl/shared';
+import { ApiError, ownImage, radius, space, type City, type EventDetail, type EventInput, type LatLng, type MetaResponse, type OrganizerDetail } from '@irl/shared';
 import { api } from '@/api/client';
 import { useMeta } from '@/api/meta';
 import { useSession } from '@/auth/session';
@@ -170,8 +170,8 @@ function EventFlow({ meta, existing, organizerId, onAgain }: { meta: MetaRespons
   const scroll = useRef<KeyboardAwareScrollViewRef>(null);
   const keyFor = useSubmissionKey();
   const { celebrate, confetti } = useConfetti();
-  const cover = useImageUpload(existing?.cover ?? null, { aspect: [16, 9] });
-  const gallery = useGallery(existing?.images.filter((i) => i.id !== existing.cover?.id) ?? []);
+  const cover = useImageUpload(ownImage(existing?.cover), { aspect: [16, 9] });
+  const gallery = useGallery(existing?.images.filter((i) => i.id !== existing.cover?.id && !i.representative) ?? []);
   const [initialGallery] = useState(() => gallery.items.map((i) => i.key).join());
   const organisers = useQuery({ queryKey: keys.myOrganizers, queryFn: () => api.me.organizers() });
 

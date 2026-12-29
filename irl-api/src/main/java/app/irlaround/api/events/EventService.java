@@ -28,6 +28,7 @@ import app.irlaround.api.model.Dtos.LatLng;
 import app.irlaround.api.model.Dtos.Source;
 import app.irlaround.api.model.Dtos.VenueSummary;
 import app.irlaround.api.organizers.Memberships;
+import app.irlaround.api.safety.AutoModeration;
 import app.irlaround.api.venues.VenueCardsService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -66,11 +67,13 @@ public class EventService {
     private final IrlProperties properties;
     private final EventNotifier notifier;
     private final AuditLog audit;
+    private final AutoModeration auto;
     private final TransactionTemplate tx;
 
     public EventService(Db db, Cities cities, EventAccess access, EventRules rules, EventCardsService cards, VenueCardsService venueCards,
                         Images images, Memberships memberships, ObjectMapper json, Clock clock, Idempotency idempotency, RateLimits limits,
-                        Growth growth, IrlProperties properties, EventNotifier notifier, AuditLog audit, PlatformTransactionManager txManager) {
+                        Growth growth, IrlProperties properties, EventNotifier notifier, AuditLog audit, AutoModeration auto,
+                        PlatformTransactionManager txManager) {
         this.db = db;
         this.cities = cities;
         this.access = access;
@@ -87,6 +90,7 @@ public class EventService {
         this.properties = properties;
         this.notifier = notifier;
         this.audit = audit;
+        this.auto = auto;
         this.tx = new TransactionTemplate(txManager);
     }
 
@@ -107,7 +111,7 @@ public class EventService {
             throw ApiException.duplicate("This event is already listed. Check before adding it again.");
         if (guard) idempotency.guard(user, "POST /v1/events", key);
         if (!caller.staff()) limits.require("event-create:" + user, memberships.belongsToAny(user) ? 10 : 3, 86400);
-        boolean publish = caller.staff() || draft.organizerVerified() || "unlisted".equals(draft.visibility());
+        boolean publish = caller.staff() || draft.organizerVerified() || "unlisted".equals(draft.visibility()) || auto.publishes(user);
         UUID id = UUID.randomUUID();
         String slug = uniqueSlug(draft.city().id(), draft.title());
         db.update("INSERT INTO irl.events (id, city_id, slug, title, description, primary_category_id, venue_id, organizer_id, created_by, location, location_name, "
@@ -178,7 +182,7 @@ public class EventService {
         String key = EventKeys.dedupeKey(d.title(), d.startsAt(), d.city().zone(), d.venueId(), d.lat(), d.lng());
         if (!caller.staff() && !key.equals(ex.dedupeKey()) && duplicateExists(d.city().id(), key, id))
             throw ApiException.duplicate("This event is already listed. Check before adding it again.");
-        boolean trusted = caller.staff() || d.organizerVerified();
+        boolean trusted = caller.staff() || d.organizerVerified() || auto.publishes(user);
         String status = ex.status();
         if ("rejected".equals(status)) status = trusted || "unlisted".equals(d.visibility()) ? "published" : "pending_review";
         else if ("published".equals(status) && "unlisted".equals(ex.visibility()) && "public".equals(d.visibility()) && !trusted) status = "pending_review";

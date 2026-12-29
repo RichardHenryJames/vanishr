@@ -22,6 +22,8 @@ irl:
     provider: ${IRL_MAIL_PROVIDER:none}
     from: ${IRL_MAIL_FROM:}
     brevo-api-key: ${IRL_MAIL_BREVO_API_KEY:}
+    acs-endpoint: ${IRL_MAIL_ACS_ENDPOINT:}
+    acs-access-key: ${IRL_MAIL_ACS_ACCESS_KEY:}
   media:
     directory: ${IRL_MEDIA_DIR:/data/irl-media}
   push:
@@ -33,4 +35,9 @@ irl:
     # Store reviewers cannot receive emailed codes. Set both only while Google or Apple is reviewing, then unset (ENVIRONMENT.md).
     email: ${IRL_REVIEW_EMAIL:}
     code: ${IRL_REVIEW_CODE:}
+  moderation:
+    # Members' events, places and communities go live at once; several reports hide an item automatically (ENVIRONMENT.md).
+    auto-publish: ${IRL_AUTO_PUBLISH:true}
+    hide-after-reports: ${IRL_HIDE_AFTER_REPORTS:3}
+  admin-emails: ${IRL_ADMIN_EMAILS:}
   analytics-retention-days: ${IRL_ANALYTICS_RETENTION_DAYS:60}

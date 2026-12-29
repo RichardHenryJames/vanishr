@@ -61,11 +61,13 @@ public class IrlStartupGuard implements BeanFactoryPostProcessor, EnvironmentAwa
         if (p.jwt().secret().getBytes(StandardCharsets.UTF_8).length < 32) problems.add("irl.jwt.secret (IRL_JWT_SECRET) must be at least 32 bytes");
         String provider = p.mail().provider().strip().toLowerCase(Locale.ROOT);
         if (provider.isEmpty() || provider.equals("none") || provider.equals("console"))
-            problems.add("irl.mail.provider (IRL_MAIL_PROVIDER) must be a real provider such as brevo, not console or none");
-        else if (!provider.equals("brevo")) problems.add("irl.mail.provider (IRL_MAIL_PROVIDER) is not a known provider");
+            problems.add("irl.mail.provider (IRL_MAIL_PROVIDER) must be a real provider such as acs or brevo, not console or none");
+        else if (!provider.equals("brevo") && !provider.equals("acs")) problems.add("irl.mail.provider (IRL_MAIL_PROVIDER) is not a known provider");
         else {
-            if (p.mail().brevoApiKey().isBlank()) problems.add("irl.mail.brevo-api-key (IRL_MAIL_BREVO_API_KEY) is required for brevo");
-            if (p.mail().from().isBlank()) problems.add("irl.mail.from (IRL_MAIL_FROM) is required for brevo");
+            if (provider.equals("brevo") && p.mail().brevoApiKey().isBlank()) problems.add("irl.mail.brevo-api-key (IRL_MAIL_BREVO_API_KEY) is required for brevo");
+            if (provider.equals("acs") && (p.mail().acsEndpoint().isBlank() || p.mail().acsAccessKey().isBlank()))
+                problems.add("irl.mail.acs-endpoint and irl.mail.acs-access-key (IRL_MAIL_ACS_ENDPOINT, IRL_MAIL_ACS_ACCESS_KEY) are required for acs");
+            if (p.mail().from().isBlank()) problems.add("irl.mail.from (IRL_MAIL_FROM) is required");
         }
         List<String> origins = p.cors().allowedOrigins().stream().map(String::strip).filter(o -> !o.isEmpty()).toList();
         if (origins.isEmpty()) problems.add("irl.cors.allowed-origins (IRL_CORS_ORIGINS) must list the web origins");

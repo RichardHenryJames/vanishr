@@ -32,6 +32,7 @@ import app.irlaround.api.security.Accounts;
 import app.irlaround.api.social.Cards;
 import app.irlaround.api.social.Patch;
 import app.irlaround.api.users.Users;
+import app.irlaround.api.safety.AutoModeration;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -71,9 +72,10 @@ public class CommunityService {
     private final Growth growth;
     private final RateLimits limits;
     private final IrlProperties properties;
+    private final AutoModeration auto;
 
     public CommunityService(Db db, Users users, Images images, CommunityCardsService cards, Cards eventCards, Accounts accounts, Notifier notifier,
-                            Growth growth, RateLimits limits, IrlProperties properties) {
+                            Growth growth, RateLimits limits, IrlProperties properties, AutoModeration auto) {
         this.db = db;
         this.users = users;
         this.images = images;
@@ -84,6 +86,7 @@ public class CommunityService {
         this.growth = growth;
         this.limits = limits;
         this.properties = properties;
+        this.auto = auto;
     }
 
     // ------------------------------------------------------------------ lookup and permissions
@@ -211,7 +214,7 @@ public class CommunityService {
         if (db.count("SELECT count(*) FROM irl.communities WHERE owner_id = :u AND status <> 'removed'", Db.p("u", user)) >= MAX_OWNED)
             throw ApiException.conflict("You can run up to " + MAX_OWNED + " communities.");
         beforeInsert.run();
-        boolean immediate = accounts.isStaff(user) || verifiedOrganizerMember(user)
+        boolean immediate = accounts.isStaff(user) || verifiedOrganizerMember(user) || auto.publishes(user)
                 || db.exists("SELECT 1 FROM irl.communities WHERE owner_id = :u AND status = 'active'", Db.p("u", user));
         UUID id = UUID.randomUUID();
         db.update("INSERT INTO irl.communities (id, city_id, slug, name, description, category_id, cover_media_id, visibility, join_policy, owner_id, "

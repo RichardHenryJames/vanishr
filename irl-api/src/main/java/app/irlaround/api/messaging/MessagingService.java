@@ -262,7 +262,7 @@ public class MessagingService {
         List<UUID> eventIds = rows.stream().map(Row::eventId).filter(Objects::nonNull).toList();
         if (!eventIds.isEmpty()) {
             db.list("SELECT e.id, e.title, e.location_name, e.slug, ci.slug AS city_slug, " + Images.columns("m", "cover") + " FROM irl.events e JOIN irl.cities ci ON ci.id = e.city_id "
-                            + "LEFT JOIN irl.media_assets m ON m.id = e.cover_media_id AND m.status = 'ready' WHERE e.id IN (:ids)", Db.p("ids", eventIds), (rs, i) -> {
+                            + "LEFT JOIN irl.media_assets m ON m.id = irl.event_cover(e.cover_media_id, e.venue_id, e.id, e.primary_category_id) AND m.status = 'ready' WHERE e.id IN (:ids)", Db.p("ids", eventIds), (rs, i) -> {
                         UUID id = Db.uuid(rs, "id");
                         events.put(id, new String[]{rs.getString("title"), rs.getString("location_name"), rs.getString("slug"), rs.getString("city_slug")});
                         ImageRef cover = images.read(rs, "cover");

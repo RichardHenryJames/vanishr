@@ -60,10 +60,12 @@ public class PlanCardsService implements Spi.PlanCards {
                         + "LEFT JOIN irl.cities ci ON ci.id = p.city_id "
                         + "LEFT JOIN irl.squad_plan_members me ON me.plan_id = p.id AND me.user_id = :viewer "
                         + "LEFT JOIN LATERAL (SELECT hm.user_id FROM irl.squad_plan_members hm WHERE hm.plan_id = p.id AND hm.role = 'host' LIMIT 1) host ON true "
-                        + "LEFT JOIN LATERAL (SELECT coalesce(e.cover_media_id, v.cover_media_id) AS media_id FROM irl.squad_plan_options o "
+                        + "LEFT JOIN LATERAL (SELECT CASE WHEN e.id IS NOT NULL THEN irl.event_cover(e.cover_media_id, e.venue_id, e.id, e.primary_category_id) "
+                        + "WHEN v.id IS NOT NULL THEN irl.venue_cover(v.cover_media_id, v.id, v.venue_type, v.category_ids) END AS media_id FROM irl.squad_plan_options o "
                         + "LEFT JOIN irl.events e ON e.id = o.event_id LEFT JOIN irl.venues v ON v.id = o.venue_id WHERE o.plan_id = p.id "
-                        + "ORDER BY (o.id = p.chosen_option_id) DESC, (coalesce(e.cover_media_id, v.cover_media_id) IS NULL), o.position, o.id LIMIT 1) cov ON true "
-                        + "LEFT JOIN irl.media_assets cm ON cm.id = cov.media_id AND cm.status = 'ready' WHERE p.id IN (:ids)" + visibility,
+                        + "ORDER BY (o.id = p.chosen_option_id) DESC, (coalesce(e.cover_media_id, v.cover_media_id) IS NULL), (e.id IS NULL AND v.id IS NULL), o.position, o.id LIMIT 1) cov ON true "
+                        + "LEFT JOIN irl.media_assets cm ON cm.id = coalesce(cov.media_id, irl.stock_cover(p.id, 'category:free-activities', 'default')) AND cm.status = 'ready' "
+                        + "WHERE p.id IN (:ids)" + visibility,
                 Db.p("ids", wanted, "viewer", viewer),
                 (rs, i) -> new Row(Db.uuid(rs, "id"), rs.getString("title"), rs.getString("time_label"), Db.instant(rs, "starts_at"),
                         rs.getString("time_zone"), rs.getString("status"), rs.getInt("members"), rs.getInt("options"), Db.uuid(rs, "host_id"), rs.getString("me_role"),

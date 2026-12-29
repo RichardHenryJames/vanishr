@@ -28,11 +28,15 @@ services:
       IRL_WEB_BASE_URL: ${IRL_WEB_BASE_URL:?The public https origin of the web app is required}
       IRL_API_BASE_URL: ${IRL_API_BASE_URL:-https://${VANISHR_HOSTNAME:?A public hostname is required}}
       IRL_CORS_ORIGINS: ${IRL_CORS_ORIGINS:?The https web origins are required}
-      IRL_MAIL_PROVIDER: brevo
+      # Sign-in codes: acs (Azure Communication Services) or brevo.
+      IRL_MAIL_PROVIDER: ${IRL_MAIL_PROVIDER:-acs}
       IRL_MAIL_FROM: ${IRL_MAIL_FROM:?A verified sender address is required}
-      IRL_MAIL_BREVO_API_KEY: ${IRL_MAIL_BREVO_API_KEY:?A Brevo API key is required}
+      IRL_MAIL_ACS_ENDPOINT: ${IRL_MAIL_ACS_ENDPOINT:-}
+      IRL_MAIL_ACS_ACCESS_KEY: ${IRL_MAIL_ACS_ACCESS_KEY:-}
+      IRL_MAIL_BREVO_API_KEY: ${IRL_MAIL_BREVO_API_KEY:-}
       IRL_MEDIA_DIR: /data/irl-media
       # Listed without a value: passed through only when set, so that the fallbacks in application-irl.yml keep working.
+      IRL_ADMIN_EMAILS:
       IRL_GOOGLE_CLIENT_IDS:
       IRL_APPLE_CLIENT_ID:
       IRL_REVIEW_EMAIL:

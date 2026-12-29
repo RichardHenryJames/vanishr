@@ -45,7 +45,7 @@ public class EventCardsService implements Spi.EventCards {
             + Images.columns("lm", "logo") + ", " + Images.columns("cm", "cover") + ", %s "
             + "FROM irl.events e JOIN irl.cities c ON c.id = e.city_id JOIN irl.categories cat ON cat.id = e.primary_category_id "
             + "LEFT JOIN irl.venues v ON v.id = e.venue_id LEFT JOIN irl.organizers o ON o.id = e.organizer_id AND o.status = 'active' "
-            + "LEFT JOIN irl.media_assets cm ON cm.id = e.cover_media_id AND cm.status = 'ready' "
+            + "LEFT JOIN irl.media_assets cm ON cm.id = irl.event_cover(e.cover_media_id, e.venue_id, e.id, e.primary_category_id) AND cm.status = 'ready' "
             + "LEFT JOIN irl.media_assets lm ON lm.id = o.logo_media_id AND lm.status = 'ready' %s "
             + "WHERE e.id IN (:ids) AND %s";
 

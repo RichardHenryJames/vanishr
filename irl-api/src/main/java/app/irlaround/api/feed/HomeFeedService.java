@@ -219,7 +219,7 @@ public class HomeFeedService {
 
     private HomeSection collections(Cities.Info city, boolean hi) {
         List<CollectionRef> items = db.list("SELECT c.id, c.slug, c.title, c.subtitle, " + Images.columns("m", "cover") + " FROM irl.curated_collections c "
-                        + "LEFT JOIN irl.media_assets m ON m.id = c.cover_media_id AND m.status = 'ready' WHERE c.city_id = :city AND c.status = 'published' "
+                        + "LEFT JOIN irl.media_assets m ON m.id = coalesce(c.cover_media_id, irl.stock_cover(c.id, 'default')) AND m.status = 'ready' WHERE c.city_id = :city AND c.status = 'published' "
                         + "ORDER BY c.position, c.created_at, c.id LIMIT " + MAX_ITEMS, Db.p("city", city.id()),
                 (rs, i) -> new CollectionRef(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("title"), rs.getString("subtitle"), images.read(rs, "cover")));
         return new HomeSection("collections", "collections", "carousel", t(hi, "Curated collections", "चुनिंदा संग्रह"), null, null, items);

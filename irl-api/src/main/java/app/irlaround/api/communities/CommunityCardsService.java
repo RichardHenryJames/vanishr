@@ -56,7 +56,8 @@ public class CommunityCardsService implements Spi.CommunityCards {
                         + "c.member_count, c.visibility, c.join_policy, c.confidence, me.role AS me_role, me.status AS me_status, " + Images.columns("m", "cover")
                         + " FROM irl.communities c JOIN irl.cities ci ON ci.id = c.city_id LEFT JOIN irl.categories cat ON cat.id = c.category_id "
                         + "LEFT JOIN irl.community_members me ON me.community_id = c.id AND me.user_id = :viewer "
-                        + "LEFT JOIN irl.media_assets m ON m.id = c.cover_media_id AND m.status = 'ready' WHERE c.id IN (:ids) AND "
+                        + "LEFT JOIN irl.media_assets m ON m.id = coalesce(c.cover_media_id, irl.stock_cover(c.id, 'category:' || coalesce(c.category_id, 'networking'), 'default')) "
+                        + "AND m.status = 'ready' WHERE c.id IN (:ids) AND "
                         + visible("c", "me", viewer), Db.p("ids", wanted, "viewer", viewer, "staff", staff),
                 (rs, i) -> {
                     ImageRef cover = images.read(rs, "cover");

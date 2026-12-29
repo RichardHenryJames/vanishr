@@ -20,10 +20,12 @@ public class ReportService {
 
     private final Db db;
     private final Targets targets;
+    private final AutoModeration auto;
 
-    public ReportService(Db db, Targets targets) {
+    public ReportService(Db db, Targets targets, AutoModeration auto) {
         this.db = db;
         this.targets = targets;
+        this.auto = auto;
     }
 
     public void file(UUID reporter, ReportInput input) {
@@ -52,6 +54,7 @@ public class ReportService {
         } catch (DuplicateKeyException e) {
             throw ApiException.duplicate("You already reported this. We'll look at it soon.");
         }
+        auto.reported(type, targetId, reason, hit.owner());
     }
 
     private void requireUnderDailyLimit(UUID reporter) {

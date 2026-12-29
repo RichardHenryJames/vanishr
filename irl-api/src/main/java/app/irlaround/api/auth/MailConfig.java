@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** Chooses the MailSender from irl.mail.provider: console (development), brevo, or none (codes cannot be delivered). */
+/** Chooses the MailSender from irl.mail.provider: console (development), acs, brevo, or none (codes cannot be delivered). */
 @Configuration
 public class MailConfig {
     private static final Logger log = LoggerFactory.getLogger(MailConfig.class);
@@ -20,6 +20,7 @@ public class MailConfig {
         return switch (provider) {
             case "console" -> new ConsoleMailSender(clock);
             case "brevo" -> new BrevoMailSender(http, json, properties.mail().brevoApiKey(), properties.mail().from());
+            case "acs" -> new AcsMailSender(http, json, clock, properties.mail().acsEndpoint(), properties.mail().acsAccessKey(), properties.mail().from());
             case "none", "" -> {
                 log.warn("irl.mail.provider is not set: email sign-in codes cannot be delivered");
                 yield new MailSender() {
@@ -27,7 +28,7 @@ public class MailConfig {
                     @Override public boolean enabled() { return false; }
                 };
             }
-            default -> throw new IllegalStateException("Unknown irl.mail.provider (use console, brevo or none)");
+            default -> throw new IllegalStateException("Unknown irl.mail.provider (use console, acs, brevo or none)");
         };
     }
 }

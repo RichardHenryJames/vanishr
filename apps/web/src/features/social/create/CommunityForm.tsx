@@ -1,6 +1,6 @@
 'use client';
 
-import type { CommunityDetail, CommunityInput } from '@irl/shared';
+import { ownImage, type CommunityDetail, type CommunityInput } from '@irl/shared';
 import type { ImageRef } from '@irl/shared';
 import { Globe, Lock, UserCheck, Users } from 'lucide-react';
 import { useCallback, useState, type FormEvent } from 'react';
@@ -34,7 +34,7 @@ function fromDetail(community: CommunityDetail, cityId: string): Values {
     description: community.description ?? '',
     categoryId: community.category?.id ?? '',
     cityId,
-    cover: community.cover,
+    cover: ownImage(community.cover),
     visibility: community.visibility,
     joinPolicy: community.joinPolicy,
   };
@@ -210,7 +210,7 @@ export function EditCommunityForm({ community, cityId, onSaved }: { community: C
     if (values.name.trim() !== community.name) change.name = values.name.trim();
     if ((values.description.trim() || null) !== community.description) change.description = values.description.trim() || null;
     if ((values.categoryId || null) !== (community.category?.id ?? null)) change.categoryId = values.categoryId || null;
-    if ((values.cover?.id ?? null) !== (community.cover?.id ?? null)) change.coverImageId = values.cover?.id ?? null;
+    if ((values.cover?.id ?? null) !== (ownImage(community.cover)?.id ?? null)) change.coverImageId = values.cover?.id ?? null;
     if (values.visibility !== community.visibility) change.visibility = values.visibility;
     if (values.joinPolicy !== community.joinPolicy) change.joinPolicy = values.joinPolicy;
     if (Object.keys(change).length === 0) return onSaved(community);

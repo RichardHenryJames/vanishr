@@ -21,6 +21,8 @@ public record IrlProperties(
         @DefaultValue DemoData demoData,
         @DefaultValue Review review,
         @DefaultValue Proxy proxy,
+        @DefaultValue Moderation moderation,
+        @DefaultValue List<String> adminEmails,
         @DefaultValue("60") int analyticsRetentionDays) {
 
     public record Jwt(@DefaultValue("") String secret) {
@@ -31,6 +33,12 @@ public record IrlProperties(
     public record Proxy(@DefaultValue("") String secret) {
         @Override public String toString() { return "Proxy[redacted]"; }
     }
+
+    /**
+     * Running without daily admin work: {@code autoPublish} puts members' events, places and communities live at once (unless that
+     * account recently had something taken down); {@code hideAfterReports} established accounts reporting one item hides it.
+     */
+    public record Moderation(@DefaultValue("true") boolean autoPublish, @DefaultValue("3") int hideAfterReports) { }
 
     public record Cors(@DefaultValue List<String> allowedOrigins) { }
 

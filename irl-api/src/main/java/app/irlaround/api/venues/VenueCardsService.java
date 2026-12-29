@@ -55,7 +55,7 @@ public class VenueCardsService implements Spi.VenueCards {
         Map<UUID, VenueSummary> found = new HashMap<>();
         db.list("SELECT v.id, v.slug, c.slug AS city_slug, v.name, v.locality, v.address, " + Geo.columns("v.location", "loc")
                         + ", v.category_ids, v.kind, v.confidence, v.venue_type, v.attribution, " + distance + " AS dist_m, " + Images.columns("cm", "cover")
-                        + " FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id LEFT JOIN irl.media_assets cm ON cm.id = v.cover_media_id AND cm.status = 'ready' "
+                        + " FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id LEFT JOIN irl.media_assets cm ON cm.id = irl.venue_cover(v.cover_media_id, v.id, v.venue_type, v.category_ids) AND cm.status = 'ready' "
                         + "WHERE v.id IN (:ids) AND " + visible("v", caller), params,
                 (rs, i) -> {
                     ImageRef cover = images.read(rs, "cover");

@@ -251,7 +251,7 @@ public class EventQueryService {
                         + ", e.starts_at, e.price_min, e.price_max, e.currency, e.is_free, e.save_count, e.interested_count, e.going_count, e.share_count, "
                         + "coalesce(e.published_at, e.created_at) AS published, ARRAY(SELECT ec.category_id FROM irl.event_categories ec WHERE ec.event_id = e.id) AS extra, "
                         + Images.columns("cm", "cover") + ", count(*) OVER () AS total FROM irl.events e JOIN irl.cities c ON c.id = e.city_id "
-                        + "JOIN irl.categories cat ON cat.id = e.primary_category_id LEFT JOIN irl.media_assets cm ON cm.id = e.cover_media_id AND cm.status = 'ready' "
+                        + "JOIN irl.categories cat ON cat.id = e.primary_category_id LEFT JOIN irl.media_assets cm ON cm.id = irl.event_cover(e.cover_media_id, e.venue_id, e.id, e.primary_category_id) AND cm.status = 'ready' "
                         + "WHERE " + where + " ORDER BY " + POPULARITY + " DESC, e.starts_at, e.id LIMIT 1000", f.params(),
                 (rs, i) -> {
                     var cover = images.read(rs, "cover");

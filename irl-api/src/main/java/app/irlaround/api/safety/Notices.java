@@ -45,6 +45,15 @@ public class Notices {
             Map.entry("plan_cancelled", new Pair(
                     new Text("A plan was cancelled", "\u201C{name}\u201D was cancelled by a moderator."),
                     new Text("एक प्लान रद्द कर दिया गया", "\u201C{name}\u201D को एक मॉडरेटर ने रद्द कर दिया।"))),
+            Map.entry("content_hidden", new Pair(
+                    new Text("Something you posted is hidden for now", "Several people reported it, so nobody can see it until it has been checked."),
+                    new Text("आपकी एक पोस्ट फ़िलहाल छिपा दी गई है", "कई लोगों ने इसकी शिकायत की है, इसलिए जाँच होने तक यह किसी को नहीं दिखेगी।"))),
+            Map.entry("admin_hidden", new Pair(
+                    new Text("Hidden after reports", "Something reported was hidden automatically. Review it in the admin queue."),
+                    new Text("रिपोर्ट के बाद छिपाया गया", "शिकायतें मिलने पर कुछ सामग्री अपने-आप छिपा दी गई है। एडमिन सूची में देख लीजिए।"))),
+            Map.entry("admin_urgent", new Pair(
+                    new Text("Urgent report", "Sexual content or an underage user was reported. Please check it soon."),
+                    new Text("ज़रूरी रिपोर्ट", "अश्लील सामग्री या किसी नाबालिग के होने की शिकायत आई है। जल्द देख लीजिए।"))),
             Map.entry("report_actioned", new Pair(
                     new Text("Thanks for your report", "We looked into it and took action. We can't share details about the people involved."),
                     new Text("रिपोर्ट के लिए शुक्रिया", "हमने इसे देखा और कार्रवाई की है। इसमें शामिल लोगों की जानकारी हम साझा नहीं कर सकते।"))));

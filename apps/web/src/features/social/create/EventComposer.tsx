@@ -1,6 +1,6 @@
 'use client';
 
-import { eventPath, type City, type EventDetail, type EventInput, type ImageRef } from '@irl/shared';
+import { eventPath, ownImage, type City, type EventDetail, type EventInput, type ImageRef } from '@irl/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Clock, Eye, Globe, Link2, MapPin, PartyPopper, Share2, Trash2, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -127,8 +127,8 @@ export function fromEvent(event: EventDetail, cityId: string): EventValues {
     priceMin: event.price.min === null ? '' : String(event.price.min),
     priceMax: event.price.max === null || event.price.max === event.price.min ? '' : String(event.price.max),
     bookingUrl: event.bookingUrl ?? '',
-    cover: event.cover,
-    images: event.images.filter((i) => i.id !== event.cover?.id),
+    cover: ownImage(event.cover),
+    images: event.images.filter((i) => i.id !== event.cover?.id && !i.representative),
     visibility: event.visibility,
   };
 }

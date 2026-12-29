@@ -14,7 +14,8 @@ public final class Dtos {
 
     public record LatLng(double lat, double lng) { }
 
-    public record ImageRef(UUID id, Map<String, String> urls, int width, int height, String color, String alt, String attribution) { }
+    /** {@code representative}: an illustrative photo of the kind of place, not of this one; clients label it so. */
+    public record ImageRef(UUID id, Map<String, String> urls, int width, int height, String color, String alt, String attribution, boolean representative) { }
 
     public record City(UUID id, String slug, String name, String nameLocal, String countryCode, String timezone, String currency,
                        String locale, LatLng center, int radiusKm, String status) { }

@@ -37,6 +37,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import app.irlaround.api.safety.AutoModeration;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
@@ -68,10 +69,11 @@ public class VenueService {
     private final RateLimits limits;
     private final ObjectMapper json;
     private final Clock clock;
+    private final AutoModeration auto;
     private final TransactionTemplate tx;
 
     public VenueService(Db db, Cities cities, EventAccess access, VenueCardsService cards, EventCardsService eventCards, Images images,
-                        Memberships memberships, RateLimits limits, ObjectMapper json, Clock clock, PlatformTransactionManager txManager) {
+                        Memberships memberships, RateLimits limits, ObjectMapper json, Clock clock, AutoModeration auto, PlatformTransactionManager txManager) {
         this.db = db;
         this.cities = cities;
         this.access = access;
@@ -82,6 +84,7 @@ public class VenueService {
         this.limits = limits;
         this.json = json;
         this.clock = clock;
+        this.auto = auto;
         this.tx = new TransactionTemplate(txManager);
     }
 
@@ -178,6 +181,7 @@ public class VenueService {
         List<UUID> imageIds = new ArrayList<>(new LinkedHashSet<>(x.cover() == null ? x.imageIds() : concat(x.cover(), x.imageIds())));
         Map<UUID, ImageRef> found = images.load(imageIds);
         List<ImageRef> gallery = imageIds.stream().map(found::get).filter(Objects::nonNull).toList();
+        if (gallery.isEmpty() && summary.cover() != null) gallery = List.of(summary.cover()); // the representative photo
         List<OrganizerSummary> organizers = db.list("SELECT o.id, o.slug, o.name, (o.verification_status = 'verified') AS verified, " + Images.columns("lm", "logo")
                         + " FROM irl.venue_organizers vo JOIN irl.organizers o ON o.id = vo.organizer_id AND o.status = 'active' "
                         + "LEFT JOIN irl.media_assets lm ON lm.id = o.logo_media_id AND lm.status = 'ready' WHERE vo.venue_id = :v ORDER BY vo.created_at, o.id LIMIT 10",
@@ -233,7 +237,7 @@ public class VenueService {
             if (db.exists("SELECT 1 FROM irl.venues WHERE city_id = :c AND lower(name) = lower(:n) AND status <> 'hidden' AND ST_DWithin(location, "
                     + "ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, 60)", Db.p("c", d.cityId(), "n", d.name(), "lat", d.lat(), "lng", d.lng())))
                 throw ApiException.duplicate("A place with this name is already listed here.");
-            boolean active = caller.staff() || d.verifiedOrganizer();
+            boolean active = caller.staff() || d.verifiedOrganizer() || auto.publishes(user);
             UUID venueId = UUID.randomUUID();
             db.update("INSERT INTO irl.venues (id, city_id, slug, name, description, address, locality, location, category_ids, kind, cover_media_id, image_ids, website, "
                             + "instagram_handle, status, confidence, created_by, venue_type, source) VALUES (:id, :city, :slug, :name, :description, :address, :locality, "

@@ -16,6 +16,7 @@ export const en = {
     description: 'Find events and hangouts in your city, see who is going, and turn it into a real plan.',
   },
   common: {
+    representative: 'Representative image',
     loading: 'Loading',
     retry: 'Try again',
     cancel: 'Cancel',

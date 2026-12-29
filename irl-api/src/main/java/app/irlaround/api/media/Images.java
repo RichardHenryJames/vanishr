@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
 public class Images {
     private static final TypeReference<Map<String, String>> KEYS = new TypeReference<>() { };
     public static final String COLUMNS = "%1$s.id AS %2$s_id, %1$s.width AS %2$s_w, %1$s.height AS %2$s_h, %1$s.dominant_color AS %2$s_color, "
-            + "%1$s.object_keys::text AS %2$s_keys, %1$s.alt_text AS %2$s_alt, %1$s.attribution AS %2$s_credit";
+            + "%1$s.object_keys::text AS %2$s_keys, %1$s.alt_text AS %2$s_alt, %1$s.attribution AS %2$s_credit, %1$s.stock AS %2$s_stock";
 
     private final Db db;
     private final ObjectMapper json;
@@ -43,17 +43,17 @@ public class Images {
         UUID id = Db.uuid(rs, prefix + "_id");
         if (id == null) return null;
         return ref(id, rs.getString(prefix + "_keys"), rs.getInt(prefix + "_w"), rs.getInt(prefix + "_h"),
-                rs.getString(prefix + "_color"), rs.getString(prefix + "_alt"), rs.getString(prefix + "_credit"));
+                rs.getString(prefix + "_color"), rs.getString(prefix + "_alt"), rs.getString(prefix + "_credit"), rs.getBoolean(prefix + "_stock"));
     }
 
     public Map<UUID, ImageRef> load(Collection<UUID> ids) {
         List<UUID> wanted = ids.stream().filter(Objects::nonNull).distinct().toList();
         Map<UUID, ImageRef> result = new HashMap<>();
         if (wanted.isEmpty()) return result;
-        db.list("SELECT id, width, height, dominant_color, object_keys::text AS keys, alt_text, attribution "
+        db.list("SELECT id, width, height, dominant_color, object_keys::text AS keys, alt_text, attribution, stock "
                         + "FROM irl.media_assets WHERE id IN (:ids) AND status = 'ready'", Db.p("ids", wanted),
                 (rs, i) -> ref(Db.uuid(rs, "id"), rs.getString("keys"), rs.getInt("width"), rs.getInt("height"),
-                        rs.getString("dominant_color"), rs.getString("alt_text"), rs.getString("attribution")))
+                        rs.getString("dominant_color"), rs.getString("alt_text"), rs.getString("attribution"), rs.getBoolean("stock")))
                 .forEach(ref -> result.put(ref.id(), ref));
         return result;
     }
@@ -62,11 +62,11 @@ public class Images {
         return id == null ? null : load(List.of(id)).get(id);
     }
 
-    private ImageRef ref(UUID id, String keys, int width, int height, String color, String alt, String attribution) {
+    private ImageRef ref(UUID id, String keys, int width, int height, String color, String alt, String attribution, boolean representative) {
         try {
             Map<String, String> urls = new LinkedHashMap<>();
             json.readValue(keys, KEYS).forEach((size, key) -> urls.put(size, key.startsWith("http") ? key : base + key));
-            return new ImageRef(id, urls, width, height, color, alt, attribution);
+            return new ImageRef(id, urls, width, height, color, alt, attribution, representative);
         } catch (java.io.IOException e) {
             throw new IllegalStateException("Stored image keys are not readable");
         }

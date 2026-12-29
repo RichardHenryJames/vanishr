@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { space, type CommunityDetail, type CommunityInput } from '@irl/shared';
+import { ownImage, space, type CommunityDetail, type CommunityInput } from '@irl/shared';
 import { api } from '@/api/client';
 import { useMeta } from '@/api/meta';
 import { useSession } from '@/auth/session';
@@ -68,7 +68,7 @@ function CommunityForm({ existing }: { existing: CommunityDetail | null }) {
   const [joinPolicy, setJoinPolicy] = useState<'open' | 'approval'>(existing?.joinPolicy ?? 'open');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<CommunityDetail | null>(null);
-  const cover = useImageUpload(existing?.cover ?? null, { aspect: [16, 9] });
+  const cover = useImageUpload(ownImage(existing?.cover), { aspect: [16, 9] });
   const keyFor = useSubmissionKey();
   const { celebrate, confetti } = useConfetti();
   const city = cityId ?? defaultCity?.id ?? null;
