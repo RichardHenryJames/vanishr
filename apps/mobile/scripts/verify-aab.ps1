@@ -94,6 +94,9 @@ if ($isAab) {
     $manifestText = (& $analyzer manifest print $artifact) -join "`n"
     if ($LASTEXITCODE -ne 0) { Fail 'apkanalyzer could not read the manifest' }
 }
+# Neither tool escapes quotes inside values, and the update headers and code-signing metadata are JSON.
+$manifestText = [regex]::Replace($manifestText, '(?m)^(\s*[\w:.\-]+=")(.*)("\s*(?:/>|>)?\s*)$',
+    { param($m) $m.Groups[1].Value + $m.Groups[2].Value.Replace('"', '&quot;') + $m.Groups[3].Value })
 [xml]$manifest = $manifestText
 $ns = 'http://schemas.android.com/apk/res/android'
 $root = $manifest.manifest
