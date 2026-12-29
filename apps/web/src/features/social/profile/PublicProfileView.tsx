@@ -244,7 +244,7 @@ export function PublicProfileView({ initial }: { initial: UserProfile }) {
           </ProfileSection>
           {profile.attended ? (
             <ProfileSection title={t('social.profile.attended')} empty={t('social.profile.nothingAttended')} count={profile.attended.length}>
-              <ul className="stagger grid gap-3 sm:grid-cols-2">
+              <ul className="stagger grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {profile.attended.map((event) => (
                   <li key={event.id}>
                     <EventCard event={event} variant="compact" />

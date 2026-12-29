@@ -131,7 +131,7 @@ export function PlaceScreen({ venue, timezone, cityName, going, nearby, breadcru
           <section>
             <SectionHeader title={t('place.upcoming')} />
             {venue.upcoming.length > 0 ? (
-              <ul className="stagger grid gap-3">
+              <ul className="stagger grid grid-cols-1 gap-3">
                 {venue.upcoming.map((e) => (
                   <li key={e.id}>
                     <EventCard event={e} variant="compact" />

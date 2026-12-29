@@ -217,7 +217,7 @@ function Results({ query, results, tab, onTab, filters, onFilters, city, cityFor
   const nothing = <EmptyState compact title={t('discovery.search.noTab', { query })} />;
 
   const eventsList = (
-    <ul className="stagger grid gap-3 md:grid-cols-2">
+    <ul className="stagger grid grid-cols-1 gap-3 md:grid-cols-2">
       {events.map((e) => (
         <li key={e.id}>
           <EventCard event={e} variant="compact" />

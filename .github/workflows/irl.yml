@@ -54,6 +54,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Browser smoke tests: the suite builds again against the in-memory mock API.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
 
   mobile:
     runs-on: ubuntu-latest

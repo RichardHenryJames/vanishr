@@ -167,10 +167,12 @@ export function GoingPanel({ venueId, timezone, initial, client, viewer, classNa
             role="group"
             aria-label={t('going.peopleLabel', { date: when })}
           >
-            <p className="mb-2 flex items-center gap-2 text-body font-extrabold">
-              <Users size={18} aria-hidden="true" />
-              {tn('going.dayCount', day.count, { date: when })}
-            </p>
+            {day.count > 0 ? (
+              <p className="mb-2 flex items-center gap-2 text-body font-extrabold">
+                <Users size={18} aria-hidden="true" />
+                {tn('going.dayCount', day.count, { date: when })}
+              </p>
+            ) : null}
 
             {query.isError && !data ? <p className="text-secondary text-danger">{t('going.loadError')}</p> : null}
 

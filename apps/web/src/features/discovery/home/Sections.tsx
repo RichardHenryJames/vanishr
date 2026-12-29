@@ -73,7 +73,7 @@ export function SectionView({ section, first, city }: { section: HomeSection; fi
         return (
           <section>
             {header}
-            <ul className="stagger grid gap-3 md:grid-cols-2">
+            <ul className="stagger grid grid-cols-1 gap-3 md:grid-cols-2">
               {section.items.map((e) => (
                 <li key={e.id}>
                   <EventCard event={e} variant="compact" />
