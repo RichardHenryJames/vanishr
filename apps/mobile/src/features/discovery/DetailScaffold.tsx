@@ -12,8 +12,6 @@ import { useReducedMotionPref } from '@/motion/useMotion';
 import { Text } from '@/ui/Text';
 import { IconButton } from '@/ui/IconButton';
 
-const AnimatedScroll = Animated.createAnimatedComponent(KeyboardAwareScrollView);
-
 export interface DetailScaffoldProps {
   title: string;
   heroHeight: number;
@@ -49,7 +47,8 @@ export function DetailScaffold({ title, heroHeight, hero, actions, bottom, refre
 
   return (
     <View testID={testID} style={[styles.fill, { backgroundColor: colors.background }]}>
-      <AnimatedScroll
+      {/* It renders a Reanimated ScrollView, so the worklet scroll handler goes straight through. */}
+      <KeyboardAwareScrollView
         onScroll={onScroll as unknown as ScrollViewProps['onScroll']}
         scrollEventThrottle={16}
         bottomOffset={space[6]}
@@ -64,7 +63,7 @@ export function DetailScaffold({ title, heroHeight, hero, actions, bottom, refre
         <Animated.View entering={FadeInDown.delay(120).duration(360)} style={[styles.content, { backgroundColor: colors.background }]}>
           {children}
         </Animated.View>
-      </AnimatedScroll>
+      </KeyboardAwareScrollView>
 
       <View style={styles.topBar} pointerEvents="box-none">
         <Animated.View style={[StyleSheet.absoluteFill, styles.barBackground, { backgroundColor: colors.background, borderBottomColor: colors.border }, bar]} pointerEvents="none" />
