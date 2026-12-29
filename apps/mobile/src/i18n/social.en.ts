@@ -64,7 +64,7 @@ export const socialEn = {
     listTitle: 'Squad Plans', emptyTitle: 'No plans yet', emptyBody: 'Start one, add a few options and let your people vote.', new: 'New plan',
     needsYou: 'Waiting for you', invitedBy: '{name} invited you', acceptInvite: 'Join', declineInvite: 'Not this time', declined: 'Invitation declined',
     closesIn: 'Voting closes {when}', closed: 'Voting has closed. The host will pick the winner.', voteHint: 'Tap every option that works for you.',
-    votes_one: '{count} vote', votes_other: '{count} votes', imIn: "I'm in", voted: "You're in", addOption: 'Add an option', optionsFull: 'Eight options is the most.',
+    votes_one: '{count} vote', votes_other: '{count} votes', voteWord_one: 'vote', voteWord_other: 'votes', imIn: "I'm in", voted: "You're in", addOption: 'Add an option', optionsFull: 'Eight options is the most.',
     noOptions: 'No options yet. Add the first one.', pickWinner: 'Pick the winner', winnerTitle: 'Which one are you going with?', lockIn: 'Lock it in',
     decided: "It's decided!", winner: 'Winner', members: "Who's in", membersIn_one: '{count} person in', membersIn_other: '{count} people in',
     pending: 'Invited', host: 'Host', invite: 'Invite', inviteTitle: 'Invite to this plan', pickPeople: 'Invite people on IRL Around',

@@ -68,7 +68,7 @@ export const socialHi: typeof socialEn = {
     emptyBody: 'एक शुरू कीजिए, कुछ विकल्प डालिए और अपने लोगों से वोट करवाइए।', new: 'नया प्लान', needsYou: 'आपके जवाब का इंतज़ार',
     invitedBy: '{name} ने आपको बुलाया', acceptInvite: 'शामिल हों', declineInvite: 'इस बार नहीं', declined: 'न्योता मना कर दिया',
     closesIn: 'वोटिंग {when} बंद होगी', closed: 'वोटिंग बंद हो गई। अब होस्ट विजेता चुनेंगे।', voteHint: 'जो-जो आपके लिए ठीक हो, सब पर टैप करें।',
-    votes_one: '{count} वोट', votes_other: '{count} वोट', imIn: 'मेरा वोट', voted: 'आपका वोट', addOption: 'विकल्प जोड़ें', optionsFull: 'ज़्यादा से ज़्यादा आठ विकल्प।',
+    votes_one: '{count} वोट', votes_other: '{count} वोट', voteWord_one: 'वोट', voteWord_other: 'वोट', imIn: 'मेरा वोट', voted: 'आपका वोट', addOption: 'विकल्प जोड़ें', optionsFull: 'ज़्यादा से ज़्यादा आठ विकल्प।',
     noOptions: 'अभी कोई विकल्प नहीं। पहला आप जोड़ें।', pickWinner: 'विजेता चुनें', winnerTitle: 'किसे पक्का करें?', lockIn: 'पक्का करें',
     decided: 'तय हो गया!', winner: 'विजेता', members: 'कौन-कौन शामिल है', membersIn_one: '{count} शामिल', membersIn_other: '{count} शामिल',
     pending: 'बुलाया गया', host: 'होस्ट', invite: 'बुलाएँ', inviteTitle: 'इस प्लान में बुलाएँ', pickPeople: 'IRL Around पर लोगों को बुलाएँ',

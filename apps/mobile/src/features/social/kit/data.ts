@@ -36,6 +36,16 @@ export function useActivePoll(intervalMs: number): number | false {
   return focused && active ? intervalMs : false;
 }
 
+/** A clock that ticks, so deadlines close on screen without reading the time during render. */
+export function useNow(intervalMs = 30_000): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), intervalMs);
+    return () => clearInterval(timer);
+  }, [intervalMs]);
+  return now;
+}
+
 /** Returns the same Idempotency-Key while the submission is unchanged; editing the form creates a new one. */
 export function createSubmissionKeys() {
   let last: { signature: string; key: string } | null = null;
