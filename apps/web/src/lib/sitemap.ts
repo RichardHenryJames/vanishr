@@ -1,22 +1,24 @@
 import { AVAILABLE } from '@/lib/routes';
 
-export const SITEMAP_TYPES = ['events', 'venues', 'communities'] as const;
+export const SITEMAP_TYPES = ['cities', 'events', 'venues', 'communities'] as const;
 export type SitemapType = (typeof SITEMAP_TYPES)[number];
 
 /** Upper bound on pages walked per type (5,000 URLs each, see API.md). */
 export const MAX_SITEMAP_PAGES = 20;
 
-export const STATIC_PATHS = ['/', '/explore'];
+/** Pages that exist without any data. City, category and place-type pages are listed in `landing-1.xml`. */
+export const STATIC_PATHS = ['/', '/explore', '/map', '/search', '/privacy', '/terms', '/community-guidelines', '/child-safety', '/delete-account', '/support'];
 
 /** Only types whose pages exist: a sitemap must never list URLs that answer 404. */
 export function enabledSitemapTypes(): SitemapType[] {
-  const built: Record<SitemapType, boolean> = { events: AVAILABLE.event, venues: AVAILABLE.venue, communities: AVAILABLE.community };
+  const built: Record<SitemapType, boolean> = { cities: true, events: AVAILABLE.event, venues: AVAILABLE.venue, communities: AVAILABLE.community };
   return SITEMAP_TYPES.filter((type) => built[type]);
 }
 
-export function parseSitemapName(file: string): { type: 'static' } | { type: SitemapType; page: number } | null {
+export function parseSitemapName(file: string): { type: 'static' } | { type: 'landing' } | { type: SitemapType; page: number } | null {
   if (file === 'static.xml') return { type: 'static' };
-  const match = /^(events|venues|communities)-([1-9]\d?)\.xml$/.exec(file);
+  if (file === 'landing-1.xml') return { type: 'landing' };
+  const match = /^(cities|events|venues|communities)-([1-9]\d?)\.xml$/.exec(file);
   if (!match) return null;
   const type = match[1] as SitemapType;
   const page = Number(match[2]);

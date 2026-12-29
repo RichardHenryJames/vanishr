@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 /** Sitemap index. The API reports only `hasMore`, so pages are walked (cached for an hour) until the last one. */
 export async function GET() {
   const api = serverApi({ revalidate: 3600, tags: ['sitemap'] });
-  const names = ['static'];
+  const names = ['static', 'landing-1'];
   for (const type of enabledSitemapTypes()) {
     names.push(`${type}-1`);
     for (let page = 1; page < MAX_SITEMAP_PAGES; page++) {

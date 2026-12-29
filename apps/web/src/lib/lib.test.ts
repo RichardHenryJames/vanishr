@@ -98,8 +98,10 @@ describe('app link files', () => {
 describe('sitemaps', () => {
   it('only serves names for pages that exist', () => {
     expect(parseSitemapName('static.xml')).toEqual({ type: 'static' });
+    expect(parseSitemapName('landing-1.xml')).toEqual({ type: 'landing' });
+    expect(parseSitemapName('cities-1.xml')).toEqual({ type: 'cities', page: 1 });
     expect(parseSitemapName('events-2.xml')).toEqual({ type: 'events', page: 2 });
-    for (const bad of ['communities-1.xml', 'events-0.xml', 'events-99.xml', 'users-1.xml', 'events-1']) expect(parseSitemapName(bad), bad).toBeNull();
+    for (const bad of ['landing-2.xml', 'events-0.xml', 'events-99.xml', 'users-1.xml', 'events-1']) expect(parseSitemapName(bad), bad).toBeNull();
   });
 
   it('escapes XML and drops URLs that leave the site', () => {

@@ -9,7 +9,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/activity', '/profile', '/settings', '/onboarding', '/sign-in', '/session/', '/offline', '/_design', '/explore?'],
+      // Personal pages, internal routes and filtered or searched views stay out; landing pages stay in. `/p/` invites stay
+      // crawlable so that shared links still get previews (the page itself is noindex).
+      disallow: ['/api/', '/activity', '/profile', '/settings', '/onboarding', '/sign-in', '/session/', '/offline', '/_design', '/explore?', '/search?', '/map?', '/calendar/', '/create', '/inbox', '/plans', '/admin', '/organizer'],
     },
     sitemap: `${serverEnv().siteUrl}/sitemap.xml`,
   };
