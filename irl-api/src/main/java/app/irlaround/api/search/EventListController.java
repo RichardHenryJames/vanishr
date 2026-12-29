@@ -62,8 +62,10 @@ public class EventListController {
     @GetMapping("/v1/events/map")
     public ResponseEntity<String> map(HttpServletRequest request, @RequestParam(required = false) String city, @RequestParam(required = false) String bbox,
                                       @RequestParam(required = false) String category, @RequestParam(required = false) String when,
-                                      @RequestParam(required = false) Boolean free, @RequestParam(required = false) String q) {
+                                      @RequestParam(required = false) Instant from, @RequestParam(required = false) Instant to,
+                                      @RequestParam(required = false) Boolean free, @RequestParam(required = false) BigDecimal priceMax,
+                                      @RequestParam(required = false) String q) {
         if (q != null && !q.isBlank()) limits.require("search:" + PublicCache.client(request), 60, 60);
-        return cache.respond(request, queries.map(access.caller(), city, bbox, category, when, free, q), false);
+        return cache.respond(request, queries.map(access.caller(), city, bbox, category, when, from, to, free, priceMax, q), false);
     }
 }

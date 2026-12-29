@@ -238,11 +238,11 @@ public class EventQueryService {
     // ------------------------------------------------------------------ map
 
     @Transactional(readOnly = true)
-    public MapResponse map(Caller caller, String city, String bboxText, String category, String when, Boolean free, String q) {
+    public MapResponse map(Caller caller, String city, String bboxText, String category, String when, Instant from, Instant to, Boolean free, BigDecimal priceMax, String q) {
         QueryText.useTypoThreshold(db);
         Bbox bbox = Bbox.parse(bboxText);
         if (bbox == null) throw ApiException.invalid("bbox", "Send the map area as bbox=west,south,east,north.");
-        Filter f = filter(caller, city, q, category, when, null, null, free, null, null, null, null, null, null, null, false);
+        Filter f = filter(caller, city, q, category, when, from, to, free, priceMax, null, null, null, null, null, null, false);
         String where = f.where() + " AND " + Bbox.sql("e.location");
         bbox.bind(f.params());
         record Pin(MapPin pin, Ranker.Candidate candidate, long total) { }

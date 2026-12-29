@@ -316,6 +316,12 @@ class EventListApiTest extends DiscoveryTestSupport {
         assertEquals(1, get("/v1/events/map?city=" + city.slug() + "&free=true&bbox=" + box(city, 0.02), null).json().get("total").asInt());
         assertEquals(1, get("/v1/events/map?city=" + city.slug() + "&q=jazz&bbox=" + box(city, 0.02), null).json().get("total").asInt());
         assertEquals(0, get("/v1/events/map?city=" + city.slug() + "&when=today&bbox=" + box(city, 0.02), null).json().get("total").asInt());
+        String inBox = "/v1/events/map?city=" + city.slug() + "&bbox=" + box(city, 0.02);
+        assertEquals(1, get(inBox + "&priceMax=100", null).json().get("total").asInt(), "free events pass a price limit");
+        assertEquals(2, get(inBox + "&priceMax=200&from=" + days(1) + "&to=" + days(3), null).json().get("total").asInt());
+        assertEquals(0, get(inBox + "&from=" + days(3), null).json().get("total").asInt());
+        assertEquals(400, get(inBox + "&priceMax=-1", null).status());
+        assertEquals(400, get(inBox + "&from=" + days(3) + "&to=" + days(1), null).status());
         for (String bad : List.of("", "1,2,3", "a,b,c,d", "10,10,5,20", "0,-100,1,1", "NaN,0,1,1"))
             assertEquals(400, get("/v1/events/map?bbox=" + bad, null).status(), bad);
         assertEquals(400, get("/v1/events/map", null).status());

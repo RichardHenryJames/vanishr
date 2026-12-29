@@ -168,7 +168,7 @@ export function createApiClient(config: ApiClientConfig) {
     },
     events: {
       list: (q: T.EventQuery) => get<T.Page<T.EventCard>>('/v1/events', q as Query),
-      map: (q: { city?: string; bbox: string; category?: string; when?: string; free?: boolean; q?: string }) => get<T.MapResponse>('/v1/events/map', q),
+      map: (q: { city?: string; bbox: string; category?: string; when?: string; from?: T.IsoTime; to?: T.IsoTime; free?: boolean; priceMax?: number; q?: string }) => get<T.MapResponse>('/v1/events/map', q),
       get: (id: string) => get<T.EventDetail>(`/v1/events/${enc(id)}`),
       bySlug: (citySlug: string, slug: string) => get<T.EventDetail>(`/v1/cities/${enc(citySlug)}/events/${enc(slug)}`),
       similar: (id: string) => get<T.EventCard[]>(`/v1/events/${enc(id)}/similar`),
