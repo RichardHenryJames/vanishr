@@ -30,8 +30,8 @@ function CityHeader({ city, intro }: { city: City; intro?: string }) {
     <header className="relative isolate overflow-hidden rounded-xl bg-inverse p-6 text-inverse-fg md:p-10">
       <div aria-hidden="true" className="pointer-events-none absolute -end-16 -top-24 -z-10 h-72 w-72 rounded-full bg-violet/40 blur-3xl" style={{ animation: 'drift 16s ease-in-out infinite' }} />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 start-10 -z-10 h-56 w-56 rounded-full bg-accent/30 blur-3xl" style={{ animation: 'drift 20s ease-in-out infinite reverse' }} />
-      <p className="text-label text-accent">{t('discovery.city.eyebrow')}</p>
-      <h1 className="mt-1 text-headline md:text-display">{t('discovery.city.heading', { city: cityLabel(city, locale) })}</h1>
+      <p className="inline-block rounded-full bg-accent px-3 py-1 text-label text-on-accent">{t('discovery.city.eyebrow')}</p>
+      <h1 className="mt-3 text-headline md:text-display">{t('discovery.city.heading', { city: cityLabel(city, locale) })}</h1>
       {intro ? <p className="mt-3 max-w-2xl text-body opacity-85">{intro}</p> : null}
       <div className="mt-5 flex flex-wrap gap-2">
         <LinkButton href={`/${city.slug}/events`} leading={<CalendarDays size={18} aria-hidden="true" />}>

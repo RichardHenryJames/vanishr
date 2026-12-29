@@ -17,7 +17,7 @@ export function PlaceRow({ place, className }: { place: VenueSummary | HangoutCa
   const going = 'going' in place ? place.going.count : place.goingThisWeek;
   return (
     <article data-vt-card className={cn('press-within relative flex h-full items-center gap-3 rounded-card bg-raised p-2.5 shadow-raised', className)}>
-      <PlaceCover venue={place} sizes="96px" ratio={1} className="w-[76px] shrink-0 rounded-control" />
+      <PlaceCover venue={place} sizes="96px" ratio={1} credit="tooltip" className="w-[76px] shrink-0 rounded-control" />
       <div className="min-w-0 flex-1">
         <h3 className="line-clamp-2 text-subsection leading-snug">
           {href ? (

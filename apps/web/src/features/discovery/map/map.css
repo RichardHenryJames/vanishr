@@ -1,7 +1,7 @@
 /* Map chrome, pins and the dark-theme treatment. Imported by MapView; no hard-coded brand colours. */
 
+/* No `position` here: unlayered CSS would beat the caller's `absolute` utility and collapse the map to zero height. */
 .irl-map {
-  position: relative;
   isolation: isolate;
   overflow: hidden;
   background: var(--color-sunken);

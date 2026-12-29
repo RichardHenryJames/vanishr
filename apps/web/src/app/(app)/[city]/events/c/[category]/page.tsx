@@ -13,7 +13,7 @@ import { CategoryScreen } from '@/features/discovery/landing/CategoryScreen';
 import { itemListLd } from '@/features/discovery/seo';
 import { CityRoute } from '@/features/discovery/shared/CityRoute';
 import { ComingSoon } from '@/features/discovery/shared/ComingSoon';
-import { eventsKey, EVENTS_PAGE_SIZE } from '@/features/discovery/shared/EventResults';
+import { EVENTS_PAGE_SIZE, eventsKey } from '@/features/discovery/shared/eventsKey';
 import { SiteFooter } from '@/features/discovery/shared/SiteFooter';
 import { getI18n } from '@/i18n/server';
 import { load, serverApi } from '@/lib/api/server';

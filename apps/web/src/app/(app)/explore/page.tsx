@@ -5,7 +5,7 @@ import { cityLabel } from '@/features/discovery/content/names';
 import { ExploreScreen } from '@/features/discovery/explore/ExploreScreen';
 import { parseFilters, toEventQuery } from '@/features/discovery/filters';
 import { searchHref } from '@/features/discovery/search/suggest';
-import { eventsKey, EVENTS_PAGE_SIZE } from '@/features/discovery/shared/EventResults';
+import { EVENTS_PAGE_SIZE, eventsKey } from '@/features/discovery/shared/eventsKey';
 import { getI18n } from '@/i18n/server';
 import { load, serverApi } from '@/lib/api/server';
 import { getCity, getMeta } from '@/lib/city';

@@ -10,17 +10,14 @@ import { useI18n } from '@/i18n/client';
 import { browserApi } from '@/lib/api/browser';
 import { cn } from '@/lib/cn';
 import { useNearMe } from '@/lib/hooks/useNearMe';
-import { filtersHref, needsLocation, toEventQuery, type DiscoveryFilters } from '../filters';
-
-export const EVENTS_PAGE_SIZE = 18;
+import { needsLocation, toEventQuery, type DiscoveryFilters } from '../filters';
+import { EVENTS_PAGE_SIZE, eventsKey } from './eventsKey';
 
 export interface EventsInitial {
   /** Filters the server rendered, as a JSON key. */
   key: string;
   page: Page<EventCardData> | null;
 }
-
-export const eventsKey = (city: string, filters: DiscoveryFilters) => `${city}${filtersHref('', filters)}`;
 
 export function useEventResults(city: string, timezone: string, filters: DiscoveryFilters, initial?: EventsInitial) {
   const near = useNearMe();

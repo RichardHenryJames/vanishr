@@ -31,7 +31,7 @@ export function useVenueTypeInfo(typeId: string) {
 }
 
 /** Photo when the place has one, otherwise the deterministic branded art for its type. Always carries the required credit. */
-export function PlaceCover({ venue, sizes, ratio, priority, className, children }: { venue: VenueSummary; sizes: string; ratio: number; priority?: boolean; className?: string; children?: React.ReactNode }) {
+export function PlaceCover({ venue, sizes, ratio, priority, className, credit = 'overlay', children }: { venue: VenueSummary; sizes: string; ratio: number; priority?: boolean; className?: string; credit?: 'overlay' | 'tooltip'; children?: React.ReactNode }) {
   const info = useVenueTypeInfo(venue.venueType);
   return (
     <Img
@@ -40,7 +40,7 @@ export function PlaceCover({ venue, sizes, ratio, priority, className, children 
       ratio={ratio}
       priority={priority}
       vtCover
-      credit="overlay"
+      credit={credit}
       className={className}
       fallback={<PlaceArt seed={venue.id} icon={info.icon} color={info.color} venueType={venue.venueType} className="absolute inset-0" />}
     >

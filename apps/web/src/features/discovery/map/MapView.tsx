@@ -113,7 +113,7 @@ function offsetFrom(frame: Frame, cluster: Cluster<MapItem>): CSSProperties {
  * A MapLibre map (OpenFreeMap tiles by default) with our own HTML pins: they pop in, cluster and split with motion, pulse when
  * selected, and are real buttons for keyboard and screen-reader users. If WebGL or the tiles are unavailable it says so.
  */
-export function MapView({ items, center, zoom = 12, selectedId = null, onSelect, onMove, userLocation, interactive = true, fitKey, label, className, controllerRef }: MapViewProps) {
+export function MapView({ items, center, zoom = 12, selectedId = null, onSelect, onMove, userLocation, interactive = true, fitKey, label, className = 'relative h-full', controllerRef }: MapViewProps) {
   const { t, tn } = useI18n();
   const { mapStyleUrl } = useConfig();
   const container = useRef<HTMLDivElement>(null);
