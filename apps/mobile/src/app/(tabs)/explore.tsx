@@ -217,17 +217,19 @@ export default function ExploreScreen() {
                 {rows.length > 0 ? <AdSlot kind="banner" /> : null}
               </View>
             }
-            renderItem={({ item, index }: { item: Row; index: number }) => (
-              <Entrance index={index} style={styles.item}>
-                {'event' in item ? (
-                  <EventCard event={item.event} surface="explore" onPress={() => openEvent(item.event, 'explore')} testID={`explore-event-${item.event.id}`} />
-                ) : 'venue' in item ? (
-                  <VenueCard venue={item.venue} surface="explore" onPress={() => openVenue(item.venue, 'explore')} />
-                ) : (
-                  <AdSlot kind="native" />
-                )}
-              </Entrance>
-            )}
+            renderItem={({ item, index }: { item: Row; index: number }) =>
+              'ad' in item ? (
+                <AdSlot kind="native" style={styles.ad} />
+              ) : (
+                <Entrance index={index} style={styles.item}>
+                  {'event' in item ? (
+                    <EventCard event={item.event} surface="explore" onPress={() => openEvent(item.event, 'explore')} testID={`explore-event-${item.event.id}`} />
+                  ) : (
+                    <VenueCard venue={item.venue} surface="explore" onPress={() => openVenue(item.venue, 'explore')} />
+                  )}
+                </Entrance>
+              )
+            }
             onViewableItemsChanged={onViewable}
             viewabilityConfig={viewability}
             onEndReached={() => {
@@ -287,4 +289,5 @@ const styles = StyleSheet.create({
   white: { color: '#FFFFFF' },
   chips: { paddingHorizontal: space[4], gap: space[2] },
   item: { paddingHorizontal: space[4], paddingBottom: space[5] },
+  ad: { marginHorizontal: space[4], marginBottom: space[5] },
 });

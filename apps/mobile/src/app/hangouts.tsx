@@ -252,21 +252,22 @@ export default function HangoutsScreen() {
                 onRetry={() => void places.fetchNextPage()}
               />
             }
-            renderItem={({ item, index }: { item: Row; index: number }) => (
-              <Entrance index={index} style={styles.item}>
-                {item.place ? (
+            renderItem={({ item, index }: { item: Row; index: number }) => {
+              const place = item.place;
+              return place ? (
+                <Entrance index={index} style={styles.item}>
                   <HangoutCard
-                    hangout={item.place}
+                    hangout={place}
                     surface="hangouts"
-                    testID={`hangout-${item.place.id}`}
-                    onPress={() => openVenue(item.place!, 'hangouts', selectedDate === today ? undefined : selectedDate)}
-                    onGoing={() => requireSignIn('going', () => openCreateGoing({ venueId: item.place!.id, date: selectedDate }))}
+                    testID={`hangout-${place.id}`}
+                    onPress={() => openVenue(place, 'hangouts', selectedDate === today ? undefined : selectedDate)}
+                    onGoing={() => requireSignIn('going', () => openCreateGoing({ venueId: place.id, date: selectedDate }))}
                   />
-                ) : (
-                  <AdSlot kind="native" />
-                )}
-              </Entrance>
-            )}
+                </Entrance>
+              ) : (
+                <AdSlot kind="native" style={styles.ad} />
+              );
+            }}
             onEndReached={() => {
               if (places.hasNextPage && !places.isFetchingNextPage && !places.isFetchNextPageError) void places.fetchNextPage();
             }}
@@ -311,5 +312,6 @@ const styles = StyleSheet.create({
   dateLabel: { maxWidth: 90 },
   dateChips: { gap: space[2], paddingRight: space[4] },
   item: { paddingHorizontal: space[4], paddingBottom: space[5] },
+  ad: { marginHorizontal: space[4], marginBottom: space[5] },
   calendar: { paddingBottom: space[2] },
 });
