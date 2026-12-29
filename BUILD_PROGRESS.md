@@ -25,7 +25,7 @@ Branch: `irl-around` (not pushed). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IM
 | Web app (discovery, social, organiser, admin) | code complete | typecheck, lint, 40 unit tests; not yet run in a browser |
 | Mobile app (shell, discovery, social, organiser) | code complete | typecheck, lint; release build and emulator run in progress |
 | Deployment (DEPLOYMENT.md, web image and workflow, VM overlay, PostGIS migration) | written | not run |
-| Testing: web end to end, mobile on the emulator, OTA proof, VM memory, security review | next | |
+| Testing: web end to end, mobile on the emulator, VM memory, security review | in progress | OTA proven on the emulator (publish, apply, native-change refusal, rollback): docs/irl/OTA.md appendix |
 | Store assets and release builds | not started | |
 
 ## Not available / needs the owner

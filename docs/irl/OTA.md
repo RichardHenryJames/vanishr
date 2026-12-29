@@ -183,6 +183,15 @@ Debug builds load JavaScript from Metro and never apply OTAs; test with a releas
 
 ## Appendix: proof run
 
-**Not yet performed for this build** (the owner asked for the code to be completed before emulator runs). When the emulator is
-opened, follow section 10, record the commands, update ids and About screenshots here, then add a native module locally and confirm
-`ota-update.ps1` refuses (then revert it).
+Run on 29 Dec 2026 on a Pixel 9 Pro emulator (x86_64), signed preview APK built as in section 10 with a throwaway development
+signing key, version 1.0.0 (build 100), runtime `316c7afe3a75c4872a357db2c308dffc634dac1c`, channel `preview`, self-hosted server.
+
+| Step | Result on the device (Settings > About and updates) |
+| --- | --- |
+| Install the APK | Running **Built-in version**, update ID `eb084b2d-4265-40e2-be0e-ec1886b43378` |
+| Publish a JS fix, open, close, open | Running **Downloaded update**, update ID `369240ea-3a7a-4891-80bd-338d7858b70a`, same app version; the fix is visible on Home |
+| Change a native setting (extra Android permission), publish | Refused: runtime `49a50b49...` is not in `ota-runtimes.json`, nothing published |
+| `ota-rollback.cjs --mode embedded`, open, close, open | Running **Built-in version** again (`eb084b2d...`) |
+
+Not covered: a store-installed (Play) build, the production signing key and production server. Repeat the last checklist item of
+section 11 after the first release.
