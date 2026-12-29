@@ -11,6 +11,7 @@ import { friendsLabel } from '@/components/cards/labels';
 import { AvatarStack } from '@/components/motion/AvatarStack';
 import { BurstButton } from '@/components/motion/BurstButton';
 import { Img } from '@/components/motion/Img';
+import { PlaceArt } from '@/components/motion/PlaceArt';
 import { Rail } from '@/components/motion/Rail';
 import { Badge, StatusBadge } from '@/components/ui/Badge';
 import { buttonClass } from '@/components/ui/Button';
@@ -26,12 +27,12 @@ import { safeExternalUrl } from '@/lib/seo';
 import { directionsHref, mapHref, MiniMap } from '../map/MiniMap';
 import { BackButton } from '../shared/BackButton';
 import { Breadcrumbs, type Crumb } from '../shared/Breadcrumbs';
+import { Gallery, galleryImages } from '../shared/Gallery';
 import { ReadMore } from '../shared/ReadMore';
 import { ReportButton } from '../shared/ReportButton';
 import { ShareButton } from '../shared/ShareButton';
 import { Attendees } from './Attendees';
 import { Comments } from './Comments';
-import { Gallery } from './Gallery';
 import { googleCalendarUrl } from './ics';
 import { eventTiming } from './timing';
 import { useAttendance } from './useAttendance';
@@ -230,7 +231,12 @@ export function EventScreen({ event, similar, breadcrumbs, cityName, now }: Even
       <Breadcrumbs items={breadcrumbs} label={t('discovery.city.breadcrumbs')} />
 
       <div className="relative -mx-4 overflow-hidden bg-sunken md:mx-0 md:rounded-xl">
-        <Gallery event={event} />
+        <Gallery
+          sharedId={event.id}
+          title={event.title}
+          images={galleryImages(event.cover, event.images)}
+          art={<PlaceArt seed={event.id} icon={event.category.icon} color={event.category.color} className="absolute inset-0" />}
+        />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-scrim/60 to-transparent" aria-hidden="true" />
         <div className="absolute start-3 top-3">
           <BackButton fallback={`/${event.citySlug}`} />
