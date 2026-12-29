@@ -47,6 +47,8 @@ export function useServerSync() {
   const userId = user?.id;
   useEffect(() => {
     if (!userId || !citySlug || !cityId || userCity === citySlug) return;
-    api.me.update({ cityId }).then(session.setUser).catch(() => undefined);
+    // Delayed so that a screen which saved the choice itself (and updated the profile) cancels this.
+    const timer = setTimeout(() => api.me.update({ cityId }).then(session.setUser).catch(() => undefined), 1500);
+    return () => clearTimeout(timer);
   }, [userId, citySlug, cityId, userCity]);
 }
