@@ -28,7 +28,7 @@ export function TopBar() {
         <CitySelector />
         <GlobalSearch className="ms-2 hidden max-w-xl flex-1 sm:block" />
         <div className="ms-auto flex items-center gap-0.5">
-          <Link href="/explore?focus=search" aria-label={t('nav.search')} className="press flex h-11 w-11 items-center justify-center rounded-full text-fg hover:bg-sunken sm:hidden">
+          <Link href="/search" aria-label={t('nav.search')} className="press flex h-11 w-11 items-center justify-center rounded-full text-fg hover:bg-sunken sm:hidden">
             <Search size={22} aria-hidden="true" />
           </Link>
           <LanguageToggle className="hidden sm:flex" />

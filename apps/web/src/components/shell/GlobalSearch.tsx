@@ -1,27 +1,15 @@
 'use client';
 
-import type { Suggestion } from '@irl/shared';
 import { useQuery } from '@tanstack/react-query';
 import { Search, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useCity } from '@/components/providers/MetaProvider';
+import { searchHref, suggestionHref } from '@/features/discovery/search/suggest';
 import { useI18n } from '@/i18n/client';
 import { track } from '@/lib/analytics';
 import { browserApi } from '@/lib/api/browser';
 import { cn } from '@/lib/cn';
-
-const ALLOWED_PATH = /^\/(explore(\?.*)?|[a-z0-9-]+\/(events|venues)\/[a-z0-9-]+)$/i;
-
-/** Where a suggestion leads. Only pages that exist are linked; everything else becomes a search on Explore. */
-export function suggestionHref(s: Suggestion): string {
-  if (s.path && ALLOWED_PATH.test(s.path)) return s.path;
-  return `/explore?q=${encodeURIComponent(s.label)}`;
-}
-
-export function searchHref(query: string): string {
-  return `/explore?q=${encodeURIComponent(query.trim())}`;
-}
 
 function useDebounced<T>(value: T, ms: number): T {
   const [debounced, setDebounced] = useState(value);
