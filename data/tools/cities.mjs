@@ -4,14 +4,14 @@ import path from 'node:path';
 import { TOOLS_DIR } from './lib.mjs';
 
 export const CITIES = {
-  blr: { name: 'Bengaluru', lat: 12.9716, lng: 77.5946, radiusKm: 40 },
-  bom: { name: 'Mumbai', lat: 19.076, lng: 72.8777, radiusKm: 45 },
-  del: { name: 'Delhi NCR', lat: 28.6139, lng: 77.209, radiusKm: 60 },
-  hyd: { name: 'Hyderabad', lat: 17.385, lng: 78.4867, radiusKm: 40 },
-  pnq: { name: 'Pune', lat: 18.5204, lng: 73.8567, radiusKm: 35 },
-  maa: { name: 'Chennai', lat: 13.0827, lng: 80.2707, radiusKm: 40 },
-  ccu: { name: 'Kolkata', lat: 22.5726, lng: 88.3639, radiusKm: 40 },
-  amd: { name: 'Ahmedabad', lat: 23.0225, lng: 72.5714, radiusKm: 35 },
+  blr: { name: 'Bengaluru', lat: 12.9716, lng: 77.5946, radiusKm: 40, pinZone: '5' },
+  bom: { name: 'Mumbai', lat: 19.076, lng: 72.8777, radiusKm: 45, pinZone: '4' },
+  del: { name: 'Delhi NCR', lat: 28.6139, lng: 77.209, radiusKm: 60, pinZone: '1' },
+  hyd: { name: 'Hyderabad', lat: 17.385, lng: 78.4867, radiusKm: 40, pinZone: '5' },
+  pnq: { name: 'Pune', lat: 18.5204, lng: 73.8567, radiusKm: 35, pinZone: '4' },
+  maa: { name: 'Chennai', lat: 13.0827, lng: 80.2707, radiusKm: 40, pinZone: '6' },
+  ccu: { name: 'Kolkata', lat: 22.5726, lng: 88.3639, radiusKm: 40, pinZone: '7' },
+  amd: { name: 'Ahmedabad', lat: 23.0225, lng: 72.5714, radiusKm: 35, pinZone: '3' },
 };
 
 export const CATEGORIES = ['music-concerts', 'nightlife', 'food-cafes', 'comedy', 'sports-fitness', 'tech-startups', 'art-culture', 'travel-outdoors', 'workshops', 'networking', 'college-events', 'free-activities'];

@@ -33,3 +33,7 @@ Owner: content (`data/**`, `docs/irl/CONTENT.md`, this file).
   Text pools exist: `cache/candidates/{comedy,music-concerts,nightlife,art-culture,networking,free-activities}-text.json` (pick with `<pool>:<idx>`).
   Visual review of `final-*.jpg`, to fix: art-culture-02 (watermark), nightlife-03 (brand logos), free-activities (4x same building), workshops 02/03 near-duplicates,
   music-concerts only 2.
+* Instance 6 (29 Dec): DONE. Reviewed all photos; removed a watermarked photo, a government banner, ad banners, two school buildings labelled as colleges,
+  a named artist's concert, a photo taken where signs forbid photography and near-duplicates; added Indian and clearer replacements (139 photos, 38.7 MB).
+  Fixed wrong coordinates (Nandi Hills, Bannerghatta, Pulicat, Sajnekhali), address noise and three Hindi agreement errors. Rebuilt CSVs; both verify scripts pass;
+  CONTENT.md section 8 written. Nothing else is pending.

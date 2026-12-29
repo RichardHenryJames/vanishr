@@ -37,7 +37,17 @@ for (const f of fs.readdirSync(OUT)) if (f.endsWith('.jpg')) fs.unlinkSync(path.
 
 const retrievedAt = new Date().toISOString().slice(0, 10);
 const hex = ({ r, g, b }) => '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
-const cleanAuthor = (s) => s.replace(/\s*\(talk\)\s*/gi, ' ').replace(/^User:/i, '').replace(/\s+/g, ' ').trim();
+// Commons "Artist" fields often carry wiki boilerplate (talk links, signature timestamps, "The original uploader was ...").
+const cleanAuthor = (s) =>
+  s
+    .replace(/\s*\(\s*talk\s*\)/gi, '')
+    .replace(/\s*\d{1,2}:\d{2}, \d{1,2} \w+ \d{4} \(UTC\)/, '')
+    .replace(/^The original uploader was (.+?)\s*\.?$/i, '$1')
+    .replace(/^User:/i, '')
+    .replace(/\(\s+/g, '(')
+    .replace(/\s+\)/g, ')')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 const manifest = [];
 for (const slot of slots) {

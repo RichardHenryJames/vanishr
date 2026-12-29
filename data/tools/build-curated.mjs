@@ -20,11 +20,17 @@ const csvCell = (v) => {
 };
 const csvLine = (cells) => cells.map(csvCell).join(',');
 
+// Municipal zones, wards and revenue divisions are not how people describe a place.
+const ADMIN_AREA = /\b(zone|ward|municipal corporation|metropolitan area)\b|taluka/i;
+
 // Street-level address from the OpenStreetMap record; falls back to "<locality>, <city>" when OSM has no road.
-function addressOf(a, locality, cityName) {
-  const area = a.suburb || a.neighbourhood || a.city_district || a.quarter || locality;
-  const town = a.city || a.town || a.village || a.county || cityName;
-  const parts = [a.road, area, town, a.postcode].filter(Boolean);
+function addressOf(a, locality, cityName, pinZone) {
+  const road = /^(pathway|footway)$/i.test(a.road ?? '') ? '' : a.road;
+  const area = [a.suburb, a.neighbourhood, a.city_district, a.quarter].find((v) => v && !ADMIN_AREA.test(v)) || locality;
+  const town = [a.city, a.town, a.village, a.county].find((v) => v && !ADMIN_AREA.test(v)) || cityName;
+  // OSM sometimes carries a PIN code from another state; the first digit of an Indian PIN is its postal zone.
+  const postcode = a.postcode?.startsWith(pinZone) ? a.postcode : '';
+  const parts = [road, area, town, postcode].filter(Boolean);
   const uniq = parts.filter((p, i) => parts.indexOf(p) === i);
   return uniq.length >= 2 ? uniq.join(', ') : `${locality}, ${cityName}`;
 }
@@ -47,7 +53,7 @@ for (const [code, city] of Object.entries(CITIES)) {
       description: p.en,
       category: p.category,
       venue: p.title.replace(/\s*\(.*?\)/g, ''),
-      address: addressOf(g.address, p.locality, city.name),
+      address: addressOf(g.address, p.locality, city.name, city.pinZone),
       locality: p.locality,
       lat: g.lat.toFixed(5),
       lng: g.lng.toFixed(5),

@@ -73,6 +73,7 @@ node search-commons.mjs <slot-id> ...         # candidates -> cache/candidates/<
 node contact-sheets.mjs --from=0 --per=8 <slot-id> [<slot-id>]   # numbered sheets in cache/sheets/ to look at
 # 2. record the chosen file titles with a short alt text in selection.json: { "<slot-id>": [ { "title": "File:...", "alt": "..." } ] }
 node build-photos.mjs                         # re-verifies licences, downloads, re-encodes, writes manifest.json + ATTRIBUTION.md
+node review-photos.mjs                        # sheets of the built photos in cache/sheets/final-<n>.jpg; look for watermarks and banners
 node verify-photos.mjs --online               # files, sizes, hashes, licences (also re-checked on Commons)
 node build-curated.mjs; node verify-curated.mjs
 ```
@@ -87,6 +88,11 @@ Every file is judged by eye on a contact sheet before it is selected (sharp, wel
 A suggestion is a real, public, well-known place that is always there (landmark, park, lake, market, museum, heritage site, promenade, viewpoint) or a nearby day-trip
 nature spot (`kind = outdoor`, within 120 km and never more than 3 times the city radius). It has **no date, no price, no hours** and is never promoted.
 The backend loads it as a venue plus an event with `confidence = 'suggestion'`; clients label it "Curated suggestion".
+
+How it is loaded (`irl-api/.../ingest/CuratedSuggestionLoader`): with `IRL_CURATED_AUTOLOAD=true` (see DEPLOYMENT.md) every `*.csv` in `data/curated`
+is read at startup, with photos from `data/photos`. `all-suggestions.csv` and the city files hold the same rows; loading both is harmless because rows are
+matched by city, venue and title. The loader stores `attribution` (the photo credit) on the venue and the media, and does not store `source_note`, so the
+app must show the OpenStreetMap credit itself.
 
 Demo vs suggestion vs confirmed:
 
@@ -109,7 +115,7 @@ UTF-8 without BOM, comma separated, `\n` line ends, RFC 4180 quoting (cells cont
 | `description` | Own wording, 2 to 3 factual sentences, 60 to 400 characters; no dates, years, prices, hours, URLs or digits (except "16th-century") |
 | `category` | One of the 12 category ids |
 | `venue` | Name of the venue to create (the title without a parenthetical) |
-| `address` | Street-level address assembled from OpenStreetMap address parts (falls back to `locality, City`) |
+| `address` | Street-level address assembled from OpenStreetMap address parts (falls back to `locality, City`); municipal zone or ward names and PIN codes from another postal zone are left out |
 | `locality` | Neighbourhood or town |
 | `lat`, `lng` | Decimal degrees, 5 places, from Nominatim; landmarks and venues lie within the city's `radius_km`, `outdoor` within `min(120, 3 x radius_km)` of the `irl.cities` centre |
 | `kind` | `landmark` (public place in the city), `outdoor` (day trip or nature spot), `venue` (museum or similar institution) |
@@ -157,6 +163,57 @@ Both exit with a non-zero code on any problem.
 Text is written natively (see "How Hindi is written" in the engineering notes and CONTRIBUTING rule 8): natural sentence order, common Hindi words, place names in Devanagari
 where established, no word-for-word translation. A native speaker should still skim it before launch.
 
-## 8. Current content
+## 8. Current content (29 December 2026)
 
-(Filled in at the end of the run: counts per category and per metro, total size, weak coverage.)
+### Photos
+
+139 files, 38.7 MB, all 1600 px wide and at most 441 KB: 43 category covers and 96 photos of 92 places.
+Licences: CC BY-SA 4.0 (68), CC BY-SA 3.0 (40), CC BY-SA 2.0 (9), CC BY 2.0 (8), CC BY 3.0 (5), CC BY 4.0 (4), Public domain (4), CC0 (1).
+
+| Category | Photos | Category | Photos |
+|---|---|---|---|
+| music-concerts | 3 | art-culture | 4 |
+| nightlife | 4 | travel-outdoors | 4 |
+| food-cafes | 4 | workshops | 4 |
+| comedy | 3 | networking | 4 |
+| sports-fitness | 3 | college-events | 3 |
+| tech-startups | 3 | free-activities | 4 |
+
+| Metro | Place photos | Places pictured | Suggestions | Suggestions with a photo |
+|---|---|---|---|---|
+| Bengaluru | 13 | 11 | 14 | 10 |
+| Mumbai | 12 | 12 | 14 | 10 |
+| Delhi NCR | 14 | 12 | 14 | 12 |
+| Hyderabad | 10 | 10 | 14 | 10 |
+| Pune | 10 | 10 | 14 | 10 |
+| Chennai | 11 | 11 | 14 | 11 |
+| Kolkata | 13 | 13 | 14 | 12 |
+| Ahmedabad | 13 | 13 | 14 | 13 |
+
+CSV rows: 8 city files of 14 rows each, `all-suggestions.csv` 112, `suggestions.hi.csv` 112.
+
+Suggestions by category: art-culture 62, travel-outdoors 25, free-activities 20, food-cafes 4, sports-fitness 1. The other seven categories have none, on
+purpose: they are mostly about events, and nothing is invented.
+
+### Weak coverage
+
+* 24 suggestions have no photo (for example St. Mary's Basilica Bengaluru, Church Street, Girgaum Chowpatty, Matheran, Chandni Chowk, Pataleshwar Caves,
+  Park Street, Sundarbans, Bhadra Fort). No suitable free photo was found or reviewed.
+* Several category covers were taken outside India (parts of music-concerts, nightlife, comedy, tech-startups, travel-outdoors and networking). Replace them with
+  Indian photos (own or permitted) when available.
+* `college-events` shows campuses only (no fest crowd); `sports-fitness` has no indoor or yoga picture; `sports-fitness-02` (marathon) is hazy.
+
+### Verification (29 December 2026)
+
+```
+verify-photos --online : online licence re-check done for 139 files; photos: 139 files, 38.7 MB; verify-photos: OK
+verify-curated         : 112 rows in 8 cities, 88 with a photo, 112 Hindi rows; verify-curated: OK
+```
+
+The CSVs were checked against `CuratedSuggestionLoader` by reading it (header names, category ids, coordinate limit of 3 x radius, `*.hi.csv` columns),
+not by running the backend.
+
+### To check before launch
+
+* Identifiable people at a distance in some covers (performers, dancers, a museum speaker, artisans, students): confirm the personality-rights position.
+* Licences are what the Commons uploader states; re-run `--online` before each release.

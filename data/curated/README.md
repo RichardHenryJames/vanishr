@@ -17,16 +17,16 @@ Columns of the English files, in this order:
 `city,title,description,category,venue,address,locality,lat,lng,kind,image_file,attribution,source_note`.
 The exact rules for every column are in [../../docs/irl/CONTENT.md](../../docs/irl/CONTENT.md) (section "CSV schema").
 
-## How an admin imports them
+## How they are imported
 
 The data model is: one **venue** (public place, coordinates, address) plus one `suggestion` event per row with **no date**, shown to users as a
-"Curated suggestion". Loading is done by the discovery stream's curated import (`irl-api/.../ingest`, see `docs/irl/API.md` "Demo and curated data"),
-which an admin runs from the admin area; it must:
+"Curated suggestion". The backend's `CuratedSuggestionLoader` (`irl-api/.../ingest`) does it at startup when `IRL_CURATED_AUTOLOAD=true`
+(see `docs/irl/DEPLOYMENT.md`):
 
-1. read the `<city>-suggestions.csv` for the chosen city (or `all-suggestions.csv`, where the `city` column routes each row);
-2. upsert on `city` + `title` (re-importing updates, never duplicates) and store `confidence = 'suggestion'`, `starts_at = null`;
-3. copy `image_file` from `data/photos/` into the media store together with `attribution` (display rule: see CONTENT.md);
-4. merge the Hindi text from `suggestions.hi.csv` by `city` + `title`.
+1. it reads every `*.csv` here (the `city` column routes each row);
+2. it is safe to run again: rows are matched by city, venue and title, and venues also by name within 250 m;
+3. `image_file` is copied from `data/photos/` into the media store with `attribution` (display rule: see CONTENT.md);
+4. the Hindi text from `suggestions.hi.csv` is merged by `city` + `title`.
 
 Note that the generic admin CSV importer (`POST /v1/admin/imports/csv`) has a different header (it is for dated events: `starts_at`, prices, booking URLs),
 so these files are **not** meant to be fed to it unchanged.

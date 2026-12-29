@@ -15,7 +15,7 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "attributionText": "Photo: Varun Shiv Kapur / CC BY 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "d7ed63b7235c2121296d82c6f2be22334bba65629a285376659a2c3d15ede80c"
   },
   {
@@ -25,17 +25,17 @@
     "place": null,
     "city": null,
     "subject": "Live music",
-    "alt": "A concert stage with a pianist and violinist under stage lights",
+    "alt": "A huge concert crowd facing a stage ringed by bright video screens and light towers",
     "width": 1600,
-    "height": 899,
+    "height": 1067,
     "dominantColor": "#080808",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_Simpson_and_Samvel_Yervinyan_perform_at_Yanni%27s_Concert_in_Bangalore_(India)_on_18-April-2014_as_part_of_Yanni%27s_2014_World_Tour.jpg",
-    "author": "Bodhisattva Dasgupta",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Bodhisattva Dasgupta / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "0cdf76798233d365a6a991d3937f0e28f007ae02b6cff2759850e4676c1e6aea"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_large_crowd_enjoys_a_music_concert_illuminated_by_colorful_lights_and_a_stunning_stage_display.jpg",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "attributionText": "Photo: Shixart1985 / CC BY 2.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "031faaa961feb742a17fcc49bc8ee9c5b624f1eac4132170f31b40086f024378"
   },
   {
     "file": "music-concerts-03.jpg",
@@ -53,7 +53,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: PinkBeachPlanet / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "2312c4907058226835e9f3e45e599b29bc5a39f151e4f9fd1360ca4ac16f2e44"
   },
   {
@@ -63,20 +63,39 @@
     "place": null,
     "city": null,
     "subject": "Nightlife",
-    "alt": "A cobbled street lined with lit-up restaurants and fairy lights at night",
+    "alt": "A city market square glowing with festival lights and traffic trails at night",
     "width": 1600,
     "height": 900,
-    "dominantColor": "#180808",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Restaurants,_Place_du_Tertre,_Paris_30_September_2019.jpg",
-    "author": "Pierre Blaché from Paris, France",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "attributionText": "Photo: Pierre Blaché from Paris, France / CC0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "4082ba586b4fbb412658d5e78bba3e05b1a298dce59f08c505c30448cb8fb68b"
+    "dominantColor": "#080808",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deewali_New_market.jpg",
+    "author": "Deepak sankat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionText": "Photo: Deepak sankat / CC BY-SA 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "264092d0e039882e01435d7a7e5d626b232e81da72d86ee2206393cb3004f863"
   },
   {
     "file": "nightlife-02.jpg",
+    "kind": "category",
+    "category": "nightlife",
+    "place": null,
+    "city": null,
+    "subject": "Nightlife",
+    "alt": "A waterside cafe terrace strung with warm bulbs at dusk",
+    "width": 1600,
+    "height": 1068,
+    "dominantColor": "#080808",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gelendzhik_resort._Lights_of_the_evening_cafe.jpg",
+    "author": "Александр Байдуков",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionText": "Photo: Александр Байдуков / CC BY-SA 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "bafb2612932381254ac16bd3409d81eaac7f717d444c567d6dc63e64322a1aa5"
+  },
+  {
+    "file": "nightlife-03.jpg",
     "kind": "category",
     "category": "nightlife",
     "place": null,
@@ -91,11 +110,11 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Aliva Sahoo / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "c0ebe4487928c02d5bca2dddfec6593d1be228552d8052fb186b14d5ec102f2e"
   },
   {
-    "file": "nightlife-03.jpg",
+    "file": "nightlife-04.jpg",
     "kind": "category",
     "category": "nightlife",
     "place": null,
@@ -110,7 +129,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: PattayaPatrol / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "6fc0bfcd785a6ac7e6536da3588282390c99785681d8278754e6c0877cb83566"
   },
   {
@@ -129,7 +148,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Anubhav Sarangi / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "2512560cb59c38dcfa59cf1207e80941c976ec7ccfab1f144db317345ea1c20a"
   },
   {
@@ -148,7 +167,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Jit.roy.chowdhury / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "0f98e576b2d9530965249f7bffab9c1d4a03d6c2e4c1e14e08b605d57217ee16"
   },
   {
@@ -167,7 +186,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Jit.roy.chowdhury / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "0ed6617195236c23f8473f6eafef757c155f69726b78d5408f88fb60cd2a27cc"
   },
   {
@@ -186,7 +205,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Aditya khulbe / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "8fb28c1127a540fe98d3f2315a9acfc31862f970dd1288e545dae0db0e99f537"
   },
   {
@@ -205,7 +224,7 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "attributionText": "Photo: Calebbbby / CC BY 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "3e116aa27fb33a9b3ffdcbfc405a39bb1c69113a7ac448cdd2f8954f247fe891"
   },
   {
@@ -224,7 +243,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Dubaicomedycom / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "49db6e7306bc3caa48107cb5d2abb49fe6fddd876425b249eb03259c569655c8"
   },
   {
@@ -234,17 +253,17 @@
     "place": null,
     "city": null,
     "subject": "Comedy",
-    "alt": "An empty comedy stage with a microphone and a stool under blue light",
+    "alt": "An audience watching an improv comedy troupe on a small library stage",
     "width": 1600,
-    "height": 1200,
+    "height": 1067,
     "dominantColor": "#080808",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stand-up_comedy_-_Stage.jpg",
-    "author": "Carlos Delgado",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Carlos Delgado / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "a50d6805110da486482522e24d6de26a76d48676e7b38c0969fe3844cec6fa3c"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Festiwal_S%C5%82owa_im._Jerzego_Pilcha_Granatowe_G%C3%B3ry_2025,_Wis%C5%82a,_Scenna_Biblio,_Teatr_Klancyk,_KsP_8203.jpg",
+    "author": "Krzysztof Popławski",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "attributionText": "Photo: Krzysztof Popławski / CC BY 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "135fa3f2879ad598303565c96c09aec0035bdbc404d4a59c61dab7abcdd583b0"
   },
   {
     "file": "sports-fitness-01.jpg",
@@ -262,7 +281,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Srinu.Mallampalli / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "8a7c32cd7bdf690b2cf60c66d9c17f0bb6677a019a7312eea41599444273c05b"
   },
   {
@@ -281,7 +300,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: mehul shah / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "41f8ace21c31fd923cc5ff16e09b6fffb7703f06609d0063d8e15870358dcdc7"
   },
   {
@@ -291,17 +310,17 @@
     "place": null,
     "city": null,
     "subject": "Sports and fitness",
-    "alt": "A cricket match on a green maidan with a stand in the background",
+    "alt": "Silhouettes of friends playing cricket under a dramatic sunset sky",
     "width": 1600,
-    "height": 902,
-    "dominantColor": "#b8c8c8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cricket_play_in_progress.JPG",
-    "author": "Pramod Kumra T.K.",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Pramod Kumra T.K. / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "5261b61addff85cfa0b589886b09907c136088db08a25960c55b1c9be6c3816f"
+    "height": 1046,
+    "dominantColor": "#080808",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cricket_%26_Nature.jpg",
+    "author": "Me.mhshovon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionText": "Photo: Me.mhshovon / CC BY-SA 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "410602147ed135d4a9e6a1246ae6018f782987db3acfcab8b6f06bd757eee5a8"
   },
   {
     "file": "tech-startups-01.jpg",
@@ -319,7 +338,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Vmuru / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "93e1df3247b5481eb9b2cd3acd7998eed1f418f6148917c06a4810230c3fab62"
   },
   {
@@ -338,7 +357,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Oluphisayo / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "fb44cdc8fbb7b1c850411b4f86f52a411eb79e6e603de60934037f9ffeeb9628"
   },
   {
@@ -357,11 +376,30 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: edulabsde / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "cb46365099561b76bf917fe477c41a80849d1d7f5b26746490fe0461a94ae61d"
   },
   {
     "file": "art-culture-01.jpg",
+    "kind": "category",
+    "category": "art-culture",
+    "place": null,
+    "city": null,
+    "subject": "Art and culture",
+    "alt": "Classical dancers in silk costumes posing before carved temple pillars at night",
+    "width": 1600,
+    "height": 1067,
+    "dominantColor": "#180808",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thanjavur,_Brihadishwara_Temple,_dance_(6851706080).jpg",
+    "author": "Arian Zwegers",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "attributionText": "Photo: Arian Zwegers / CC BY 2.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "13f72699c8046bf263bcb1c036e064e852ccbd1c939805375e447fe407f704e5"
+  },
+  {
+    "file": "art-culture-02.jpg",
     "kind": "category",
     "category": "art-culture",
     "place": null,
@@ -376,27 +414,8 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: WarmaFiesta / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "af6006bc2b5708c29dba6735cac5cd9e14e1642254d652c63ced6b576635d31c"
-  },
-  {
-    "file": "art-culture-02.jpg",
-    "kind": "category",
-    "category": "art-culture",
-    "place": null,
-    "city": null,
-    "subject": "Art and culture",
-    "alt": "The red sandstone facade of a modern art gallery with a white sculpture on the lawn",
-    "width": 1600,
-    "height": 900,
-    "dominantColor": "#c8d8f8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Gallery_of_Modern_Art_(NGMA),_New_Delhi.jpg",
-    "author": "BhuyanBhaskar",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "attributionText": "Photo: BhuyanBhaskar / CC BY 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "292cc09f679d64e0ded7676adaae40392b651310b76b983054fc887c753cf138"
   },
   {
     "file": "art-culture-03.jpg",
@@ -405,17 +424,17 @@
     "place": null,
     "city": null,
     "subject": "Art and culture",
-    "alt": "A dancer's hand with red-tinted fingertips forming a classical gesture",
+    "alt": "Visitors listening to a guided talk among sculptures at a museum exhibition",
     "width": 1600,
-    "height": 1200,
-    "dominantColor": "#b8a888",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hasthamudra18.JPG",
-    "author": "Aruna at ml.wikipedia",
+    "height": 1016,
+    "dominantColor": "#281818",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:N_ahuja_talk_exhibition_01.JPG",
+    "author": "Nomu420",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "attributionText": "Photo: Aruna at ml.wikipedia / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "b48074878da3b5b8f1f89e0632cd35702cfdeffe8b3b290acf9489fa6e4202d8"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo: Nomu420 / CC BY-SA 3.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "8d4431688c4148802923c12f909e1427825ba5ee8466dd37e4597676dae0292b"
   },
   {
     "file": "art-culture-04.jpg",
@@ -433,7 +452,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Nishasinghrai / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "d07e913d95fd87f9fc6690cc9c211b450d1a440587867732bd376709baedc7ae"
   },
   {
@@ -452,7 +471,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Trekyaarinews / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "a2a540934695dceeeb0266b4c8d6fc6bb748ce5db9cd0850d0897ad91fc3f2dc"
   },
   {
@@ -471,7 +490,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: AmxxmA / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "0dba9b3ca58fc971dd0dfae013c5e1497fbf64fc1336158e1027b9b398060fd0"
   },
   {
@@ -486,11 +505,11 @@
     "height": 1174,
     "dominantColor": "#282828",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tent_at_High_Shelf_Camp.jpg",
-    "author": "JJ Harrison ( https://www.jjharrison.com.au/ )",
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: JJ Harrison ( https://www.jjharrison.com.au/ ) / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "attributionText": "Photo: JJ Harrison (https://www.jjharrison.com.au/) / CC BY-SA 3.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
     "sha256": "f2d85c090570e861a6782f404b585ba9913c3449b96bc2a7e39943e8886a3e85"
   },
   {
@@ -509,7 +528,7 @@
     "license": "Public domain",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Backpacking_in_Grand_Teton_NP-NPS.jpg",
     "attributionText": "Photo: National Park Service / Public domain / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "5cf9702f3edb07e95a0b6ce58d22df76a41cf3741560293ce054b7d355633633"
   },
   {
@@ -528,7 +547,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Nikhilvrma / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "a0ecf8c147ae7a9a4aefb79d8efde8c0fb1d94e7f5ef4c4e06553b2e42bc23f8"
   },
   {
@@ -538,20 +557,39 @@
     "place": null,
     "city": null,
     "subject": "Workshops",
-    "alt": "Hands shaping a clay pot on a potter's wheel",
+    "alt": "Two artisans printing patterns onto fabric with wooden blocks",
     "width": 1600,
-    "height": 1200,
-    "dominantColor": "#787868",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Art_of_Pot_making_9.JPG",
-    "author": "Thamizhpparithi Maari",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Thamizhpparithi Maari / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "46c2e2274b6bd8ab191f27ed52c309fc6fef54e44d7a23d9ff08f81fa8428d9a"
+    "height": 1059,
+    "dominantColor": "#484848",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anokhi_Hand_Block.jpg",
+    "author": "Ketayun, Katz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionText": "Photo: Ketayun, Katz / CC BY-SA 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "03a2bc47ad110f272f3310d1ec8eb812fefd35724378d5ee7dfec5ad03555544"
   },
   {
     "file": "workshops-03.jpg",
+    "kind": "category",
+    "category": "workshops",
+    "place": null,
+    "city": null,
+    "subject": "Workshops",
+    "alt": "A handloom weaving a red floral pattern, with the weaver's hand on the cloth",
+    "width": 1600,
+    "height": 1200,
+    "dominantColor": "#989898",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hand_loom_Weaving_in_Hooghly_District_23.jpg",
+    "author": "Tarunsamanta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionText": "Photo: Tarunsamanta / CC BY-SA 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "931529f1bc1bab2b077b9a931d9a0dab371539dfbbe51d8d3f0962eee59661c2"
+  },
+  {
+    "file": "workshops-04.jpg",
     "kind": "category",
     "category": "workshops",
     "place": null,
@@ -566,27 +604,8 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Ekabhishek / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "3d8ea67512f2b90ae6fa6f13d9a1d76848df11bdad139a2f4072ad27f5b2ec74"
-  },
-  {
-    "file": "workshops-04.jpg",
-    "kind": "category",
-    "category": "workshops",
-    "place": null,
-    "city": null,
-    "subject": "Workshops",
-    "alt": "Shelves of colourful hand-painted ceramic jars",
-    "width": 1600,
-    "height": 763,
-    "dominantColor": "#080808",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_pottery_from_Jaipur_2.jpg",
-    "author": "Atcelsius",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "attributionText": "Photo: Atcelsius / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "99393d9aa59a6813974cfcf39377dc6d774879e0b89286ae8d65df75d0416ede"
   },
   {
     "file": "networking-01.jpg",
@@ -595,20 +614,58 @@
     "place": null,
     "city": null,
     "subject": "Networking and meetups",
-    "alt": "A board game laid out on a wooden table during a game night",
+    "alt": "People chatting in small groups outside a conference venue during a break",
     "width": 1600,
-    "height": 1200,
-    "dominantColor": "#784828",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ave_Caesar_board_game.jpg",
-    "author": "JIP",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: JIP / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "748b4fd6ec65e7a9bf43b39a3350f3434ba6ea85bd7faf52c7c0ce4b4a106247"
+    "height": 1067,
+    "dominantColor": "#b8c8d8",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee_break_(21621491816).jpg",
+    "author": "International Conference Intelligent Transportation",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attributionText": "Photo: International Conference Intelligent Transportation / CC BY-SA 2.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "bf923a2d063a8d269e2ebe59fa4d60cb772517b6680efed007adc5d718d94929"
   },
   {
     "file": "networking-02.jpg",
+    "kind": "category",
+    "category": "networking",
+    "place": null,
+    "city": null,
+    "subject": "Networking and meetups",
+    "alt": "A small group in conversation, seated in a circle at a meetup",
+    "width": 1600,
+    "height": 1067,
+    "dominantColor": "#584848",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alan_Schaaf,_Imgur_Founder,_in_Wellington_for_TEDxWellington_%26_more_(14935331300).jpg",
+    "author": "US Embassy from New Zealand",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Alan_Schaaf,_Imgur_Founder,_in_Wellington_for_TEDxWellington_%26_more_(14935331300).jpg",
+    "attributionText": "Photo: US Embassy from New Zealand / Public domain / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "d1e5c8a277a489a6c74d95aa334ab430b4364e6adcffdc3ac15265ba1cc53632"
+  },
+  {
+    "file": "networking-03.jpg",
+    "kind": "category",
+    "category": "networking",
+    "place": null,
+    "city": null,
+    "subject": "Networking and meetups",
+    "alt": "An audience listening to two speakers in a bright loft space",
+    "width": 1600,
+    "height": 831,
+    "dominantColor": "#080808",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alan_Schaaf,_Imgur_Founder,_in_Wellington_for_TEDxWellington_%26_more_(14935426148).jpg",
+    "author": "US Embassy from New Zealand",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Alan_Schaaf,_Imgur_Founder,_in_Wellington_for_TEDxWellington_%26_more_(14935426148).jpg",
+    "attributionText": "Photo: US Embassy from New Zealand / Public domain / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "012b8496ba5e2a42fe093cb09173de2f1b12009add496c445c9e6867937b4248"
+  },
+  {
+    "file": "networking-04.jpg",
     "kind": "category",
     "category": "networking",
     "place": null,
@@ -623,27 +680,8 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: JIP / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "c0572b9a2d335af0a3ca911eb208b108bfe19a324b891ef36fe1099e3585bb37"
-  },
-  {
-    "file": "networking-03.jpg",
-    "kind": "category",
-    "category": "networking",
-    "place": null,
-    "city": null,
-    "subject": "Networking and meetups",
-    "alt": "A board game on a table lit by warm light with drinks beside it",
-    "width": 1600,
-    "height": 1200,
-    "dominantColor": "#080808",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22RELAPSE%22_Game_Copyright_6-24-85_,U.S.A..jpg",
-    "author": "Alan Krueger",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "attributionText": "Photo: Alan Krueger / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "50ab5cf02ddc1ea83598f6c9ee7f0a1ad31bcdddb2f876a1640d478935aa89d9"
   },
   {
     "file": "college-events-01.jpg",
@@ -661,7 +699,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Iitduser / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "72409492562d6d34988a4a14e765ae64915d2e6b425ee0b0dfde31418b24bfc7"
   },
   {
@@ -671,39 +709,20 @@
     "place": null,
     "city": null,
     "subject": "College events",
-    "alt": "A red-brick college building with arched verandas and a flight of steps",
+    "alt": "A university campus courtyard with garden beds and brick buildings at sunset",
     "width": 1600,
     "height": 1200,
-    "dominantColor": "#080808",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B4%97%E0%B4%B5._%E0%B4%AE%E0%B5%8B%E0%B4%A1%E0%B5%BD_%E0%B4%AC%E0%B5%8B%E0%B4%AF%E0%B5%8D%E0%B4%B8%E0%B5%8D_%E0%B4%8E%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B5%8D.%E0%B4%8E%E0%B4%B8%E0%B5%8D.%E0%B4%8E%E0%B4%B8%E0%B5%8D,_%E0%B4%A4%E0%B5%88%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BE%E0%B4%9F%E0%B5%8D_z11.jpg",
-    "author": "Anish nellickal",
+    "dominantColor": "#887868",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ashoka_University_Campus.jpg",
+    "author": "Arora.prianca",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "attributionText": "Photo: Anish nellickal / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "03491bd50b42d2c70c85608e3ecb0a2f825a61cf38fa171ab8c609ae4113831f"
+    "attributionText": "Photo: Arora.prianca / CC BY-SA 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "d39310d6835e17216ed5eaf4b7fe0a02d154179587afa45e8f0b934c4b697b61"
   },
   {
     "file": "college-events-03.jpg",
-    "kind": "category",
-    "category": "college-events",
-    "place": null,
-    "city": null,
-    "subject": "College events",
-    "alt": "A white college building with a central tower and arched entrance",
-    "width": 1600,
-    "height": 1200,
-    "dominantColor": "#c8c8c8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DPS_Azaad_Nagar_01.JPG",
-    "author": "Aks2103",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Aks2103 / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "cfef9f3eadf381d1e7f87b3b61d5eaabf92edf07da2ab84fd8ae0ed049d09523"
-  },
-  {
-    "file": "college-events-04.jpg",
     "kind": "category",
     "category": "college-events",
     "place": null,
@@ -718,7 +737,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Christopher J. Fynn / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "0d7d77d3fb94053f04ffada26c26a706ea2d386eccbcbb21635de124eeb193df"
   },
   {
@@ -737,7 +756,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Slyronit / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "cd51b296d022e90c13719428aa4644370aff6590e4a7c9ada0fbed7ad9113a02"
   },
   {
@@ -747,17 +766,17 @@
     "place": null,
     "city": null,
     "subject": "Free activities",
-    "alt": "A garden path leading to an ornate park bandstand",
+    "alt": "A person sitting by the sea watching the sun go down",
     "width": 1600,
-    "height": 1213,
-    "dominantColor": "#c8d8e8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Band-Stand-Cubbon-Park-Bengaluru-karnataka-India.jpg",
-    "author": "N. Vivekananthamoorthy",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "attributionText": "Photo: N. Vivekananthamoorthy / CC BY 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "6a8fe8dbaee30393015eef887bce9790b6f4f3e0ab3ecbf8e6ab47341a2f7299"
+    "height": 1064,
+    "dominantColor": "#585848",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Introspection_-_Sunset.jpg",
+    "author": "Jineshpanchal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attributionText": "Photo: Jineshpanchal / CC BY-SA 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "b10b262f8c19b577ecf161994c1daffad2814966a7c4a9954897fa878dff62d6"
   },
   {
     "file": "free-activities-03.jpg",
@@ -766,17 +785,17 @@
     "place": null,
     "city": null,
     "subject": "Free activities",
-    "alt": "A goose at the edge of a green park lake",
+    "alt": "A long string of colourful kites flying against a blue sky",
     "width": 1600,
     "height": 1200,
-    "dominantColor": "#184808",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_at_Lodhi_Gardens.jpg",
-    "author": "Hemant banswal",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "attributionText": "Photo: Hemant banswal / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "681cd4e4bbbf627180843aa38d5ca6da74243bfb5258f114f950425dfb55c086"
+    "dominantColor": "#7898b8",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Festival_of_kite_flying._-_panoramio_(1).jpg",
+    "author": "pradeep kumar chatte…",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "attributionText": "Photo: pradeep kumar chatte… / CC BY 3.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "bf737f0e86909a383e5bef90d0e869dbccbb9228c262515329a1cb76e783f85b"
   },
   {
     "file": "free-activities-04.jpg",
@@ -794,7 +813,7 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "attributionText": "Photo: sara marlowe / CC BY 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "ce33ad5bf417782b60b483c17ea6425cc1af1c025e8dd28020ddcad6398feecd"
   },
   {
@@ -813,7 +832,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Augustus Binu / www.dreamsparrow.net / facebook / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "c2f4f8d6da30c0b85596c08369ab9ed81ff4b2ad8f1a0be33cc766f05706bf81"
   },
   {
@@ -832,7 +851,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Yercaud-elango / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "ac1edb622f669180d44db0f7b90c7c357f5566bc9c661ec1b8ae4e4de51f34b9"
   },
   {
@@ -842,39 +861,20 @@
     "place": "lalbagh",
     "city": "blr",
     "subject": "Lalbagh Botanical Garden",
-    "alt": "Flower-covered garden arches in Lalbagh Botanical Garden, Bengaluru",
-    "width": 1400,
-    "height": 1050,
-    "dominantColor": "#181818",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bonsai_Park_in_Lalbagh_1.jpg",
-    "author": "Batthini Vinay Kumar Goud",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "attributionText": "Photo: Batthini Vinay Kumar Goud / CC0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "d5cd1cc01f41bd59d6bc6e886810a28d2475b869423decf61ba76d79b08d4502"
+    "alt": "The Glass House in Lalbagh Botanical Garden, Bengaluru",
+    "width": 1600,
+    "height": 1200,
+    "dominantColor": "#f8f8f8",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glass_house_in_Lalbagh,_Bangalore.JPG",
+    "author": "Kprateek88",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "attributionText": "Photo: Kprateek88 / CC BY-SA 3.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "6c83ddeb9a944ccac53f384c87803fb7837221031d8b34e650fe4daa898c3998"
   },
   {
     "file": "bangalore-palace-01.jpg",
-    "kind": "place",
-    "category": null,
-    "place": "bangalore-palace",
-    "city": "blr",
-    "subject": "Bangalore Palace",
-    "alt": "Bangalore Palace, Bengaluru",
-    "width": 1600,
-    "height": 898,
-    "dominantColor": "#f8f8f8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangalore_palace_koushik.JPG",
-    "author": "Koushik255",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Koushik255 / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "e1d52421c82f1d97084726c3b430433f7aef8cabb4c97894537191b9813888f0"
-  },
-  {
-    "file": "bangalore-palace-02.jpg",
     "kind": "place",
     "category": null,
     "place": "bangalore-palace",
@@ -889,7 +889,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: SMit224 / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "b7b2c3780215fb58e3d46d5a8de3f871260a6d04a6ba0f72c67a6734dc2b5055"
   },
   {
@@ -908,27 +908,8 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "attributionText": "Photo: Saad Faruque from Bangalore, India / CC BY 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "4b5e7d240aeaa2eaf0e0ec6a5221cd51f09765a3ce13c92cfad1cd1e66fb6bbe"
-  },
-  {
-    "file": "ulsoor-lake-02.jpg",
-    "kind": "place",
-    "category": null,
-    "place": "ulsoor-lake",
-    "city": "blr",
-    "subject": "Ulsoor Lake (Halasuru Lake)",
-    "alt": "Ulsoor Lake (Halasuru Lake), Bengaluru",
-    "width": 1600,
-    "height": 1200,
-    "dominantColor": "#a8b8d8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ulsoor_Lake_in_the_Evening.jpg",
-    "author": "Swaminathan",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "attributionText": "Photo: Swaminathan / CC BY 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "813635bda90fc80254d1710aec40d82858b00ec6274fcc74cc6ec1c5de5977ee"
   },
   {
     "file": "vidhana-soudha-01.jpg",
@@ -946,7 +927,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: iMahesh / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "b555b09eadd2856ee2801864a3cee2fcc978f3cc9529d9c5364101d71c292b4c"
   },
   {
@@ -965,7 +946,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Yashaswi.jayakumar / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "65192589fcd9c59029c0a0644d70e766d1d29cbab83c9f558b3f5b1d3e8270b5"
   },
   {
@@ -975,36 +956,17 @@
     "place": "nandi-hills",
     "city": "blr",
     "subject": "Nandi Hills",
-    "alt": "Nandi Hills, Bengaluru",
+    "alt": "Sunrise over a sea of clouds seen from Nandi Hills, Bengaluru",
     "width": 1600,
-    "height": 1047,
-    "dominantColor": "#c8d8e8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kgb_1H.jpg",
-    "author": "Karthik.kgb1",
+    "height": 730,
+    "dominantColor": "#9898a8",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun_rising_over_a_blanket_of_clouds,_Nandi_Hills,_Karnataka_(edit).jpg",
+    "author": "Sri Chakra Pranav, edited by UnpetitproleX",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "attributionText": "Photo: Karthik.kgb1 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "7bd9c0a1ebc70df5e2fa73da7b2224bdfefabe8113a7b1af3f1d2b0e2e0ac489"
-  },
-  {
-    "file": "nandi-hills-02.jpg",
-    "kind": "place",
-    "category": null,
-    "place": "nandi-hills",
-    "city": "blr",
-    "subject": "Nandi Hills",
-    "alt": "Nandi Hills, Bengaluru",
-    "width": 1600,
-    "height": 1200,
-    "dominantColor": "#28c8f8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naked_Mountains.jpg",
-    "author": "Lijith.l7",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "attributionText": "Photo: Lijith.l7 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "4cfa9ba39ee8215a00299dd8399656cfea990f3a4f821dee7f15f4f6d073d8e6"
+    "attributionText": "Photo: Sri Chakra Pranav, edited by UnpetitproleX / CC BY-SA 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "0d194fa5dba9802651c8dba5398655b08a830461008c64b82b31b6076cacb0fb"
   },
   {
     "file": "sankey-tank-01.jpg",
@@ -1022,7 +984,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Nvvchar / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "03777fd36c3a24fa2cedd0f14ed80bd805cc5610e9b371ac29b81ccbe3e1dd95"
   },
   {
@@ -1041,27 +1003,8 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Pavithrah / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "48e891fc19a7bebe3fb0091d88cd714cd245e2e314a68a2f44567a24dbef4f02"
-  },
-  {
-    "file": "tipu-sultans-summer-palace-02.jpg",
-    "kind": "place",
-    "category": null,
-    "place": "tipu-sultans-summer-palace",
-    "city": "blr",
-    "subject": "Tipu Sultan's Summer Palace",
-    "alt": "Tipu Sultan's Summer Palace, Bengaluru",
-    "width": 1600,
-    "height": 1200,
-    "dominantColor": "#080808",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tipu_Sultan%27s_palace_in_Bangalore._01.jpg",
-    "author": "Pinakpani",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "attributionText": "Photo: Pinakpani / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "40226f1dfb588026e8736ce034858186f61892fd7e341bf3d78a87e2834fd878"
   },
   {
     "file": "bangalore-skyline-01.jpg",
@@ -1079,27 +1022,8 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: KshitizBathwal / Skyscape Photography / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "3debe173f660d8614351b850eab155dcecc687fc788b46c3c16e74b14d39116b"
-  },
-  {
-    "file": "bangalore-skyline-02.jpg",
-    "kind": "place",
-    "category": null,
-    "place": "bangalore-skyline",
-    "city": "blr",
-    "subject": "Bengaluru skyline",
-    "alt": "Bengaluru skyline",
-    "width": 1600,
-    "height": 1200,
-    "dominantColor": "#c8c8d8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:UB_City,_Bangalore.JPG",
-    "author": "Prateek Karandikar",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "attributionText": "Photo: Prateek Karandikar / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "e706c77bd9017a18b13e64a3c7b522421132e490f6686b385d7ac040c8c04522"
   },
   {
     "file": "bull-temple-01.jpg",
@@ -1108,36 +1032,17 @@
     "place": "bull-temple",
     "city": "blr",
     "subject": "Dodda Basavana Gudi (Bull Temple)",
-    "alt": "Dodda Basavana Gudi (Bull Temple), Bengaluru",
-    "width": 1600,
-    "height": 1071,
-    "dominantColor": "#f8f8f8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Big_Bull_Temple,_Dodda_Ganeshana_Gudi,_Bangalore,_India_-_20130526-04.JPG",
-    "author": "Smuconlaw",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Smuconlaw / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "c5f50bad29c59bf767bf24988324dea55ba267322ac3b346f20074e1bdb25436"
-  },
-  {
-    "file": "st-marys-basilica-blr-01.jpg",
-    "kind": "place",
-    "category": null,
-    "place": "st-marys-basilica-blr",
-    "city": "blr",
-    "subject": "St. Mary's Basilica, Bengaluru",
-    "alt": "St. Mary's Basilica, Bengaluru",
+    "alt": "Carved white temple tower at the Bull Temple, Bengaluru",
     "width": 1600,
     "height": 1200,
-    "dominantColor": "#888888",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Mary%27s_Basilica_Bangalore.jpg",
-    "author": "Tinucherian ( talk )",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Tinucherian ( talk ) / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "00f736ca682ef9460a8ec3c4d77003c4417eea58d9480964691dcefa13824fc3"
+    "dominantColor": "#c8d8e8",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bull_Temple,_Bangalore,_India.jpg",
+    "author": "Marc Smith",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attributionText": "Photo: Marc Smith / CC BY-SA 2.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "5c5b85e7df50abd27b626bd13b0b6899bb8bf3ceabbd530890fcf8ea5ead4163"
   },
   {
     "file": "savandurga-01.jpg",
@@ -1155,7 +1060,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Pravega / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "3eeeb56823a9160fb8bf412015d73966b7e5ca88a2832f8de010ba3513ace5fe"
   },
   {
@@ -1174,7 +1079,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Satyabrata Nanda / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "b9ef7ea3a61d1b42f963108fdca37e48391ae9b152d9346d8a7455155999e2c0"
   },
   {
@@ -1193,7 +1098,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Dr Vikramjit Kakati / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "98280f18d66ac83920ee0c1f8b97c90f9823e46278979b6c1ae24615013d254a"
   },
   {
@@ -1212,7 +1117,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Shaileshsonare / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "0de6d1d32de8b68cdb098ce2bad543e389f150a25e7bab9c45f2becaf32cb0ea"
   },
   {
@@ -1231,7 +1136,7 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "attributionText": "Photo: Humayunn Peerzaada AKA HumFur from Mumbai, India / CC BY-SA 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "bb5b5341feeef6ad967f441f3bdcd91a4eb61af76a1c2314a6d304cb416b2a86"
   },
   {
@@ -1250,7 +1155,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Rutiknatekar / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "8cca98af634df06296d9a9ecce3b099a9a7d9f3423860e92aad4c561e6927392"
   },
   {
@@ -1269,8 +1174,27 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "attributionText": "Photo: Philip Larson / CC BY-SA 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "d0a6d9ceb70b3e3e35e33968be4b2526bff9b6783fcc63a74930a5c769cf2b39"
+  },
+  {
+    "file": "juhu-beach-01.jpg",
+    "kind": "place",
+    "category": null,
+    "place": "juhu-beach",
+    "city": "bom",
+    "subject": "Juhu Beach",
+    "alt": "Sunset reflected on the wet sand of Juhu Beach, Mumbai",
+    "width": 1600,
+    "height": 899,
+    "dominantColor": "#684838",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juhu_Beach_Mumbai_(165105147).jpeg",
+    "author": "Vasiliy Baryshnikov",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo: Vasiliy Baryshnikov / CC BY-SA 3.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "52556f03673848c65277b3dda7dec621fe27427df6249ca46a9620dbfe41c9ea"
   },
   {
     "file": "rajabai-clock-tower-01.jpg",
@@ -1288,7 +1212,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Ronakshah1990 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "dfce7a9e25e3846cb77643977217faa91f4c43d18105c40a788d407bcfddfa27"
   },
   {
@@ -1307,7 +1231,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Patrice78500 / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "21731eb0f7e62f15c7f4bc6a2caf1315ccc8aa22e89a4620cf0f827c024c820e"
   },
   {
@@ -1326,7 +1250,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Devansh15 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "07d7900ea885c3d66a16a8b7e480dc004fe6d499f18598b400869a20952123f9"
   },
   {
@@ -1345,7 +1269,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Anoop Ravi / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "9a184ce3e19cd9ac40bd87c934309f67b33f74e9369146757bb56bd930ccd84b"
   },
   {
@@ -1364,7 +1288,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: AlishaAWM / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "87381483d34fe4fd3a0ff879e4cd46f772969603f22dc2b28a626136caadf879"
   },
   {
@@ -1383,7 +1307,7 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "attributionText": "Photo: Ashwin Kumar from Bangalore, India / CC BY-SA 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "ce439235968aa204e9f20980d684215da32cff8980c26af12dac5175faece7e4"
   },
   {
@@ -1402,7 +1326,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Benison / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "a6221bff4317e562df55f11f9d9a2421e904937d83ed3ccf5334a824d1000bc7"
   },
   {
@@ -1421,7 +1345,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Shagil Kannur / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "6a1df68bc4b6df146ed2072b1afe71bb6f4fd58661135927306865b4c4f59c71"
   },
   {
@@ -1440,7 +1364,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Himeshrahi / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "07f193b82616bfd4d13ae34d3556083949abbeb41560223f0b31285884f227df"
   },
   {
@@ -1459,7 +1383,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: PerSona77 / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "9e4841eaf7dd6c941f41a3229f43bbcdc4fd323e73df0ebe1b62e5aa382bc557"
   },
   {
@@ -1478,7 +1402,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Khanshahab06 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "33af3ec17d41fc8395d186714030094f15cd6e541722cd3762646e1b7281fc27"
   },
   {
@@ -1493,11 +1417,11 @@
     "height": 1071,
     "dominantColor": "#6898b8",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lotus_temple_Delhi.jpg",
-    "author": "The original uploader was Nikkul at English Wikipedia .",
+    "author": "Nikkul at English Wikipedia",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "attributionText": "Photo: The original uploader was Nikkul at English Wikipedia . / CC BY-SA 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "attributionText": "Photo: Nikkul at English Wikipedia / CC BY-SA 2.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
     "sha256": "b6ee6f07417e3b3ef883a5d1e384333fea17c8d7d392f70a365c2c4a59283ac9"
   },
   {
@@ -1516,7 +1440,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Bikashrd / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "ce31e26e8ad128b852dcf24d357469088cf7d04cb2754871c0f78cda735c8108"
   },
   {
@@ -1535,7 +1459,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Amaninder / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "64b6817dcda63bb40115a2361d9818233e6d597882810eaf9e2401e1a92b68cf"
   },
   {
@@ -1554,7 +1478,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Ishankaul92 / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "dc84f3e594227ffe97483ac803414a596594ac3416884d43f697c9f025b4d432"
   },
   {
@@ -1573,7 +1497,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: AKS.9955 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "cb8bbed8cb0e8b8e795add1c204492927e34e786ee370160e76f6c75166425d1"
   },
   {
@@ -1592,7 +1516,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Ankit1142 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "d92a076636c62eba1a32bc8fa0fb3c9aae82a692f42010e8e8a96b6641f9430b"
   },
   {
@@ -1611,7 +1535,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Adil Ali / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "1d927d31f0cdb04b0427ec953d53210e68a409e1e1722e3a8bedca8ef8bb5025"
   },
   {
@@ -1626,11 +1550,11 @@
     "height": 1061,
     "dominantColor": "#f8f8f8",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_tombs_in_Hauz_Khas.JPG",
-    "author": "Nvvchar ( talk )",
+    "author": "Nvvchar",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Nvvchar ( talk ) / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "attributionText": "Photo: Nvvchar / CC BY-SA 3.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
     "sha256": "1c690f5969de3537c34e8f9fff48dfa02181f98754326d7972d62b8728dd2dab"
   },
   {
@@ -1649,7 +1573,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Kavali Chandrakanth KCK / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "038d07b7440e7ab5c871eddc55e4f92d9e581f4b7ac07c8ee932073f6a6f4900"
   },
   {
@@ -1668,7 +1592,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: iMahesh / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "4b9b45e1c8650470d3aad37a760318c675f6493750e885165301a8548de3ba71"
   },
   {
@@ -1687,7 +1611,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Bernard Gagnon / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "d781cca2a98dfae4614f28641d6798c7c19cc30e0ec4579df0f8310471ac657b"
   },
   {
@@ -1706,7 +1630,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Donvikro / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "450f1b0a30568db263bc1fa9c32da2ad488c73089f63a1a1d4bb3e2ab321ff51"
   },
   {
@@ -1725,7 +1649,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Alaka123 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "f46c572f9aafe4427ee174244c3b7c3780c8b0a0f956ac0b34b66628c59f823d"
   },
   {
@@ -1744,7 +1668,7 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "attributionText": "Photo: Sailko / CC BY 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "a46f47cbbbd57eaab20ef74a92d292188d6ce84169177f138b0dd5e6ef1f8c1d"
   },
   {
@@ -1763,7 +1687,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Nikhilb239 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "347a612315fe519538772f56575a8143b0b3f3fd7a99f70497c38f8598a36521"
   },
   {
@@ -1782,7 +1706,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Suraj Garg / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "e084f56f6a687c851e34564c08b2ce10db5e703274c67fc0a791f0c7c8b1b99b"
   },
   {
@@ -1801,7 +1725,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Gnareshredddy / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "e23af2ceefd728f15a2f46b72937f5b484303f40feb871cc0dd987f318dea93d"
   },
   {
@@ -1820,7 +1744,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Pinakpani / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "75e5313e24680efcadc5c294b0f956c0986e435daa22a107eaec4e60f9372028"
   },
   {
@@ -1839,7 +1763,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Aakash.gautam / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "26299aef6ad29c918b630408c7dc37246e7034e8d3e1c0bcd3818b3ce9d8933e"
   },
   {
@@ -1858,7 +1782,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Akshat.saxena21 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "87f211c7b2e3cefcbe6776352be815f35b90e4604120d5de8a515281058cb9e9"
   },
   {
@@ -1877,7 +1801,7 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "attributionText": "Photo: SasmitV / CC BY 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "4f839b774764dd8dcf3ffc71e521427e36af2442e404a11fb871b8f2f88bf6c0"
   },
   {
@@ -1896,7 +1820,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Siddhesh Nampurkar / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "1bd7213d610886680cc8d5535fe7c85d8105fb9da92d6c8502a179ed4094c6e3"
   },
   {
@@ -1915,7 +1839,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Meghavbafana / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "e225b5bc4bfdea5d4aa5e38d60f9f366350244b9209c7ee50ebc6692e39291d4"
   },
   {
@@ -1934,7 +1858,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Rangan Datta Wiki / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "458f0bfc27e5be2f682e7c77ab86e3887af2ab1da5a4eb813fad1630e611c6ce"
   },
   {
@@ -1953,7 +1877,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Sachin More / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "4b9e856aaa5d760521740102643f14387e1f7c46d5fbef5b5ace8a3d6e742155"
   },
   {
@@ -1972,7 +1896,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "attributionText": "Photo: Advaitk at English Wikipedia / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "b7e2692b350f7d34cca2b6b9362012b9db5d81ab486db7413f48eb11cbb4d8b6"
   },
   {
@@ -1991,7 +1915,7 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "attributionText": "Photo: DesiBoy101 / CC BY 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "1f867dd3dc34b3a807ae7d7de954bf08e5534e7898cdf55c8a1adff59ff73aa2"
   },
   {
@@ -2010,7 +1934,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: L Ram Vidhya Sagar / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "a7cc60b3e967f77f58e94caae179b7b74ee7c3408b8cc88691e4164feda6e3e9"
   },
   {
@@ -2029,7 +1953,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Arupparia / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "6c3417f064e1797717c1f4f8d529ffee3f989552455ac661632a6668a1e2fd02"
   },
   {
@@ -2048,7 +1972,7 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "attributionText": "Photo: G V Balasubramanian / CC BY-SA 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "d13004a8c49cd4dcb2cd859595e4316efab3874fd62aef5ceaba103fafe7eff6"
   },
   {
@@ -2067,7 +1991,7 @@
     "license": "Public domain",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fort_St._George,_Chennai_2.jpg",
     "attributionText": "Photo: L.vivian.richard at English Wikipedia / Public domain / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "ad15a2bbbdf1f46af2e6965039b456841cf459a279c20e28ca987ce90897499b"
   },
   {
@@ -2086,7 +2010,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Mamichaelraj / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "1bc80b94398b41b4c42634f89d5ac4c28e3a993e58a84a1b252c9dceb0886407"
   },
   {
@@ -2105,7 +2029,7 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "attributionText": "Photo: Richard Mortel from Riyadh, Saudi Arabia / CC BY 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "f93b3c5471b3388fc0a9d1427ad96c66e88b05a79917527c960079d879acc05e"
   },
   {
@@ -2124,7 +2048,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Sara13891 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "6f7b8addf3867946eeca16c5abda4556905b8a8c7aecb24f6c6f485ca94f00a6"
   },
   {
@@ -2139,11 +2063,11 @@
     "height": 1198,
     "dominantColor": "#88a8b8",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valluvar_Kottam_terrace_reflection.JPG",
-    "author": "Surajram ( talk ) 19:51, 23 September 2010 (UTC)",
+    "author": "Surajram",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: Surajram ( talk ) 19:51, 23 September 2010 (UTC) / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "attributionText": "Photo: Surajram / CC BY-SA 3.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
     "sha256": "34d7426148082c2fbe53f9a4f3ff32f70aa4917aa2a45d92a01e43ef594efa89"
   },
   {
@@ -2155,15 +2079,15 @@
     "subject": "Chennai Central railway station",
     "alt": "Chennai Central railway station",
     "width": 1600,
-    "height": 1067,
-    "dominantColor": "#3868a8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chennai_Central_side.jpg",
-    "author": "This Image was created by User:PlaneMad . If you are using the image under the creative commons share alike license please credit the photo CC-by-sa PlaneMad/Wikimedia and include a link to this page. No explicit permission is needed from me, but id appreciate an email if my work has been of help to you. If you dont want to release your work under a creative commons license, please mail me at arun.planemad@gmail.com or catch me at my Website to negotiate a custom license as per your needs.",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attributionText": "Photo: This Image was created by User:PlaneMad . If you are using the image under the creative commons share alike license please credit the photo CC-by-sa PlaneMad/Wikimedia and include a link to this page. No explicit permission is needed from me, but id appreciate an email if my work has been of help to you. If you dont want to release your work under a creative commons license, please mail me at arun.planemad@gmail.com or catch me at my Website to negotiate a custom license as per your needs. / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "afe98120509bd02f1aff3b88a61dccd4f5ba7acc906cde583248f5edb0a6c18b"
+    "height": 1124,
+    "dominantColor": "#5878a8",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chennai_train_station.jpg",
+    "author": "Arian Zwegers, edited by MrPanyGoff",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "attributionText": "Photo: Arian Zwegers, edited by MrPanyGoff / CC BY 2.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "0efd3f300499c7cb06cc4e88c5206703a9a48766acc3331b86a7ecaa184ff084"
   },
   {
     "file": "madras-high-court-01.jpg",
@@ -2181,7 +2105,7 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "attributionText": "Photo: Yoga Balaji / CC BY 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "7baa22996060b4eae9f223b10f651b8042c5ba3332662c2243e199713b366688"
   },
   {
@@ -2200,7 +2124,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Apoorva Prakash / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "f298167751eef4257aa8799a1e7e9ae28fdf895ef835e18c4502ecc375f9c2c3"
   },
   {
@@ -2219,7 +2143,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Sudharsun Jayaraj / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "4c11ac41079078f4efd8b96bc6972d447ae7f12f5f5a84783c7d1604f4f59818"
   },
   {
@@ -2238,7 +2162,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Samitkumarsinha / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "79b0ec03b78eeb6b0fc8981030bb845d1449ab72c4b5acd06dd8619a1e0f8a58"
   },
   {
@@ -2257,7 +2181,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Pradip paswan / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "d2984e3fe6778b0e9dc6ac6511579850fc1182943f62b9229cca40fd2232f33e"
   },
   {
@@ -2276,7 +2200,7 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "attributionText": "Photo: Biswarup Ganguly / CC BY 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "555436d44822e578b992f97ca3550afd210da60003e163d346c7a7b9f2088543"
   },
   {
@@ -2295,7 +2219,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Ankitesh Jha / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "e68b989f2c7e51348535456f5885e4e7feaa753228e4febe29aa19347e2e74b6"
   },
   {
@@ -2310,11 +2234,11 @@
     "height": 1067,
     "dominantColor": "#d8d8e8",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dakshineswar_Kali_Temple,_Dakshineswar,_West_Bengal,_India_(2007).jpg",
-    "author": "The original uploader was Nikkul at English Wikipedia .",
+    "author": "Nikkul at English Wikipedia",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "attributionText": "Photo: The original uploader was Nikkul at English Wikipedia . / CC BY-SA 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "attributionText": "Photo: Nikkul at English Wikipedia / CC BY-SA 2.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
     "sha256": "7d9ec36cd28d1db145c2cd71366b15f2033413a55fab7bd7bf3cb299ccfbfeae"
   },
   {
@@ -2324,17 +2248,17 @@
     "place": "belur-math",
     "city": "ccu",
     "subject": "Belur Math",
-    "alt": "Belur Math, Kolkata",
+    "alt": "Belur Math seen across the Hooghly river, Kolkata",
     "width": 1600,
-    "height": 1045,
-    "dominantColor": "#b8c8d8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Belur_Math,_Howrah.jpg",
-    "author": "K.vishnupranay",
+    "height": 1068,
+    "dominantColor": "#a8a8b8",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Belur_Math_Howrah.jpg",
+    "author": "Kinjal bose 78",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "attributionText": "Photo: K.vishnupranay / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
-    "sha256": "89573edadd6fd5ba30ffd63821274dc79f476f652744f2745bdac51144d89716"
+    "attributionText": "Photo: Kinjal bose 78 / CC BY-SA 4.0 / Wikimedia Commons",
+    "retrievedAt": "2026-12-29",
+    "sha256": "e1d4155150155e4755a7ad8f9114ee588d9cbb15fd195ad00028b44a866770ba"
   },
   {
     "file": "prinsep-ghat-01.jpg",
@@ -2352,7 +2276,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Moinak / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "2f6a4019c0889669d93859fa0d89f18125079d04f73733b8992efad98ecbbd46"
   },
   {
@@ -2371,7 +2295,7 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "attributionText": "Photo: Chippu Abraham from Gurgaon, India / CC BY-SA 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "1cd742aafddf88387ad10eceb1f8df56d325216cb47df81cf82cc74e2e1e4509"
   },
   {
@@ -2390,7 +2314,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Kanad Sanyal / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "bd5c17657e3812bf0af5ee8200ca9ab89263a05924ca8d8757a0909cc728fe51"
   },
   {
@@ -2409,7 +2333,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: খাঁ শুভেন্দু / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "03f38d4b3c94d2ce64b37e44746f1d3f4718dff2ef9a157fce1069a63012d45e"
   },
   {
@@ -2428,7 +2352,7 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "attributionText": "Photo: Vyacheslav Argenberg / CC BY 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "0809b336b21125affc4d6e99380952a0ecb65815f50f96f8e007a6afa280ba3d"
   },
   {
@@ -2447,7 +2371,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Biswarup Ganguly / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "1ad050dcda1e1a3983901c5496d028b2d9bc13df5f01460895432f56f19d4d72"
   },
   {
@@ -2466,7 +2390,7 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "attributionText": "Photo: Rajarshi MITRA from Mumbai, India / CC BY 2.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "8cf63b6eb60261732acdbd9f48944f5468e3729b2486dcf21d1bd019f2e8452a"
   },
   {
@@ -2485,7 +2409,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Madhur Saini / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "e9a46b0a2e587989774e708b1987e0490bb0ea9e5d7ce587ebf01ddbce721ca1"
   },
   {
@@ -2504,7 +2428,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Iampurav / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "cc5c2c9f72a1838b87ad9313d920722103b8c7549e61228637b5f6d8e45a484e"
   },
   {
@@ -2523,7 +2447,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Mitpatel / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "868b56449028cbc4a9cd6a42fce6cedc98ee1aaa831f11d5bec695a54881f7df"
   },
   {
@@ -2542,7 +2466,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Bernard Gagnon / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "62d906cdeb1d353ba15ac36c219b50969d13ed66a7edcc8f78ede15d91085cb5"
   },
   {
@@ -2561,7 +2485,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Mahargh Shah / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "bdc28059d221887a80f34d320af9128e9f85219301e7abf192d992484f3d81ed"
   },
   {
@@ -2580,7 +2504,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Shyamengineer / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "e8f71de2a3aa83b033ffbbc3247479e42520a603784d8965a472d6dfb74e37fa"
   },
   {
@@ -2599,7 +2523,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Sanyam Bahga / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "88da4435b9aa5f51de74f20efec9f6decc63b2097dd4b35a287d615d57364afb"
   },
   {
@@ -2618,7 +2542,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Ameyawiki / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "1b51a9302f8c2d58da50bfae591fb7ea1051b0aa978f7cec398d752be27d0c4f"
   },
   {
@@ -2637,7 +2561,7 @@
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "attributionText": "Photo: Pravega / CC0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "72b2c79d04c9a79066ebc80dd83d94c80ea0d3c6873c254d363e1bf1469f2201"
   },
   {
@@ -2656,7 +2580,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: Syed Iqbal21 / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "804e5c40baac9110a46ae924523080ab47c70222338bd020364733a23bfbe89c"
   },
   {
@@ -2675,7 +2599,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Bernard Gagnon / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "eba67865d2c556eb969740a1ecd926f53e330ed206d3091d823157bca12bbd73"
   },
   {
@@ -2694,7 +2618,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionText": "Photo: સતિષચંદ્ર / CC BY-SA 4.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "2971336f67061934c138675e15e91d02a9254c60642e71ab61d0c9b73480628b"
   },
   {
@@ -2713,7 +2637,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "attributionText": "Photo: Uwais / CC BY-SA 3.0 / Wikimedia Commons",
-    "retrievedAt": "2026-12-28",
+    "retrievedAt": "2026-12-29",
     "sha256": "7607cb5e3eaf93c4568851d79a6d95f85cf4b4e236394bff9bf31fc3958372f8"
   }
 ]
