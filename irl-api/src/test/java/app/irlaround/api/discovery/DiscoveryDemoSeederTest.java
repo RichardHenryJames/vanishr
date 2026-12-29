@@ -89,7 +89,8 @@ class DiscoveryDemoSeederTest extends DiscoveryTestSupport {
         seed();
         assertTrue(events("WHERE e.going_count > 0 OR e.interested_count > 0 OR e.save_count > 0") > 0);
         assertEquals(0, events("WHERE e.going_count <> (SELECT count(*) FROM irl.event_attendees a WHERE a.event_id = e.id AND a.status = 'going') "
-                + "AND EXISTS (SELECT 1 FROM irl.event_attendees a WHERE a.event_id = e.id)"), "counters match the rows where rows exist");
+                + "OR e.interested_count <> (SELECT count(*) FROM irl.event_attendees a WHERE a.event_id = e.id AND a.status = 'interested') "
+                + "OR e.save_count <> (SELECT count(*) FROM irl.event_saves s WHERE s.event_id = e.id)"), "counters always match the rows");
 
         UUID id = db.column("SELECT e.id " + DEMO_EVENTS + "WHERE e.status = 'published' ORDER BY e.id LIMIT 1", Db.p(), UUID.class).get(0);
         db.update("UPDATE irl.events SET starts_at = date_trunc('minute', now()) - interval '10 days', ends_at = date_trunc('minute', now()) - interval '10 days' + interval '2 hours', "

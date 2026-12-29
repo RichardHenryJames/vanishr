@@ -133,7 +133,7 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
                 List<String> options = TITLES.get(category);
                 title = options.get((n / categories.size() + n) % options.size()) + " · " + venue.address().split(",")[0];
             }
-            ZonedDateTime start = startFor(kind, n, local, random);
+            ZonedDateTime start = startFor(kind, n, category, local, random);
             if (start == null) continue;
             boolean free = random.nextInt(100) < 40 || category.equals("free-activities");
             BigDecimal min = free ? null : BigDecimal.valueOf(100L * (1 + random.nextInt(25)) - 1);
@@ -142,7 +142,7 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
             UUID organizer = organizerPick == null ? null : organizers.get(organizerPick[0])[0];
             UUID cover = covers.coverFor(category, colors.getOrDefault(category, "#6B7280"), host, n);
             boolean recent = random.nextInt(100) < 35;
-            int saves = random.nextInt(60), interested = random.nextInt(90), going = random.nextInt(50), shares = random.nextInt(20);
+            int shares = random.nextInt(20);
             String status = kind.equals("cancelled") ? "cancelled" : kind.equals("past") ? "completed" : "published";
             String description = hindi
                     ? "यह सिर्फ़ नमूने की जानकारी है, ताकि दिखे कि IRL Around कैसा दिखता है। असली इवेंट नहीं है।"
@@ -152,7 +152,7 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
             final ZonedDateTime finalStart = start;
             final UUID finalOrganizer = organizer;
             boolean inserted = Boolean.TRUE.equals(tx.execute(st -> insert(source, host, cityId, externalId, finalTitle, description, finalCategory, finalVenue, finalOrganizer, finalStart,
-                    zone, free, min, max, cover, status, recent, saves, interested, going, shares, random)));
+                    zone, free, min, max, cover, status, recent, shares, random)));
             if (inserted) added++;
         }
         if (!people.isEmpty()) activity(cityId, people, random);
@@ -165,9 +165,19 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
         return pool.get(random.nextInt(pool.size()));
     }
 
+    /** Local start time that suits the category, so samples never show a jazz night at seven in the morning. */
+    private static LocalTime timeFor(String category, Random random) {
+        int[] hours = switch (category) {
+            case "music-concerts", "nightlife", "comedy" -> new int[]{18, 21};
+            case "sports-fitness", "travel-outdoors" -> new int[]{6, 8};
+            default -> new int[]{10, 18};
+        };
+        return LocalTime.of(hours[0] + random.nextInt(hours[1] - hours[0] + 1), random.nextBoolean() ? 0 : 30);
+    }
+
     /** Today (later than now), tomorrow, the coming weekend and the rest of the next 30 days; past examples 1 to 10 days ago. */
-    private static ZonedDateTime startFor(String kind, int n, ZonedDateTime local, Random random) {
-        LocalTime time = LocalTime.of(7 + random.nextInt(15), random.nextBoolean() ? 0 : 30);
+    private static ZonedDateTime startFor(String kind, int n, String category, ZonedDateTime local, Random random) {
+        LocalTime time = timeFor(category, random);
         if (kind.equals("past")) return local.toLocalDate().minusDays(1 + random.nextInt(10)).atTime(time).atZone(local.getZone());
         int bucket = n % 10;
         LocalDate day;
@@ -189,7 +199,7 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
     }
 
     private boolean insert(UUID source, UUID host, UUID cityId, String externalId, String title, String description, String category, Venue venue, UUID organizer, ZonedDateTime start,
-                           ZoneId zone, boolean free, BigDecimal min, BigDecimal max, UUID cover, String status, boolean recent, int saves, int interested, int going, int shares, Random random) {
+                           ZoneId zone, boolean free, BigDecimal min, BigDecimal max, UUID cover, String status, boolean recent, int shares, Random random) {
         if (db.exists("SELECT 1 FROM irl.events WHERE source_id = :s AND external_id = :x", Db.p("s", source, "x", externalId))) return false;
         UUID id = UUID.randomUUID();
         Instant startsAt = start.toInstant();
@@ -197,7 +207,7 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
         String key = EventKeys.dedupeKey(title, startsAt, zone, venue.id(), null, null);
         var p = Db.p("id", id, "city", cityId, "slug", EventKeys.uniqueSlug(db, cityId, title), "title", title, "description", description, "category", category, "venue", venue.id(),
                 "organizer", organizer, "host", host, "locationName", venue.name(), "address", venue.address(), "tz", zone.getId(), "min", min, "max", max, "free", free, "cover", cover,
-                "status", status, "source", source, "ext", externalId, "key", key, "saves", saves, "interested", interested, "going", going, "shares", shares,
+                "status", status, "source", source, "ext", externalId, "key", key, "shares", shares,
                 "reason", status.equals("cancelled") ? "Sample event cancelled to show how cancellations look." : null,
                 "published", java.time.OffsetDateTime.ofInstant(Instant.now().minus(Duration.ofHours(recent ? 6L + random.nextInt(48) : 24L * (4 + random.nextInt(20)))), java.time.ZoneOffset.UTC));
         Db.add(p, "startsAt", startsAt);
@@ -205,7 +215,7 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
         db.update("INSERT INTO irl.events (id, city_id, slug, title, description, primary_category_id, venue_id, organizer_id, created_by, location, location_name, address, starts_at, ends_at, "
                 + "timezone, price_min, price_max, currency, is_free, cover_media_id, visibility, confidence, status, cancelled_reason, source_id, external_id, last_verified_at, dedupe_key, "
                 + "interested_count, going_count, save_count, share_count, published_at) SELECT :id, :city, :slug, :title, :description, :category, v.id, :organizer, :host, v.location, :locationName, "
-                + ":address, :startsAt, :endsAt, :tz, :min, :max, 'INR', :free, :cover, 'public', 'demo', :status, :reason, :source, :ext, now(), :key, :interested, :going, :saves, :shares, :published "
+                + ":address, :startsAt, :endsAt, :tz, :min, :max, 'INR', :free, :cover, 'public', 'demo', :status, :reason, :source, :ext, now(), :key, 0, 0, 0, :shares, :published "
                 + "FROM irl.venues v WHERE v.id = :venue", p);
         if (free && !category.equals("free-activities") && random.nextInt(3) == 0)
             db.update("INSERT INTO irl.event_categories (event_id, category_id) VALUES (:e, 'free-activities') ON CONFLICT DO NOTHING", Db.p("e", id));
@@ -213,12 +223,12 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
     }
 
     /**
-     * Real attendance and save rows by the demo people (when core created any) on a few upcoming events, so friends, trending and "who is going"
-     * have something to show. Counters on those events are recomputed from the rows.
+     * Real attendance and save rows by the demo people (when core created any) on upcoming events, so friends, trending and "who is going"
+     * have something to show. Counters come only from these rows.
      */
     private void activity(UUID cityId, List<UUID> people, Random random) {
         List<UUID> events = db.column("SELECT e.id FROM irl.events e JOIN irl.event_sources s ON s.id = e.source_id AND s.kind = 'demo' WHERE e.city_id = :c AND e.status = 'published' "
-                + "AND e.starts_at > now() AND NOT EXISTS (SELECT 1 FROM irl.event_attendees a WHERE a.event_id = e.id) ORDER BY e.starts_at LIMIT 12", Db.p("c", cityId), UUID.class);
+                + "AND e.starts_at > now() AND NOT EXISTS (SELECT 1 FROM irl.event_attendees a WHERE a.event_id = e.id) ORDER BY e.starts_at", Db.p("c", cityId), UUID.class);
         for (UUID event : events) {
             tx.executeWithoutResult(status -> {
                 for (UUID person : people) {

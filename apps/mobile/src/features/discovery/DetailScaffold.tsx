@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View, type RefreshControlProps, type ScrollViewProps } from 'react-native';
-import Animated, { Extrapolation, FadeInDown, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import Animated, { Extrapolation, FadeInDown, interpolate, useAnimatedReaction, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 import { LinearGradient } from 'expo-linear-gradient';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { useRouter, type Href } from 'expo-router';
+import { useIsFocused, useRouter, type Href } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, space } from '@irl/shared';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -44,9 +46,19 @@ export function DetailScaffold({ title, heroHeight, hero, actions, bottom, refre
   });
   const barStart = heroHeight - insets.top - 120;
   const bar = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [barStart, barStart + 60], [0, 1], Extrapolation.CLAMP) }));
+  // Light status icons while the photo is behind them; the theme's own style once the title bar covers it.
+  const focused = useIsFocused();
+  const [overPhoto, setOverPhoto] = useState(true);
+  useAnimatedReaction(
+    () => y.value < barStart + 30,
+    (next, previous) => {
+      if (next !== previous) scheduleOnRN(setOverPhoto, next);
+    },
+  );
 
   return (
     <View testID={testID} style={[styles.fill, { backgroundColor: colors.background }]}>
+      {focused && overPhoto ? <StatusBar style="light" /> : null}
       {/* It renders a Reanimated ScrollView, so the worklet scroll handler goes straight through. */}
       <KeyboardAwareScrollView
         onScroll={onScroll as unknown as ScrollViewProps['onScroll']}

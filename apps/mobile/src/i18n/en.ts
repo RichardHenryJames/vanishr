@@ -49,7 +49,7 @@ export const en = {
   auth: {
     title: 'Welcome to IRL Around', subtitle: 'Find your people. Discover your city. Make real plans.', email: 'Email', emailPlaceholder: 'you@example.com',
     emailInvalid: 'Enter a valid email address', continueEmail: 'Continue with email', or: 'or', google: 'Continue with Google', apple: 'Continue with Apple',
-    codeTitle: 'Check your email', codeBody: 'We sent a 6-digit code to {email}.', codeLabel: '6-digit code', codeInvalid: 'Enter all 6 digits',
+    codeTitle: 'Check your email', codeBody: 'We sent a 6-digit code to {email}\u2060.', codeLabel: '6-digit code', codeInvalid: 'Enter all 6 digits',
     resendIn: 'Resend code in {seconds}s', resend: 'Resend code', resent: 'New code sent', changeEmail: 'Use a different email',
     adult: "I'm 18 or older", adultRequired: 'You need to be 18 or older to use IRL Around.', terms: 'By continuing you agree to the Terms and the Privacy Policy.',
     termsLink: 'Terms', privacyLink: 'Privacy Policy', referral: 'Have a referral code?', referralPlaceholder: 'Referral code (optional)',

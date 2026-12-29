@@ -132,19 +132,19 @@ public class DemoVenueSeeder implements Spi.DemoSeeder {
             double lng = center[1] + (random.nextDouble() - 0.5) * 0.09 / Math.max(0.3, Math.cos(Math.toRadians(center[0])));
             float popularity = 0.25f + random.nextFloat() * 0.65f;
             UUID cover = covers.coverFor(spec.category(), colors.getOrDefault(spec.category(), "#6B7280"), host, i);
-            boolean inserted = Boolean.TRUE.equals(tx.execute(status -> insertVenue(city, slug, name, spec, locality, plan.city(), lat, lng, popularity, cover, host)));
+            boolean inserted = Boolean.TRUE.equals(tx.execute(status -> insertVenue(city, slug, name, spec, locality, lat, lng, popularity, cover, host)));
             if (inserted) added++;
         }
         return added;
     }
 
-    private boolean insertVenue(UUID city, String slug, String name, Spec spec, String locality, String citySlug, double lat, double lng, float popularity, UUID cover, UUID host) {
+    private boolean insertVenue(UUID city, String slug, String name, Spec spec, String locality, double lat, double lng, float popularity, UUID cover, UUID host) {
         if (db.exists("SELECT 1 FROM irl.venues WHERE city_id = :c AND slug = :s", Db.p("c", city, "s", slug))) return false;
         UUID id = UUID.randomUUID();
         db.update("INSERT INTO irl.venues (id, city_id, slug, name, description, address, locality, location, category_ids, kind, cover_media_id, status, confidence, venue_type, source, popularity, created_by) "
-                        + "VALUES (:id, :city, :slug, :name, 'Sample venue created for demos. Not a real business.', :address, :locality, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, "
-                        + "cast(:cats AS text[]), 'venue', :cover, 'active', 'demo', :type, 'demo', :popularity, :host)",
-                Db.p("id", id, "city", city, "slug", slug, "name", name, "address", locality + ", " + citySlug.toUpperCase(), "locality", locality, "lat", lat, "lng", lng,
+                        + "VALUES (:id, :city, :slug, :name, 'Sample venue created for demos. Not a real business.', :locality || ', ' || (SELECT c.name FROM irl.cities c WHERE c.id = :city), "
+                        + ":locality, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, cast(:cats AS text[]), 'venue', :cover, 'active', 'demo', :type, 'demo', :popularity, :host)",
+                Db.p("id", id, "city", city, "slug", slug, "name", name, "locality", locality, "lat", lat, "lng", lng,
                         "cats", "{\"" + spec.category() + "\"}", "cover", cover, "type", spec.type(), "popularity", popularity, "host", host));
         // link a demo organizer of the same city and category when there is one
         db.update("INSERT INTO irl.venue_organizers (venue_id, organizer_id, role) SELECT :v, o.id, 'manager' FROM irl.organizers o WHERE o.slug LIKE 'demo-%' AND o.city_id = :c "
