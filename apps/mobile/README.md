@@ -1,56 +1,80 @@
-# Welcome to your Expo app 👋
+# IRL Around mobile app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Android and iOS app (Expo SDK 59, React Native 0.89, Expo Router, TypeScript). Same Play listing as the legacy app
+(`app.vanishr.android`); over-the-air updates for everything that is not native. Runbook: [docs/irl/OTA.md](../../docs/irl/OTA.md).
 
-## Get started
+## Run
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+cd apps\mobile
+npm ci
+Copy-Item .env.example .env.local     # edit: API URL (emulator http://10.0.2.2:8080, or "mock" for sample data)
+npm run typecheck; npm run lint; npm test
+npx expo run:android                  # development build on an emulator or device (the first run takes a while)
+npx expo start                        # then open the installed development build
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+The backend runs with `scripts/irl-dev.ps1 -Start` from the repository root. Release builds:
+`node scripts/build-aab-local.cjs --profile production-play --env-file <file>` (see the runbook).
+`npm run assets:sync` copies `brand/dist` assets.
 
-### Other setup steps
+## Environment
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Every variable is documented in [.env.example](.env.example); only that file is committed. The main ones:
+`EXPO_PUBLIC_APP_ENV`, `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_WEB_BASE_URL`, `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `IRL_WEB_HOST`,
+`EXPO_PUBLIC_PRIVACY_URL`, `EXPO_PUBLIC_TERMS_URL`, `IRL_UPDATES_PROVIDER` (`self` or `eas`), `IRL_UPDATES_URL`,
+`IRL_UPDATES_CERT_PATH`, `EXPO_PUBLIC_ADMOB_*`, `IRL_SIGNING_*`.
 
-## Learn more
+## Structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/app/            Expo Router routes (map below)
+src/features/shell  root layout pieces: tab bar, splash, banners, force update, settings parts, design kit
+src/features/discovery, src/features/social   Home/Explore/Search/Map/Event/Place; create/plans/communities/profiles/chat
+src/api             typed client (@irl/shared) with token priming; React Query client; /v1/meta helpers
+src/auth            session (refresh token in the keystore, access token in memory), requireSignIn gate, Google/Apple
+src/updates         OTA runtime, force-update rule, bundle note
+src/linking         parse.ts (links and push targets -> route); app/+native-intent.ts applies it to incoming links
+src/push, src/ads, src/analytics, src/location
+src/theme, src/motion, src/ui, src/cards, src/going   design system, motion kit, components
+src/i18n            en.ts / hi.ts plus the discovery.* and social.* catalogues
+src/state           preferences (language, theme, city, onboarding), city names, small stores
+scripts/            build and OTA publish/rollback/verify tooling
+plugins/            config plugins (cleartext only in dev builds, share targets, release signing)
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Routes
 
-## Join the community
+| Route | Screen |
+|---|---|
+| `/` | redirect: onboarding when needed, else Home |
+| `(tabs)`: `home`, `explore`, `create` (opens the quick-action sheet), `activity`, `profile` | five tabs |
+| `auth` (modal), `onboarding`, `settings`, `settings/about`, `_design` (non-production only) | shell |
+| `search`, `map`, `hangouts`, `event/[city]/[slug]`, `venue/[city]/[slug]` | discovery |
+| `create/*`, `plans`, `plan/[id]`, `p/[token]`, `communities`, `community/[city]/[slug]`, `u/[username]`, `o/[slug]`, `inbox/*`, `profile/*`, `organizer/**` | social |
 
-Join our community of developers creating universal apps.
+Public web paths (`/:city/events|venues|communities/:slug`, `/p/:token`, `/u/:username`, `/o/:slug`) open the matching screen.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Conventions
+
+* **Text:** every string lives in `src/i18n` in English and natural Hindi (`const { t, tp } = useT()`); `hi.ts` is type-checked
+  against `en.ts`. Use `Text` variants and tokens from `@irl/shared`, never hard-coded colours.
+* **Sign-in:** wrap actions with `requireSignIn(reason, action)`; it opens the sign-in modal and resumes the action.
+* **City and language:** change `prefs`; the shell keeps the profile in step.
+* **Overlays:** `Sheet`, `Dialog`, `showToast`; Android back closes the top one. A dialog with a text field renders
+  `DialogFrame` inside its own component inside a `Portal` (see `DeleteAccountDialog`).
+* **Motion:** `PressableScale`, `Entrance`, `HeroCarousel`, `Rail`, `BurstButton`, `CountTicker`; respect
+  `useReducedMotionPref()`.
+* **Ads:** `AdSlot` only on feeds and lists, never on chat, sign-in, age, safety, report, going or onboarding screens;
+  `onFlowCompleted()` after a finished, non-sensitive flow.
+* Touch targets of 44 px or more; layouts work at 360 px width and 200% font size.
+
+## Signing
+
+Release signing comes only from `IRL_SIGNING_KEYSTORE`, `IRL_SIGNING_PASSWORD` and `IRL_SIGNING_ALIAS`. Without them a release
+build uses the debug key and says so loudly: testing only.
+
+## Unverified
+
+iOS cannot be built on Windows (its settings are untested). The current screens have not yet run on an emulator; see
+[docs/irl/progress/mobile.md](../../docs/irl/progress/mobile.md).
