@@ -44,8 +44,8 @@ const fromCity = (city: (City & { sortOrder?: number }) | null): Values => ({
   sortOrder: city?.sortOrder === undefined ? '' : String(city.sortOrder),
 });
 
-/** Only the fields the API accepts; `id` and anything unknown are refused by the server. */
-function toBody(v: Values): Record<string, unknown> {
+/** The API accepts only these fields (the id goes in the path). */
+function toBody(v: Values) {
   return {
     slug: v.slug.trim(),
     name: v.name.trim(),
@@ -87,7 +87,7 @@ function CityDialog({ city, onClose }: { city: City | null; onClose: () => void 
     if (Object.keys(found).length > 0) throw new InvalidFields();
     const body = toBody(values);
     try {
-      await run(() => browserApi().request<City>(city ? 'PATCH' : 'POST', city ? `/v1/admin/cities/${encodeURIComponent(city.id)}` : '/v1/admin/cities', { body }), t('admin.cities.saved'));
+      await run(() => browserApi().admin.saveCity({ ...body, id: city?.id }), t('admin.cities.saved'));
     } catch (e) {
       setErrors(fieldErrors(e));
       throw e;

@@ -29,7 +29,7 @@ export function SharedPlanView({ token, preview }: { token: string; preview: Pla
   const toast = useToast();
   const errorText = useApiErrorText();
   const [busy, setBusy] = useState(false);
-  const when = planWhen(preview, city.timezone, locale);
+  const when = planWhen(preview, preview.timeZone ?? city.timezone, locale);
   const open = preview.status === 'voting' || preview.status === 'finalized';
   const full = preview.memberCount >= preview.maxMembers;
 

@@ -186,7 +186,7 @@ export function CommunityFeed({ community }: { community: CommunityDetail }) {
 
   const pin = async (post: CommunityPost, pinned: boolean) => {
     try {
-      await socialApi.pinPost(community.id, post.id, pinned);
+      await (pinned ? browserApi().communities.pinPost(community.id, post.id) : browserApi().communities.unpinPost(community.id, post.id));
       await client.invalidateQueries({ queryKey: key });
     } catch (e) {
       toast({ tone: 'error', title: errorStatus(e) === 409 ? t('social.communities.pinLimit') : errorText(e) });

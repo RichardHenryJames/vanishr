@@ -2,7 +2,7 @@
 
 import type { CommunityDetail, CommunityMember, Page } from '@irl/shared';
 import { useQueryClient } from '@tanstack/react-query';
-import { Ban, Crown, Flag, RotateCcw, Shield, ShieldOff } from 'lucide-react';
+import { Ban, Crown, Flag, RotateCcw, Shield, ShieldOff, UserMinus } from 'lucide-react';
 import { useState } from 'react';
 import { UserRow } from '@/components/cards/SocialCards';
 import { useSession } from '@/components/providers/SessionProvider';
@@ -20,7 +20,7 @@ import { LoadMore, RowsSkeleton } from '../ui/Layout';
 import { Menu, type MenuItem } from '../ui/Menu';
 import { useReport } from '../ui/ReportDialog';
 
-type Change = { role?: 'moderator' | 'member' | 'owner'; status?: 'active' | 'banned' };
+type Change = { role?: 'moderator' | 'member' | 'owner'; status?: 'active' | 'banned' | 'removed' };
 type Pending = { member: CommunityMember; change: Change; title: string; body: string };
 
 /** Members, join requests and removed people, with the moderation actions the viewer's role allows. */
@@ -51,7 +51,8 @@ export function CommunityMembers({ community, onChanged }: { community: Communit
   };
 
   const apply = async (member: CommunityMember, change: Change) => {
-    await browserApi().communities.setMember(community.id, member.user.id, change as { role?: 'moderator' | 'member'; status?: 'active' | 'banned' });
+    if (change.status === 'removed') await browserApi().communities.removeMember(community.id, member.user.id);
+    else await browserApi().communities.setMember(community.id, member.user.id, change);
     toast({ tone: 'success', title: t('social.communities.updated') });
     await refresh();
   };
@@ -81,7 +82,13 @@ export function CommunityMembers({ community, onChanged }: { community: Communit
           icon: Crown,
           onSelect: () => setConfirm({ member, change: { role: 'owner' }, title: t('social.communities.transferTitle', { name }), body: t('social.communities.transferBody') }),
         });
-      if (owner || member.role === 'member')
+      if (owner || member.role === 'member') {
+        items.push({
+          id: 'remove',
+          label: t('social.communities.removeMember'),
+          icon: UserMinus,
+          onSelect: () => setConfirm({ member, change: { status: 'removed' }, title: t('social.communities.removeTitle', { name }), body: t('social.communities.removeBody') }),
+        });
         items.push({
           id: 'ban',
           label: t('social.communities.ban'),
@@ -89,6 +96,7 @@ export function CommunityMembers({ community, onChanged }: { community: Communit
           danger: true,
           onSelect: () => setConfirm({ member, change: { status: 'banned' }, title: t('social.communities.banTitle', { name }), body: t('social.communities.banBody') }),
         });
+      }
     }
     items.push({ id: 'report', label: t('social.report.action'), icon: Flag, onSelect: () => report({ type: 'user', id: member.user.id }) });
     return items;
@@ -122,7 +130,7 @@ export function CommunityMembers({ community, onChanged }: { community: Communit
                           variant="secondary"
                           disabled={busy === member.user.id}
                           onClick={() =>
-                            setConfirm({ member, change: { status: 'banned' }, title: t('social.communities.declineTitle', { name: member.user.displayName }), body: t('social.communities.declineBody') })
+                            setConfirm({ member, change: { status: 'removed' }, title: t('social.communities.declineTitle', { name: member.user.displayName }), body: t('social.communities.declineBody') })
                           }
                         >
                           {t('social.communities.decline')}

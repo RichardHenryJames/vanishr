@@ -2,7 +2,7 @@
 
 import { communityPath, userPath, type CommunityDetail, type EventCard as EventCardData } from '@irl/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CalendarPlus, Flag, Globe, Lock, LogOut, Pencil, Share2, UserPlus, Users, X } from 'lucide-react';
+import { CalendarPlus, Flag, Globe, Lock, LogOut, Pencil, Share2, ShieldAlert, UserPlus, Users, X } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { EventCard } from '@/components/cards/EventCard';
@@ -25,7 +25,6 @@ import { track } from '@/lib/analytics';
 import { browserApi } from '@/lib/api/browser';
 import { ChatThread } from '../chat/ChatThread';
 import { EditCommunityForm } from '../create/CommunityForm';
-import { socialApi } from '../lib/api';
 import { useApiErrorText } from '../lib/errors';
 import { usePaged } from '../lib/paged';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
@@ -46,7 +45,7 @@ function CommunityChat({ community }: { community: CommunityDetail }) {
   return (
     <div className="overflow-hidden rounded-xl bg-raised shadow-card">
       {conversation.data ? (
-        <ChatThread conversationId={conversation.data.id} title={community.name} className="h-[min(70dvh,600px)]" />
+        <ChatThread conversationId={conversation.data.id} title={community.name} canModerate={conversation.data.canModerate} className="h-[min(70dvh,600px)]" />
       ) : conversation.isError ? (
         <ErrorState compact onRetry={() => void conversation.refetch()} />
       ) : (
@@ -92,7 +91,7 @@ function CommunityEvents({ community }: { community: CommunityDetail }) {
             <li key={event.id} className="relative">
               <EventCard event={event} />
               {community.canModerate ? (
-                <IconButton label={`${t('social.communities.detachEvent')}: ${event.title}`} variant="glass" className="absolute end-14 top-2 z-20" onClick={() => void change(() => socialApi.detachEvent(community.id, event.id), t('social.communities.detached'))}>
+                <IconButton label={`${t('social.communities.detachEvent')}: ${event.title}`} variant="glass" className="absolute end-14 top-2 z-20" onClick={() => void change(() => browserApi().communities.detachEvent(community.id, event.id), t('social.communities.detached'))}>
                   <X size={18} aria-hidden="true" />
                 </IconButton>
               ) : null}
@@ -110,7 +109,7 @@ function CommunityEvents({ community }: { community: CommunityDetail }) {
         exclude={events.items.map((e) => e.id)}
         onPick={(picked) => {
           setPicking(false);
-          if (picked.type === 'event') void change(() => socialApi.attachEvent(community.id, picked.event.id), t('social.communities.attached'));
+          if (picked.type === 'event') void change(() => browserApi().communities.attachEvent(community.id, picked.event.id), t('social.communities.attached'));
         }}
       />
     </div>
@@ -140,6 +139,12 @@ function About({ community, timezone }: { community: CommunityDetail; timezone: 
     </div>
   );
 }
+
+const REVIEW = {
+  pending_review: 'social.communities.statusPending',
+  hidden: 'social.communities.statusHidden',
+  removed: 'social.communities.statusRemoved',
+} as const;
 
 export function CommunityView({ initial }: { initial: CommunityDetail }) {
   const { t, tn, locale } = useI18n();
@@ -174,7 +179,7 @@ export function CommunityView({ initial }: { initial: CommunityDetail }) {
     if (!gate.require(t('auth.reasonGeneric'))) return;
     setBusy(true);
     try {
-      const result = await socialApi.joinCommunity(community.id);
+      const result = await browserApi().communities.join(community.id);
       haptic('success');
       if (result.status === 'active') {
         setCelebrate((n) => n + 1);
@@ -240,6 +245,12 @@ export function CommunityView({ initial }: { initial: CommunityDetail }) {
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       {celebrate > 0 ? <Confetti key={celebrate} count={60} /> : null}
       <BackLink href="/communities">{t('social.communities.title')}</BackLink>
+      {community.status && community.status !== 'active' ? (
+        <p role="status" className="flex items-center gap-2 rounded-card bg-violet-soft p-4 text-body font-extrabold">
+          <ShieldAlert size={20} aria-hidden="true" className="shrink-0 text-violet" />
+          {t(REVIEW[community.status])}
+        </p>
+      ) : null}
       <header className="overflow-hidden rounded-xl bg-raised shadow-card">
         <Img
           image={community.cover}
@@ -319,7 +330,7 @@ export function CommunityView({ initial }: { initial: CommunityDetail }) {
         onClose={() => setInviting(false)}
         exclude={[...community.memberSample.map((u) => u.id), ...community.moderators.map((u) => u.id)]}
         withNote
-        invite={(ids, message) => socialApi.inviteToCommunity(community.id, ids, message)}
+        invite={(ids, message) => browserApi().communities.invite(community.id, ids, message)}
       />
       {dialog}
     </div>

@@ -142,7 +142,7 @@ function ThreadPane({ conversationId, conversation }: { conversationId: string; 
           </Link>
         ) : null}
       </header>
-      <ChatThread key={conversationId} conversationId={conversationId} title={title} className="flex-1" />
+      <ChatThread key={conversationId} conversationId={conversationId} title={title} canModerate={conversation?.canModerate} className="flex-1" />
     </>
   );
 }

@@ -9,7 +9,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Field, Select } from '@/components/ui/Form';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/client';
-import { socialApi } from '../lib/api';
+import { browserApi } from '@/lib/api/browser';
 import { errorStatus, fieldErrors, useApiErrorText } from '../lib/errors';
 import { FormSection } from '../ui/Form';
 import { TextArea } from '../ui/TextArea';
@@ -36,7 +36,7 @@ export function Announce({ organizer }: { organizer: OrganizerDetail }) {
     setError(null);
     setBusy(true);
     try {
-      const { recipients } = await socialApi.announce(organizer.id, eventId, text);
+      const { recipients } = await browserApi().organizers.announce(organizer.id, eventId, text);
       haptic('success');
       toast({ tone: 'success', title: tn('social.organizer.sentTo', recipients) });
       setMessage('');

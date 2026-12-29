@@ -73,7 +73,7 @@ function PlanStatus({ status }: { status: PlanSummary['status'] }) {
 
 export function PlanCard({ plan, className, timezone = 'Asia/Kolkata' }: { plan: PlanSummary; className?: string; timezone?: string }) {
   const { locale, t, tn } = useI18n();
-  const when = plan.timeLabel ?? (plan.startsAt ? formatEventWhen(plan.startsAt, timezone, locale) : null);
+  const when = plan.timeLabel ?? (plan.startsAt ? formatEventWhen(plan.startsAt, plan.timeZone ?? timezone, locale) : null);
   const href = routes.plan(plan.id);
   return (
     <article data-vt-card className={cn('press-within relative flex h-full flex-col gap-3 overflow-hidden rounded-card bg-raised p-4 shadow-card', className)}>

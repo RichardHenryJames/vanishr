@@ -83,10 +83,7 @@ function CollectionDialog({ collection, onClose }: { collection: AdminCollection
     if (Object.keys(found).length > 0) throw new InvalidFields();
     const body = { cityId, title: name, subtitle: subtitle.trim() || null, coverImageId: coverId, position: order, status, items: items.map((i) => ({ type: i.type, id: i.id })) };
     try {
-      await run(
-        () => browserApi().request(collection ? 'PATCH' : 'POST', collection ? `/v1/admin/collections/${encodeURIComponent(collection.id)}` : '/v1/admin/collections', { body }),
-        t('admin.collections.saved'),
-      );
+      await run(() => browserApi().admin.saveCollection({ ...body, id: collection?.id }), t('admin.collections.saved'));
     } catch (e) {
       setErrors(fieldErrors(e));
       throw e;

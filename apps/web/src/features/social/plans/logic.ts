@@ -9,8 +9,8 @@ export function planWhen(plan: Pick<PlanSummary, 'timeLabel' | 'startsAt'>, time
   return plan.timeLabel;
 }
 
-export function planTimezone(plan: { city?: PlanDetail['city'] }, cities: City[], fallback: string): string {
-  return cities.find((c) => c.slug === plan.city?.slug)?.timezone ?? fallback;
+export function planTimezone(plan: { city?: PlanDetail['city']; timeZone?: string | null }, cities: City[], fallback: string): string {
+  return plan.timeZone ?? cities.find((c) => c.slug === plan.city?.slug)?.timezone ?? fallback;
 }
 
 /** The option(s) with the most votes, when anyone has voted. */

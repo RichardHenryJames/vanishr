@@ -24,7 +24,6 @@ import { browserApi } from '@/lib/api/browser';
 import { cn } from '@/lib/cn';
 import { dayPhrase, timeAgo, todayKey } from '@/lib/dates';
 import { ChatThread } from '../chat/ChatThread';
-import { socialApi } from '../lib/api';
 import { useApiErrorText } from '../lib/errors';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
 import { Confetti } from '../ui/Confetti';
@@ -80,7 +79,7 @@ function PlanChat({ planId, title }: { planId: string; title: string }) {
       <SectionHeader title={t('social.plans.chat')} />
       <div className="overflow-hidden rounded-xl bg-raised shadow-card">
         {conversation.data ? (
-          <ChatThread conversationId={conversation.data.id} title={title} className="h-[min(65dvh,520px)]" />
+          <ChatThread conversationId={conversation.data.id} title={title} canModerate={conversation.data.canModerate} className="h-[min(65dvh,520px)]" />
         ) : conversation.isError ? (
           <ErrorState compact onRetry={() => void conversation.refetch()} />
         ) : (
@@ -449,7 +448,7 @@ export function PlanDetailView({ initial, openInvite }: { initial: PlanDetail; o
                 leading={top.includes(option.id)}
                 chosen={plan.chosenOptionId === option.id}
                 onToggle={canVote ? () => toggleVote(option) : undefined}
-                onRemove={isHost && plan.status === 'voting' ? () => setRemoving(option) : undefined}
+                onRemove={plan.status === 'voting' && (isHost || (joined && !votingClosed && option.createdBy === user?.id)) ? () => setRemoving(option) : undefined}
               />
             ))}
           </ul>
@@ -506,7 +505,7 @@ export function PlanDetailView({ initial, openInvite }: { initial: PlanDetail; o
         onClose={() => setInvite(false)}
         exclude={plan.members.map((m) => m.user.id)}
         withNote
-        invite={(ids, message) => socialApi.inviteToPlan(plan.id, ids, message)}
+        invite={(ids, message) => browserApi().plans.invite(plan.id, ids, message)}
         onInvited={() => void query.refetch()}
       />
       <EntityPickerSheet
@@ -564,7 +563,7 @@ export function PlanDetailView({ initial, openInvite }: { initial: PlanDetail; o
         body={t('social.plans.resetLinkBody')}
         confirmLabel={t('social.plans.resetLink')}
         onConfirm={async () => {
-          setPlan(await socialApi.rotatePlanLink(plan.id));
+          setPlan(await browserApi().plans.rotateShareToken(plan.id));
           toast({ tone: 'success', title: t('social.plans.resetLinkDone') });
         }}
       />

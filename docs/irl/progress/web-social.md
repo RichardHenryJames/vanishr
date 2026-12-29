@@ -19,19 +19,19 @@ Owner order: write the code completely first; run tests/emulator later. Verify w
 
 Everything above was written against the API contract and the Java code, but not yet clicked through in a browser: screenshots, 360 px and dark/Hindi checks, map pin picker, image crop upload, CSV dry run/apply, and the Playwright journeys from the brief.
 
-## Contract gaps (API or shared client)
+## Backend gaps wired (2026-12-29)
 
-- `CommunityDetail` has no status, so "pending review" is only a generic note; a join request can only be declined by banning.
-- Shared client: `setMember` lacks role `owner`; no community invite/pin/attach or plan-token rotate; `follow`/`joinCommunity`/`announce` typed `void` (covered in `features/social/lib/api.ts`).
-- Client `saveCity`/`saveSource`/`saveCollection` send `id`, which the API rejects; admin screens call `request()` instead. No client method for `DELETE /v1/admin/sources/{id}`.
-- `EventSourceRow` lacks `cityId`, `termsUrl` and refresh interval, so the edit form cannot prefill them (only filled fields are sent).
-- Organiser analytics rows have no slug (the event is fetched when "View" is pressed); follower lists carry no relationship, so no follow buttons there.
-- No unread-message count endpoint: the inbox badge sums the first page of conversations. No `GET /v1/conversations/{id}`: the open chat is found by paging the list.
+Members: decline and "remove from community" use `removeMember` (no ban). Community review status banner. Inbox badge uses `unreadCount`, open chat uses `conversations.get`, moderators/plan hosts can delete messages (`canModerate`). Plan times use `timeZone`; option creators can remove their option while voting. Organiser events list uses `organizers.events` (status filter, rejection reason). Admin source edit prefills city, terms page and interval. All raw admin requests use client methods; `features/social/lib/api.ts` only keeps creates that reuse one idempotency key.
+
+## Contract gaps left
+
+- Follower lists carry no relationship, so no follow buttons there.
+- Client `communities.members` status filter is typed `'pending'` only (banned list uses `request()`); `plans.create`/`communities.create`/`communities.post`/`organizers.create` take no idempotency key.
 
 ## Changes to shared foundation files (small, additive)
 
 - `src/lib/routes.ts`: community, plan, user, organizer pages are now available; `routes.plan(id)`; `NAV` entries for plans, communities, inbox, organizer, admin.
-- `src/components/cards/SocialCards.tsx`: `PlanCard` links to the plan.
+- `src/components/cards/SocialCards.tsx`: `PlanCard` links to the plan and shows its time in the plan's zone.
 - `src/components/shell/{create-actions,CreateSheet}`: every action is built (no "soon" badges); unused `create.soonBody/planFor/planSoonBody` strings removed.
 - `src/components/shell/{Inbox.tsx (new),TopBar,SideNav}`: messages button with unread badge and secondary links.
 - `src/components/activity/ActivityView.tsx`: invites and follow-request tabs; links for plan, conversation and follow-request notifications.

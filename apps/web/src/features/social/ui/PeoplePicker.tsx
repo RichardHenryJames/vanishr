@@ -1,6 +1,6 @@
 'use client';
 
-import type { UserSummary } from '@irl/shared';
+import type { InviteResult, UserSummary } from '@irl/shared';
 import { useQuery } from '@tanstack/react-query';
 import { Check, Search } from 'lucide-react';
 import { useId, useState } from 'react';
@@ -15,7 +15,6 @@ import { useI18n } from '@/i18n/client';
 import { track } from '@/lib/analytics';
 import { browserApi } from '@/lib/api/browser';
 import { cn } from '@/lib/cn';
-import type { InviteResult } from '../lib/api';
 import { useApiErrorText } from '../lib/errors';
 
 const MAX = 20;

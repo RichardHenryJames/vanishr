@@ -38,7 +38,6 @@ interface Values {
   enabled: boolean;
 }
 
-/** The list does not return city, terms page or interval, so on edit those start blank and are only sent when filled in. */
 function SourceDialog({ source, onClose }: { source: EventSourceRow | null; onClose: () => void }) {
   const { t } = useI18n();
   const { meta } = useMeta();
@@ -46,12 +45,12 @@ function SourceDialog({ source, onClose }: { source: EventSourceRow | null; onCl
   const [values, setValues] = useState<Values>(() => ({
     kind: source?.kind ?? 'csv',
     name: source?.name ?? '',
-    cityId: '',
+    cityId: source?.cityId ?? '',
     baseUrl: source?.baseUrl ?? '',
-    termsUrl: '',
+    termsUrl: source?.termsUrl ?? '',
     licenseNote: source?.licenseNote ?? '',
     permissionStatus: source?.permissionStatus ?? 'unknown',
-    refresh: '',
+    refresh: source?.refreshIntervalMinutes ? String(source.refreshIntervalMinutes) : '',
     enabled: source?.enabled ?? false,
   }));
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -72,12 +71,13 @@ function SourceDialog({ source, onClose }: { source: EventSourceRow | null; onCl
     if (source) {
       body = {};
       if (name !== source.name) body.name = name;
-      if (values.cityId) body.cityId = values.cityId;
+      if (values.cityId && values.cityId !== source.cityId) body.cityId = values.cityId;
+      // An empty text clears these.
       if (values.baseUrl.trim() !== (source.baseUrl ?? '')) body.baseUrl = values.baseUrl.trim();
-      if (values.termsUrl.trim()) body.termsUrl = values.termsUrl.trim();
+      if (values.termsUrl.trim() !== (source.termsUrl ?? '')) body.termsUrl = values.termsUrl.trim();
       if (values.licenseNote.trim() !== (source.licenseNote ?? '')) body.licenseNote = values.licenseNote.trim();
       if (values.permissionStatus !== source.permissionStatus) body.permissionStatus = values.permissionStatus;
-      if (refresh !== null) body.refreshIntervalMinutes = refresh;
+      if (refresh !== null && refresh !== source.refreshIntervalMinutes) body.refreshIntervalMinutes = refresh;
       if (enabled !== source.enabled) body.enabled = enabled;
       if (Object.keys(body).length === 0) return;
     } else {
@@ -94,7 +94,7 @@ function SourceDialog({ source, onClose }: { source: EventSourceRow | null; onCl
       };
     }
     try {
-      await run(() => browserApi().request(source ? 'PATCH' : 'POST', source ? `/v1/admin/sources/${encodeURIComponent(source.id)}` : '/v1/admin/sources', { body }), t('admin.sources.saved'));
+      await run(() => browserApi().admin.saveSource({ ...body, id: source?.id }), t('admin.sources.saved'));
     } catch (e) {
       setErrors(fieldErrors(e));
       throw e;
@@ -120,7 +120,7 @@ function SourceDialog({ source, onClose }: { source: EventSourceRow | null; onCl
         </Field>
         <Field label={t('admin.common.city')} error={errors.cityId}>
           <Select value={values.cityId} onChange={(e) => set({ cityId: e.target.value })}>
-            <option value="">{source ? '—' : t('admin.common.allCities')}</option>
+            {source?.cityId ? null : <option value="">{source ? '—' : t('admin.common.allCities')}</option>}
             {meta.cities.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -206,7 +206,7 @@ export function Sources() {
       confirmLabel: t('admin.common.delete'),
       danger: true,
       noReason: true,
-      onConfirm: () => run(() => browserApi().request('DELETE', `/v1/admin/sources/${encodeURIComponent(source.id)}`), t('admin.sources.deleted')),
+      onConfirm: () => run(() => browserApi().admin.removeSource(source.id), t('admin.sources.deleted')),
     });
 
   const columns: Column<EventSourceRow>[] = [

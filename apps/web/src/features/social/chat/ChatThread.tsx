@@ -56,13 +56,15 @@ export interface ChatThreadProps {
   title: string;
   /** Sizes the box: the list scrolls inside it. */
   className?: string;
+  /** May remove other people's messages too. */
+  canModerate?: boolean;
 }
 
 /**
  * Messages with live-feeling polling (new ones slide in), optimistic sending with retry, read receipts to the server, older pages
  * on demand, and delete/report per message.
  */
-export function ChatThread({ conversationId, title, className }: ChatThreadProps) {
+export function ChatThread({ conversationId, title, className, canModerate }: ChatThreadProps) {
   const { t, locale } = useI18n();
   const { user } = useSession();
   const client = useQueryClient();
@@ -198,9 +200,10 @@ export function ChatThread({ conversationId, title, className }: ChatThreadProps
 
   const actions = (message: Message, mine: boolean): MenuItem[] => {
     if (message.deleted) return [];
-    return mine
-      ? [{ id: 'delete', label: t('social.inbox.delete'), icon: Trash2, danger: true, onSelect: () => setDoomed(message) }]
-      : [{ id: 'report', label: t('social.inbox.report'), icon: Flag, onSelect: () => report({ type: 'message', id: String(message.id) }) }];
+    const remove: MenuItem = { id: 'delete', label: t('social.inbox.delete'), icon: Trash2, danger: true, onSelect: () => setDoomed(message) };
+    if (mine) return [remove];
+    const flag: MenuItem = { id: 'report', label: t('social.inbox.report'), icon: Flag, onSelect: () => report({ type: 'message', id: String(message.id) }) };
+    return canModerate ? [flag, remove] : [flag];
   };
 
   // Day separators and repeated-name hiding, worked out from the neighbouring message.

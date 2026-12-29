@@ -10,6 +10,7 @@ import { Select } from '@/components/ui/Form';
 import { Segmented } from '@/components/ui/Tabs';
 import { useI18n } from '@/i18n/client';
 import { browserApi } from '@/lib/api/browser';
+import { routes } from '@/lib/routes';
 import { BarList, StatTile } from '../ui/Charts';
 import { RowsSkeleton } from '../ui/Layout';
 
@@ -96,7 +97,7 @@ export function Insights({ organizer }: { organizer: OrganizerDetail }) {
               items={[...events]
                 .sort((a, b) => b[metric] - a[metric])
                 .slice(0, 10)
-                .map((e) => ({ id: e.eventId, label: e.title, value: e[metric] }))}
+                .map((e) => ({ id: e.eventId, label: e.title, value: e[metric], href: e.slug && e.citySlug && e.status !== 'removed' && e.status !== 'draft' ? routes.event(e.citySlug, e.slug) : null }))}
             />
           </section>
         </>

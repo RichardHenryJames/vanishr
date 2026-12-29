@@ -9,17 +9,17 @@ import { browserApi } from '@/lib/api/browser';
 import { cn } from '@/lib/cn';
 import { NAV } from '@/lib/routes';
 
-/** Unread messages across recent, unmuted chats. Polls once a minute. */
+/** Unread messages in unmuted chats. Polls once a minute. */
 export function useUnreadMessages(): number {
   const { status } = useSession();
   const { data } = useQuery({
     queryKey: ['conversations', 'unread'],
-    queryFn: async () => (await browserApi().conversations.list()).items.reduce((sum, c) => sum + (c.muted ? 0 : c.unreadCount), 0),
+    queryFn: () => browserApi().conversations.unreadCount(),
     enabled: status === 'authenticated',
     refetchInterval: 60_000,
     staleTime: 30_000,
   });
-  return status === 'authenticated' ? (data ?? 0) : 0;
+  return status === 'authenticated' ? (data?.count ?? 0) : 0;
 }
 
 export function UnreadBadge({ count, className }: { count: number; className?: string }) {

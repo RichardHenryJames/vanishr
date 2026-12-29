@@ -10,7 +10,6 @@ import { Button, type ButtonSize } from '@/components/ui/Button';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/client';
 import { browserApi } from '@/lib/api/browser';
-import { socialApi } from '../lib/api';
 import { useApiErrorText } from '../lib/errors';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
 
@@ -48,7 +47,7 @@ export function FollowButton({ userId, name, initial, followsYou, needsApproval,
     haptic('success');
     setBusy(true);
     try {
-      update((await socialApi.follow(userId)).following);
+      update((await browserApi().users.follow(userId)).following);
       void client.invalidateQueries({ queryKey: ['invite-people'] });
     } catch (e) {
       update(before);
