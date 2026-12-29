@@ -10,7 +10,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * Account export and erasure for everything discovery stores about a person: saves, attendance, comments, shares, reminders, search history,
- * events and venues they created, organizer memberships. Erasure runs inside the caller's transaction; public content stays as anonymous.
+ * events and venues they created, organizer memberships. Erasure runs inside the caller's transaction; public content stays as anonymous,
+ * while drafts and link-only personal events are removed.
  */
 @Component
 public class DiscoveryDataContributor implements Spi.ErasureContributor, Spi.ExportContributor {
@@ -35,7 +36,8 @@ public class DiscoveryDataContributor implements Spi.ErasureContributor, Spi.Exp
         db.update("DELETE FROM irl.reminder_log WHERE user_id = :u", p);
         db.update("DELETE FROM irl.search_history WHERE user_id = :u", p);
         db.update("DELETE FROM irl.invitations WHERE kind = 'event' AND (inviter_id = :u OR invitee_id = :u)", p);
-        db.update("UPDATE irl.events SET status = 'removed', updated_at = now() WHERE created_by = :u AND status IN ('draft', 'pending_review')", p);
+        db.update("UPDATE irl.events SET status = 'removed', updated_at = now() WHERE created_by = :u AND (status IN ('draft', 'pending_review') "
+                + "OR (visibility = 'unlisted' AND organizer_id IS NULL AND status <> 'removed'))", p);
         db.update("UPDATE irl.events SET created_by = NULL WHERE created_by = :u", p);
         db.update("UPDATE irl.venues SET status = 'hidden', updated_at = now() WHERE created_by = :u AND status = 'pending_review'", p);
         db.update("UPDATE irl.venues SET created_by = NULL WHERE created_by = :u", p);
@@ -53,13 +55,14 @@ public class DiscoveryDataContributor implements Spi.ErasureContributor, Spi.Exp
     public Map<String, Object> export(UUID user) {
         var p = Db.p("u", user);
         Map<String, Object> out = new LinkedHashMap<>();
-        out.put("savedEvents", rows("SELECT e.id AS eventId, e.title, s.created_at AS savedAt FROM irl.event_saves s JOIN irl.events e ON e.id = s.event_id WHERE s.user_id = :u ORDER BY s.created_at DESC LIMIT 1000", p));
-        out.put("eventAttendance", rows("SELECT e.id AS eventId, e.title, a.status, a.updated_at AS at FROM irl.event_attendees a JOIN irl.events e ON e.id = a.event_id WHERE a.user_id = :u ORDER BY a.updated_at DESC LIMIT 1000", p));
-        out.put("eventComments", rows("SELECT c.event_id AS eventId, c.body, c.status, c.created_at AS createdAt FROM irl.event_comments c WHERE c.user_id = :u ORDER BY c.created_at DESC LIMIT 1000", p));
-        out.put("eventShares", rows("SELECT sh.event_id AS eventId, sh.channel, sh.created_at AS createdAt FROM irl.event_shares sh WHERE sh.user_id = :u ORDER BY sh.created_at DESC LIMIT 1000", p));
-        out.put("eventsCreated", rows("SELECT e.id, e.title, e.status, e.starts_at AS startsAt FROM irl.events e WHERE e.created_by = :u ORDER BY e.created_at DESC LIMIT 1000", p));
+        out.put("savedEvents", rows("SELECT e.id AS \"eventId\", e.title, s.created_at AS \"savedAt\" FROM irl.event_saves s JOIN irl.events e ON e.id = s.event_id WHERE s.user_id = :u ORDER BY s.created_at DESC LIMIT 1000", p));
+        out.put("eventAttendance", rows("SELECT e.id AS \"eventId\", e.title, a.status, a.updated_at AS at FROM irl.event_attendees a JOIN irl.events e ON e.id = a.event_id WHERE a.user_id = :u ORDER BY a.updated_at DESC LIMIT 1000", p));
+        out.put("eventComments", rows("SELECT c.event_id AS \"eventId\", c.body, c.status, c.created_at AS \"createdAt\" FROM irl.event_comments c WHERE c.user_id = :u ORDER BY c.created_at DESC LIMIT 1000", p));
+        out.put("eventShares", rows("SELECT sh.event_id AS \"eventId\", sh.channel, sh.created_at AS \"createdAt\" FROM irl.event_shares sh WHERE sh.user_id = :u ORDER BY sh.created_at DESC LIMIT 1000", p));
+        out.put("eventsCreated", rows("SELECT e.id, e.title, e.status, e.starts_at AS \"startsAt\" FROM irl.events e WHERE e.created_by = :u ORDER BY e.created_at DESC LIMIT 1000", p));
         out.put("venuesCreated", rows("SELECT v.id, v.name, v.status FROM irl.venues v WHERE v.created_by = :u ORDER BY v.created_at DESC LIMIT 1000", p));
-        out.put("organizerMemberships", rows("SELECT o.id AS organizerId, o.name, m.role FROM irl.organizer_members m JOIN irl.organizers o ON o.id = m.organizer_id WHERE m.user_id = :u", p));
+        out.put("organizerMemberships", rows("SELECT o.id AS \"organizerId\", o.name, m.role FROM irl.organizer_members m JOIN irl.organizers o ON o.id = m.organizer_id WHERE m.user_id = :u", p));
+        out.put("organizerAnnouncements", rows("SELECT a.event_id AS \"eventId\", a.message, a.created_at AS \"createdAt\" FROM irl.organizer_announcements a WHERE a.author_id = :u ORDER BY a.created_at DESC LIMIT 1000", p));
         out.put("searchHistory", db.column("SELECT query FROM irl.search_history WHERE user_id = :u ORDER BY created_at DESC LIMIT 100", p, String.class));
         return out;
     }
