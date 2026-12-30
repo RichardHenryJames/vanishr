@@ -195,10 +195,12 @@ export function EventScreen({ event, similar, breadcrumbs, cityName, now }: Even
 
   const facts = (
     <dl className="divide-y divide-line rounded-card bg-raised px-4 shadow-card">
-      <Fact icon={<CalendarClock size={18} />} label={t('event.when')}>
-        {when ?? t('time.dateTba')}
-        {event.startsAt && !ended && !cancelled ? <CalendarMenu event={event} className="!flex text-caption" /> : null}
-      </Fact>
+      {when || event.confidence !== 'suggestion' ? (
+        <Fact icon={<CalendarClock size={18} />} label={t('event.when')}>
+          {when ?? t('time.dateTba')}
+          {event.startsAt && !ended && !cancelled ? <CalendarMenu event={event} className="!flex text-caption" /> : null}
+        </Fact>
+      ) : null}
       {place || address ? (
         <Fact icon={<MapPin size={18} />} label={t('event.where')}>
           {venueHref ? (

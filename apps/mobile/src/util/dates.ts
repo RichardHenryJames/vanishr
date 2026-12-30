@@ -33,3 +33,8 @@ export function eventWhen(startsAt: string | null, timezone: string, lang: Lang,
   const time = new Intl.DateTimeFormat(localeTag(lang), { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: timezone }).format(start);
   return `${dayLabel(startsAt, timezone, lang, now)} · ${time}`;
 }
+
+/** The date line for an event card. Curated suggestions have no date, so they show none (as on web). */
+export function cardWhen(event: { startsAt: string | null; timezone: string; confidence: string }, lang: Lang): string {
+  return !event.startsAt && event.confidence === 'suggestion' ? '' : eventWhen(event.startsAt, event.timezone, lang);
+}

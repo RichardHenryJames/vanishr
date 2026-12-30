@@ -19,7 +19,7 @@ import { TextField } from '@/ui/TextField';
 import { Icon, type IconName } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
 import { showToast } from '@/ui/Toast';
-import { dateParts, eventWhen } from '@/util/dates';
+import { cardWhen, dateParts } from '@/util/dates';
 import { haptics } from '@/util/haptics';
 import { onFlowCompleted } from '@/ads/ads';
 import { keys } from '@/features/social/kit/keys';
@@ -122,7 +122,7 @@ function PlanForm({ existing, venueId, eventId, date }: { existing: PlanDetail |
     prefilled.push({
       key: `event-${event.data.id}`,
       title: event.data.title,
-      subtitle: eventWhen(event.data.startsAt, event.data.timezone, lang),
+      subtitle: cardWhen(event.data, lang),
       icon: 'calendar',
       input: { title: event.data.title.slice(0, 100), eventId: event.data.id },
     });
@@ -354,7 +354,7 @@ function PlanForm({ existing, venueId, eventId, date }: { existing: PlanDetail |
         cityId={city?.id}
         onClose={() => setEventPicker(false)}
         onPick={(e) => {
-          addOption({ key: `event-${e.id}`, title: e.title, subtitle: eventWhen(e.startsAt, e.timezone, lang), icon: 'calendar', input: { title: e.title.slice(0, 100), eventId: e.id } });
+          addOption({ key: `event-${e.id}`, title: e.title, subtitle: cardWhen(e, lang), icon: 'calendar', input: { title: e.title.slice(0, 100), eventId: e.id } });
           if (!starts && !label && e.startsAt && new Date(e.startsAt) > now) setStartsAt(e.startsAt);
         }}
       />

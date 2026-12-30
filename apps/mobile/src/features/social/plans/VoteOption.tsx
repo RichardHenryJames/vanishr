@@ -17,7 +17,7 @@ import { Avatar } from '@/ui/Avatar';
 import { Icon } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
 import { Badge } from '@/ui/Badge';
-import { eventWhen } from '@/util/dates';
+import { cardWhen } from '@/util/dates';
 
 export function OptionThumb({ option, size = 56 }: { option: PlanOption; size?: number }) {
   const { colors } = useTheme();
@@ -41,7 +41,7 @@ export function useOptionSubtitle() {
   const { lang } = useT();
   const typeName = useVenueTypeName();
   return (option: PlanOption): string => {
-    if (option.event) return [eventWhen(option.event.startsAt, option.event.timezone, lang), option.event.venue?.name ?? option.event.locationName].filter(Boolean).join(' · ');
+    if (option.event) return [cardWhen(option.event, lang), option.event.venue?.name ?? option.event.locationName].filter(Boolean).join(' · ');
     if (option.venue) return [typeName(option.venue.venueType), option.venue.locality].filter(Boolean).join(' · ');
     return option.note ?? '';
   };

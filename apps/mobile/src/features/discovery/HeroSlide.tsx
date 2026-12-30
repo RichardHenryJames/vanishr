@@ -8,7 +8,7 @@ import { useEventActions } from '@/features/eventActions';
 import { ConfidenceBadge, distanceText, EventCover, eventPlace } from '@/cards/EventCard';
 import { Badge } from '@/ui/Badge';
 import { Text } from '@/ui/Text';
-import { eventWhen } from '@/util/dates';
+import { cardWhen } from '@/util/dates';
 import { useCoverTag } from './transition';
 import { ToggleButton } from './ToggleButton';
 import { openEvent } from './nav';
@@ -20,7 +20,7 @@ export function HeroSlide({ event, media }: { event: Event; media: (node: ReactN
   const { t, lang } = useT();
   const { saved, going, toggleSave, toggleGoing } = useEventActions(event);
   const tag = useCoverTag('event', event.id, HERO_SURFACE);
-  const when = eventWhen(event.startsAt, event.timezone, lang);
+  const when = cardWhen(event, lang);
   const meta = [eventPlace(event), distanceText(event.distanceKm), event.price.label].filter(Boolean).join(' · ');
   return (
     <View style={styles.slide}>
@@ -44,9 +44,11 @@ export function HeroSlide({ event, media }: { event: Event; media: (node: ReactN
       </View>
       <View style={styles.bottom} pointerEvents="box-none">
         <View pointerEvents="none" style={styles.text}>
-          <Text variant="meta" tone="accent" numberOfLines={1}>
-            {when}
-          </Text>
+          {when ? (
+            <Text variant="meta" tone="accent" numberOfLines={1}>
+              {when}
+            </Text>
+          ) : null}
           <Text variant="headline" tone="onDark" numberOfLines={2} maxFontSizeMultiplier={1.3}>
             {event.title}
           </Text>

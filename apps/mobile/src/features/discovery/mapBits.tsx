@@ -52,7 +52,7 @@ export const EventPinCard = memo(function EventPinCard({ pin, timezone, width }:
   const { colors } = useTheme();
   const { t, lang } = useT();
   const tag = useCoverTag('event', pin.id, 'map');
-  const when = eventWhen(pin.startsAt, timezone, lang);
+  const when = pin.startsAt ? eventWhen(pin.startsAt, timezone, lang) : '';
   return (
     <PressableScale
       testID={`map-card-${pin.id}`}
@@ -61,7 +61,7 @@ export const EventPinCard = memo(function EventPinCard({ pin, timezone, width }:
         claimCover('event', pin.id, 'map');
         openEventBySlug(pin.citySlug, pin.slug);
       }}
-      accessibilityLabel={[pin.title, when, pin.priceLabel].join(', ')}
+      accessibilityLabel={[pin.title, when, pin.priceLabel].filter(Boolean).join(', ')}
       style={[styles.card, { backgroundColor: colors.surfaceRaised }, width ? { width } : null]}>
       <Animated.View {...tag} style={styles.cover}>
         {pin.coverUrl ? (
@@ -71,9 +71,11 @@ export const EventPinCard = memo(function EventPinCard({ pin, timezone, width }:
         )}
       </Animated.View>
       <View style={styles.text}>
-        <Text variant="meta" tone="violet" numberOfLines={1}>
-          {when}
-        </Text>
+        {when ? (
+          <Text variant="meta" tone="violet" numberOfLines={1}>
+            {when}
+          </Text>
+        ) : null}
         <Text variant="bodyStrong" numberOfLines={2}>
           {pin.title}
         </Text>

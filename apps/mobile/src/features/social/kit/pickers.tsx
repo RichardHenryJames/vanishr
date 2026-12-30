@@ -18,7 +18,7 @@ import { Icon } from '@/ui/Icon';
 import { Avatar } from '@/ui/Avatar';
 import { Button } from '@/ui/Button';
 import { EventCover } from '@/cards/EventCard';
-import { eventWhen } from '@/util/dates';
+import { cardWhen } from '@/util/dates';
 import { haptics } from '@/util/haptics';
 import { useDebounced } from './data';
 import { errorText } from './errors';
@@ -147,7 +147,7 @@ function EventSearch({ city, onPick }: { city: City; onPick: (event: Event) => v
         empty={t('social.picker.eventEmpty')}
         keyFor={(e) => e.id}
         render={(event) => {
-          const line = [eventWhen(event.startsAt, event.timezone, lang), event.venue?.name ?? event.locationName].filter(Boolean).join(' · ');
+          const line = [cardWhen(event, lang), event.venue?.name ?? event.locationName].filter(Boolean).join(' · ');
           return (
             <PressableScale kind="card" haptic="selection" onPress={() => onPick(event)} accessibilityLabel={`${event.title}, ${line}`} style={styles.row}>
               <View style={styles.thumb}>

@@ -140,9 +140,11 @@ function StoryPreview({ event, onDone }: { event: Event; onDone: () => void }) {
               </View>
             </View>
             <View style={styles.info}>
-              <Text variant="meta" maxFontSizeMultiplier={1} style={styles.lime} numberOfLines={1}>
-                {eventWhen(event.startsAt, event.timezone, lang)}
-              </Text>
+              {event.startsAt || event.confidence !== 'suggestion' ? (
+                <Text variant="meta" maxFontSizeMultiplier={1} style={styles.lime} numberOfLines={1}>
+                  {eventWhen(event.startsAt, event.timezone, lang)}
+                </Text>
+              ) : null}
               <Text variant="section" maxFontSizeMultiplier={1} style={styles.ivory} numberOfLines={3}>
                 {event.title}
               </Text>

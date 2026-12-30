@@ -8,7 +8,7 @@ import { useEventActions } from '@/features/eventActions';
 import { PressableScale } from '@/motion/PressableScale';
 import { BurstButton } from '@/motion/BurstButton';
 import { useCoverTag } from '@/features/discovery/transition';
-import { eventWhen } from '@/util/dates';
+import { cardWhen } from '@/util/dates';
 import { Text } from '@/ui/Text';
 import { Img } from '@/ui/Img';
 import { PlaceArt } from '@/ui/PlaceArt';
@@ -57,7 +57,7 @@ export const EventCard = memo(function EventCard({ event, variant = 'large', onP
   const { t, tp, lang } = useT();
   const { saved, toggleSave } = useEventActions(event);
   const coverTag = useCoverTag('event', event.id, surface);
-  const when = eventWhen(event.startsAt, event.timezone, lang);
+  const when = cardWhen(event, lang);
   const cancelled = event.status === 'cancelled';
   const label = [event.title, cancelled ? t('plans.status_cancelled') : null, when, meta(event, lang), event.price.label].filter(Boolean).join(', ');
   const save = (
@@ -87,9 +87,11 @@ export const EventCard = memo(function EventCard({ event, variant = 'large', onP
             </View>
           </Animated.View>
           <View style={styles.body}>
-            <Text variant="meta" tone="violet" numberOfLines={1}>
-              {when}
-            </Text>
+            {when ? (
+              <Text variant="meta" tone="violet" numberOfLines={1}>
+                {when}
+              </Text>
+            ) : null}
             <Text variant="eventTitle" numberOfLines={2}>
               {event.title}
             </Text>
@@ -120,9 +122,11 @@ export const EventCard = memo(function EventCard({ event, variant = 'large', onP
           <EventCover event={event} size="sm" style={StyleSheet.absoluteFill} />
         </Animated.View>
         <View style={styles.compactText}>
-          <Text variant="meta" tone={cancelled ? 'danger' : 'violet'} numberOfLines={1}>
-            {cancelled ? `${t('plans.status_cancelled')} · ${when}` : when}
-          </Text>
+          {cancelled || when ? (
+            <Text variant="meta" tone={cancelled ? 'danger' : 'violet'} numberOfLines={1}>
+              {cancelled ? [t('plans.status_cancelled'), when].filter(Boolean).join(' · ') : when}
+            </Text>
+          ) : null}
           <Text variant="bodyStrong" numberOfLines={2}>
             {event.title}
           </Text>

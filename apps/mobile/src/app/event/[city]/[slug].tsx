@@ -231,20 +231,22 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
           {card.confidence === 'demo' ? <Notice icon="flask-outline" text={t('discovery.event.sampleNote')} /> : null}
 
           <InfoCard>
-            <InfoRow
-              icon="calendar-outline"
-              title={card.startsAt ? when : formatEventWhen(null, card.timezone, lang)}
-              subtitle={relative}
-              trailing={
-                event?.startsAt && open ? (
-                  <PressableScale testID="event-calendar" haptic="tick" onPress={() => void addToCalendar(event, url)} accessibilityLabel={t('discovery.event.addCalendar')} style={styles.link}>
-                    <Text variant="meta" tone="violet">
-                      {t('discovery.event.addCalendar')}
-                    </Text>
-                  </PressableScale>
-                ) : null
-              }
-            />
+            {card.startsAt || card.confidence !== 'suggestion' ? (
+              <InfoRow
+                icon="calendar-outline"
+                title={card.startsAt ? when : formatEventWhen(null, card.timezone, lang)}
+                subtitle={relative}
+                trailing={
+                  event?.startsAt && open ? (
+                    <PressableScale testID="event-calendar" haptic="tick" onPress={() => void addToCalendar(event, url)} accessibilityLabel={t('discovery.event.addCalendar')} style={styles.link}>
+                      <Text variant="meta" tone="violet">
+                        {t('discovery.event.addCalendar')}
+                      </Text>
+                    </PressableScale>
+                  ) : null
+                }
+              />
+            ) : null}
             {venueName ? (
               <InfoRow
                 icon="location-outline"

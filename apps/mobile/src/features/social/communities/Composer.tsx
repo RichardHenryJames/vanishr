@@ -14,7 +14,7 @@ import { EventCover } from '@/cards/EventCard';
 import { FullScreen } from '../kit/FullScreen';
 import { ImageField, useImageUpload } from '../kit/ImageField';
 import { EventPicker } from '../kit/pickers';
-import { eventWhen } from '@/util/dates';
+import { cardWhen } from '@/util/dates';
 
 export interface PostDraft {
   body: string;
@@ -63,7 +63,7 @@ function ComposerBody({ author, cityId, initial, onSubmit }: { author: UserSumma
                 {event.title}
               </Text>
               <Text variant="caption" tone="secondary">
-                {eventWhen(event.startsAt, event.timezone, lang)}
+                {cardWhen(event, lang)}
               </Text>
             </View>
             <IconButton icon="close" label={t('social.community.removeAttachment')} onPress={() => setEvent(null)} />
