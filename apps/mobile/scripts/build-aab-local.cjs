@@ -9,7 +9,8 @@
  * Steps: check config -> managed fingerprint -> Metro export (syntax gate) -> expo prebuild -> Gradle -> record the runtime in
  * ota-runtimes.json -> verify the artifact. Store profiles require a clean git tree. Signing comes only from
  * IRL_SIGNING_KEYSTORE / IRL_SIGNING_PASSWORD / IRL_SIGNING_ALIAS; without them the build is signed with the debug key and is
- * for testing only. On Windows, map the repository to a short drive (subst I: <repo>) to stay under the path limit.
+ * for testing only. On Windows, build from a short real path (e.g. a git worktree at C:\irl) to stay under the path limit;
+ * a subst drive breaks React Native codegen.
  */
 const fs = require('node:fs');
 const os = require('node:os');
@@ -138,6 +139,10 @@ step(4, `expo prebuild${args.keepAndroid ? ' (keeping android/)' : ' --clean'}`)
 bin('prebuild', 'expo', ['prebuild', '--platform', 'android', '--no-install', ...(args.keepAndroid ? [] : ['--clean'])]);
 assert.ok(fs.existsSync(path.join(androidDir, 'app', 'build.gradle')), 'prebuild did not generate android/');
 assert.equal(lib.resolveRuntime(env, root), runtime, 'the fingerprint changed during prebuild');
+if (process.platform === 'win32') {
+  // CMake allows 1000-character object paths when targeting Android, past what Windows and ninja can open.
+  fs.appendFileSync(path.join(androidDir, 'app', 'build.gradle'), '\nandroid { defaultConfig { externalNativeBuild { cmake { arguments "-DCMAKE_OBJECT_PATH_MAX=250" } } } }\n');
+}
 
 // 5 gradle ---------------------------------------------------------------------------------------------------------
 const task = format === 'aab' ? ':app:bundleRelease' : ':app:assembleRelease';

@@ -81,8 +81,8 @@ The channel travels in `updates.requestHeaders["expo-channel-name"]`. Without it
 
 ## 5. Build a store binary
 
-Local Gradle build, no EAS queue. JDK 17 and the Android SDK are required. On Windows, map the repo to a short drive first
-(`subst I: <repo>`; paths otherwise exceed 260 characters).
+Local Gradle build, no EAS queue. JDK 17 and the Android SDK are required. On Windows, build from a short real path, for
+example a git worktree at `C:\irl` (`git worktree add C:\irl <commit>`, then `npm ci`); a `subst` drive breaks React Native codegen.
 
 ```powershell
 cd apps\mobile

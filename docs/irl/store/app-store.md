@@ -2,7 +2,7 @@
 
 iOS needs a Mac or EAS cloud build, and an Apple Developer Program membership (USD 99 a year). Nothing is submitted; this is the content to use.
 
-**Name** (30): `IRL Around: Events & Plans`
+**Name** (30): `IRL Around: Events Near Me`
 **Subtitle** (30): `Events, places and who's going`
 **Primary category:** Social Networking. **Secondary:** Lifestyle.
 **Keywords** (100): `events,nearby,bengaluru,mumbai,delhi,things to do,weekend,friends,cafes,concerts,comedy,plans`

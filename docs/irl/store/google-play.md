@@ -5,16 +5,16 @@ and the screenshots come from the real app.** Character limits in brackets.
 
 ## Store listing
 
-**App name** (30): `IRL Around: Events & Plans`
+**App name** (30): `IRL Around: Events Near Me`
 
-**Short description** (80): `Find events and places in your city, see who's going, and make real plans.`
+**Short description** (80): `Events near you, things to do and new people to meet. See who's going.`
 
 **Full description** (4000):
 
 ```
 Find your people. Discover your city. Make real plans.
 
-IRL Around helps you work out what to do this weekend and who to do it with, in Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata and Ahmedabad.
+IRL Around helps you work out what to do this weekend and who to do it with. Live now in Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata and Ahmedabad, with more cities coming.
 
 DISCOVER
 • Events, cafes, restaurants, bars, parks, museums, markets and more, on a feed and a map
