@@ -45,10 +45,10 @@ IRL Around is for adults 18 and over. Events are published by organisers and per
 **Category:** Social (secondary thought: Events). **Tags:** Social, Events, Lifestyle.
 **Contact email:** richardhenryjames64@gmail.com. **Website:** the web app URL. **Privacy policy:** `<web>/privacy`. **Account deletion URL:** `<web>/delete-account`.
 
-## Graphics (from `brand/dist` and real screens)
+## Graphics
 
-* App icon 512x512: `brand/dist` Play icon. Feature graphic 1024x500: `brand/dist` Play feature graphic.
-* Phone screenshots (at least 4, 1080x1920 or taller) and 7-inch and 10-inch tablet screenshots where supported: see [screenshots.md](screenshots.md).
+* App icon 512x512: `brand/dist/app/play-store-icon-512.png`. Feature graphic 1024x500: `store/play/feature-graphic.jpg`.
+* Phone screenshots: the five in `store/play/phone/en/`, in order. See [screenshots.md](screenshots.md).
 
 ## Policy forms
 
