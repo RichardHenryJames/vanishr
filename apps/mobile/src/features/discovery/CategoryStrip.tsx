@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { radius, space, type CategoryChip } from '@irl/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { PressableScale } from '@/motion/PressableScale';
@@ -9,7 +9,7 @@ import { apiIcon } from './icons';
 
 export const TILE_WIDTH = 84;
 
-export function CategoryTile({ category, selected = false, onPress }: { category: CategoryChip; selected?: boolean; onPress: () => void }) {
+export function CategoryTile({ category, selected = false, onPress, fill = false }: { category: CategoryChip; selected?: boolean; onPress: () => void; fill?: boolean }) {
   const { colors } = useTheme();
   return (
     <PressableScale
@@ -18,7 +18,7 @@ export function CategoryTile({ category, selected = false, onPress }: { category
       onPress={onPress}
       accessibilityLabel={category.name}
       accessibilityState={{ selected }}
-      style={[styles.tile, { backgroundColor: selected ? colors.accentSoft : colors.surfaceRaised, borderColor: selected ? colors.accent : 'transparent' }]}>
+      style={[styles.tile, fill && styles.fill, { backgroundColor: selected ? colors.accentSoft : colors.surfaceRaised, borderColor: selected ? colors.accent : 'transparent' }]}>
       <View style={[styles.circle, { backgroundColor: category.color }]}>
         <Icon name={apiIcon(category.icon)} size={22} color="#FFFFFF" />
       </View>
@@ -29,8 +29,26 @@ export function CategoryTile({ category, selected = false, onPress }: { category
   );
 }
 
-/** A horizontal strip of category tiles, in one row or two. */
+/** A horizontal strip of category tiles, in one row or two. On wide screens the two-row strip is a grid that fills the width. */
 export function CategoryStrip({ categories, selected, onPress, rows = 1 }: { categories: CategoryChip[]; selected?: string | null; onPress: (id: string) => void; rows?: 1 | 2 }) {
+  const { width } = useWindowDimensions();
+  if (rows === 2 && width >= 600) {
+    const perRow = Math.ceil(categories.length / 2);
+    return (
+      <View style={styles.grid}>
+        {[categories.slice(0, perRow), categories.slice(perRow)].map((row, i) => (
+          <View key={i} style={styles.gridRow}>
+            {row.map((c) => (
+              <CategoryTile key={c.id} fill category={c} selected={selected === c.id} onPress={() => onPress(c.id)} />
+            ))}
+            {Array.from({ length: perRow - row.length }, (_, j) => (
+              <View key={j} style={styles.fill} />
+            ))}
+          </View>
+        ))}
+      </View>
+    );
+  }
   const columns: CategoryChip[][] = [];
   for (let i = 0; i < categories.length; i += rows) columns.push(categories.slice(i, i + rows));
   return (
@@ -49,6 +67,9 @@ export function CategoryStrip({ categories, selected, onPress, rows = 1 }: { cat
 const styles = StyleSheet.create({
   strip: { paddingHorizontal: space[4], gap: space[2] },
   column: { gap: space[2] },
+  grid: { paddingHorizontal: space[4], gap: space[2] },
+  gridRow: { flexDirection: 'row', gap: space[2] },
+  fill: { flex: 1, width: undefined },
   tile: { width: TILE_WIDTH, minHeight: 100, borderRadius: radius.card, borderWidth: 2, alignItems: 'center', justifyContent: 'center', gap: space[2], padding: space[1] },
   circle: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
 });

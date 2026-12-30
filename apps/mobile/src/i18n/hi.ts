@@ -20,7 +20,7 @@ export const hi: Catalog = {
   tabs: { home: 'होम', explore: 'खोजें', create: 'बनाएँ', activity: 'हलचल', profile: 'प्रोफ़ाइल' },
   shell: { unreadBadge: '{count} नए', signInAction: 'साइन इन' },
   home: {
-    greetingMorning: 'सुप्रभात', greetingAfternoon: 'नमस्ते', greetingEvening: 'शुभ संध्या', greetingNight: 'देर रात?',
+    greetingMorning: 'सुप्रभात', greetingAfternoon: 'नमस्ते', greetingEvening: 'शुभ संध्या', greetingNight: 'अभी तक जागे हैं',
     greetingName: '{greeting}, {name}', searchPlaceholder: 'इवेंट, जगहें, लोग खोजें', changeCity: 'शहर बदलें',
     curatedBanner: '{city} के लिए चुने हुए सुझाव। आयोजक तारीख़ें जोड़ेंगे तो असली इवेंट यहाँ दिखेंगे।',
     emptyTitle: 'अभी यहाँ कुछ नहीं है', emptyBody: '{city} में रोज़ नई चीज़ें जुड़ती हैं। नीचे खींचकर ताज़ा करें।',

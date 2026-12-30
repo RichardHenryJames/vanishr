@@ -18,7 +18,7 @@ export const en = {
   tabs: { home: 'Home', explore: 'Explore', create: 'Create', activity: 'Activity', profile: 'Profile' },
   shell: { unreadBadge: '{count} unread', signInAction: 'Sign in' },
   home: {
-    greetingMorning: 'Good morning', greetingAfternoon: 'Good afternoon', greetingEvening: 'Good evening', greetingNight: 'Late night?',
+    greetingMorning: 'Good morning', greetingAfternoon: 'Good afternoon', greetingEvening: 'Good evening', greetingNight: 'Up late',
     greetingName: '{greeting}, {name}', searchPlaceholder: 'Search events, places, people', changeCity: 'Change city',
     curatedBanner: 'Curated suggestions for {city}. Real dates will appear as organizers add them.',
     emptyTitle: 'Nothing here yet', emptyBody: 'New things are added to {city} every day. Pull down to refresh.',
