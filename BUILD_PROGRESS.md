@@ -2,7 +2,28 @@
 
 Updated after each phase. "Verified" means demonstrated by a command or test recorded here; anything else is "not verified".
 
-Branch: `irl-around` (not pushed). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [docs/irl/AZURE.md](docs/irl/AZURE.md) (owner's subscription analysis), [docs/irl/CONTRIBUTING.md](docs/irl/CONTRIBUTING.md) (stream ownership).
+Branch: `irl-around` (pushed to origin). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [docs/irl/AZURE.md](docs/irl/AZURE.md) (owner's subscription analysis), [docs/irl/CONTRIBUTING.md](docs/irl/CONTRIBUTING.md) (stream ownership).
+
+## Live (30 Dec 2026)
+
+* API: https://vanishr-dev-ec0d36067d.hhb5hebdbfagapbu.centralindia.sysgen.cloudapp.azure.com (existing VM `vanishr-dev`, OTA signing on).
+  Publish with `pwsh scripts\publish-azure.ps1 -Action Publish`. The first data load on the 1 GB VM takes over 15 minutes; later ones are quick.
+* Web: https://irl-web.salmonmoss-bbde18e4.centralindia.azurecontainerapps.io (rg `irl-web-rg`, scales to zero). Image: push a tag `irl-web-v*`,
+  then `scripts\deploy-irl-web.ps1`. Budget alerts are set.
+* Email: Azure Communication Services (`irl-comm-keiaoh`, rg `vanishr-dev-rg`).
+* Android: signed Play AAB 1.0.0 (100) from commit 2dd9417 passed `verify-aab.ps1`: `apps\mobile\.irl-local\builds\production-play-self-20261230T0913\`.
+* Name: **IRL Around**; Play title `IRL Around: Events Near Me`. Meta has its own "IRL: Discover local events" app due 27 April 2027: keep our own
+  icon and colours, never mention Meta; if they object, only the store title needs to change (the package ID stays).
+* Content is India only (8 metros). The name is meant to work worldwide; add countries as cities are added.
+
+### Left to do
+
+1. Publish the photo refresh to the VM (one publish with `IRL_CURATED_AUTOLOAD=true` in `local.env`, then remove it); check live.
+2. Retake store screenshots (1080x2160, English and Hindi), then `node scripts\store-screenshots.cjs <dir>`.
+3. Play Console: upload the AAB and the listing (docs/irl/store/google-play.md). Ask the owner before "Send for review".
+4. After release: `IRL_ANDROID_CERT_SHA256` on the web (Play signing and upload certificates); web origin in the Google OAuth client; test email
+   code delivery; unset `IRL_REVIEW_*` after approval.
+5. Owner: keep an offline backup of `.secrets\ota\private-key.pem`.
 
 ## Owner decisions recorded (28 Dec 2026)
 
@@ -27,9 +48,9 @@ Branch: `irl-around` (not pushed). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IM
 | Web app (discovery, social, organiser, admin) | done | typecheck, lint, 43 unit tests, build, 3 browser tests; page audit on a fresh no-demo start |
 | Mobile app (shell, discovery, social, organiser) | done; photo and explore changes not yet run on a device | typecheck, lint, 7 unit tests |
 | OTA updates | done; production key generated (`.secrets/ota`, **back up `private-key.pem`**), public cert in `apps/mobile/certs` | proven on the emulator earlier |
-| Deployment (DEPLOYMENT.md, web image and workflow, VM overlay, PostGIS migration) | written | **not run**: needs the owner's approval |
-| Store assets | icon, feature graphic, 5 screenshots in English and Hindi | map and privacy screenshots wait for a real phone and the next build |
-| Store release build | not started | needs more free disk (old `.etl` files in %TEMP%) |
+| Deployment (DEPLOYMENT.md, web image and workflow, VM overlay, PostGIS migration) | done, live | health and pages checked on the live hosts; old chat data intact |
+| Store assets | icon, feature graphic; screenshots to retake with the new photos | map and privacy screenshots wait for a real phone |
+| Store release build | done | `verify-aab.ps1`, all gates passed |
 
 ## Still to verify on a real phone
 
@@ -38,4 +59,4 @@ Branch: `irl-around` (not pushed). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IM
 
 ## Not available / needs the owner
 
-* macOS (no iOS build), a domain, Apple Developer account, approval for the live deploy (database move takes the old chat offline for a few minutes), an admin prompt to delete the old `.etl` files.
+* macOS (no iOS build), a domain, Apple Developer account.
