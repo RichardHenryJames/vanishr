@@ -57,6 +57,34 @@
       "commit": "734c1b475d4dd4df862654e9602ec1dbd972972f",
       "dirty": false,
       "builtAt": "2026-12-30T16:57:00.185Z"
+    },
+    {
+      "runtime": "143b21f916c1acef34ebe06ec3be135606a7c44a",
+      "channel": "production-play",
+      "provider": "self",
+      "profile": "production-play",
+      "version": "1.0.0",
+      "versionCode": 100,
+      "updateUrl": "https://vanishr-dev-ec0d36067d.hhb5hebdbfagapbu.centralindia.sysgen.cloudapp.azure.com/v1/ota/manifest",
+      "envNames": [
+        "EXPO_PUBLIC_ADMOB_ANDROID_APP_ID",
+        "EXPO_PUBLIC_ADMOB_ANDROID_BANNER",
+        "EXPO_PUBLIC_ADMOB_ANDROID_INTERSTITIAL",
+        "EXPO_PUBLIC_ADMOB_ANDROID_NATIVE",
+        "EXPO_PUBLIC_API_URL",
+        "EXPO_PUBLIC_APP_ENV",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID",
+        "EXPO_PUBLIC_WEB_BASE_URL",
+        "IRL_BUILD_PROFILE",
+        "IRL_GOOGLE_SERVICES_JSON",
+        "IRL_UPDATES_CHANNEL",
+        "IRL_UPDATES_PROVIDER",
+        "IRL_WEB_HOST"
+      ],
+      "envHash": "381277f4200d302d3e948dca03219a82fc855561207380ecf6e2204bb3d685ec",
+      "commit": "f079f53df386aec8e2f762f4d95f04d114ab35e8",
+      "dirty": false,
+      "builtAt": "2026-12-30T17:45:58.850Z"
     }
   ]
 }
