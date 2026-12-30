@@ -32,10 +32,17 @@ export function Img({ image, size = 'md', fit = 'cover', style, showCredit = fal
       />
       {showCredit && (image.attribution || image.representative) ? (
         <View style={[styles.credit, { backgroundColor: colors.overlay, bottom: 6 + inset }]}>
-          <Text variant="caption" tone="onDark" numberOfLines={1}>
+          <Text variant="caption" tone="onDark" numberOfLines={2}>
             {[image.representative ? t('common.representative') : null, image.attribution ? t('common.attribution', { credit: image.attribution.replace(/^photo:\s*/i, '') }) : null]
               .filter(Boolean)
               .join(' · ')}
+          </Text>
+        </View>
+      ) : image.representative && size !== 'sm' ? (
+        // Cards must not pass a stand-in off as this place.
+        <View style={[styles.credit, { backgroundColor: colors.overlay, bottom: 6 }]}>
+          <Text variant="caption" tone="onDark" numberOfLines={1}>
+            {t('common.representative')}
           </Text>
         </View>
       ) : null}
