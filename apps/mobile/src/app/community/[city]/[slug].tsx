@@ -32,6 +32,7 @@ import { IconButton } from '@/ui/IconButton';
 import { Avatar, AvatarStack } from '@/ui/Avatar';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { Sheet } from '@/ui/Sheet';
+import { centred, maxWidths } from '@/ui/layout';
 import { EmptyState } from '@/ui/EmptyState';
 import { showToast } from '@/ui/Toast';
 import { haptics } from '@/util/haptics';
@@ -509,6 +510,7 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
       <RefreshList
         listRef={listRef}
         data={rows}
+        contentContainerStyle={centred(maxWidths.column)}
         keyExtractor={(row, i) => (row.type === 'post' ? row.post.id : row.type === 'event' ? row.event.id : row.type === 'member' ? row.member.user.id : `${row.type}-${i}`)}
         ListHeaderComponent={header}
         onRefresh={() => Promise.all([refetch(), isMember ? posts.refetch() : null, moderator ? pending.refetch() : null])}

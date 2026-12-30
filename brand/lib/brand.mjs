@@ -24,26 +24,29 @@ const stripSymbol = (source) =>
 const symbolInner = stripSymbol(symbolSource);
 const smallSymbolInner = stripSymbol(readFileSync(join(BRAND_DIR, 'src', 'symbol-small.svg'), 'utf8'));
 
-/** The symbol lives in a 120 unit square; the drawn artwork (ring outer edge) spans 10.5 to 109.5. */
+/** The symbol lives in a 120 unit square; the drawn artwork (the pin) is 99 units tall, from 10.5 to 109.5, and centred. */
 export const SYMBOL_BOX = 120;
 export const SYMBOL_INK = { min: 10.5, size: 99 };
-/** Distance of the farthest symbol point from the ring centre (the far edge of the lime spark: 43 + 16): used to fit the symbol in circular safe zones. */
-export const SYMBOL_RADIUS = 59;
+/** Distance of the farthest symbol point from the centre (the tip and the crown of the pin): used to fit the symbol in circular safe zones. */
+export const SYMBOL_RADIUS = 50;
 
-/** Symbol markup in its own 120 unit coordinate space. `ink` colours the ring and the centre point, `spark` the lime satellite. */
-export function symbolInnerMarkup({ ink, spark = C.lime, small = false }) {
-  return (small ? smallSymbolInner : symbolInner).replaceAll('currentColor', ink).replaceAll('#B8F36B', spark);
+/**
+ * Symbol markup in its own 120 unit coordinate space. `ink` colours the pin, `spark` and `spark2` the two friends
+ * (`none` leaves them cut out of the pin, for one-colour versions).
+ */
+export function symbolInnerMarkup({ ink, spark = '#FFFFFF', spark2 = spark, small = false }) {
+  return (small ? smallSymbolInner : symbolInner).replaceAll('currentColor', ink).replaceAll('#B8F36B', spark).replaceAll('#8D75FF', spark2);
 }
 
-/** Place the symbol so its drawn artwork is `size` tall with its top left corner at (x, y). */
+/** Place the symbol so its drawn artwork is `size` tall with the top left corner of its square at (x, y). */
 export function symbolAt(x, y, size, colours) {
   const k = size / SYMBOL_INK.size;
   return `<g transform="translate(${r(x - SYMBOL_INK.min * k)} ${r(y - SYMBOL_INK.min * k)}) scale(${r(k, 5)})">${symbolInnerMarkup(colours)}</g>`;
 }
 
 /**
- * Place the symbol with the centre of its ring at (cx, cy) and the ring outer diameter equal to `diameter`.
- * `colours.small` selects the 16 to 48 px optical cut (outer diameter 100 units instead of 99, so it is scaled to match).
+ * Place the symbol centred on (cx, cy) with its artwork `diameter` tall.
+ * `colours.small` selects the 16 to 48 px optical cut (100 units tall instead of 99, so it is scaled to match).
  */
 export function symbolCentred(cx, cy, diameter, colours) {
   const k = diameter / (colours.small ? 100 : SYMBOL_INK.size);
@@ -113,10 +116,13 @@ export function compactWordmark(size, colours) {
   return { width: p.width, height: wm.capHeight, body: p.d.map((d) => `<path fill="${text}" d="${d}"/>`).join('') };
 }
 
-/** Colour sets: ink for ring and text, spark for the lime accent. */
+/** Colour sets: ink for the pin, spark for the friends (`none` cuts them out), text for the wordmark. */
 export const SCHEMES = {
-  light: { ink: C.midnight, spark: C.lime, text: C.midnight },       // on ivory or white
-  dark: { ink: C.ivory, spark: C.lime, text: C.ivory },              // on midnight
-  'mono-midnight': { ink: C.midnight, spark: C.midnight, text: C.midnight },
-  'mono-white': { ink: '#FFFFFF', spark: '#FFFFFF', text: '#FFFFFF' },
+  light: { ink: C.rose, spark: '#FFFFFF', text: C.midnight },       // on ivory or white
+  dark: { ink: C.rose, spark: '#FFFFFF', text: C.ivory },           // on midnight
+  'mono-midnight': { ink: C.midnight, spark: 'none', text: C.midnight },
+  'mono-white': { ink: '#FFFFFF', spark: 'none', text: '#FFFFFF' },
 };
+
+/** On the coral to rose field of the app icon: a white pin with an indigo and a rose friend. */
+export const ICON_COLOURS = { ink: '#FFFFFF', spark: C.indigo, spark2: C.rose };

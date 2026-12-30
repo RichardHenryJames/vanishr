@@ -1,7 +1,7 @@
 import { cn } from '@/lib/cn';
 import { ThemedImg } from './ThemedImg';
 
-/** The brand symbol (ring with its lime spark), swapped for dark backgrounds. From `brand/dist/logo/svg`, synced by `npm run assets:sync`. */
+/** The brand symbol (two friends in a map pin), swapped for dark backgrounds. From `brand/dist/logo/svg`, synced by `npm run assets:sync`. */
 export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
   return <ThemedImg light="/brand/logo/irl-symbol-small-light-bg.svg" dark="/brand/logo/irl-symbol-small-dark-bg.svg" width={size} height={size} className={cn('shrink-0', className)} priority />;
 }

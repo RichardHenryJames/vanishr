@@ -4,6 +4,8 @@ Brief: `docs/irl/briefs/brand.md`. Owns `brand/**`, `docs/irl/BRAND.md`, this fi
 
 ## State: COMPLETE (every deliverable of the brief exists and `npm run verify` passes)
 
+Since this pass the owner chose a new mark, two friends inside a map pin, which replaced Concept A "Orbit" below; `docs/irl/BRAND.md` describes the current one.
+
 Resume history: the first instance left `lib/`, `scripts/explorations.mjs`, six concept SVGs and sheets, `scratch/` and no progress note. This instance continued from those files, chose the concept, built everything else, removed `scratch/`.
 
 ### Decisions

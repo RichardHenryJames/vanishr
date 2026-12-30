@@ -129,12 +129,12 @@ for (const [rel, radius, label] of [
 {
   const px = decodePng(readFileSync(join(DIST, 'web/icon-maskable-512.png')));
   let max = 0;
-  const bg = [px.data[0], px.data[1], px.data[2]];
+  // the white pin is the artwork; the coral to rose field behind it is the background
   for (let y = 0; y < 512; y++) for (let x = 0; x < 512; x++) {
     const i = (y * 512 + x) * 3;
-    if (Math.hypot(px.data[i] - bg[0], px.data[i + 1] - bg[1], px.data[i + 2] - bg[2]) > 90) max = Math.max(max, Math.hypot(x - 255.5, y - 255.5));
+    if (px.data[i] > 235 && px.data[i + 1] > 235 && px.data[i + 2] > 235) max = Math.max(max, Math.hypot(x - 255.5, y - 255.5));
   }
-  check(max <= 0.4 * 512 + 1.5, `icon-maskable-512.png: artwork reaches ${max.toFixed(1)} px, the 80 percent safe circle allows ${(0.4 * 512).toFixed(1)}`);
+  check(max > 100 && max <= 0.4 * 512 + 1.5, `icon-maskable-512.png: artwork reaches ${max.toFixed(1)} px, the 80 percent safe circle allows ${(0.4 * 512).toFixed(1)}`);
 }
 {
   const px = decodePng(readFileSync(join(DIST, 'android/notification-icon-96.png')));
@@ -146,16 +146,17 @@ for (const [rel, radius, label] of [
   check(any > 400 && bad === 0, `notification icon must be white on transparent (${bad} non-white visible pixels, ${any} visible)`);
 }
 {
-  // 16 px favicon must still show the ring and the lime spark
+  // 16 px favicon must still show the white pin on the warm field, with the friends inside it
   const px = decodePng(readFileSync(join(DIST, 'web/favicon-16.png')));
-  let lime = 0;
-  let light = 0;
-  const L = [0xb8, 0xf3, 0x6b];
+  let pin = 0;
+  let warm = 0;
   for (let i = 0; i < px.data.length; i += 4) {
-    if (Math.hypot(px.data[i] - L[0], px.data[i + 1] - L[1], px.data[i + 2] - L[2]) < 60 && px.data[i + 3] > 200) lime++;
-    if (px.data[i] > 200 && px.data[i + 1] > 200 && px.data[i + 2] > 190 && px.data[i + 3] > 200) light++;
+    const [red, green, blue, alpha] = px.data.slice(i, i + 4);
+    if (alpha <= 200) continue;
+    if (red > 220 && green > 220 && blue > 220) pin++;
+    else if (red > 200 && green < 160 && blue < 140) warm++;
   }
-  check(lime >= 8 && light >= 18, `favicon-16.png must show the lime spark (${lime} px) and the ring (${light} px)`);
+  check(pin >= 18 && warm >= 40, `favicon-16.png must show the white pin (${pin} px) on the coral to rose field (${warm} px)`);
 }
 
 // 5. venue art against V1004

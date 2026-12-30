@@ -19,6 +19,7 @@ import { Icon, type IconName } from '@/ui/Icon';
 import { Avatar } from '@/ui/Avatar';
 import { GlassFill } from '@/ui/Glass';
 import { useTabGlassTarget } from './GlassScene';
+import { maxWidths, useSideInset } from '@/ui/layout';
 
 const PILL_WIDTH = 56;
 const TABS: Record<string, { icon: IconName; active: IconName; label: TKey }> = {
@@ -72,11 +73,12 @@ export function TabBar({ state, emitter, navigateToTab, createOpen, onCreate }: 
 
   const pill = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
   const glassTarget = useTabGlassTarget();
+  const side = useSideInset(maxWidths.bar, space[3]);
 
   return (
     <View
       accessibilityRole="tablist"
-      style={[styles.bar, { bottom: insets.bottom + space[2], borderColor: colors.border }, glassTarget ? null : { backgroundColor: colors.surfaceRaised }]}
+      style={[styles.bar, { left: side, right: side, bottom: insets.bottom + space[2], borderColor: colors.border }, glassTarget ? null : { backgroundColor: colors.surfaceRaised }]}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width - 2 * StyleSheet.hairlineWidth)}>
       {glassTarget ? <GlassFill target={glassTarget} radius={layout.bottomNav / 2} /> : null}
       {slot > 0 ? <Animated.View pointerEvents="none" style={[styles.pill, { backgroundColor: colors.accentSoft }, pill]} /> : null}
@@ -192,7 +194,7 @@ function CreateButton({ open, onPress }: { open: boolean; onPress: () => void })
 }
 
 const styles = StyleSheet.create({
-  bar: { position: 'absolute', left: space[3], right: space[3], height: layout.bottomNav, borderRadius: layout.bottomNav / 2, borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row' },
+  bar: { position: 'absolute', height: layout.bottomNav, borderRadius: layout.bottomNav / 2, borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row' },
   pill: { position: 'absolute', left: 0, top: space[2] - 2, width: PILL_WIDTH, height: 32, borderRadius: 16 },
   item: { flex: 1, height: layout.bottomNav, alignItems: 'center', justifyContent: 'center', gap: 2 },
   iconBox: { height: 28, width: 40, alignItems: 'center', justifyContent: 'center' },

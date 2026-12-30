@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "android/adaptive-background-432.png",
-      "bytes": 5548,
+      "bytes": 4683,
       "format": "png",
-      "use": "Android adaptive icon background layer 432 x 432, opaque midnight field.",
+      "use": "Android adaptive icon background layer 432 x 432, opaque coral to rose field.",
       "group": "android",
       "width": 432,
       "height": 432,
@@ -14,7 +14,7 @@
     },
     {
       "path": "android/adaptive-background.svg",
-      "bytes": 411,
+      "bytes": 410,
       "format": "svg",
       "use": "Vector source of the adaptive background (108 x 108 dp viewBox).",
       "group": "android",
@@ -23,7 +23,7 @@
     },
     {
       "path": "android/adaptive-foreground-432.png",
-      "bytes": 4905,
+      "bytes": 4235,
       "format": "png",
       "use": "Android adaptive icon foreground, 432 x 432 on the 108 dp grid, symbol inside the 66 dp safe circle, transparent.",
       "group": "android",
@@ -33,7 +33,7 @@
     },
     {
       "path": "android/adaptive-foreground.svg",
-      "bytes": 509,
+      "bytes": 730,
       "format": "svg",
       "use": "Vector source of the adaptive foreground (108 x 108 dp viewBox).",
       "group": "android",
@@ -42,7 +42,7 @@
     },
     {
       "path": "android/adaptive-monochrome-432.png",
-      "bytes": 4725,
+      "bytes": 3507,
       "format": "png",
       "use": "Android 13+ themed icon layer 432 x 432: single colour on transparent (the system tints it from the alpha channel).",
       "group": "android",
@@ -52,7 +52,7 @@
     },
     {
       "path": "android/adaptive-monochrome.svg",
-      "bytes": 521,
+      "bytes": 736,
       "format": "svg",
       "use": "Vector source of the monochrome layer (108 x 108 dp viewBox).",
       "group": "android",
@@ -61,7 +61,7 @@
     },
     {
       "path": "android/notification-icon-96.png",
-      "bytes": 1243,
+      "bytes": 1027,
       "format": "png",
       "use": "Android small notification icon 96 x 96: white on transparent (alpha only, the system colours it). Uses the small optical cut.",
       "group": "android",
@@ -71,16 +71,16 @@
     },
     {
       "path": "app/app-icon.svg",
-      "bytes": 674,
+      "bytes": 897,
       "format": "svg",
-      "use": "Vector master of the app icon (full bleed midnight), for re-exports at other sizes.",
+      "use": "Vector master of the app icon (full bleed coral to rose), for re-exports at other sizes.",
       "group": "app",
       "width": 1024,
       "height": 1024
     },
     {
       "path": "app/ios-app-icon-1024.png",
-      "bytes": 28145,
+      "bytes": 33136,
       "format": "png",
       "use": "iOS App Store / Expo `icon`: opaque RGB (no alpha), full bleed, no pre-rounded corners (iOS rounds it).",
       "group": "app",
@@ -90,7 +90,7 @@
     },
     {
       "path": "app/play-store-icon-512.png",
-      "bytes": 12910,
+      "bytes": 13169,
       "format": "png",
       "use": "Google Play listing icon 512 x 512, opaque, full bleed (Play applies the corner mask).",
       "group": "app",
@@ -262,9 +262,9 @@
     },
     {
       "path": "expo/adaptive-icon-background.png",
-      "bytes": 17712,
+      "bytes": 22490,
       "format": "png",
-      "use": "Expo `android.adaptiveIcon.backgroundImage` (1024 x 1024). Or use backgroundColor #171A2C.",
+      "use": "Expo `android.adaptiveIcon.backgroundImage` (1024 x 1024). Or use backgroundColor #FF8A4C.",
       "group": "expo",
       "width": 1024,
       "height": 1024,
@@ -272,7 +272,7 @@
     },
     {
       "path": "expo/adaptive-icon-foreground.png",
-      "bytes": 14816,
+      "bytes": 12944,
       "format": "png",
       "use": "Expo `android.adaptiveIcon.foregroundImage` (1024 x 1024, same 108 dp grid, transparent).",
       "group": "expo",
@@ -282,7 +282,7 @@
     },
     {
       "path": "expo/adaptive-icon-monochrome.png",
-      "bytes": 14565,
+      "bytes": 12472,
       "format": "png",
       "use": "Expo `android.adaptiveIcon.monochromeImage` (1024 x 1024, single colour on transparent).",
       "group": "expo",
@@ -292,7 +292,7 @@
     },
     {
       "path": "expo/icon.png",
-      "bytes": 28145,
+      "bytes": 33136,
       "format": "png",
       "use": "Expo `icon` (1024, opaque). Identical to app/ios-app-icon-1024.png.",
       "group": "expo",
@@ -302,7 +302,7 @@
     },
     {
       "path": "expo/notification-icon.png",
-      "bytes": 1243,
+      "bytes": 1027,
       "format": "png",
       "use": "Expo `expo-notifications` plugin `icon`: 96 x 96 white on transparent (small optical cut).",
       "group": "expo",
@@ -311,64 +311,64 @@
       "alpha": true
     },
     {
-      "path": "logo/layers/irl-symbol-ring-dark-bg.svg",
-      "bytes": 288,
+      "path": "logo/layers/irl-symbol-friend-dark-bg.svg",
+      "bytes": 237,
       "format": "svg",
-      "use": "Symbol layer \"ring\" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Symbol layer \"friend\" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 120,
       "height": 120
     },
     {
-      "path": "logo/layers/irl-symbol-ring-light-bg.svg",
-      "bytes": 288,
+      "path": "logo/layers/irl-symbol-friend-light-bg.svg",
+      "bytes": 237,
       "format": "svg",
-      "use": "Symbol layer \"ring\" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Symbol layer \"friend\" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 120,
       "height": 120
     },
     {
-      "path": "logo/layers/irl-symbol-spark-dark-bg.svg",
-      "bytes": 196,
+      "path": "logo/layers/irl-symbol-pin-dark-bg.svg",
+      "bytes": 427,
       "format": "svg",
-      "use": "Symbol layer \"spark\" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Symbol layer \"pin\" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 120,
       "height": 120
     },
     {
-      "path": "logo/layers/irl-symbol-spark-light-bg.svg",
-      "bytes": 196,
+      "path": "logo/layers/irl-symbol-pin-light-bg.svg",
+      "bytes": 427,
       "format": "svg",
-      "use": "Symbol layer \"spark\" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Symbol layer \"pin\" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 120,
       "height": 120
     },
     {
       "path": "logo/layers/irl-symbol-you-dark-bg.svg",
-      "bytes": 188,
+      "bytes": 234,
       "format": "svg",
-      "use": "Symbol layer \"you\" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Symbol layer \"you\" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 120,
       "height": 120
     },
     {
       "path": "logo/layers/irl-symbol-you-light-bg.svg",
-      "bytes": 188,
+      "bytes": 234,
       "format": "svg",
-      "use": "Symbol layer \"you\" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Symbol layer \"you\" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 120,
       "height": 120
     },
     {
       "path": "logo/png/irl-around-horizontal-dark-bg.png",
-      "bytes": 19895,
+      "bytes": 19292,
       "format": "png",
-      "use": "Primary horizontal logo, transparent PNG, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Primary horizontal logo, transparent PNG, on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 1600,
       "height": 378,
@@ -376,9 +376,9 @@
     },
     {
       "path": "logo/png/irl-around-horizontal-light-bg.png",
-      "bytes": 20035,
+      "bytes": 19352,
       "format": "png",
-      "use": "Primary horizontal logo, transparent PNG, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Primary horizontal logo, transparent PNG, on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 1600,
       "height": 378,
@@ -386,7 +386,7 @@
     },
     {
       "path": "logo/png/irl-around-horizontal-mono-midnight.png",
-      "bytes": 19600,
+      "bytes": 18250,
       "format": "png",
       "use": "Primary horizontal logo, transparent PNG, one colour (midnight), for print, stamps, emboss and single colour placements.",
       "group": "logo",
@@ -396,7 +396,7 @@
     },
     {
       "path": "logo/png/irl-around-horizontal-mono-white.png",
-      "bytes": 18066,
+      "bytes": 16851,
       "format": "png",
       "use": "Primary horizontal logo, transparent PNG, one colour (white), for photography, video and single colour placements.",
       "group": "logo",
@@ -406,9 +406,9 @@
     },
     {
       "path": "logo/png/irl-around-stacked-dark-bg.png",
-      "bytes": 32518,
+      "bytes": 29473,
       "format": "png",
-      "use": "Stacked logo, transparent PNG, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Stacked logo, transparent PNG, on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 1200,
       "height": 1158,
@@ -416,9 +416,9 @@
     },
     {
       "path": "logo/png/irl-around-stacked-light-bg.png",
-      "bytes": 32826,
+      "bytes": 29455,
       "format": "png",
-      "use": "Stacked logo, transparent PNG, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Stacked logo, transparent PNG, on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 1200,
       "height": 1158,
@@ -426,7 +426,7 @@
     },
     {
       "path": "logo/png/irl-around-stacked-mono-midnight.png",
-      "bytes": 32095,
+      "bytes": 29024,
       "format": "png",
       "use": "Stacked logo, transparent PNG, one colour (midnight), for print, stamps, emboss and single colour placements.",
       "group": "logo",
@@ -436,7 +436,7 @@
     },
     {
       "path": "logo/png/irl-around-stacked-mono-white.png",
-      "bytes": 28672,
+      "bytes": 25973,
       "format": "png",
       "use": "Stacked logo, transparent PNG, one colour (white), for photography, video and single colour placements.",
       "group": "logo",
@@ -446,9 +446,9 @@
     },
     {
       "path": "logo/png/irl-symbol-dark-bg.png",
-      "bytes": 25097,
+      "bytes": 20806,
       "format": "png",
-      "use": "Symbol alone, transparent PNG 1024, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Symbol alone, transparent PNG 1024, on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 1024,
       "height": 1024,
@@ -456,9 +456,9 @@
     },
     {
       "path": "logo/png/irl-symbol-light-bg.png",
-      "bytes": 25527,
+      "bytes": 20806,
       "format": "png",
-      "use": "Symbol alone, transparent PNG 1024, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Symbol alone, transparent PNG 1024, on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 1024,
       "height": 1024,
@@ -466,7 +466,7 @@
     },
     {
       "path": "logo/png/irl-symbol-mono-midnight.png",
-      "bytes": 24646,
+      "bytes": 20036,
       "format": "png",
       "use": "Symbol alone, transparent PNG 1024, one colour (midnight), for print, stamps, emboss and single colour placements.",
       "group": "logo",
@@ -476,7 +476,7 @@
     },
     {
       "path": "logo/png/irl-symbol-mono-white.png",
-      "bytes": 21302,
+      "bytes": 17564,
       "format": "png",
       "use": "Symbol alone, transparent PNG 1024, one colour (white), for photography, video and single colour placements.",
       "group": "logo",
@@ -486,9 +486,9 @@
     },
     {
       "path": "logo/png/irl-symbol-small-dark-bg.png",
-      "bytes": 4455,
+      "bytes": 3895,
       "format": "png",
-      "use": "Symbol, small optical cut, transparent PNG 256, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Symbol, small optical cut, transparent PNG 256, on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 256,
       "height": 256,
@@ -496,9 +496,9 @@
     },
     {
       "path": "logo/png/irl-symbol-small-light-bg.png",
-      "bytes": 4497,
+      "bytes": 3895,
       "format": "png",
-      "use": "Symbol, small optical cut, transparent PNG 256, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Symbol, small optical cut, transparent PNG 256, on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 256,
       "height": 256,
@@ -506,7 +506,7 @@
     },
     {
       "path": "logo/png/irl-symbol-small-mono-midnight.png",
-      "bytes": 4297,
+      "bytes": 3585,
       "format": "png",
       "use": "Symbol, small optical cut, transparent PNG 256, one colour (midnight), for print, stamps, emboss and single colour placements.",
       "group": "logo",
@@ -516,7 +516,7 @@
     },
     {
       "path": "logo/png/irl-symbol-small-mono-white.png",
-      "bytes": 3868,
+      "bytes": 3293,
       "format": "png",
       "use": "Symbol, small optical cut, transparent PNG 256, one colour (white), for photography, video and single colour placements.",
       "group": "logo",
@@ -528,7 +528,7 @@
       "path": "logo/png/irl-wordmark-dark-bg.png",
       "bytes": 7702,
       "format": "png",
-      "use": "Compact \"IRL\" wordmark, transparent PNG, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Compact \"IRL\" wordmark, transparent PNG, on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 800,
       "height": 420,
@@ -538,7 +538,7 @@
       "path": "logo/png/irl-wordmark-light-bg.png",
       "bytes": 7750,
       "format": "png",
-      "use": "Compact \"IRL\" wordmark, transparent PNG, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Compact \"IRL\" wordmark, transparent PNG, on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 800,
       "height": 420,
@@ -566,25 +566,25 @@
     },
     {
       "path": "logo/svg/irl-around-horizontal-dark-bg.svg",
-      "bytes": 4181,
+      "bytes": 4407,
       "format": "svg",
-      "use": "Primary horizontal logo, on midnight and other dark backgrounds (ivory ring, lime spark). Tight artwork bounds, add clear space in layout.",
+      "use": "Primary horizontal logo, on midnight and other dark backgrounds (rose pin, ivory text). Tight artwork bounds, add clear space in layout.",
       "group": "logo",
       "width": 846.98,
       "height": 200
     },
     {
       "path": "logo/svg/irl-around-horizontal-light-bg.svg",
-      "bytes": 4181,
+      "bytes": 4407,
       "format": "svg",
-      "use": "Primary horizontal logo, on ivory, white and other light backgrounds (midnight ring, lime spark). Tight artwork bounds, add clear space in layout.",
+      "use": "Primary horizontal logo, on ivory, white and other light backgrounds (rose pin, midnight text). Tight artwork bounds, add clear space in layout.",
       "group": "logo",
       "width": 846.98,
       "height": 200
     },
     {
       "path": "logo/svg/irl-around-horizontal-mono-midnight.svg",
-      "bytes": 4181,
+      "bytes": 4401,
       "format": "svg",
       "use": "Primary horizontal logo, one colour (midnight), for print, stamps, emboss and single colour placements. Tight artwork bounds, add clear space in layout.",
       "group": "logo",
@@ -593,7 +593,7 @@
     },
     {
       "path": "logo/svg/irl-around-horizontal-mono-white.svg",
-      "bytes": 4181,
+      "bytes": 4401,
       "format": "svg",
       "use": "Primary horizontal logo, one colour (white), for photography, video and single colour placements. Tight artwork bounds, add clear space in layout.",
       "group": "logo",
@@ -602,25 +602,25 @@
     },
     {
       "path": "logo/svg/irl-around-stacked-dark-bg.svg",
-      "bytes": 4296,
+      "bytes": 4522,
       "format": "svg",
-      "use": "Stacked logo (symbol above name), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Stacked logo (symbol above name), on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 293.49,
       "height": 283.2
     },
     {
       "path": "logo/svg/irl-around-stacked-light-bg.svg",
-      "bytes": 4296,
+      "bytes": 4522,
       "format": "svg",
-      "use": "Stacked logo (symbol above name), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Stacked logo (symbol above name), on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 293.49,
       "height": 283.2
     },
     {
       "path": "logo/svg/irl-around-stacked-mono-midnight.svg",
-      "bytes": 4296,
+      "bytes": 4516,
       "format": "svg",
       "use": "Stacked logo (symbol above name), one colour (midnight), for print, stamps, emboss and single colour placements.",
       "group": "logo",
@@ -629,7 +629,7 @@
     },
     {
       "path": "logo/svg/irl-around-stacked-mono-white.svg",
-      "bytes": 4296,
+      "bytes": 4516,
       "format": "svg",
       "use": "Stacked logo (symbol above name), one colour (white), for photography, video and single colour placements.",
       "group": "logo",
@@ -638,72 +638,72 @@
     },
     {
       "path": "logo/svg/irl-symbol-dark-bg.svg",
-      "bytes": 475,
+      "bytes": 701,
       "format": "svg",
-      "use": "Symbol alone (the Orbit), on midnight and other dark backgrounds (ivory ring, lime spark). Square, tight artwork bounds.",
+      "use": "Symbol alone (the friends pin), on midnight and other dark backgrounds (rose pin, ivory text). Square, tight artwork bounds.",
       "group": "logo",
       "width": 480,
       "height": 480
     },
     {
       "path": "logo/svg/irl-symbol-light-bg.svg",
-      "bytes": 475,
+      "bytes": 701,
       "format": "svg",
-      "use": "Symbol alone (the Orbit), on ivory, white and other light backgrounds (midnight ring, lime spark). Square, tight artwork bounds.",
+      "use": "Symbol alone (the friends pin), on ivory, white and other light backgrounds (rose pin, midnight text). Square, tight artwork bounds.",
       "group": "logo",
       "width": 480,
       "height": 480
     },
     {
       "path": "logo/svg/irl-symbol-mono-midnight.svg",
-      "bytes": 475,
+      "bytes": 695,
       "format": "svg",
-      "use": "Symbol alone (the Orbit), one colour (midnight), for print, stamps, emboss and single colour placements. Square, tight artwork bounds.",
+      "use": "Symbol alone (the friends pin), one colour (midnight), for print, stamps, emboss and single colour placements. Square, tight artwork bounds.",
       "group": "logo",
       "width": 480,
       "height": 480
     },
     {
       "path": "logo/svg/irl-symbol-mono-white.svg",
-      "bytes": 475,
+      "bytes": 695,
       "format": "svg",
-      "use": "Symbol alone (the Orbit), one colour (white), for photography, video and single colour placements. Square, tight artwork bounds.",
+      "use": "Symbol alone (the friends pin), one colour (white), for photography, video and single colour placements. Square, tight artwork bounds.",
       "group": "logo",
       "width": 480,
       "height": 480
     },
     {
       "path": "logo/svg/irl-symbol-small-dark-bg.svg",
-      "bytes": 375,
+      "bytes": 612,
       "format": "svg",
-      "use": "Symbol, small optical cut (heavier ring, bigger spark) for sizes of 16 to 48 px, on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 480,
       "height": 480
     },
     {
       "path": "logo/svg/irl-symbol-small-light-bg.svg",
-      "bytes": 375,
+      "bytes": 612,
       "format": "svg",
-      "use": "Symbol, small optical cut (heavier ring, bigger spark) for sizes of 16 to 48 px, on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 480,
       "height": 480
     },
     {
       "path": "logo/svg/irl-symbol-small-mono-midnight.svg",
-      "bytes": 375,
+      "bytes": 606,
       "format": "svg",
-      "use": "Symbol, small optical cut (heavier ring, bigger spark) for sizes of 16 to 48 px, one colour (midnight), for print, stamps, emboss and single colour placements.",
+      "use": "Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, one colour (midnight), for print, stamps, emboss and single colour placements.",
       "group": "logo",
       "width": 480,
       "height": 480
     },
     {
       "path": "logo/svg/irl-symbol-small-mono-white.svg",
-      "bytes": 375,
+      "bytes": 606,
       "format": "svg",
-      "use": "Symbol, small optical cut (heavier ring, bigger spark) for sizes of 16 to 48 px, one colour (white), for photography, video and single colour placements.",
+      "use": "Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, one colour (white), for photography, video and single colour placements.",
       "group": "logo",
       "width": 480,
       "height": 480
@@ -712,7 +712,7 @@
       "path": "logo/svg/irl-wordmark-dark-bg.svg",
       "bytes": 746,
       "format": "svg",
-      "use": "Compact \"IRL\" wordmark for tight horizontal spaces (headers under 120 px wide), on midnight and other dark backgrounds (ivory ring, lime spark).",
+      "use": "Compact \"IRL\" wordmark for tight horizontal spaces (headers under 120 px wide), on midnight and other dark backgrounds (rose pin, ivory text).",
       "group": "logo",
       "width": 274.4,
       "height": 144
@@ -721,7 +721,7 @@
       "path": "logo/svg/irl-wordmark-light-bg.svg",
       "bytes": 746,
       "format": "svg",
-      "use": "Compact \"IRL\" wordmark for tight horizontal spaces (headers under 120 px wide), on ivory, white and other light backgrounds (midnight ring, lime spark).",
+      "use": "Compact \"IRL\" wordmark for tight horizontal spaces (headers under 120 px wide), on ivory, white and other light backgrounds (rose pin, midnight text).",
       "group": "logo",
       "width": 274.4,
       "height": 144
@@ -746,7 +746,7 @@
     },
     {
       "path": "social/avatar-400.png",
-      "bytes": 9923,
+      "bytes": 9579,
       "format": "png",
       "use": "Profile picture 400 x 400 for circular crops (X, Facebook, YouTube, Google, GitHub): symbol inside the central circle.",
       "group": "social",
@@ -756,7 +756,7 @@
     },
     {
       "path": "social/instagram-avatar-320.png",
-      "bytes": 7797,
+      "bytes": 7320,
       "format": "png",
       "use": "Instagram profile picture 320 x 320 (circular crop), symbol inside the central circle.",
       "group": "social",
@@ -766,7 +766,7 @@
     },
     {
       "path": "social/instagram-story-template-ivory-1080x1920.png",
-      "bytes": 60313,
+      "bytes": 58228,
       "format": "png",
       "use": "Instagram story template 1080 x 1920 (ivory): lock-up and tagline only inside the safe area, add your own sticker or text on top. No event content.",
       "group": "social",
@@ -776,7 +776,7 @@
     },
     {
       "path": "social/instagram-story-template-midnight-1080x1920.png",
-      "bytes": 99436,
+      "bytes": 96290,
       "format": "png",
       "use": "Instagram story template 1080 x 1920 (midnight): lock-up and tagline only inside the safe area, add your own sticker or text on top. No event content.",
       "group": "social",
@@ -786,7 +786,7 @@
     },
     {
       "path": "social/linkedin-avatar-400.png",
-      "bytes": 10230,
+      "bytes": 9500,
       "format": "png",
       "use": "LinkedIn company logo 400 x 400 (square / lightly rounded crop): symbol fills 70 percent.",
       "group": "social",
@@ -796,7 +796,7 @@
     },
     {
       "path": "social/linkedin-banner-1584x396.png",
-      "bytes": 28520,
+      "bytes": 27658,
       "format": "png",
       "use": "LinkedIn company banner 1584 x 396 (ivory). Content sits right of the logo overlap area.",
       "group": "social",
@@ -806,7 +806,7 @@
     },
     {
       "path": "social/og-default-ivory-1200x630.png",
-      "bytes": 40229,
+      "bytes": 39485,
       "format": "png",
       "use": "Open Graph / link preview default 1200 x 630 (ivory background, tagline). Use as og:image and twitter:image when a page has no event cover.",
       "group": "social",
@@ -816,7 +816,7 @@
     },
     {
       "path": "social/og-default-ivory.svg",
-      "bytes": 26259,
+      "bytes": 26711,
       "format": "svg",
       "use": "Vector master of the ivory Open Graph image.",
       "group": "social",
@@ -825,7 +825,7 @@
     },
     {
       "path": "social/og-default-midnight-1200x630.png",
-      "bytes": 53530,
+      "bytes": 50145,
       "format": "png",
       "use": "Open Graph / link preview default 1200 x 630 (midnight background, tagline). Use as og:image and twitter:image when a page has no event cover.",
       "group": "social",
@@ -835,7 +835,7 @@
     },
     {
       "path": "social/play-feature-graphic-1024x500.png",
-      "bytes": 43240,
+      "bytes": 40519,
       "format": "png",
       "use": "Google Play feature graphic 1024 x 500 (midnight, ring and tagline; nothing important near the edges).",
       "group": "social",
@@ -845,7 +845,7 @@
     },
     {
       "path": "social/x-header-1500x500.png",
-      "bytes": 45944,
+      "bytes": 43430,
       "format": "png",
       "use": "X (Twitter) header 1500 x 500. Content sits right of centre so the profile photo does not cover it.",
       "group": "social",
@@ -855,9 +855,9 @@
     },
     {
       "path": "splash/splash-icon-on-ivory.png",
-      "bytes": 16078,
+      "bytes": 13450,
       "format": "png",
-      "use": "Expo splash `image` for the ivory (light) splash (backgroundColor #F4F1EA): transparent 1024 x 1024, midnight ring and lime spark.",
+      "use": "Expo splash `image` for the ivory (light) splash (backgroundColor #F4F1EA): transparent 1024 x 1024, rose pin with white friends.",
       "group": "splash",
       "width": 1024,
       "height": 1024,
@@ -865,9 +865,9 @@
     },
     {
       "path": "splash/splash-icon-on-midnight.png",
-      "bytes": 15845,
+      "bytes": 13450,
       "format": "png",
-      "use": "Expo splash `image` for the midnight splash (backgroundColor #171A2C): transparent 1024 x 1024, ivory ring and lime spark.",
+      "use": "Expo splash `image` for the midnight splash (backgroundColor #171A2C): transparent 1024 x 1024, rose pin with white friends.",
       "group": "splash",
       "width": 1024,
       "height": 1024,
@@ -875,7 +875,7 @@
     },
     {
       "path": "splash/splash-preview-ivory-1284x2778.png",
-      "bytes": 20535,
+      "bytes": 19357,
       "format": "png",
       "use": "Full-screen preview of the ivory splash for design review; not an app asset.",
       "group": "splash",
@@ -885,7 +885,7 @@
     },
     {
       "path": "splash/splash-preview-midnight-1284x2778.png",
-      "bytes": 20551,
+      "bytes": 19423,
       "format": "png",
       "use": "Full-screen preview of the midnight splash (iPhone 14 Pro Max size) for design review; not an app asset.",
       "group": "splash",
@@ -1460,7 +1460,7 @@
     },
     {
       "path": "web/apple-touch-icon-180.png",
-      "bytes": 4406,
+      "bytes": 4107,
       "format": "png",
       "use": "apple-touch-icon 180 x 180, opaque full bleed (iOS rounds it).",
       "group": "web",
@@ -1470,7 +1470,7 @@
     },
     {
       "path": "web/favicon-16.png",
-      "bytes": 594,
+      "bytes": 572,
       "format": "png",
       "use": "Favicon 16 x 16.",
       "group": "web",
@@ -1480,7 +1480,7 @@
     },
     {
       "path": "web/favicon-32.png",
-      "bytes": 1110,
+      "bytes": 1102,
       "format": "png",
       "use": "Favicon 32 x 32.",
       "group": "web",
@@ -1490,7 +1490,7 @@
     },
     {
       "path": "web/favicon-48.png",
-      "bytes": 1603,
+      "bytes": 1615,
       "format": "png",
       "use": "Favicon 48 x 48.",
       "group": "web",
@@ -1500,7 +1500,7 @@
     },
     {
       "path": "web/favicon.ico",
-      "bytes": 3361,
+      "bytes": 3343,
       "format": "ico",
       "use": "favicon.ico with 16, 32 and 48 px images (PNG-compressed).",
       "group": "web",
@@ -1512,16 +1512,16 @@
     },
     {
       "path": "web/favicon.svg",
-      "bytes": 657,
+      "bytes": 892,
       "format": "svg",
-      "use": "Favicon (SVG): midnight rounded tile with the small optical cut of the symbol; reads on light and dark browser chrome.",
+      "use": "Favicon (SVG): rounded coral to rose tile with the small optical cut of the symbol; reads on light and dark browser chrome.",
       "group": "web",
       "width": 64,
       "height": 64
     },
     {
       "path": "web/icon-192.png",
-      "bytes": 5774,
+      "bytes": 5335,
       "format": "png",
       "use": "PWA / Android Chrome icon 192 x 192 (purpose \"any\", rounded tile).",
       "group": "web",
@@ -1531,7 +1531,7 @@
     },
     {
       "path": "web/icon-512.png",
-      "bytes": 16245,
+      "bytes": 15962,
       "format": "png",
       "use": "PWA icon 512 x 512 (purpose \"any\", rounded tile).",
       "group": "web",
@@ -1541,7 +1541,7 @@
     },
     {
       "path": "web/icon-maskable-512.png",
-      "bytes": 13184,
+      "bytes": 13017,
       "format": "png",
       "use": "PWA maskable icon 512 x 512 (purpose \"maskable\"): full bleed, symbol inside the 80 percent safe circle.",
       "group": "web",

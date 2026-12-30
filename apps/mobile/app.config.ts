@@ -181,7 +181,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...(googleServicesAndroid ? { googleServicesFile: googleServicesAndroid } : {}),
       adaptiveIcon: {
         foregroundImage: './assets/brand/adaptive-foreground.png',
-        backgroundColor: midnight,
+        backgroundImage: './assets/brand/adaptive-background.png',
+        backgroundColor: '#FF8A4C',
         monochromeImage: './assets/brand/adaptive-monochrome.png',
       },
       predictiveBackGestureEnabled: true,

@@ -24,6 +24,7 @@ import { Icon } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
 import { Chip } from '@/ui/Chip';
 import { Sheet } from '@/ui/Sheet';
+import { centred, maxWidths } from '@/ui/layout';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { showToast } from '@/ui/Toast';
@@ -230,6 +231,7 @@ export default function HangoutsScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+      <View style={[styles.fill, centred(maxWidths.column)]}>
       <View style={styles.titleRow}>
         <IconButton icon="arrow-back" label={t('common.back')} onPress={() => (router.canGoBack() ? router.back() : router.replace('/home' as Href))} />
         <Text variant="section" accessibilityRole="header" numberOfLines={1} style={styles.flex}>
@@ -297,6 +299,7 @@ export default function HangoutsScreen() {
           />
         )}
       </PullToRefresh>
+      </View>
       <Sheet visible={calendar} onClose={() => setCalendar(false)} title={t('discovery.hangouts.pickDate')}>
         <View style={[styles.calendar, { borderRadius: radius.card }]}>
           <DateCalendar

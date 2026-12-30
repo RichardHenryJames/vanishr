@@ -14,6 +14,7 @@ import { useT } from '@/i18n/useT';
 import { haptics } from '@/util/haptics';
 import { Portal, blurTargetRef } from './overlay';
 import { Text } from './Text';
+import { maxWidths, useSideInset } from './layout';
 
 export interface SheetProps {
   visible: boolean;
@@ -47,6 +48,7 @@ function SheetBody({ visible, onClose, title, snapPoints, initialSnap = 0, child
   const reduced = useReducedMotionPref();
   const insets = useSafeAreaInsets();
   const { height: screen } = useWindowDimensions();
+  const side = useSideInset(maxWidths.sheet);
   const { height: keyboard } = useReanimatedKeyboardAnimation();
   const maxHeight = screen - insets.top - space[4];
   const [contentHeight, setContentHeight] = useState(0);
@@ -131,7 +133,7 @@ function SheetBody({ visible, onClose, title, snapPoints, initialSnap = 0, child
       <Animated.View
         style={[
           styles.sheet,
-          { backgroundColor: colors.surfaceRaised, maxHeight, paddingBottom: insets.bottom + space[3] },
+          { left: side, right: side, backgroundColor: colors.surfaceRaised, maxHeight, paddingBottom: insets.bottom + space[3] },
           snapPoints ? { height: sheetHeight } : null,
           sheetStyle,
         ]}
@@ -155,7 +157,7 @@ function SheetBody({ visible, onClose, title, snapPoints, initialSnap = 0, child
 }
 
 const styles = StyleSheet.create({
-  sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingHorizontal: space[4] },
+  sheet: { position: 'absolute', bottom: 0, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingHorizontal: space[4] },
   header: { alignItems: 'center', paddingTop: space[2], paddingBottom: space[2], minHeight: 32 },
   handle: { width: 40, height: 5, borderRadius: 3, marginBottom: space[2] },
   title: { alignSelf: 'stretch' },

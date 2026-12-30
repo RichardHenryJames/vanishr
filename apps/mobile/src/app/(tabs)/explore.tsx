@@ -19,6 +19,7 @@ import { Entrance } from '@/motion/Entrance';
 import { Text } from '@/ui/Text';
 import { Icon, type IconName } from '@/ui/Icon';
 import { useTabBarSpace } from '@/features/shell/TabBar';
+import { centred, maxWidths, useColumns } from '@/ui/layout';
 import { IconButton } from '@/ui/IconButton';
 import { Chip } from '@/ui/Chip';
 import { SegmentedControl } from '@/ui/SegmentedControl';
@@ -39,12 +40,14 @@ import { todayKey } from '@/features/discovery/time';
 import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 
 type Segment = 'events' | 'places';
-type Row = { key: string; event: Event } | { key: string; venue: VenueSummary } | { key: string; ad: true };
+type Item = { key: string; event: Event } | { key: string; venue: VenueSummary };
+/** One list row holds one card on phones and several side by side on wide screens. */
+type Row = { key: string; items: Item[] } | { key: string; ad: true };
 
 const onViewable: NonNullable<FlatListProps<Row>['onViewableItemsChanged']> = ({ viewableItems }) => {
   for (const token of viewableItems) {
     const row = token.item as Row;
-    if ('event' in row) trackImpression('event', row.event.id, 'explore');
+    if ('items' in row) row.items.forEach((item) => 'event' in item && trackImpression('event', item.event.id, 'explore'));
   }
 };
 const viewability = { itemVisiblePercentThreshold: 50, minimumViewTime: 500 };
@@ -103,14 +106,24 @@ export default function ExploreScreen() {
   });
 
   const list = showEvents ? events : places;
+  const columns = useColumns();
 
   const rows = useMemo<Row[]>(() => {
-    const out: Row[] = showEvents
+    const items: Item[] = showEvents
       ? (events.data?.pages.flatMap((p) => p.items) ?? []).map((event) => ({ key: event.id, event }))
       : (places.data?.pages.flatMap((p) => p.items) ?? []).map((venue) => ({ key: venue.id, venue }));
-    if (out.length > 4) out.splice(4, 0, { key: 'ad', ad: true });
+    const out: Row[] = [];
+    for (let i = 0; i < items.length; i += columns) out.push({ key: items[i]!.key, items: items.slice(i, i + columns) });
+    if (items.length > 4) out.splice(Math.ceil(4 / columns), 0, { key: 'ad', ad: true });
     return out;
-  }, [showEvents, events.data, places.data]);
+  }, [showEvents, events.data, places.data, columns]);
+
+  const card = (item: Item) =>
+    'event' in item ? (
+      <EventCard event={item.event} surface="explore" onPress={() => openEvent(item.event, 'explore')} testID={`explore-event-${item.event.id}`} />
+    ) : (
+      <VenueCard venue={item.venue} surface="explore" onPress={() => openVenue(item.venue, 'explore')} />
+    );
 
   const ensureLocation = async () => Boolean(near.coords ?? (await near.request()));
   // The map opens with the same choices as the list.
@@ -219,6 +232,7 @@ export default function ExploreScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+      <View style={[styles.fill, centred(maxWidths.feed)]}>
       <PullToRefresh refreshing={pulling} onRefresh={refresh} label={t('common.loading')}>
         {(onScroll) => (
           <Animated.FlatList
@@ -246,12 +260,14 @@ export default function ExploreScreen() {
               'ad' in item ? (
                 <AdSlot kind="native" style={styles.ad} />
               ) : (
-                <Entrance index={index} style={styles.item}>
-                  {'event' in item ? (
-                    <EventCard event={item.event} surface="explore" onPress={() => openEvent(item.event, 'explore')} testID={`explore-event-${item.event.id}`} />
-                  ) : (
-                    <VenueCard venue={item.venue} surface="explore" onPress={() => openVenue(item.venue, 'explore')} />
-                  )}
+                <Entrance index={index} style={columns > 1 ? [styles.item, styles.grid] : styles.item}>
+                  {columns > 1
+                    ? Array.from({ length: columns }, (_, i) => (
+                        <View key={item.items[i]?.key ?? `gap-${i}`} style={styles.flex}>
+                          {item.items[i] ? card(item.items[i]) : null}
+                        </View>
+                      ))
+                    : card(item.items[0]!)}
                 </Entrance>
               )
             }
@@ -268,6 +284,7 @@ export default function ExploreScreen() {
           />
         )}
       </PullToRefresh>
+      </View>
       <FilterSheet
         visible={sheet}
         value={filters}
@@ -314,5 +331,6 @@ const styles = StyleSheet.create({
   white: { color: '#FFFFFF' },
   chips: { paddingHorizontal: space[4], gap: space[2] },
   item: { paddingHorizontal: space[4], paddingBottom: space[5] },
+  grid: { flexDirection: 'row', alignItems: 'flex-start', gap: space[4] },
   ad: { marginHorizontal: space[4], marginBottom: space[5] },
 });

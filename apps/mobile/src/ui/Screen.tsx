@@ -7,15 +7,18 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
 import { Text } from './Text';
 import { IconButton } from './IconButton';
+import { centred, maxWidths } from './layout';
 
-/** Screen shell: themed background, safe top inset, optional large title and back button. */
+/** Screen shell: themed background, safe top inset, optional large title and back button, centred column on wide screens. */
 export function Screen({ title, back = false, right, children, style, testID }: { title?: string; back?: boolean; right?: ReactNode; children: ReactNode; style?: StyleProp<ViewStyle>; testID?: string }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   return (
     <View testID={testID} style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }, style]}>
-      {title || back || right ? <ScreenHeader title={title} back={back} right={right} /> : null}
-      {children}
+      <View style={[styles.fill, centred(maxWidths.column)]}>
+        {title || back || right ? <ScreenHeader title={title} back={back} right={right} /> : null}
+        {children}
+      </View>
     </View>
   );
 }

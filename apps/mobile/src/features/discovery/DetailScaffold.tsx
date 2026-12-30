@@ -16,6 +16,7 @@ import { Text } from '@/ui/Text';
 import { IconButton } from '@/ui/IconButton';
 import { CreditInset } from '@/ui/Img';
 import { GlassFill, GlassTargetContext } from '@/ui/Glass';
+import { centred, maxWidths } from '@/ui/layout';
 
 export interface DetailScaffoldProps {
   title: string;
@@ -79,7 +80,7 @@ export function DetailScaffold({ title, heroHeight, hero, actions, bottom, refre
           </CreditInset.Provider>
           <LinearGradient pointerEvents="none" colors={['rgba(23,26,44,0.45)', 'rgba(23,26,44,0)']} style={[styles.topScrim, { height: insets.top + 72 }]} />
         </View>
-        <Animated.View entering={FadeInDown.delay(120).duration(360)} style={[styles.content, { backgroundColor: colors.background }]}>
+        <Animated.View entering={FadeInDown.delay(120).duration(360)} style={[styles.content, centred(maxWidths.column), { backgroundColor: colors.background }]}>
           {children}
         </Animated.View>
       </KeyboardAwareScrollView>
@@ -107,7 +108,7 @@ export function DetailScaffold({ title, heroHeight, hero, actions, bottom, refre
           entering={FadeInDown.delay(220).springify().damping(22)}
           style={[styles.bottom, { paddingBottom: insets.bottom + space[2] }]}>
           <GlassFill target={contentRef} />
-          {bottom}
+          <View style={[styles.bottomRow, centred(maxWidths.column)]}>{bottom}</View>
         </Animated.View>
       ) : null}
     </View>
@@ -121,5 +122,6 @@ const styles = StyleSheet.create({
   topBar: { position: 'absolute', left: 0, right: 0, top: 0 },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[3], minHeight: 56 },
   barTitle: { flex: 1 },
-  bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: space[2], paddingHorizontal: space[4], flexDirection: 'row', gap: space[2], alignItems: 'center' },
+  bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: space[2], paddingHorizontal: space[4] },
+  bottomRow: { flexDirection: 'row', gap: space[2], alignItems: 'center' },
 });

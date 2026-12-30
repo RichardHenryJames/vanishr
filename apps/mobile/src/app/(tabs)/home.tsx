@@ -15,6 +15,7 @@ import { Entrance } from '@/motion/Entrance';
 import { Text } from '@/ui/Text';
 import { Icon } from '@/ui/Icon';
 import { useTabBarSpace } from '@/features/shell/TabBar';
+import { centred, maxWidths } from '@/ui/layout';
 import { IconButton } from '@/ui/IconButton';
 import { Chip } from '@/ui/Chip';
 import { Skeleton } from '@/ui/Skeleton';
@@ -157,6 +158,7 @@ export default function HomeScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+      <View style={[styles.fill, centred(maxWidths.feed)]}>
       <PullToRefresh refreshing={pulling} onRefresh={refresh} label={t('common.loading')}>
         {(onScroll) => (
           <Animated.FlatList
@@ -193,6 +195,7 @@ export default function HomeScreen() {
           />
         )}
       </PullToRefresh>
+      </View>
       <CitySheet visible={citySheet} onClose={() => setCitySheet(false)} />
     </View>
   );

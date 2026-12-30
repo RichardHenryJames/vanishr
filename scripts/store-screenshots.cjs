@@ -55,18 +55,18 @@ ${route(i)}<div class="head"><h1>${title}</h1><p>${sub}</p></div>${phone(image, 
 const screenshots = () => ({
   '1-hero': `<body style="background:#171A2C"><img src="${art('hero-friends')}" style="position:absolute;width:1280px;left:-100px;top:0" alt="">
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,26,44,.78) 0%,rgba(23,26,44,.30) 30%,rgba(23,26,44,0) 45%,rgba(23,26,44,.35) 100%)"></div>
-<div class="head"><h1>Your city is<br>better <mark>together</mark></h1><p>Places, events and people<br>to go with</p></div>
+<div class="head"><h1>Things to do<br><mark>near you</mark></h1><p>Places, events and people<br>to go with</p></div>
 ${phone(shot('hero'), 'left:230px;top:1390px;width:620px;height:1240px;border-radius:78px;padding:14px', 592)}</body>`,
-  '2-discover': framed(1, 'linear-gradient(160deg,#4B2FD1 0%,#8C75FF 100%)', '#C7B8FF', 'Find places<br><mark>worth going</mark>', 'Parks, forts, museums and more', shot('discover'), 'left:150px;top:440px'),
-  '3-going': framed(2, 'linear-gradient(160deg,#D9366B 0%,#FF8A4C 100%)', '#FFD36B', 'Just say<br><mark>I&#8217;m going</mark>', 'So your friends can join you', shot('going'), 'left:150px;top:470px;transform:rotate(-4deg)'),
-  '4-night': framed(3, 'linear-gradient(160deg,#0E1446 0%,#3B2E8F 100%)', '#6D5BFF', 'From sunrise<br>to <mark>city nights</mark>', 'Save it, share it, go', shot('night'), 'left:150px;top:470px;transform:rotate(4deg)'),
-  '5-plans': framed(4, 'linear-gradient(160deg,#07786C 0%,#2BB673 100%)', '#B8F36B', 'Make<br><mark>real plans</mark>', 'Events, squad plans and communities', shot('plans'), 'left:150px;top:440px'),
+  '2-discover': framed(1, 'linear-gradient(160deg,#4B2FD1 0%,#8C75FF 100%)', '#C7B8FF', 'Find places<br>to <mark>hang out</mark>', 'Parks, forts, museums and more', shot('discover'), 'left:150px;top:440px'),
+  '3-going': framed(2, 'linear-gradient(160deg,#D9366B 0%,#FF8A4C 100%)', '#FFD36B', 'Weekend plans,<br><mark>sorted</mark>', 'Pick a spot and tap I&#8217;m going', shot('going'), 'left:150px;top:470px;transform:rotate(-4deg)'),
+  '4-night': framed(3, 'linear-gradient(160deg,#0E1446 0%,#3B2E8F 100%)', '#6D5BFF', 'Go out<br><mark>together</mark>', 'Share it so friends can join you', shot('night'), 'left:150px;top:470px;transform:rotate(4deg)'),
+  '5-plans': framed(4, 'linear-gradient(160deg,#07786C 0%,#2BB673 100%)', '#B8F36B', 'Plan with<br><mark>your squad</mark>', 'Vote on where to go, join communities', shot('plans'), 'left:150px;top:440px'),
 });
 
 const featureGraphic = () => `<body style="width:1024px;height:500px;background:#171A2C"><img src="${art('banner-friends')}" style="position:absolute;width:1024px;top:-120px" alt="">
 <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,26,44,.82) 0%,rgba(23,26,44,.55) 38%,rgba(23,26,44,0) 62%)"></div>
 <div style="position:absolute;left:64px;top:118px;width:520px"><p style="text-align:left;font-size:26px;font-weight:800;letter-spacing:1px;margin:0 0 14px;color:#B8F36B">IRL Around</p>
-<h1 style="text-align:left;font-size:56px;line-height:1.3;letter-spacing:-1px">Find your people.<br>Make <mark style="border-radius:14px;padding:0 12px">real plans.</mark></h1></div></body>`;
+<h1 style="text-align:left;font-size:44px;line-height:1.36;letter-spacing:-0.5px">Things to do near you.<br><mark style="border-radius:14px;padding:0 12px">People to go with.</mark></h1></div></body>`;
 
 (async () => {
   const out = path.join(repo, 'store/play/phone/en');

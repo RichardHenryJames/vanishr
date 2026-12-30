@@ -21,6 +21,7 @@ import { Text } from '@/ui/Text';
 import { Icon } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
 import { Chip } from '@/ui/Chip';
+import { centred, maxWidths } from '@/ui/layout';
 import { SectionHeader } from '@/ui/SectionHeader';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { EventCard } from '@/cards/EventCard';
@@ -90,6 +91,7 @@ export default function SearchScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+      <View style={[styles.fill, centred(maxWidths.column)]}>
       <View style={styles.bar}>
         <IconButton icon="arrow-back" label={t('common.back')} onPress={back} />
         <View style={[styles.field, { backgroundColor: colors.surfaceRaised, borderColor: colors.border }]}>
@@ -140,6 +142,7 @@ export default function SearchScreen() {
       ) : (
         <Start recent={recent} onSearch={(q) => submit(q, 'all')} />
       )}
+      </View>
     </View>
   );
 }

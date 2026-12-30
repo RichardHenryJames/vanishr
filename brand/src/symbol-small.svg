@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
   <title>IRL Around symbol, small optical cut</title>
-  <!-- Same Orbit construction, optically adjusted for 16 to 48 px: heavier ring (16), larger point (12) and spark (18), wider gap (8). Geometry: scripts/symbol-geometry.mjs. -->
-  <path id="ring" fill="currentColor" d="M109.43 52.45A50 50 0 1 1 76.01 12.63A26 26 0 0 0 66.95 26.72A34 34 0 1 0 93.98 58.94A26 26 0 0 0 109.43 52.45Z"/>
-  <circle id="you" cx="60" cy="60" r="12" fill="currentColor"/>
-  <circle id="spark" cx="92.17" cy="33" r="18" fill="#B8F36B"/>
+  <!-- The same pin and friends for 16 to 48 px: bigger heads and shoulders, a wider gap between the friends. -->
+  <path id="pin" fill="currentColor" fill-rule="evenodd" d="M60 110C42.7 90 22.3 71 22.3 48.2A37.7 37.7 0 0 1 97.7 48.2C97.7 71 77.3 90 60 110ZM45.5 27.5a11 11 0 1 0 .01 0ZM32 68C32 58 38 52 45.5 52S58.5 58 58.5 68ZM74.5 27.5a11 11 0 1 0 .01 0ZM61.5 68C61.5 58 67 52 74.5 52S88 58 88 68Z"/>
+  <path id="you" fill="#B8F36B" d="M45.5 27.5a11 11 0 1 0 .01 0ZM32 68C32 58 38 52 45.5 52S58.5 58 58.5 68Z"/>
+  <path id="friend" fill="#8D75FF" d="M74.5 27.5a11 11 0 1 0 .01 0ZM61.5 68C61.5 58 67 52 74.5 52S88 58 88 68Z"/>
 </svg>

@@ -8,7 +8,7 @@ import { useReducedMotionPref } from '@/motion/useMotion';
 
 const ICON = 168; // matches `imageWidth` of the native splash, so the hand-over is seamless
 
-/** The splash ring: takes over from the native splash, a lime ring pulses out from the symbol and the app fades in. */
+/** The splash: takes over from the native splash, a rose ring pulses out from the pin and the app fades in. */
 export function BrandSplash() {
   const system = useColorScheme();
   const [dark] = useState(system === 'dark');
@@ -56,5 +56,5 @@ export function BrandSplash() {
 const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
   icon: { width: ICON, height: ICON },
-  ring: { position: 'absolute', width: ICON, height: ICON, borderRadius: ICON / 2, borderWidth: 6, borderColor: brand.lime },
+  ring: { position: 'absolute', width: ICON, height: ICON, borderRadius: ICON / 2, borderWidth: 6, borderColor: brand.rose },
 });
