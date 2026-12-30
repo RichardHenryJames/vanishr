@@ -80,6 +80,8 @@ if [ -f .secrets/irl-enabled ]; then
     wait_seconds=900
 fi
 docker compose "$@" config --quiet
+# The unprivileged relay reads the shipped public data (places, suggestions, photos); unpacking under umask 077 hides its folders.
+[ ! -d data ] || chmod -R a+rX data
 # Running containers only read new certificates when recreated.
 docker compose "$@" up --build --wait --wait-timeout "$wait_seconds" ${renew_certificates:+--force-recreate}
 docker compose "$@" ps --format '{{.Service}} {{.State}} {{.Health}}'
