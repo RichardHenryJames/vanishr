@@ -141,7 +141,9 @@ assert.ok(fs.existsSync(path.join(androidDir, 'app', 'build.gradle')), 'prebuild
 assert.equal(lib.resolveRuntime(env, root), runtime, 'the fingerprint changed during prebuild');
 if (process.platform === 'win32') {
   // CMake allows 1000-character object paths when targeting Android, past what Windows and ninja can open.
-  fs.appendFileSync(path.join(androidDir, 'app', 'build.gradle'), '\nandroid { defaultConfig { externalNativeBuild { cmake { arguments "-DCMAKE_OBJECT_PATH_MAX=250" } } } }\n');
+  const gradle = path.join(androidDir, 'app', 'build.gradle');
+  if (!fs.readFileSync(gradle, 'utf8').includes('CMAKE_OBJECT_PATH_MAX'))
+    fs.appendFileSync(gradle, '\nandroid { defaultConfig { externalNativeBuild { cmake { arguments "-DCMAKE_OBJECT_PATH_MAX=250" } } } }\n');
 }
 
 // 5 gradle ---------------------------------------------------------------------------------------------------------

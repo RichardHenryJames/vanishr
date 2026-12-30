@@ -413,7 +413,7 @@ export function EventScreen({ event, similar, breadcrumbs, cityName, now }: Even
 
       {joinable || (booking && !ended && !cancelled) ? (
         <div className="sticky bottom-[calc(var(--irl-bottom-nav)+env(safe-area-inset-bottom)+0.5rem)] z-20 -mx-1 mt-6 sm:bottom-3 lg:hidden">
-          <div className="flex items-center gap-2 rounded-full bg-raised/95 p-2 shadow-raised backdrop-blur-xl">
+          <div className="glass flex items-center gap-2 rounded-full border border-line/60 p-2 shadow-raised">
             {joinable ? goingButtons(true) : null}
             {bookButton(joinable ? '!rounded-full !px-5' : 'w-full !rounded-full')}
           </div>

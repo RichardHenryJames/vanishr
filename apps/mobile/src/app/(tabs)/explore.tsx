@@ -18,6 +18,7 @@ import { PullToRefresh } from '@/motion/PullToRefresh';
 import { Entrance } from '@/motion/Entrance';
 import { Text } from '@/ui/Text';
 import { Icon, type IconName } from '@/ui/Icon';
+import { useTabBarSpace } from '@/features/shell/TabBar';
 import { IconButton } from '@/ui/IconButton';
 import { Chip } from '@/ui/Chip';
 import { SegmentedControl } from '@/ui/SegmentedControl';
@@ -53,6 +54,7 @@ export default function ExploreScreen() {
   const { colors } = useTheme();
   const { t, lang } = useT();
   const insets = useSafeAreaInsets();
+  const tabBarSpace = useTabBarSpace();
   const userId = useSession().user?.id ?? '';
   const { slug, city, timezone, currency, meta } = useCurrentCity();
   const near = useNearMe();
@@ -261,7 +263,7 @@ export default function ExploreScreen() {
             onEndReachedThreshold={0.6}
             initialNumToRender={4}
             windowSize={9}
-            contentContainerStyle={{ paddingBottom: space[5] }}
+            contentContainerStyle={{ paddingBottom: space[5] + tabBarSpace }}
             showsVerticalScrollIndicator={false}
           />
         )}

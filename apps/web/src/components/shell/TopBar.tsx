@@ -21,7 +21,7 @@ export function TopBar() {
   const { t } = useT();
   const { status, user } = useSession();
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur-xl">
+    <header className="glass sticky top-0 z-30 border-b border-line/60 [--glass-tint:var(--irl-background)]">
       <div className="mx-auto flex h-16 max-w-[calc(var(--irl-content-max)+4rem)] items-center gap-2 px-4 md:px-6 lg:px-8">
         <Link href={NAV.home} aria-label={t('nav.logoLabel')} className="press flex h-11 w-11 shrink-0 items-center justify-center sm:hidden">
           <LogoMark size={32} />

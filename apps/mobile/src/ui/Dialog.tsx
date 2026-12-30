@@ -6,7 +6,8 @@ import { radius, space } from '@irl/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { duration, spring } from '@/motion/tokens';
 import { useReducedMotionPref } from '@/motion/useMotion';
-import { Portal } from './overlay';
+import { Portal, blurTargetRef } from './overlay';
+import { BlurView } from 'expo-blur';
 import { Text } from './Text';
 import { Button } from './Button';
 
@@ -35,7 +36,7 @@ export function Dialog({ visible, title, body, actions, onClose, children }: { v
  * state stays local and typing never lags.
  */
 export function DialogFrame({ title, body, actions, children }: { title: string; body?: string; actions: DialogAction[]; children?: ReactNode }) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const reduced = useReducedMotionPref();
   const scale = useSharedValue(reduced ? 1 : 0.9);
   useEffect(() => {
@@ -43,7 +44,9 @@ export function DialogFrame({ title, body, actions, children }: { title: string;
   }, [scale]);
   const card = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   return (
-    <Animated.View entering={FadeIn.duration(duration.fast)} exiting={FadeOut.duration(duration.fast)} style={[styles.fill, { backgroundColor: colors.overlay }]}>
+    <Animated.View entering={FadeIn.duration(duration.fast)} exiting={FadeOut.duration(duration.fast)} style={styles.fill}>
+      <BlurView blurTarget={blurTargetRef} blurMethod="dimezisBlurViewSdk31Plus" intensity={24} tint={isDark ? 'dark' : 'default'} style={StyleSheet.absoluteFill} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]} />
       <KeyboardAvoidingView behavior="padding" style={styles.backdrop}>
         <Animated.View style={[styles.card, { backgroundColor: colors.surfaceRaised }, card]} accessibilityRole="alert" accessibilityLiveRegion="assertive">
           <Text variant="section" accessibilityRole="header">

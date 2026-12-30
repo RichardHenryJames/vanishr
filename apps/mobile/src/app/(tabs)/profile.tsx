@@ -20,6 +20,7 @@ import { Text } from '@/ui/Text';
 import { Button } from '@/ui/Button';
 import { Chip } from '@/ui/Chip';
 import { Icon, type IconName } from '@/ui/Icon';
+import { useTabBarSpace } from '@/features/shell/TabBar';
 import { IconButton } from '@/ui/IconButton';
 import { Avatar, AvatarStack } from '@/ui/Avatar';
 import { SegmentedControl } from '@/ui/SegmentedControl';
@@ -97,6 +98,7 @@ function ToolRow({ icon, title, body, onPress, testID }: { icon: IconName; title
 function OwnProfile({ me }: { me: Me }) {
   const { colors } = useTheme();
   const { t, tp } = useT();
+  const tabBarSpace = useTabBarSpace();
   const client = useQueryClient();
   const [tab, setTab] = useState<Tab>('going');
   const [when, setWhen] = useState<'upcoming' | 'past'>('upcoming');
@@ -196,7 +198,7 @@ function OwnProfile({ me }: { me: Me }) {
       title={`@${me.username}`}>
       <PullToRefresh refreshing={pulling} onRefresh={refresh} label={t('social.common.refresh')}>
         {(onScroll) => (
-          <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} overScrollMode="never" contentContainerStyle={styles.body}>
+          <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} overScrollMode="never" contentContainerStyle={[styles.body, { paddingBottom: space[10] + tabBarSpace }]}>
             <Entrance>
               <View style={styles.hero}>
                 <PressableScale testID="profile-avatar" onPress={() => go('/profile/edit')} accessibilityLabel={t('social.profile.edit')}>

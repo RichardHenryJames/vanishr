@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, View, type RefreshControlProps, type ScrollViewProps } from 'react-native';
 import Animated, { Extrapolation, FadeInDown, interpolate, useAnimatedReaction, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { LinearGradient } from 'expo-linear-gradient';
+import { BlurTargetView } from 'expo-blur';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useIsFocused, useRouter, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -14,6 +15,7 @@ import { useReducedMotionPref } from '@/motion/useMotion';
 import { Text } from '@/ui/Text';
 import { IconButton } from '@/ui/IconButton';
 import { CreditInset } from '@/ui/Img';
+import { GlassFill, GlassTargetContext } from '@/ui/Glass';
 
 export interface DetailScaffoldProps {
   title: string;
@@ -28,13 +30,14 @@ export interface DetailScaffoldProps {
   testID?: string;
 }
 
-/** Detail page frame: parallax photo, a title bar that fades in, floating actions and a sticky bottom bar. */
+/** Detail page frame: parallax photo, a glass title bar that fades in, glass floating actions and a sticky bottom bar. */
 export function DetailScaffold({ title, heroHeight, hero, actions, bottom, refreshControl, children, testID }: DetailScaffoldProps) {
   const { colors } = useTheme();
   const { t } = useT();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotionPref();
+  const contentRef = useRef<ComponentRef<typeof View>>(null);
   const y = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((event) => {
     y.set(event.contentOffset.y);
@@ -60,6 +63,7 @@ export function DetailScaffold({ title, heroHeight, hero, actions, bottom, refre
   return (
     <View testID={testID} style={[styles.fill, { backgroundColor: colors.background }]}>
       {focused && overPhoto ? <StatusBar style="light" /> : null}
+      <BlurTargetView ref={contentRef} style={styles.fill}>
       {/* It renders a Reanimated ScrollView, so the worklet scroll handler goes straight through. */}
       <KeyboardAwareScrollView
         onScroll={onScroll as unknown as ScrollViewProps['onScroll']}
@@ -79,24 +83,30 @@ export function DetailScaffold({ title, heroHeight, hero, actions, bottom, refre
           {children}
         </Animated.View>
       </KeyboardAwareScrollView>
+      </BlurTargetView>
 
       <View style={styles.topBar} pointerEvents="box-none">
-        <Animated.View style={[StyleSheet.absoluteFill, styles.barBackground, { backgroundColor: colors.background, borderBottomColor: colors.border }, bar]} pointerEvents="none" />
-        <View style={[styles.barRow, { marginTop: insets.top }]} pointerEvents="box-none">
-          <IconButton testID="detail-back" icon="arrow-back" label={t('common.back')} background={colors.surfaceRaised} onPress={() => (router.canGoBack() ? router.back() : router.replace('/home' as Href))} />
-          <Animated.View style={[styles.barTitle, bar]} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            <Text variant="bodyStrong" numberOfLines={1}>
-              {title}
-            </Text>
-          </Animated.View>
-          {actions}
-        </View>
+        <Animated.View style={[StyleSheet.absoluteFill, bar]} pointerEvents="none">
+          <GlassFill target={contentRef} />
+        </Animated.View>
+        <GlassTargetContext.Provider value={contentRef}>
+          <View style={[styles.barRow, { marginTop: insets.top }]} pointerEvents="box-none">
+            <IconButton testID="detail-back" icon="arrow-back" label={t('common.back')} background={colors.surfaceRaised} onPress={() => (router.canGoBack() ? router.back() : router.replace('/home' as Href))} />
+            <Animated.View style={[styles.barTitle, bar]} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              <Text variant="bodyStrong" numberOfLines={1}>
+                {title}
+              </Text>
+            </Animated.View>
+            {actions}
+          </View>
+        </GlassTargetContext.Provider>
       </View>
 
       {bottom ? (
         <Animated.View
           entering={FadeInDown.delay(220).springify().damping(22)}
-          style={[styles.bottom, { backgroundColor: colors.surfaceRaised, borderTopColor: colors.border, paddingBottom: insets.bottom + space[2] }]}>
+          style={[styles.bottom, { paddingBottom: insets.bottom + space[2] }]}>
+          <GlassFill target={contentRef} />
           {bottom}
         </Animated.View>
       ) : null}
@@ -109,8 +119,7 @@ const styles = StyleSheet.create({
   topScrim: { position: 'absolute', left: 0, right: 0, top: 0 },
   content: { marginTop: -space[6], borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingTop: space[5], gap: space[6] },
   topBar: { position: 'absolute', left: 0, right: 0, top: 0 },
-  barBackground: { borderBottomWidth: StyleSheet.hairlineWidth },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[3], minHeight: 56 },
   barTitle: { flex: 1 },
-  bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopWidth: StyleSheet.hairlineWidth, paddingTop: space[2], paddingHorizontal: space[4], flexDirection: 'row', gap: space[2], alignItems: 'center' },
+  bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: space[2], paddingHorizontal: space[4], flexDirection: 'row', gap: space[2], alignItems: 'center' },
 });

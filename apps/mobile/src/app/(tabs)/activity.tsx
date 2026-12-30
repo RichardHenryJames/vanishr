@@ -15,6 +15,7 @@ import { Entrance } from '@/motion/Entrance';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { Icon } from '@/ui/Icon';
+import { useTabBarSpace } from '@/features/shell/TabBar';
 import { IconButton } from '@/ui/IconButton';
 import { AvatarStack } from '@/ui/Avatar';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
@@ -60,6 +61,7 @@ export default function ActivityTab() {
 function Activity() {
   const { colors } = useTheme();
   const { t, tp } = useT();
+  const tabBarSpace = useTabBarSpace();
   const client = useQueryClient();
   const poll = useActivePoll(30_000);
   const notifications = useInfinitePage(keys.notifications, (cursor) => api.notifications.list({ cursor }), { refetchInterval: poll });
@@ -187,6 +189,7 @@ function Activity() {
           onRefresh={() => Promise.all([notifications.refetch(), invitations.refetch(), requests.refetch(), unreadChats.refetch()])}
           onEndReached={notifications.loadMore}
           loadingMore={notifications.isFetchingNextPage}
+          contentContainerStyle={{ paddingBottom: space[9] + tabBarSpace }}
           renderItem={({ item: row, index }) => {
             switch (row.type) {
               case 'requests': {

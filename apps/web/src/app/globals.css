@@ -185,6 +185,21 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* Frosted material for bars that float over scrolling content, never for content itself. */
+@utility glass {
+  background-color: color-mix(in oklab, var(--glass-tint, var(--irl-surface-raised)) 68%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: var(--glass-tint, var(--irl-surface-raised));
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-tint, var(--irl-surface-raised));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }

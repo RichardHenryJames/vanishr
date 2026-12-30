@@ -20,7 +20,7 @@ export function OtaBanner() {
   const insets = useSafeAreaInsets();
   if (status !== 'ready' || dismissed) return null;
   return (
-    <View pointerEvents="box-none" style={[styles.host, { bottom: insets.bottom + layout.bottomNav + space[2] }]}>
+    <View pointerEvents="box-none" style={[styles.host, { bottom: insets.bottom + layout.bottomNav + space[4] }]}>
       <Animated.View
         entering={FadeInDown.springify().damping(22).stiffness(200)}
         exiting={FadeOutDown.duration(160)}

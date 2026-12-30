@@ -14,6 +14,7 @@ import { PullToRefresh } from '@/motion/PullToRefresh';
 import { Entrance } from '@/motion/Entrance';
 import { Text } from '@/ui/Text';
 import { Icon } from '@/ui/Icon';
+import { useTabBarSpace } from '@/features/shell/TabBar';
 import { IconButton } from '@/ui/IconButton';
 import { Chip } from '@/ui/Chip';
 import { Skeleton } from '@/ui/Skeleton';
@@ -54,6 +55,7 @@ export default function HomeScreen() {
   const { colors } = useTheme();
   const { t, lang } = useT();
   const insets = useSafeAreaInsets();
+  const tabBarSpace = useTabBarSpace();
   const session = useSession();
   const { slug, city, timezone, meta } = useCurrentCity();
   const near = useNearMe();
@@ -186,7 +188,7 @@ export default function HomeScreen() {
             initialNumToRender={3}
             maxToRenderPerBatch={3}
             windowSize={7}
-            contentContainerStyle={{ paddingBottom: space[5] }}
+            contentContainerStyle={{ paddingBottom: space[5] + tabBarSpace }}
             showsVerticalScrollIndicator={false}
           />
         )}

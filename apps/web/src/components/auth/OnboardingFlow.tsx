@@ -199,7 +199,7 @@ export function OnboardingFlow({ next }: { next: string }) {
         ) : null}
       </div>
 
-      <div className="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t border-line bg-bg/90 px-4 py-3 backdrop-blur-xl safe-bottom md:mx-0 md:rounded-card md:border md:px-4">
+      <div className="glass sticky bottom-0 -mx-4 flex flex-col gap-2 border-t border-line/60 px-4 py-3 [--glass-tint:var(--irl-background)] safe-bottom md:mx-0 md:rounded-card md:border md:px-4">
         {error ? <p role="alert" className="text-secondary font-bold text-danger">{error}</p> : null}
         {step === 'interests' ? (
           <p className="text-secondary font-bold text-fg-2" aria-live="polite">

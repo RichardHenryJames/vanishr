@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import { Canvas, Circle } from '@shopify/react-native-skia';
 import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, withSequence, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Icon, type IconName } from '@/ui/Icon';
+import { GlassFill, GlassTargetContext } from '@/ui/Glass';
 import { PressableScale } from './PressableScale';
 import { duration, spring } from './tokens';
 import { useReducedMotionPref } from './useMotion';
@@ -69,6 +70,7 @@ export function BurstButton({ active, onPress, icon, activeIcon, label, activeLa
   }, [active, reduced, scale]);
 
   const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const glass = useContext(GlassTargetContext);
 
   return (
     <PressableScale
@@ -77,7 +79,8 @@ export function BurstButton({ active, onPress, icon, activeIcon, label, activeLa
       onPress={onPress}
       accessibilityLabel={active ? (activeLabel ?? label) : label}
       accessibilityState={{ selected: active }}
-      style={[{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }, style]}>
+      style={[{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }, style, glass ? { backgroundColor: 'transparent' } : null]}>
+      {glass ? <GlassFill target={glass} radius={22} /> : null}
       <Animated.View style={animated}>
         <Icon name={active ? activeIcon : icon} size={size} color={active ? (activeColor ?? colors.violet) : (color ?? colors.text)} />
       </Animated.View>

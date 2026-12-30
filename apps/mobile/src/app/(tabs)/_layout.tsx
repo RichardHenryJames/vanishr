@@ -3,6 +3,7 @@ import { Redirect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import { CreateSheet } from '@/features/social/create/CreateSheet';
 import { TabBar } from '@/features/shell/TabBar';
+import { GlassScene } from '@/features/shell/GlassScene';
 import { useReducedMotionPref } from '@/motion/useMotion';
 import { prefs } from '@/state/prefs';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -21,6 +22,7 @@ export default function TabsLayout() {
       <Tabs
         backBehavior="firstRoute"
         tabBar={(props) => <TabBar {...props} createOpen={createOpen} onCreate={() => setCreateOpen((open) => !open)} />}
+        screenLayout={({ children }) => <GlassScene>{children}</GlassScene>}
         screenOptions={{ headerShown: false, animation: reduced ? 'none' : 'fade', sceneStyle: { backgroundColor: colors.background } }}>
         <Tabs.Screen name="home" />
         <Tabs.Screen name="explore" />

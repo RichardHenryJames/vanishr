@@ -17,6 +17,8 @@ import { haptics } from '@/util/haptics';
 import { Text } from '@/ui/Text';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Avatar } from '@/ui/Avatar';
+import { GlassFill } from '@/ui/Glass';
+import { useTabGlassTarget } from './GlassScene';
 
 const PILL_WIDTH = 56;
 const TABS: Record<string, { icon: IconName; active: IconName; label: TKey }> = {
@@ -39,9 +41,14 @@ function useUnreadCount(): number {
   return signedIn ? (query.data?.count ?? 0) : 0;
 }
 
+/** Room tab screens leave at the end of their scroll so the last item clears the floating bar. */
+export function useTabBarSpace(): number {
+  return useSafeAreaInsets().bottom + layout.bottomNav + space[2];
+}
+
 /**
- * Five tabs with a pill that slides to the active one, icons that fill when selected, and a lime Create button that rotates
- * into a cross while the quick-action sheet is open.
+ * A floating glass bar: five tabs with a pill that slides to the active one, icons that fill when selected, and a lime Create
+ * button that rotates into a cross while the quick-action sheet is open.
  */
 export function TabBar({ state, emitter, navigateToTab, createOpen, onCreate }: BottomTabBarProps & { createOpen: boolean; onCreate: () => void }) {
   const { colors } = useTheme();
@@ -64,12 +71,14 @@ export function TabBar({ state, emitter, navigateToTab, createOpen, onCreate }: 
   }, [state.index, slot, reduced, x]);
 
   const pill = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  const glassTarget = useTabGlassTarget();
 
   return (
     <View
       accessibilityRole="tablist"
-      style={[styles.bar, { backgroundColor: colors.surfaceRaised, borderTopColor: colors.border, paddingBottom: insets.bottom, height: layout.bottomNav + insets.bottom }]}
-      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+      style={[styles.bar, { bottom: insets.bottom + space[2], borderColor: colors.border }, glassTarget ? null : { backgroundColor: colors.surfaceRaised }]}
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width - 2 * StyleSheet.hairlineWidth)}>
+      {glassTarget ? <GlassFill target={glassTarget} radius={layout.bottomNav / 2} /> : null}
       {slot > 0 ? <Animated.View pointerEvents="none" style={[styles.pill, { backgroundColor: colors.accentSoft }, pill]} /> : null}
       {state.routes.map((route, index) => {
         const tab = TABS[route.name];
@@ -183,7 +192,7 @@ function CreateButton({ open, onPress }: { open: boolean; onPress: () => void })
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth },
+  bar: { position: 'absolute', left: space[3], right: space[3], height: layout.bottomNav, borderRadius: layout.bottomNav / 2, borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row' },
   pill: { position: 'absolute', left: 0, top: space[2] - 2, width: PILL_WIDTH, height: 32, borderRadius: 16 },
   item: { flex: 1, height: layout.bottomNav, alignItems: 'center', justifyContent: 'center', gap: 2 },
   iconBox: { height: 28, width: 40, alignItems: 'center', justifyContent: 'center' },

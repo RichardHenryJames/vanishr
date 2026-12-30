@@ -21,7 +21,7 @@ export function BottomNav() {
   const activeIndex = NAV_ITEMS.findIndex((item) => item.id !== 'create' && isActiveRoute(pathname, item.href));
 
   return (
-    <nav aria-label={t('nav.main')} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 backdrop-blur-xl sm:hidden safe-bottom">
+    <nav aria-label={t('nav.main')} className="glass fixed inset-x-0 bottom-0 z-40 border-t border-line/60 [--glass-tint:var(--irl-background)] sm:hidden safe-bottom">
       <ul className="relative mx-auto grid h-[var(--irl-bottom-nav)] max-w-md grid-cols-5">
         <span
           aria-hidden="true"
