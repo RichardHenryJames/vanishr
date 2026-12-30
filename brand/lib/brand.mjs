@@ -35,7 +35,9 @@ export const SYMBOL_RADIUS = 50;
  * (`none` leaves them cut out of the pin, for one-colour versions).
  */
 export function symbolInnerMarkup({ ink, spark = '#FFFFFF', spark2 = spark, small = false }) {
-  return (small ? smallSymbolInner : symbolInner).replaceAll('currentColor', ink).replaceAll('#B8F36B', spark).replaceAll('#8D75FF', spark2);
+  // One pass, so a colour that equals a placeholder (a lime pin) is never replaced a second time.
+  const colours = { currentColor: ink, '#B8F36B': spark, '#8D75FF': spark2 };
+  return (small ? smallSymbolInner : symbolInner).replace(/currentColor|#B8F36B|#8D75FF/g, (key) => colours[key]);
 }
 
 /** Place the symbol so its drawn artwork is `size` tall with the top left corner of its square at (x, y). */
@@ -116,13 +118,13 @@ export function compactWordmark(size, colours) {
   return { width: p.width, height: wm.capHeight, body: p.d.map((d) => `<path fill="${text}" d="${d}"/>`).join('') };
 }
 
-/** Colour sets: ink for the pin, spark for the friends (`none` cuts them out), text for the wordmark. */
+/** Colour sets: ink for the pin, spark and spark2 for the two friends (`none` cuts them out), text for the wordmark. */
 export const SCHEMES = {
-  light: { ink: C.rose, spark: '#FFFFFF', text: C.midnight },       // on ivory or white
-  dark: { ink: C.rose, spark: '#FFFFFF', text: C.ivory },           // on midnight
+  light: { ink: C.midnight, spark: C.lime, spark2: C.violet, text: C.midnight },  // on ivory or white
+  dark: { ink: C.lime, spark: C.midnight, spark2: C.violet, text: C.ivory },      // on midnight
   'mono-midnight': { ink: C.midnight, spark: 'none', text: C.midnight },
   'mono-white': { ink: '#FFFFFF', spark: 'none', text: '#FFFFFF' },
 };
 
-/** On the coral to rose field of the app icon: a white pin with an indigo and a rose friend. */
-export const ICON_COLOURS = { ink: '#FFFFFF', spark: C.indigo, spark2: C.rose };
+/** On the lime field of the app icon: a midnight pin with a lime and a violet friend. */
+export const ICON_COLOURS = { ink: C.midnight, spark: C.lime, spark2: C.violet };

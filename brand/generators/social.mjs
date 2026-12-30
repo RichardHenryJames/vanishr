@@ -40,7 +40,7 @@ function band({ w, h, scheme, ring, ringX, ringY, lockupH, lockupX, lockupY, tag
 }
 
 function avatar(size, ringRadius) {
-  return svgDoc(size, size, iconField('f', size, size) + symbolCentred(size / 2, size / 2, ringForRadius(ringRadius * size), ICON_COLOURS), { title: 'IRL Around' });
+  return svgDoc(size, size, iconField(size, size) + symbolCentred(size / 2, size / 2, ringForRadius(ringRadius * size), ICON_COLOURS), { title: 'IRL Around' });
 }
 
 function story(scheme) {
@@ -71,5 +71,5 @@ export function buildSocial() {
 
   emit('social/avatar-400.png', pngOpaque(avatar(400, 0.375), 400), 'Profile picture 400 x 400 for circular crops (X, Facebook, YouTube, Google, GitHub): symbol inside the central circle.');
   emit('social/instagram-avatar-320.png', pngOpaque(avatar(320, 0.375), 320), 'Instagram profile picture 320 x 320 (circular crop), symbol inside the central circle.');
-  emit('social/linkedin-avatar-400.png', pngOpaque(svgDoc(400, 400, iconField('f', 400, 400) + symbolCentred(200, 200, 400 * 0.7, ICON_COLOURS), { title: 'IRL Around' }), 400), 'LinkedIn company logo 400 x 400 (square / lightly rounded crop): symbol fills 70 percent.');
+  emit('social/linkedin-avatar-400.png', pngOpaque(svgDoc(400, 400, iconField(400, 400) + symbolCentred(200, 200, 400 * 0.7, ICON_COLOURS), { title: 'IRL Around' }), 400), 'LinkedIn company logo 400 x 400 (square / lightly rounded crop): symbol fills 70 percent.');
 }

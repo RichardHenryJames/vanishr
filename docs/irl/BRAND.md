@@ -16,7 +16,7 @@ IRL means *in real life*. The symbol, two friends inside a map pin, says what th
 * **the pin:** places near you, and the things to do there;
 * **the two friends:** people to go with.
 
-It was chosen by the owner (December 2026) over the earlier ring mark (the Orbit), which said neither. The app icon is a white pin with an indigo and a rose friend on a coral-to-rose field. Elsewhere the pin is rose with white friends, and one-colour versions cut the friends out of the pin.
+It was chosen by the owner (December 2026) over the earlier ring mark (the Orbit), which said neither. The app icon is a midnight pin with a lime and a violet friend on flat lime, the colour of the app's main buttons. On ivory the pin is midnight, on midnight it is lime, and one-colour versions cut the friends out of the pin.
 
 ### Construction
 
@@ -31,7 +31,7 @@ Drawn by hand on a 120 unit square in `brand/src/symbol.svg`: a single pin path 
 | Compact wordmark | `irl-wordmark-*` | "IRL" alone for tight horizontal spaces such as a 120 px wide header; no symbol. |
 | Symbol | `irl-symbol-*`, `irl-symbol-small-*` | App icons, avatars, favicons, loaders. Use the small cut below 48 px. |
 
-The name is set in Manrope: **IRL** ExtraBold 800, **Around** Medium 500, tracking -0.02 em, outlined to paths (no font is needed to display any logo file). Colour versions: `light-bg` (rose pin, midnight name, on ivory or white), `dark-bg` (rose pin, ivory name, on midnight), `mono-midnight`, `mono-white`. In the mono versions the friends are cut out of the pin.
+The name is set in Manrope: **IRL** ExtraBold 800, **Around** Medium 500, tracking -0.02 em, outlined to paths (no font is needed to display any logo file). Colour versions: `light-bg` (midnight pin and name, on ivory or white), `dark-bg` (lime pin, ivory name, on midnight), `mono-midnight`, `mono-white`. In the mono versions the friends are cut out of the pin.
 
 ![Lock-ups on ivory, midnight, lime and a photograph](../../brand/review/logo-lockups.png)
 
@@ -143,7 +143,7 @@ Rules that follow from the table: lime is never text or an icon on ivory (it is 
 | Background | Logo file | Notes |
 |---|---|---|
 | Ivory `#F4F1EA`, white, light surfaces | `*-light-bg` | Default. |
-| Midnight `#171A2C`, dark surfaces `#202337` | `*-dark-bg` | Rose pin stays rose. |
+| Midnight `#171A2C`, dark surfaces `#202337` | `*-dark-bg` | The pin turns lime. |
 | Electric lime | `*-mono-midnight` | One colour, the friends are cut out. |
 | Photography | `*-mono-white` over a darkened area or the app scrim (`rgba(23,26,44,0.72)`) | If the area is light, use `*-mono-midnight`. Never place the two-colour logo on a busy photo. |
 | Print, stamps, emboss | `*-mono-midnight` or `*-mono-white` | |
@@ -152,10 +152,10 @@ Photography itself: edge-to-edge, one considered scrim (bottom, midnight), white
 
 ## 6. App icon, splash and store art
 
-* **App icon:** a white pin with an indigo (`#4B2FD1`) and a rose (`#D9366B`) friend on a field from coral (`#FF8A4C`, top left) to rose (bottom right); the pin is 74 percent of the canvas. The iOS and Play files are opaque and full-bleed: the stores apply the corner mask, so never pre-round them.
-* **Android adaptive icon:** foreground 432 x 432 on the 108 dp grid, the pin inside the 66 dp (264 px) safe circle; background layer the coral-to-rose field; monochrome layer a single colour on transparent for Android 13 themed icons. `npm run review` renders the layers under circle, squircle, rounded-square and teardrop masks with the safe circle drawn: `brand/review/adaptive-icon-masks.png` and `adaptive-icon-monochrome-themed.png`.
+* **App icon:** a midnight pin with a lime (`#B8F36B`) and a violet (`#8D75FF`) friend on flat lime; the pin is 74 percent of the canvas. Never a white pin on lime (contrast 1.3:1). The iOS and Play files are opaque and full-bleed: the stores apply the corner mask, so never pre-round them.
+* **Android adaptive icon:** foreground 432 x 432 on the 108 dp grid, the pin inside the 66 dp (264 px) safe circle; background layer flat lime; monochrome layer a single colour on transparent for Android 13 themed icons. `npm run review` renders the layers under circle, squircle, rounded-square and teardrop masks with the safe circle drawn: `brand/review/adaptive-icon-masks.png` and `adaptive-icon-monochrome-themed.png`.
 * **Notification icon:** white on transparent, small optical cut (Android shows alpha only).
-* **Splash:** a transparent square image with the rose pin and white friends inside the central two-thirds circle, drawn on flat midnight or flat ivory. The previews `splash-preview-*.png` are for review only.
+* **Splash:** a transparent square image with the pin inside the central two-thirds circle: midnight pin on flat ivory, lime pin on flat midnight. The previews `splash-preview-*.png` are for review only.
 * **Social, store and share images** (all use the same system: lock-up top left, tagline in ExtraBold with "real plans." highlighted in lime, a big ring echoing "around you" with faint orbit lines): Open Graph default (ivory and midnight), X header, LinkedIn banner, Google Play feature graphic, three avatars, two Instagram story templates (lock-up and tagline only, inside the story safe area; no fake event content).
 
 ## 7. Venue art kit
@@ -268,50 +268,50 @@ Every file below is produced by `npm run build` in `brand/` (166 files plus `man
 
 | File | Size | Weight | Use |
 |---|---|---|---|
-| `logo/layers/irl-symbol-friend-dark-bg.svg` | 120 x 120 | 237 B | Symbol layer "friend" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/layers/irl-symbol-friend-light-bg.svg` | 120 x 120 | 237 B | Symbol layer "friend" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (rose pin, midnight text). |
-| `logo/layers/irl-symbol-pin-dark-bg.svg` | 120 x 120 | 427 B | Symbol layer "pin" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/layers/irl-symbol-pin-light-bg.svg` | 120 x 120 | 427 B | Symbol layer "pin" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (rose pin, midnight text). |
-| `logo/layers/irl-symbol-you-dark-bg.svg` | 120 x 120 | 234 B | Symbol layer "you" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/layers/irl-symbol-you-light-bg.svg` | 120 x 120 | 234 B | Symbol layer "you" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (rose pin, midnight text). |
-| `logo/png/irl-around-horizontal-dark-bg.png` | 1600 x 378, alpha | 19 KB | Primary horizontal logo, transparent PNG, on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/png/irl-around-horizontal-light-bg.png` | 1600 x 378, alpha | 19 KB | Primary horizontal logo, transparent PNG, on ivory, white and other light backgrounds (rose pin, midnight text). |
+| `logo/layers/irl-symbol-friend-dark-bg.svg` | 120 x 120 | 237 B | Symbol layer "friend" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/layers/irl-symbol-friend-light-bg.svg` | 120 x 120 | 237 B | Symbol layer "friend" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (midnight pin, midnight text). |
+| `logo/layers/irl-symbol-pin-dark-bg.svg` | 120 x 120 | 427 B | Symbol layer "pin" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/layers/irl-symbol-pin-light-bg.svg` | 120 x 120 | 427 B | Symbol layer "pin" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (midnight pin, midnight text). |
+| `logo/layers/irl-symbol-you-dark-bg.svg` | 120 x 120 | 234 B | Symbol layer "you" on the shared 120 grid, for animation (splash, loaders), on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/layers/irl-symbol-you-light-bg.svg` | 120 x 120 | 234 B | Symbol layer "you" on the shared 120 grid, for animation (splash, loaders), on ivory, white and other light backgrounds (midnight pin, midnight text). |
+| `logo/png/irl-around-horizontal-dark-bg.png` | 1600 x 378, alpha | 20 KB | Primary horizontal logo, transparent PNG, on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/png/irl-around-horizontal-light-bg.png` | 1600 x 378, alpha | 19 KB | Primary horizontal logo, transparent PNG, on ivory, white and other light backgrounds (midnight pin, midnight text). |
 | `logo/png/irl-around-horizontal-mono-midnight.png` | 1600 x 378, alpha | 18 KB | Primary horizontal logo, transparent PNG, one colour (midnight), for print, stamps, emboss and single colour placements. |
 | `logo/png/irl-around-horizontal-mono-white.png` | 1600 x 378, alpha | 16 KB | Primary horizontal logo, transparent PNG, one colour (white), for photography, video and single colour placements. |
-| `logo/png/irl-around-stacked-dark-bg.png` | 1200 x 1158, alpha | 29 KB | Stacked logo, transparent PNG, on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/png/irl-around-stacked-light-bg.png` | 1200 x 1158, alpha | 29 KB | Stacked logo, transparent PNG, on ivory, white and other light backgrounds (rose pin, midnight text). |
+| `logo/png/irl-around-stacked-dark-bg.png` | 1200 x 1158, alpha | 30 KB | Stacked logo, transparent PNG, on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/png/irl-around-stacked-light-bg.png` | 1200 x 1158, alpha | 30 KB | Stacked logo, transparent PNG, on ivory, white and other light backgrounds (midnight pin, midnight text). |
 | `logo/png/irl-around-stacked-mono-midnight.png` | 1200 x 1158, alpha | 28 KB | Stacked logo, transparent PNG, one colour (midnight), for print, stamps, emboss and single colour placements. |
 | `logo/png/irl-around-stacked-mono-white.png` | 1200 x 1158, alpha | 25 KB | Stacked logo, transparent PNG, one colour (white), for photography, video and single colour placements. |
-| `logo/png/irl-symbol-dark-bg.png` | 1024 x 1024, alpha | 20 KB | Symbol alone, transparent PNG 1024, on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/png/irl-symbol-light-bg.png` | 1024 x 1024, alpha | 20 KB | Symbol alone, transparent PNG 1024, on ivory, white and other light backgrounds (rose pin, midnight text). |
+| `logo/png/irl-symbol-dark-bg.png` | 1024 x 1024, alpha | 22 KB | Symbol alone, transparent PNG 1024, on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/png/irl-symbol-light-bg.png` | 1024 x 1024, alpha | 22 KB | Symbol alone, transparent PNG 1024, on ivory, white and other light backgrounds (midnight pin, midnight text). |
 | `logo/png/irl-symbol-mono-midnight.png` | 1024 x 1024, alpha | 20 KB | Symbol alone, transparent PNG 1024, one colour (midnight), for print, stamps, emboss and single colour placements. |
 | `logo/png/irl-symbol-mono-white.png` | 1024 x 1024, alpha | 17 KB | Symbol alone, transparent PNG 1024, one colour (white), for photography, video and single colour placements. |
-| `logo/png/irl-symbol-small-dark-bg.png` | 256 x 256, alpha | 3.8 KB | Symbol, small optical cut, transparent PNG 256, on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/png/irl-symbol-small-light-bg.png` | 256 x 256, alpha | 3.8 KB | Symbol, small optical cut, transparent PNG 256, on ivory, white and other light backgrounds (rose pin, midnight text). |
+| `logo/png/irl-symbol-small-dark-bg.png` | 256 x 256, alpha | 4.1 KB | Symbol, small optical cut, transparent PNG 256, on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/png/irl-symbol-small-light-bg.png` | 256 x 256, alpha | 4.0 KB | Symbol, small optical cut, transparent PNG 256, on ivory, white and other light backgrounds (midnight pin, midnight text). |
 | `logo/png/irl-symbol-small-mono-midnight.png` | 256 x 256, alpha | 3.5 KB | Symbol, small optical cut, transparent PNG 256, one colour (midnight), for print, stamps, emboss and single colour placements. |
 | `logo/png/irl-symbol-small-mono-white.png` | 256 x 256, alpha | 3.2 KB | Symbol, small optical cut, transparent PNG 256, one colour (white), for photography, video and single colour placements. |
-| `logo/png/irl-wordmark-dark-bg.png` | 800 x 420, alpha | 7.5 KB | Compact "IRL" wordmark, transparent PNG, on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/png/irl-wordmark-light-bg.png` | 800 x 420, alpha | 7.6 KB | Compact "IRL" wordmark, transparent PNG, on ivory, white and other light backgrounds (rose pin, midnight text). |
+| `logo/png/irl-wordmark-dark-bg.png` | 800 x 420, alpha | 7.5 KB | Compact "IRL" wordmark, transparent PNG, on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/png/irl-wordmark-light-bg.png` | 800 x 420, alpha | 7.6 KB | Compact "IRL" wordmark, transparent PNG, on ivory, white and other light backgrounds (midnight pin, midnight text). |
 | `logo/png/irl-wordmark-mono-midnight.png` | 800 x 420, alpha | 7.6 KB | Compact "IRL" wordmark, transparent PNG, one colour (midnight), for print, stamps, emboss and single colour placements. |
 | `logo/png/irl-wordmark-mono-white.png` | 800 x 420, alpha | 6.9 KB | Compact "IRL" wordmark, transparent PNG, one colour (white), for photography, video and single colour placements. |
-| `logo/svg/irl-around-horizontal-dark-bg.svg` | 846.98 x 200 | 4.3 KB | Primary horizontal logo, on midnight and other dark backgrounds (rose pin, ivory text). Tight artwork bounds, add clear space in layout. |
-| `logo/svg/irl-around-horizontal-light-bg.svg` | 846.98 x 200 | 4.3 KB | Primary horizontal logo, on ivory, white and other light backgrounds (rose pin, midnight text). Tight artwork bounds, add clear space in layout. |
+| `logo/svg/irl-around-horizontal-dark-bg.svg` | 846.98 x 200 | 4.3 KB | Primary horizontal logo, on midnight and other dark backgrounds (lime pin, ivory text). Tight artwork bounds, add clear space in layout. |
+| `logo/svg/irl-around-horizontal-light-bg.svg` | 846.98 x 200 | 4.3 KB | Primary horizontal logo, on ivory, white and other light backgrounds (midnight pin, midnight text). Tight artwork bounds, add clear space in layout. |
 | `logo/svg/irl-around-horizontal-mono-midnight.svg` | 846.98 x 200 | 4.3 KB | Primary horizontal logo, one colour (midnight), for print, stamps, emboss and single colour placements. Tight artwork bounds, add clear space in layout. |
 | `logo/svg/irl-around-horizontal-mono-white.svg` | 846.98 x 200 | 4.3 KB | Primary horizontal logo, one colour (white), for photography, video and single colour placements. Tight artwork bounds, add clear space in layout. |
-| `logo/svg/irl-around-stacked-dark-bg.svg` | 293.49 x 283.2 | 4.4 KB | Stacked logo (symbol above name), on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/svg/irl-around-stacked-light-bg.svg` | 293.49 x 283.2 | 4.4 KB | Stacked logo (symbol above name), on ivory, white and other light backgrounds (rose pin, midnight text). |
+| `logo/svg/irl-around-stacked-dark-bg.svg` | 293.49 x 283.2 | 4.4 KB | Stacked logo (symbol above name), on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/svg/irl-around-stacked-light-bg.svg` | 293.49 x 283.2 | 4.4 KB | Stacked logo (symbol above name), on ivory, white and other light backgrounds (midnight pin, midnight text). |
 | `logo/svg/irl-around-stacked-mono-midnight.svg` | 293.49 x 283.2 | 4.4 KB | Stacked logo (symbol above name), one colour (midnight), for print, stamps, emboss and single colour placements. |
 | `logo/svg/irl-around-stacked-mono-white.svg` | 293.49 x 283.2 | 4.4 KB | Stacked logo (symbol above name), one colour (white), for photography, video and single colour placements. |
-| `logo/svg/irl-symbol-dark-bg.svg` | 480 x 480 | 701 B | Symbol alone (the friends pin), on midnight and other dark backgrounds (rose pin, ivory text). Square, tight artwork bounds. |
-| `logo/svg/irl-symbol-light-bg.svg` | 480 x 480 | 701 B | Symbol alone (the friends pin), on ivory, white and other light backgrounds (rose pin, midnight text). Square, tight artwork bounds. |
+| `logo/svg/irl-symbol-dark-bg.svg` | 480 x 480 | 701 B | Symbol alone (the friends pin), on midnight and other dark backgrounds (lime pin, ivory text). Square, tight artwork bounds. |
+| `logo/svg/irl-symbol-light-bg.svg` | 480 x 480 | 701 B | Symbol alone (the friends pin), on ivory, white and other light backgrounds (midnight pin, midnight text). Square, tight artwork bounds. |
 | `logo/svg/irl-symbol-mono-midnight.svg` | 480 x 480 | 695 B | Symbol alone (the friends pin), one colour (midnight), for print, stamps, emboss and single colour placements. Square, tight artwork bounds. |
 | `logo/svg/irl-symbol-mono-white.svg` | 480 x 480 | 695 B | Symbol alone (the friends pin), one colour (white), for photography, video and single colour placements. Square, tight artwork bounds. |
-| `logo/svg/irl-symbol-small-dark-bg.svg` | 480 x 480 | 612 B | Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/svg/irl-symbol-small-light-bg.svg` | 480 x 480 | 612 B | Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, on ivory, white and other light backgrounds (rose pin, midnight text). |
+| `logo/svg/irl-symbol-small-dark-bg.svg` | 480 x 480 | 612 B | Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/svg/irl-symbol-small-light-bg.svg` | 480 x 480 | 612 B | Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, on ivory, white and other light backgrounds (midnight pin, midnight text). |
 | `logo/svg/irl-symbol-small-mono-midnight.svg` | 480 x 480 | 606 B | Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, one colour (midnight), for print, stamps, emboss and single colour placements. |
 | `logo/svg/irl-symbol-small-mono-white.svg` | 480 x 480 | 606 B | Symbol, small optical cut (bigger friends) for sizes of 16 to 48 px, one colour (white), for photography, video and single colour placements. |
-| `logo/svg/irl-wordmark-dark-bg.svg` | 274.4 x 144 | 746 B | Compact "IRL" wordmark for tight horizontal spaces (headers under 120 px wide), on midnight and other dark backgrounds (rose pin, ivory text). |
-| `logo/svg/irl-wordmark-light-bg.svg` | 274.4 x 144 | 746 B | Compact "IRL" wordmark for tight horizontal spaces (headers under 120 px wide), on ivory, white and other light backgrounds (rose pin, midnight text). |
+| `logo/svg/irl-wordmark-dark-bg.svg` | 274.4 x 144 | 746 B | Compact "IRL" wordmark for tight horizontal spaces (headers under 120 px wide), on midnight and other dark backgrounds (lime pin, ivory text). |
+| `logo/svg/irl-wordmark-light-bg.svg` | 274.4 x 144 | 746 B | Compact "IRL" wordmark for tight horizontal spaces (headers under 120 px wide), on ivory, white and other light backgrounds (midnight pin, midnight text). |
 | `logo/svg/irl-wordmark-mono-midnight.svg` | 274.4 x 144 | 746 B | Compact "IRL" wordmark for tight horizontal spaces (headers under 120 px wide), one colour (midnight), for print, stamps, emboss and single colour placements. |
 | `logo/svg/irl-wordmark-mono-white.svg` | 274.4 x 144 | 746 B | Compact "IRL" wordmark for tight horizontal spaces (headers under 120 px wide), one colour (white), for photography, video and single colour placements. |
 
@@ -321,17 +321,17 @@ Every file below is produced by `npm run build` in `brand/` (166 files plus `man
 
 | File | Size | Weight | Use |
 |---|---|---|---|
-| `app/app-icon.svg` | 1024 x 1024 | 897 B | Vector master of the app icon (full bleed coral to rose), for re-exports at other sizes. |
-| `app/ios-app-icon-1024.png` | 1024 x 1024, opaque | 32 KB | iOS App Store / Expo `icon`: opaque RGB (no alpha), full bleed, no pre-rounded corners (iOS rounds it). |
-| `app/play-store-icon-512.png` | 512 x 512, opaque | 13 KB | Google Play listing icon 512 x 512, opaque, full bleed (Play applies the corner mask). |
+| `app/app-icon.svg` | 1024 x 1024 | 738 B | Vector master of the app icon (full bleed lime), for re-exports at other sizes. |
+| `app/ios-app-icon-1024.png` | 1024 x 1024, opaque | 15 KB | iOS App Store / Expo `icon`: opaque RGB (no alpha), full bleed, no pre-rounded corners (iOS rounds it). |
+| `app/play-store-icon-512.png` | 512 x 512, opaque | 6.6 KB | Google Play listing icon 512 x 512, opaque, full bleed (Play applies the corner mask). |
 
 #### Android (7 files)
 
 | File | Size | Weight | Use |
 |---|---|---|---|
-| `android/adaptive-background-432.png` | 432 x 432, opaque | 4.6 KB | Android adaptive icon background layer 432 x 432, opaque coral to rose field. |
-| `android/adaptive-background.svg` | 108 x 108 | 410 B | Vector source of the adaptive background (108 x 108 dp viewBox). |
-| `android/adaptive-foreground-432.png` | 432 x 432, alpha | 4.1 KB | Android adaptive icon foreground, 432 x 432 on the 108 dp grid, symbol inside the 66 dp safe circle, transparent. |
+| `android/adaptive-background-432.png` | 432 x 432, opaque | 1.1 KB | Android adaptive icon background layer 432 x 432, opaque lime field. |
+| `android/adaptive-background.svg` | 108 x 108 | 251 B | Vector source of the adaptive background (108 x 108 dp viewBox). |
+| `android/adaptive-foreground-432.png` | 432 x 432, alpha | 4.3 KB | Android adaptive icon foreground, 432 x 432 on the 108 dp grid, symbol inside the 66 dp safe circle, transparent. |
 | `android/adaptive-foreground.svg` | 108 x 108 | 730 B | Vector source of the adaptive foreground (108 x 108 dp viewBox). |
 | `android/adaptive-monochrome-432.png` | 432 x 432, alpha | 3.4 KB | Android 13+ themed icon layer 432 x 432: single colour on transparent (the system tints it from the alpha channel). |
 | `android/adaptive-monochrome.svg` | 108 x 108 | 736 B | Vector source of the monochrome layer (108 x 108 dp viewBox). |
@@ -341,32 +341,32 @@ Every file below is produced by `npm run build` in `brand/` (166 files plus `man
 
 | File | Size | Weight | Use |
 |---|---|---|---|
-| `expo/adaptive-icon-background.png` | 1024 x 1024, opaque | 22 KB | Expo `android.adaptiveIcon.backgroundImage` (1024 x 1024). Or use backgroundColor #FF8A4C. |
-| `expo/adaptive-icon-foreground.png` | 1024 x 1024, alpha | 13 KB | Expo `android.adaptiveIcon.foregroundImage` (1024 x 1024, same 108 dp grid, transparent). |
+| `expo/adaptive-icon-background.png` | 1024 x 1024, opaque | 4.4 KB | Expo `android.adaptiveIcon.backgroundImage` (1024 x 1024). Or use backgroundColor #B8F36B. |
+| `expo/adaptive-icon-foreground.png` | 1024 x 1024, alpha | 14 KB | Expo `android.adaptiveIcon.foregroundImage` (1024 x 1024, same 108 dp grid, transparent). |
 | `expo/adaptive-icon-monochrome.png` | 1024 x 1024, alpha | 12 KB | Expo `android.adaptiveIcon.monochromeImage` (1024 x 1024, single colour on transparent). |
-| `expo/icon.png` | 1024 x 1024, opaque | 32 KB | Expo `icon` (1024, opaque). Identical to app/ios-app-icon-1024.png. |
+| `expo/icon.png` | 1024 x 1024, opaque | 15 KB | Expo `icon` (1024, opaque). Identical to app/ios-app-icon-1024.png. |
 | `expo/notification-icon.png` | 96 x 96, alpha | 1.0 KB | Expo `expo-notifications` plugin `icon`: 96 x 96 white on transparent (small optical cut). |
 
 #### Web (9 files)
 
 | File | Size | Weight | Use |
 |---|---|---|---|
-| `web/apple-touch-icon-180.png` | 180 x 180, opaque | 4.0 KB | apple-touch-icon 180 x 180, opaque full bleed (iOS rounds it). |
-| `web/favicon-16.png` | 16 x 16, alpha | 572 B | Favicon 16 x 16. |
-| `web/favicon-32.png` | 32 x 32, alpha | 1.1 KB | Favicon 32 x 32. |
-| `web/favicon-48.png` | 48 x 48, alpha | 1.6 KB | Favicon 48 x 48. |
-| `web/favicon.ico` | 16/32/48 px | 3.3 KB | favicon.ico with 16, 32 and 48 px images (PNG-compressed). |
-| `web/favicon.svg` | 64 x 64 | 892 B | Favicon (SVG): rounded coral to rose tile with the small optical cut of the symbol; reads on light and dark browser chrome. |
-| `web/icon-192.png` | 192 x 192, alpha | 5.2 KB | PWA / Android Chrome icon 192 x 192 (purpose "any", rounded tile). |
-| `web/icon-512.png` | 512 x 512, alpha | 16 KB | PWA icon 512 x 512 (purpose "any", rounded tile). |
-| `web/icon-maskable-512.png` | 512 x 512, opaque | 13 KB | PWA maskable icon 512 x 512 (purpose "maskable"): full bleed, symbol inside the 80 percent safe circle. |
+| `web/apple-touch-icon-180.png` | 180 x 180, opaque | 2.3 KB | apple-touch-icon 180 x 180, opaque full bleed (iOS rounds it). |
+| `web/favicon-16.png` | 16 x 16, alpha | 377 B | Favicon 16 x 16. |
+| `web/favicon-32.png` | 32 x 32, alpha | 719 B | Favicon 32 x 32. |
+| `web/favicon-48.png` | 48 x 48, alpha | 1009 B | Favicon 48 x 48. |
+| `web/favicon.ico` | 16/32/48 px | 2.1 KB | favicon.ico with 16, 32 and 48 px images (PNG-compressed). |
+| `web/favicon.svg` | 64 x 64 | 733 B | Favicon (SVG): rounded lime tile with the small optical cut of the symbol; reads on light and dark browser chrome. |
+| `web/icon-192.png` | 192 x 192, alpha | 3.1 KB | PWA / Android Chrome icon 192 x 192 (purpose "any", rounded tile). |
+| `web/icon-512.png` | 512 x 512, alpha | 8.6 KB | PWA icon 512 x 512 (purpose "any", rounded tile). |
+| `web/icon-maskable-512.png` | 512 x 512, opaque | 6.4 KB | PWA maskable icon 512 x 512 (purpose "maskable"): full bleed, symbol inside the 80 percent safe circle. |
 
 #### Splash (4 files)
 
 | File | Size | Weight | Use |
 |---|---|---|---|
-| `splash/splash-icon-on-ivory.png` | 1024 x 1024, alpha | 13 KB | Expo splash `image` for the ivory (light) splash (backgroundColor #F4F1EA): transparent 1024 x 1024, rose pin with white friends. |
-| `splash/splash-icon-on-midnight.png` | 1024 x 1024, alpha | 13 KB | Expo splash `image` for the midnight splash (backgroundColor #171A2C): transparent 1024 x 1024, rose pin with white friends. |
+| `splash/splash-icon-on-ivory.png` | 1024 x 1024, alpha | 14 KB | Expo splash `image` for the ivory (light) splash (backgroundColor #F4F1EA): transparent 1024 x 1024, midnight pin. |
+| `splash/splash-icon-on-midnight.png` | 1024 x 1024, alpha | 14 KB | Expo splash `image` for the midnight splash (backgroundColor #171A2C): transparent 1024 x 1024, lime pin. |
 | `splash/splash-preview-ivory-1284x2778.png` | 1284 x 2778, opaque | 19 KB | Full-screen preview of the ivory splash for design review; not an app asset. |
 | `splash/splash-preview-midnight-1284x2778.png` | 1284 x 2778, opaque | 19 KB | Full-screen preview of the midnight splash (iPhone 14 Pro Max size) for design review; not an app asset. |
 
@@ -374,17 +374,17 @@ Every file below is produced by `npm run build` in `brand/` (166 files plus `man
 
 | File | Size | Weight | Use |
 |---|---|---|---|
-| `social/avatar-400.png` | 400 x 400, opaque | 9.4 KB | Profile picture 400 x 400 for circular crops (X, Facebook, YouTube, Google, GitHub): symbol inside the central circle. |
-| `social/instagram-avatar-320.png` | 320 x 320, opaque | 7.1 KB | Instagram profile picture 320 x 320 (circular crop), symbol inside the central circle. |
-| `social/instagram-story-template-ivory-1080x1920.png` | 1080 x 1920, opaque | 57 KB | Instagram story template 1080 x 1920 (ivory): lock-up and tagline only inside the safe area, add your own sticker or text on top. No event content. |
-| `social/instagram-story-template-midnight-1080x1920.png` | 1080 x 1920, opaque | 94 KB | Instagram story template 1080 x 1920 (midnight): lock-up and tagline only inside the safe area, add your own sticker or text on top. No event content. |
-| `social/linkedin-avatar-400.png` | 400 x 400, opaque | 9.3 KB | LinkedIn company logo 400 x 400 (square / lightly rounded crop): symbol fills 70 percent. |
+| `social/avatar-400.png` | 400 x 400, opaque | 4.9 KB | Profile picture 400 x 400 for circular crops (X, Facebook, YouTube, Google, GitHub): symbol inside the central circle. |
+| `social/instagram-avatar-320.png` | 320 x 320, opaque | 3.9 KB | Instagram profile picture 320 x 320 (circular crop), symbol inside the central circle. |
+| `social/instagram-story-template-ivory-1080x1920.png` | 1080 x 1920, opaque | 58 KB | Instagram story template 1080 x 1920 (ivory): lock-up and tagline only inside the safe area, add your own sticker or text on top. No event content. |
+| `social/instagram-story-template-midnight-1080x1920.png` | 1080 x 1920, opaque | 95 KB | Instagram story template 1080 x 1920 (midnight): lock-up and tagline only inside the safe area, add your own sticker or text on top. No event content. |
+| `social/linkedin-avatar-400.png` | 400 x 400, opaque | 4.8 KB | LinkedIn company logo 400 x 400 (square / lightly rounded crop): symbol fills 70 percent. |
 | `social/linkedin-banner-1584x396.png` | 1584 x 396, opaque | 27 KB | LinkedIn company banner 1584 x 396 (ivory). Content sits right of the logo overlap area. |
 | `social/og-default-ivory-1200x630.png` | 1200 x 630, opaque | 39 KB | Open Graph / link preview default 1200 x 630 (ivory background, tagline). Use as og:image and twitter:image when a page has no event cover. |
 | `social/og-default-ivory.svg` | 1200 x 630 | 26 KB | Vector master of the ivory Open Graph image. |
 | `social/og-default-midnight-1200x630.png` | 1200 x 630, opaque | 49 KB | Open Graph / link preview default 1200 x 630 (midnight background, tagline). Use as og:image and twitter:image when a page has no event cover. |
 | `social/play-feature-graphic-1024x500.png` | 1024 x 500, opaque | 40 KB | Google Play feature graphic 1024 x 500 (midnight, ring and tagline; nothing important near the edges). |
-| `social/x-header-1500x500.png` | 1500 x 500, opaque | 42 KB | X (Twitter) header 1500 x 500. Content sits right of centre so the profile photo does not cover it. |
+| `social/x-header-1500x500.png` | 1500 x 500, opaque | 43 KB | X (Twitter) header 1500 x 500. Content sits right of centre so the profile photo does not cover it. |
 
 #### Venue art kit (63 files)
 

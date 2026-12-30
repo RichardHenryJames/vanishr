@@ -11,9 +11,6 @@ export const brand = {
   violet: '#8D75FF',
   darkSurface: '#202337',
   gray: '#777985',
-  coral: '#FF8A4C',
-  rose: '#D9366B',
-  indigo: '#4B2FD1',
 } as const;
 
 export interface ColorTheme {

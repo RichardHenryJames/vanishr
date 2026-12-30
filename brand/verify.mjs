@@ -129,10 +129,10 @@ for (const [rel, radius, label] of [
 {
   const px = decodePng(readFileSync(join(DIST, 'web/icon-maskable-512.png')));
   let max = 0;
-  // the white pin is the artwork; the coral to rose field behind it is the background
+  // the midnight pin is the artwork; the lime field behind it is the background
   for (let y = 0; y < 512; y++) for (let x = 0; x < 512; x++) {
     const i = (y * 512 + x) * 3;
-    if (px.data[i] > 235 && px.data[i + 1] > 235 && px.data[i + 2] > 235) max = Math.max(max, Math.hypot(x - 255.5, y - 255.5));
+    if (px.data[i] < 50 && px.data[i + 1] < 50 && px.data[i + 2] < 70) max = Math.max(max, Math.hypot(x - 255.5, y - 255.5));
   }
   check(max > 100 && max <= 0.4 * 512 + 1.5, `icon-maskable-512.png: artwork reaches ${max.toFixed(1)} px, the 80 percent safe circle allows ${(0.4 * 512).toFixed(1)}`);
 }
@@ -146,17 +146,17 @@ for (const [rel, radius, label] of [
   check(any > 400 && bad === 0, `notification icon must be white on transparent (${bad} non-white visible pixels, ${any} visible)`);
 }
 {
-  // 16 px favicon must still show the white pin on the warm field, with the friends inside it
+  // 16 px favicon must still show the midnight pin on the lime field, with the friends inside it
   const px = decodePng(readFileSync(join(DIST, 'web/favicon-16.png')));
   let pin = 0;
-  let warm = 0;
+  let field = 0;
   for (let i = 0; i < px.data.length; i += 4) {
     const [red, green, blue, alpha] = px.data.slice(i, i + 4);
     if (alpha <= 200) continue;
-    if (red > 220 && green > 220 && blue > 220) pin++;
-    else if (red > 200 && green < 160 && blue < 140) warm++;
+    if (red < 70 && green < 70 && blue < 90) pin++;
+    else if (red > 150 && green > 200 && blue < 150) field++;
   }
-  check(pin >= 18 && warm >= 40, `favicon-16.png must show the white pin (${pin} px) on the coral to rose field (${warm} px)`);
+  check(pin >= 18 && field >= 40, `favicon-16.png must show the midnight pin (${pin} px) on the lime field (${field} px)`);
 }
 
 // 5. venue art against V1004

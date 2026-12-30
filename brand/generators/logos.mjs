@@ -3,8 +3,8 @@ import { png } from '../lib/render.mjs';
 import { SCHEMES, svgDoc, symbolAt, horizontalLockup, stackedLockup, compactWordmark, symbolInnerMarkup } from '../lib/brand.mjs';
 
 const SCHEME_LABEL = {
-  light: ['light-bg', 'on ivory, white and other light backgrounds (rose pin, midnight text)'],
-  dark: ['dark-bg', 'on midnight and other dark backgrounds (rose pin, ivory text)'],
+  light: ['light-bg', 'on ivory, white and other light backgrounds (midnight pin, midnight text)'],
+  dark: ['dark-bg', 'on midnight and other dark backgrounds (lime pin, ivory text)'],
   'mono-midnight': ['mono-midnight', 'one colour (midnight), for print, stamps, emboss and single colour placements'],
   'mono-white': ['mono-white', 'one colour (white), for photography, video and single colour placements'],
 };

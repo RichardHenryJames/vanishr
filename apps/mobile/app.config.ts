@@ -182,7 +182,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       adaptiveIcon: {
         foregroundImage: './assets/brand/adaptive-foreground.png',
         backgroundImage: './assets/brand/adaptive-background.png',
-        backgroundColor: '#FF8A4C',
+        backgroundColor: lime,
         monochromeImage: './assets/brand/adaptive-monochrome.png',
       },
       predictiveBackGestureEnabled: true,

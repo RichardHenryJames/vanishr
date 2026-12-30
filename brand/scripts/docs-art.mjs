@@ -57,11 +57,11 @@ function misuse() {
   const items = [
     ['Do not stretch or squash', (x, y) => `<g transform="translate(${x + 20} ${y + 60}) scale(1.5 0.8)">${symbolAt(0, 0, 120, SCHEMES.light)}</g>`, C.ivory],
     ['Do not recolour the pin', (x, y) => symbolAt(x + 80, y + 50, 140, { ink: C.violet, spark: C.lime }), C.ivory],
-    ['Do not outline it', (x, y) => `<g transform="translate(${x + 80} ${y + 50})"><path d="M70 136C55 119 36 100 36 77a34 34 0 0 1 68 0c0 23-19 42-34 59z" fill="none" stroke="${C.rose}" stroke-width="5"/></g>`, C.ivory],
+    ['Do not outline it', (x, y) => `<g transform="translate(${x + 80} ${y + 50})"><path d="M70 136C55 119 36 100 36 77a34 34 0 0 1 68 0c0 23-19 42-34 59z" fill="none" stroke="${C.midnight}" stroke-width="5"/></g>`, C.ivory],
     ['Do not rotate or tilt', (x, y) => `<g transform="rotate(32 ${x + 150} ${y + 120})">${symbolAt(x + 80, y + 50, 140, SCHEMES.light)}</g>`, C.ivory],
     ['Do not add shadows or glows', (x, y) => `<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="6" dy="10" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter></defs><g filter="url(#sh)">${symbolAt(x + 80, y + 50, 140, SCHEMES.light)}</g>`, C.ivory],
-    ['Do not show the friends without the pin', (x, y) => `<g transform="translate(${x + 150} ${y + 110})"><circle cx="-30" cy="-20" r="22" fill="${C.indigo}"/><circle cx="30" cy="-20" r="22" fill="${C.rose}"/></g>`, C.ivory],
-    ['Do not put the rose pin on a rose photo', (x, y) => `<rect x="${x}" y="${y}" width="${cell - 20}" height="${cell - 70}" fill="#a8305a"/>${symbolAt(x + 70, y + 40, 140, SCHEMES.light)}`, C.ivory],
+    ['Do not show the friends without the pin', (x, y) => `<g transform="translate(${x + 150} ${y + 110})"><circle cx="-30" cy="-20" r="22" fill="${C.lime}"/><circle cx="30" cy="-20" r="22" fill="${C.violet}"/></g>`, C.ivory],
+    ['Do not put the midnight pin on a dark photo', (x, y) => `<rect x="${x}" y="${y}" width="${cell - 20}" height="${cell - 70}" fill="#23263A"/>${symbolAt(x + 70, y + 40, 140, SCHEMES.light)}`, C.ivory],
     ['Do not change the wordmark type', (x, y) => `${symbolAt(x + 20, y + 90, 70, SCHEMES.light)}<path fill="${C.midnight}" d="${outline('IRL Around', { weight: 300, size: 25, x: x + 104, y: y + 136, tracking: 0.12 }).d}"/>`, C.ivory],
   ];
   const rows = Math.ceil(items.length / cols);
