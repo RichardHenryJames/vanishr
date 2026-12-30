@@ -35,10 +35,10 @@
   { "title": "Hauz Khas Village and Deer Park", "q": "Hauz Khas Deer Park", "category": "free-activities", "kind": "landmark", "locality": "Hauz Khas", "photo": "hauz-khas-fort",
     "en": "A medieval reservoir, madrasa and tombs overlooking a lake, beside a park where deer roam. The ruins and the water make a scenic setting in the south of the city.",
     "hi": "दक्षिण दिल्ली का यह इलाक़ा झील के किनारे मध्यकालीन जलाशय, मदरसे और मक़बरों के साथ उस पार्क के पास है जहाँ हिरण घूमते हैं। खंडहरों और पानी का यह मेल इसे मनोरम बनाता है।" },
-  { "title": "Chandni Chowk", "q": "Chandni Chowk, Delhi", "category": "food-cafes", "kind": "landmark", "locality": "Old Delhi", "photo": "",
+  { "title": "Chandni Chowk", "q": "Chandni Chowk, Delhi", "category": "food-cafes", "kind": "landmark", "locality": "Old Delhi", "photo": "chandni-chowk",
     "en": "The old heart of Delhi, a crowded avenue with narrow lanes branching off it, known for its markets, historic buildings and long-standing food traditions. Best explored slowly on foot.",
     "hi": "पुरानी दिल्ली का दिल, जहाँ चौड़ी सड़क से निकलती तंग गलियाँ बाज़ारों, ऐतिहासिक इमारतों और पुरानी खान-पान परंपराओं के लिए जानी जाती हैं। इसे आराम से पैदल घूमकर ही देखना ठीक है।" },
-  { "title": "Sultanpur National Park", "q": "Sultanpur National Park, Gurugram", "category": "travel-outdoors", "kind": "outdoor", "locality": "Gurugram", "photo": "",
+  { "title": "Sultanpur National Park", "q": "Sultanpur National Park, Gurugram", "category": "travel-outdoors", "kind": "outdoor", "locality": "Gurugram", "photo": "sultanpur-national-park",
     "en": "A flat wetland park on the Gurugram edge of Delhi NCR, known for migratory and resident birds seen from walking paths and watchtowers. A calm birdwatching trip close to the city.",
     "hi": "दिल्ली एनसीआर में गुरुग्राम के किनारे बना यह समतल दलदली उद्यान प्रवासी और स्थानीय पक्षियों के लिए जाना जाता है, जिन्हें पैदल रास्तों और मचानों से देखा जा सकता है। शहर के पास पक्षी निहारने की शांत जगह।" }
 ]

@@ -78,7 +78,14 @@ for (const slot of slots) {
       manifest.push(kept);
       continue;
     }
-    const raw = await getBinary(d.thumbUrl, 'bin');
+    let raw = await getBinary(d.thumbUrl, 'bin');
+    // "crop": [left, top, width, height] as fractions of the source, e.g. to make a landscape-safe picture from a portrait photo of a tower.
+    if (pick.crop) {
+      const upright = await sharp(raw).rotate().toBuffer();
+      const { width, height } = await sharp(upright).metadata();
+      const [x, y, w, h] = pick.crop;
+      raw = await sharp(upright).extract({ left: Math.round(x * width), top: Math.round(y * height), width: Math.round(w * width), height: Math.round(h * height) }).toBuffer();
+    }
     const target = shared ? SHARED_TARGET_BYTES : MAX_BYTES;
     const size = shared ? { width: 1200, height: 800, fit: 'cover' } : { width: 1400, withoutEnlargement: true };
     let quality, out;
@@ -130,7 +137,7 @@ const md = [
   '# Photo credits',
   '',
   `${own.length ? 'Every third-party photograph' : 'Every photograph'} in this folder comes from [Wikimedia Commons](https://commons.wikimedia.org/) and is used under the licence shown below`,
-  '(CC0, public domain, CC BY or CC BY-SA). Images were resized, cropped to a 3:2 frame where needed, re-encoded for small files (very detailed',
+  '(CC0, public domain, CC BY or CC BY-SA). Images were resized, cropped where needed, re-encoded for small files (very detailed',
   'scenes are slightly smoothed) and stripped of metadata.',
   'Where a licence requires attribution, the app shows the `attributionText` from `manifest.json` next to the image or on the detail page and links here.',
   '',

@@ -26,10 +26,10 @@
   { "title": "St. Mary's Basilica", "q": "St. Mary's Basilica, Shivajinagar, Bengaluru", "category": "art-culture", "kind": "landmark", "locality": "Shivajinagar", "photo": "st-marys-basilica-blr",
     "en": "A Gothic-style church with a tall spire and a pale, arched facade, among the oldest churches in the city. It stands in the busy Shivajinagar market area.",
     "hi": "ऊँची मीनार और मेहराबदार हल्के रंग के अग्रभाग वाला यह गॉथिक शैली का चर्च शहर के सबसे पुराने चर्चों में गिना जाता है। यह शिवाजीनगर के चहल-पहल भरे बाज़ार इलाक़े में खड़ा है।" },
-  { "title": "Church Street", "q": "Church Street, Bangalore", "category": "food-cafes", "kind": "landmark", "locality": "Ashok Nagar", "photo": "",
+  { "title": "Church Street", "q": "Church Street, Bangalore", "category": "food-cafes", "kind": "landmark", "locality": "Ashok Nagar", "photo": "church-street-blr",
     "en": "A lively street in central Bengaluru lined with cafes, restaurants and bookshops, running off Brigade Road near MG Road. A popular place to stroll and settle in for a coffee with friends.",
     "hi": "मध्य बेंगलुरु की यह रौनक भरी सड़क एम.जी. रोड के पास ब्रिगेड रोड से निकलती है और कैफ़े, रेस्तराँ और किताबों की दुकानों से सजी है। टहलने और दोस्तों के साथ कॉफ़ी पर बैठने के लिए लोकप्रिय जगह।" },
-  { "title": "Visvesvaraya Industrial and Technological Museum", "q": "Visvesvaraya Industrial and Technological Museum, Bengaluru", "category": "art-culture", "kind": "venue", "locality": "Kasturba Road", "photo": "",
+  { "title": "Visvesvaraya Industrial and Technological Museum", "q": "Visvesvaraya Industrial and Technological Museum, Bengaluru", "category": "art-culture", "kind": "venue", "locality": "Kasturba Road", "photo": "visvesvaraya-museum",
     "en": "A science and technology museum beside Cubbon Park, named after the engineer Sir M. Visvesvaraya. It has hands-on exhibits on engineering, energy and everyday science, and suits curious visitors of every age.",
     "hi": "कब्बन पार्क के पास बना यह विज्ञान और प्रौद्योगिकी संग्रहालय इंजीनियर सर एम. विश्वेश्वरैया के नाम पर है। यहाँ इंजीनियरिंग, ऊर्जा और रोज़मर्रा के विज्ञान से जुड़े प्रयोग खुद करके देखने लायक़ हैं, हर उम्र के जिज्ञासु लोगों के लिए।" },
   { "title": "Nandi Hills", "q": "Yoga Nandeeshwara Temple", "category": "travel-outdoors", "kind": "outdoor", "locality": "Chikkaballapur", "photo": "nandi-hills",
@@ -38,7 +38,7 @@
   { "title": "Savandurga", "q": "Savandurga, Magadi, Ramanagara", "category": "travel-outdoors", "kind": "outdoor", "locality": "Magadi", "photo": "savandurga",
     "en": "A massive granite monolith west of Bengaluru, often described as one of the largest in Asia, rising above forest and farmland. The climb is a demanding trek, best done in dry weather and with a guide.",
     "hi": "बेंगलुरु के पश्चिम में जंगल और खेतों के ऊपर उठी यह विशाल ग्रेनाइट चट्टान एशिया की सबसे बड़ी एकाश्म चट्टानों में गिनी जाती है। इसकी चढ़ाई मुश्किल है, इसलिए सूखे मौसम में और किसी जानकार के साथ जाना ठीक रहता है।" },
-  { "title": "Bannerghatta National Park", "q": "Bannerghatta zoo", "category": "travel-outdoors", "kind": "outdoor", "locality": "Bannerghatta", "photo": "",
+  { "title": "Bannerghatta National Park", "q": "Bannerghatta zoo", "category": "travel-outdoors", "kind": "outdoor", "locality": "Bannerghatta", "photo": "bannerghatta-national-park",
     "en": "A wooded national park on the southern edge of Bengaluru, known for its forest drives and wildlife such as elephants, deer and leopards. A greener escape within easy reach of the city.",
     "hi": "बेंगलुरु के दक्षिणी छोर पर फैला यह जंगल वाला राष्ट्रीय उद्यान हाथी, हिरण और तेंदुए जैसे वन्यजीवों और जंगल की सैर के लिए जाना जाता है। शहर के पास ही हरियाली भरा एक सुकून भरा ठिकाना है।" }
 ]

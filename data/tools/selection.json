@@ -19,8 +19,8 @@
    "alt": "A city market square glowing with festival lights and traffic trails at night"
   },
   {
-   "title": "File:Gelendzhik resort. Lights of the evening cafe.jpg",
-   "alt": "A waterside cafe terrace strung with warm bulbs at dusk"
+   "title": "File:Indique Bar and Kitchen, Mcleodganj.jpg",
+   "alt": "Diners on a warmly lit restaurant terrace at night"
   },
   {
    "title": "File:Heart Cup Coffee, Gachibowli 2.jpg",
@@ -79,16 +79,16 @@
  ],
  "tech-startups": [
   {
-   "title": "File:Junction 2015.jpg",
-   "alt": "Developers working on laptops at a hackathon in a hall lit with coloured lights"
+   "title": "File:Wiki Club Hackathon Allahabad 2026 - Project Presentation - IMG002.jpg",
+   "alt": "Teams working on laptops at a hackathon in a large auditorium"
   },
   {
-   "title": "File:AWMD prep to hackathon meetup 8.jpg",
-   "alt": "A classroom full of people coding on laptops at a training workshop"
+   "title": "File:Wiki Club Hackathon Allahabad 2026 - Coding Session - IMG315.jpg",
+   "alt": "Participants looking over code on a laptop at a hackathon"
   },
   {
-   "title": "File:EdulabsBE meetup1 Design Thinking 1.jpg",
-   "alt": "A group working around a table in a maker lab during a tech workshop"
+   "title": "File:Wikipedia Edit session at Winjit Session.jpg",
+   "alt": "A small group working on laptops around a meeting table"
   }
  ],
  "art-culture": [
@@ -119,12 +119,13 @@
    "alt": "A row of orange tents on a hillside campsite at dusk"
   },
   {
-   "title": "File:Tent at High Shelf Camp.jpg",
-   "alt": "A red tent pitched on rocks below a mountain ridge in evening light"
+   "title": "File:Camping at foothills of himalayas.jpg",
+   "alt": "Camp tents on a green Himalayan valley floor below snowy peaks"
   },
   {
-   "title": "File:Backpacking in Grand Teton NP-NPS.jpg",
-   "alt": "A hiker with a large backpack looking down a green mountain valley"
+   "title": "File:Hikers IIT Mandi Griffon Peak, Himachal Jan20 D72 13723.jpg",
+   "alt": "A line of trekkers on a mountain path facing snow-capped Himalayan peaks",
+   "author": "Timothy A. Gonsalves"
   }
  ],
  "workshops": [
@@ -147,20 +148,20 @@
  ],
  "networking": [
   {
-   "title": "File:Coffee break (21621491816).jpg",
-   "alt": "People chatting in small groups outside a conference venue during a break"
+   "title": "File:Rootconf 2015 (17659965400).jpg",
+   "alt": "People chatting in small groups in a conference lobby"
   },
   {
-   "title": "File:Alan Schaaf, Imgur Founder, in Wellington for TEDxWellington & more (14935331300).jpg",
-   "alt": "A small group in conversation, seated in a circle at a meetup"
+   "title": "File:Azad Reads Wikimedia Commons Essentials (3).jpg",
+   "alt": "A small meetup group watching a presentation on a screen"
   },
   {
-   "title": "File:Alan Schaaf, Imgur Founder, in Wellington for TEDxWellington & more (14935426148).jpg",
-   "alt": "An audience listening to two speakers in a bright loft space"
+   "title": "File:Rootconf 2015 (17661480109).jpg",
+   "alt": "A packed auditorium audience at a technology conference"
   },
   {
-   "title": "File:22-Kaffeepause - Strommarkt im Umbruch (9355721325).jpg",
-   "alt": "People chatting at standing tables during a conference coffee break"
+   "title": "File:Wiki Club Hackathon Allahabad 2026 - Coding Session - IMG339.jpg",
+   "alt": "People relaxing and talking on sofas in a conference hall"
   }
  ],
  "college-events": [
@@ -262,6 +263,13 @@
   {
    "title": "File:Bull Temple, Bangalore, India.jpg",
    "alt": "Carved white temple tower at the Bull Temple, Bengaluru"
+  }
+ ],
+ "st-marys-basilica-blr": [
+  {
+   "title": "File:St. Mary's Basilica in Bangalore.jpg",
+   "alt": "St. Mary's Basilica, Bengaluru",
+   "crop": [0, 0.03, 1, 0.6667]
   }
  ],
  "savandurga": [
@@ -510,6 +518,12 @@
   {
    "title": "File:Dagdusheth Ganpati 08.JPG",
    "alt": "Dagdusheth Halwai Ganpati Temple, Pune"
+  }
+ ],
+ "pataleshwar-caves": [
+  {
+   "title": "File:Front Approach of Pataleshwar Cave Temple, Pune.jpg",
+   "alt": "Pataleshwar Cave Temple, Pune"
   }
  ],
  "pune-university": [
@@ -765,6 +779,138 @@
    "alt": "Ahmedabad old city"
   }
  ],
+ "church-street-blr": [
+  {
+   "title": "File:Bangalore Church street trees 3.jpg",
+   "alt": "Church Street, Bengaluru"
+  }
+ ],
+ "visvesvaraya-museum": [
+  {
+   "title": "File:Visvesvaraya Industrial and Technological Museum, Bangalore (2025) 02.jpg",
+   "alt": "Visvesvaraya Industrial and Technological Museum, Bengaluru"
+  }
+ ],
+ "bannerghatta-national-park": [
+  {
+   "title": "File:Elephants in Herbivore Safari, Bannerghatta Reserve Forest, Bengaluru, Karnataka.jpg",
+   "alt": "Bannerghatta National Park, Bengaluru"
+  }
+ ],
+ "girgaum-chowpatty": [
+  {
+   "title": "File:Girgaon Chowpatty Beach Corner View.jpg",
+   "alt": "Girgaum Chowpatty, Mumbai"
+  }
+ ],
+ "banganga-tank": [
+  {
+   "title": "File:Banganga.jpg",
+   "alt": "Banganga Tank, Mumbai"
+  }
+ ],
+ "karnala-bird-sanctuary": [
+  {
+   "title": "File:Karnala 006.jpg",
+   "alt": "Karnala Bird Sanctuary near Mumbai"
+  }
+ ],
+ "matheran": [
+  {
+   "title": "File:MatheranHS4.jpg",
+   "alt": "Matheran hill station near Mumbai"
+  }
+ ],
+ "chandni-chowk": [
+  {
+   "title": "File:Gurudwara Sisganj Sahib Chandni Chowk 19.jpg",
+   "alt": "Chandni Chowk, Delhi NCR"
+  }
+ ],
+ "sultanpur-national-park": [
+  {
+   "title": "File:View of Sultanpur National Park wetland from one of the watch towers.jpg",
+   "alt": "Sultanpur National Park, Delhi NCR"
+  }
+ ],
+ "shilparamam": [
+  {
+   "title": "File:Shilparamam 10, Hyderabad, Telangana 05.jpg",
+   "alt": "A thatched craft-village house at Shilparamam, Hyderabad"
+  }
+ ],
+ "durgam-cheruvu": [
+  {
+   "title": "File:Boats at Durgam Cheruvu Hyderabad Telangana.jpg",
+   "alt": "Durgam Cheruvu, Hyderabad"
+  }
+ ],
+ "ananthagiri-hills": [
+  {
+   "title": "File:Ananthagiri Hills.JPG",
+   "alt": "Ananthagiri Hills near Hyderabad"
+  }
+ ],
+ "bhongir-fort": [
+  {
+   "title": "File:Fort of Bhongir 03.jpg",
+   "alt": "Bhongir Fort near Hyderabad"
+  }
+ ],
+ "kelkar-museum": [
+  {
+   "title": "File:Building of Raja Dinkar Kelkar Museum, Pune.jpg",
+   "alt": "Raja Dinkar Kelkar Museum, Pune"
+  }
+ ],
+ "empress-garden-pune": [
+  {
+   "title": "File:Empress Botanical Garden 2.jpg",
+   "alt": "Empress Garden, Pune"
+  }
+ ],
+ "lohagad-fort": [
+  {
+   "title": "File:Lohagad fort N-MH-M80-1.JPG",
+   "alt": "Lohagad Fort near Pune"
+  }
+ ],
+ "semmozhi-poonga": [
+  {
+   "title": "File:Liveliness at Semmozhi poonga.jpg",
+   "alt": "Semmozhi Poonga, Chennai"
+  }
+ ],
+ "pulicat-lake": [
+  {
+   "title": "File:Greater Flamingo in quiet contemplation at Pulicat Lake.jpg",
+   "alt": "Flamingos at Pulicat Lake near Chennai"
+  }
+ ],
+ "vedanthangal": [
+  {
+   "title": "File:In a Land of their own Vedanthangal.jpg",
+   "alt": "Vedanthangal Bird Sanctuary near Chennai"
+  }
+ ],
+ "park-street-kolkata": [
+  {
+   "title": "File:Park Street (14660850057).jpg",
+   "alt": "Park Street, Kolkata"
+  }
+ ],
+ "sundarbans-sajnekhali": [
+  {
+   "title": "File:Sajnekhali wildlife Sanctuary in Sundarban 02.jpg",
+   "alt": "Sundarbans (Sajnekhali), West Bengal"
+  }
+ ],
+ "bhadra-fort": [
+  {
+   "title": "File:Bhadra Fort 5 jpeg.jpg",
+   "alt": "Bhadra Fort, Ahmedabad"
+  }
+ ],
  "type-restaurant": [
   {
    "title": "File:\"A\" Lodi Garden restaurant, New Delhi India 2012.jpg",
@@ -813,8 +959,8 @@
  ],
  "type-pub": [
   {
-   "title": "File:The Viaduct Tavern bar interior, Newgate St, St Paul's, London 02.jpg",
-   "alt": "A classic pub counter with rows of taps"
+   "title": "File:Alcohol-beer-ontap-Norway 04.jpg",
+   "alt": "Polished brass beer taps on a pub counter"
   },
   {
    "title": "File:Black Horse Inn bar, Nuthurst West Sussex England.jpg",
@@ -827,8 +973,8 @@
  ],
  "type-brewery": [
   {
-   "title": "File:Craft Beer at the Taedonggang Microbrewery No. 3 (12329931855).jpg",
-   "alt": "Three glasses of craft beer"
+   "title": "File:Full Circle Brewing Co - March 2022 - Sarah Stierch 04.jpg",
+   "alt": "A tasting flight of four beers on a wooden board"
   },
   {
    "title": "File:Browary - panoramio.jpg",
@@ -899,8 +1045,8 @@
    "alt": "A soft serve sundae with berry sauce"
   },
   {
-   "title": "File:Bruges miscellany - IMG 4937.JPG",
-   "alt": "Tiered stands of frosted cupcakes on a bakery counter"
+   "title": "File:Bakery cake, Bengaluru (2026) 01.jpg",
+   "alt": "A frosted cake with chocolate shavings on a bakery counter"
   },
   {
    "title": "File:Andhra Telangana Sweet Shop.jpg",
@@ -977,8 +1123,8 @@
    "alt": "Carts and people on a wide beach"
   },
   {
-   "title": "File:Anjengo Kerala1.jpg",
-   "alt": "Fishing boats on a long sandy beach under a blue sky"
+   "title": "File:Baga Beach-Goa India-Andres Larin.jpg",
+   "alt": "A long sandy beach with fishing boats and a green headland"
   },
   {
    "title": "File:Fisherman at Muzhappilangad Beach.jpg",
@@ -1009,8 +1155,8 @@
    "alt": "Walkers on a dirt trail over a grassy hill"
   },
   {
-   "title": "File:BabenuMiskas002.JPG",
-   "alt": "A narrow forest path through tall green trees"
+   "title": "File:Nelliyampathy forests-Karashoori area.jpg",
+   "alt": "A dirt trail winding up towards a rocky forested hill"
   },
   {
    "title": "File:Srinagar to Gulmarg - vrvvkbjk2k23iph (442).jpg",
@@ -1122,8 +1268,8 @@
    "alt": "Colourful bowling lanes with seating"
   },
   {
-   "title": "File:Candlepin-bowling-usa-lanes-rs.jpg",
-   "alt": "Bowling lanes with pins"
+   "title": "File:Chiefs vs. Eagles, pin hit to win it (2) 3151937.jpg",
+   "alt": "A bowling ball crashing into the pins"
   }
  ],
  "type-arcade": [
@@ -1132,12 +1278,12 @@
    "alt": "Neon lit games in an arcade"
   },
   {
-   "title": "File:Budapest, Gozsdu játékterem, 2.jpg",
-   "alt": "Racing and prize machines glowing in a games arcade"
+   "title": "File:Game Arcade.jpg",
+   "alt": "A bright games arcade full of racing and prize machines"
   },
   {
-   "title": "File:Aracde Machines, Anata No Warehouse, Kawasaki (40550950601).jpg",
-   "alt": "Arcade cabinets along an aisle"
+   "title": "File:Air hockey 2.jpg",
+   "alt": "Air hockey tables lined up in a games arcade"
   }
  ],
  "type-sports-venue": [

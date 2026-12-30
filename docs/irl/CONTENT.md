@@ -82,6 +82,7 @@ npm install                                   # once
 node search-commons.mjs <slot-id> ...         # candidates -> cache/candidates/<slot>.json (licence and size filtered, best first)
 node contact-sheets.mjs --from=0 --per=8 <slot-id> [<slot-id>]   # numbered sheets in cache/sheets/ to look at
 # 2. record the chosen file titles with a short alt text in selection.json: { "<slot-id>": [ { "title": "File:...", "alt": "..." } ] }
+#    optional per pick: "author" (when the Commons Artist field is unusable), "crop": [left, top, width, height] as fractions (portrait sources)
 node build-photos.mjs                         # re-verifies licences, downloads, re-encodes, writes manifest.json + ATTRIBUTION.md
 node place-photos.mjs --only=cache\osm-refs.txt   # exact photos for imported places (file: one "node/123" per line)
 node review-photos.mjs                        # sheets of the built photos in cache/sheets/final-<n>.jpg; look for watermarks and banners
@@ -174,12 +175,13 @@ Both exit with a non-zero code on any problem.
 Text is written natively (see "How Hindi is written" in the engineering notes and CONTRIBUTING rule 8): natural sentence order, common Hindi words, place names in Devanagari
 where established, no word-for-word translation. A native speaker should still skim it before launch.
 
-## 8. Current content (29 December 2026)
+## 8. Current content (30 December 2026)
 
 ### Photos
 
-139 files, 38.7 MB, all 1600 px wide and at most 441 KB: 43 category covers and 96 photos of 92 places.
-Licences: CC BY-SA 4.0 (68), CC BY-SA 3.0 (40), CC BY-SA 2.0 (9), CC BY 2.0 (8), CC BY 3.0 (5), CC BY 4.0 (4), Public domain (4), CC0 (1).
+488 files, 72.5 MB: 43 category covers, 98 kind-of-place (type) photos, 120 photos of curated places and 227 photos of exact OpenStreetMap places.
+Category and type files are at most 133 KB, curated places at most 200 KB, OpenStreetMap places at most 235 KB.
+Licences: CC BY-SA 4.0 (217), CC BY-SA 3.0 (148), CC BY 2.0 (30), CC BY 3.0 (29), CC BY-SA 2.0 (23), CC BY 4.0 (20), Public domain (11), CC0 (10).
 
 | Category | Photos | Category | Photos |
 |---|---|---|---|
@@ -192,14 +194,14 @@ Licences: CC BY-SA 4.0 (68), CC BY-SA 3.0 (40), CC BY-SA 2.0 (9), CC BY 2.0 (8),
 
 | Metro | Place photos | Places pictured | Suggestions | Suggestions with a photo |
 |---|---|---|---|---|
-| Bengaluru | 13 | 11 | 14 | 10 |
-| Mumbai | 12 | 12 | 14 | 10 |
-| Delhi NCR | 14 | 12 | 14 | 12 |
-| Hyderabad | 10 | 10 | 14 | 10 |
-| Pune | 10 | 10 | 14 | 10 |
-| Chennai | 11 | 11 | 14 | 11 |
-| Kolkata | 13 | 13 | 14 | 12 |
-| Ahmedabad | 13 | 13 | 14 | 13 |
+| Bengaluru | 17 | 15 | 14 | 14 |
+| Mumbai | 16 | 16 | 14 | 14 |
+| Delhi NCR | 16 | 14 | 14 | 14 |
+| Hyderabad | 14 | 14 | 14 | 14 |
+| Pune | 14 | 14 | 14 | 14 |
+| Chennai | 14 | 14 | 14 | 14 |
+| Kolkata | 15 | 15 | 14 | 14 |
+| Ahmedabad | 14 | 14 | 14 | 14 |
 
 CSV rows: 8 city files of 14 rows each, `all-suggestions.csv` 112, `suggestions.hi.csv` 112.
 
@@ -208,17 +210,16 @@ purpose: they are mostly about events, and nothing is invented.
 
 ### Weak coverage
 
-* 24 suggestions have no photo (for example St. Mary's Basilica Bengaluru, Church Street, Girgaum Chowpatty, Matheran, Chandni Chowk, Pataleshwar Caves,
-  Park Street, Sundarbans, Bhadra Fort). No suitable free photo was found or reviewed.
-* Several category covers were taken outside India (parts of music-concerts, nightlife, comedy, tech-startups, travel-outdoors and networking). Replace them with
-  Indian photos (own or permitted) when available.
-* `college-events` shows campuses only (no fest crowd); `sports-fitness` has no indoor or yoga picture; `sports-fitness-02` (marathon) is hazy.
+* Some stand-ins were taken outside India. Only generic interiors, stages, crowds and objects remain from abroad (parts of music-concerts, nightlife, comedy and
+  several venue types); anything showing a foreign landscape or a country-specific scene was replaced.
+* A few place photos are older (Pataleshwar 2008, Karnala 2007) because no better free photo was found.
+* St. Mary's Basilica is a square crop of a portrait photo, so it shows the tower rather than the whole church.
 
-### Verification (29 December 2026)
+### Verification (30 December 2026)
 
 ```
-verify-photos --online : online licence re-check done for 139 files; photos: 139 files, 38.7 MB; verify-photos: OK
-verify-curated         : 112 rows in 8 cities, 88 with a photo, 112 Hindi rows; verify-curated: OK
+verify-photos --online : online licence re-check done for 488 files; photos: 488 files, 72.5 MB; verify-photos: OK
+verify-curated         : 112 rows in 8 cities, 112 with a photo, 112 Hindi rows; verify-curated: OK
 ```
 
 The CSVs were checked against `CuratedSuggestionLoader` by reading it (header names, category ids, coordinate limit of 3 x radius, `*.hi.csv` columns),
@@ -226,5 +227,5 @@ not by running the backend.
 
 ### To check before launch
 
-* Identifiable people at a distance in some covers (performers, dancers, a museum speaker, artisans, students): confirm the personality-rights position.
+* Identifiable people at a distance in some pictures (performers, dancers, a museum speaker, artisans, students, meetup and conference audiences): confirm the personality-rights position.
 * Licences are what the Commons uploader states; re-run `--online` before each release.

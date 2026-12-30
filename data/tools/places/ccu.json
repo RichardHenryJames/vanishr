@@ -35,10 +35,10 @@
   { "title": "Science City", "q": "Science City, Kolkata", "category": "art-culture", "kind": "venue", "locality": "Dhapa", "photo": "science-city-kolkata",
     "en": "One of the largest science centres in South Asia, with interactive galleries, a large dome theatre and landscaped grounds. A good outing for families and anyone curious about science.",
     "hi": "दक्षिण एशिया के सबसे बड़े विज्ञान केंद्रों में से एक, जिसमें इंटरैक्टिव दीर्घाएँ, बड़ा डोम थिएटर और सजे हुए परिसर हैं। परिवारों और विज्ञान में रुचि रखने वालों के लिए अच्छी सैर।" },
-  { "title": "Park Street", "q": "Park Street, Kolkata", "category": "food-cafes", "kind": "landmark", "locality": "Park Street", "photo": "",
+  { "title": "Park Street", "q": "Park Street, Kolkata", "category": "food-cafes", "kind": "landmark", "locality": "Park Street", "photo": "park-street-kolkata",
     "en": "A long avenue lined with colonial-era buildings, old churches and a mix of cafes and restaurants, known as one of Kolkata's best-loved food streets. A fun stretch for a stroll and a bite.",
     "hi": "औपनिवेशिक दौर की इमारतों, पुराने गिरजाघरों और कैफ़े-रेस्तराँ से सजी यह लंबी सड़क कोलकाता की सबसे पसंदीदा खान-पान वाली सड़कों में गिनी जाती है। टहलने और कुछ खाने-पीने के लिए मज़ेदार हिस्सा।" },
-  { "title": "Sundarbans (Sajnekhali)", "q": "Sajnekhali", "category": "travel-outdoors", "kind": "outdoor", "locality": "Gosaba", "photo": "",
+  { "title": "Sundarbans (Sajnekhali)", "q": "Sajnekhali", "category": "travel-outdoors", "kind": "outdoor", "locality": "Gosaba", "photo": "sundarbans-sajnekhali",
     "en": "The Indian part of the world's largest mangrove forest, a maze of tidal rivers and creeks that shelter tigers, crocodiles and many birds. Reached by road and boat, usually as an overnight trip.",
     "hi": "दुनिया के सबसे बड़े मैंग्रोव जंगल का भारतीय हिस्सा, जहाँ ज्वार से भरी नदियों और खाड़ियों के जाल में बाघ, मगरमच्छ और ढेरों पक्षी रहते हैं। सड़क और नाव से पहुँचा जाता है, आम तौर पर एक रात की यात्रा के रूप में।" }
 ]
