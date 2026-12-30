@@ -1,4 +1,4 @@
-import { formatEventWhen } from '@irl/shared';
+import { formatEventWhen, priceText } from '@irl/shared';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ErrorState } from '@/components/ui/EmptyState';
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const facts = [
     event.startsAt ? formatEventWhen(event.startsAt, event.timezone, locale) : null,
     event.venue?.name ?? event.locationName,
-    event.price.label,
+    priceText(event),
   ]
     .filter(Boolean)
     .join(' · ');

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
-import { radius, space, type EventCard as Event } from '@irl/shared';
+import { priceText, radius, space, type EventCard as Event } from '@irl/shared';
 import { useT } from '@/i18n/useT';
 import { useEventActions } from '@/features/eventActions';
 import { ConfidenceBadge, distanceText, EventCover, eventPlace } from '@/cards/EventCard';
@@ -21,7 +21,7 @@ export function HeroSlide({ event, media }: { event: Event; media: (node: ReactN
   const { saved, going, toggleSave, toggleGoing } = useEventActions(event);
   const tag = useCoverTag('event', event.id, HERO_SURFACE);
   const when = cardWhen(event, lang);
-  const meta = [eventPlace(event), distanceText(event.distanceKm), event.price.label].filter(Boolean).join(' · ');
+  const meta = [eventPlace(event), distanceText(event.distanceKm), priceText(event)].filter(Boolean).join(' · ');
   return (
     <View style={styles.slide}>
       {media(

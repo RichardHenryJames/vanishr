@@ -57,7 +57,8 @@ export default function MapScreen() {
   const near = useNearMe();
   const mapStyle = useMapStyle();
 
-  const [mode, setMode] = useState<Mode>(params.mode === 'places' ? 'places' : 'events');
+  const [chosen, setMode] = useState<Mode | null>(params.mode === 'places' || params.mode === 'events' ? params.mode : null);
+  const mode: Mode = chosen ?? 'events';
   const [listView, setListView] = useState(false);
   // Date and price apply to events; the category chips also filter places.
   const [filters, setFilters] = useState<EventFilters>(() => filtersFromParams(params));
@@ -104,6 +105,10 @@ export default function MapScreen() {
     enabled: mode === 'events' && Boolean(slug && bbox),
     placeholderData: (previous) => previous,
   });
+  // Opened without a chosen layer or filter: where there are no events, show the places instead of an empty map.
+  if (chosen === null && eventsQuery.data && !eventsQuery.isPlaceholderData) {
+    setMode(eventsQuery.data.total === 0 && !when && !date && !free && priceMax == null ? 'places' : 'events');
+  }
   const placesQuery = useQuery({
     queryKey: ['map-places', slug, bbox, category, lang],
     queryFn: () => api.request<Page<VenueSummary>>('GET', '/v1/venues', { query: { city: slug!, bbox: bbox!, category: category ?? undefined, limit: VENUE_LIMIT } }),

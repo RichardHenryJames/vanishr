@@ -129,7 +129,7 @@ export default function ExploreScreen() {
   // The map opens with the same choices as the list.
   const openFilteredMap = () =>
     openMap({
-      mode: segment,
+      mode: segment === 'places' ? 'places' : undefined,
       category: filters.category ?? undefined,
       when: filters.date ? undefined : (filters.when ?? undefined),
       date: filters.date ?? undefined,

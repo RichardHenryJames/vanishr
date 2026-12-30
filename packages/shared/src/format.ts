@@ -21,6 +21,12 @@ export function formatPrice(price: Price): string {
   return price.label;
 }
 
+/** The price line for an event. Curated suggestions carry no price, so they show none rather than "Price not listed". */
+export function priceText(event: Pick<EventCard, 'price' | 'confidence'>): string {
+  const { price } = event;
+  return event.confidence === 'suggestion' && !price.isFree && price.min === null && price.max === null ? '' : price.label;
+}
+
 /** "Sat, 3 Jan · 7:30 pm" in the event's own time zone. */
 export function formatEventWhen(startsAt: string | null, timezone: string, lang: Lang = 'en', endsAt?: string | null): string {
   if (!startsAt) return lang === 'hi' ? 'तारीख़ जल्द' : 'Date to be announced';

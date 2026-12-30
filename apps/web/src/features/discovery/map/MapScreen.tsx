@@ -58,8 +58,8 @@ function EventPreview({ pin, city }: { pin: Pin; city: City }) {
             {pin.title}
           </TransitionLink>
         </h3>
-        <p className="truncate text-meta text-fg-2">{pin.startsAt ? formatEventWhen(pin.startsAt, city.timezone, locale) : t('time.dateTba')}</p>
-        <p className="text-meta font-extrabold">{pin.priceLabel}</p>
+        {pin.startsAt ? <p className="truncate text-meta text-fg-2">{formatEventWhen(pin.startsAt, city.timezone, locale)}</p> : null}
+        {pin.isFree || pin.startsAt ? <p className="text-meta font-extrabold">{pin.priceLabel}</p> : null}
       </div>
       <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-fg-3 rtl:rotate-180" />
     </article>
@@ -92,7 +92,11 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
   const filters = parseFilters(new URLSearchParams(search.toString()), categoryIds);
   // Converted here: the React Compiler gives up on the memoised callbacks if `filters` is passed to a function after them.
   const { when, from, to, free, priceMax } = toEventQuery(filters, { city: city.slug, timezone: city.timezone });
-  const layer: Layer = search.get('layer') === 'places' ? 'places' : 'events';
+  // A layer in the URL is the visitor's choice. Without one, the first answer decides: no events here means show places.
+  const param = search.get('layer');
+  const chosenLayer: Layer | undefined = param === 'places' || param === 'events' ? param : undefined;
+  const [autoLayer, setAutoLayer] = useState<Layer | null>(null);
+  const layer: Layer = chosenLayer ?? autoLayer ?? 'events';
   const view = search.get('view') === 'list' ? 'list' : 'map';
   const controller = useRef<MapController>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -111,14 +115,14 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
     (next: DiscoveryFilters, extra: { layer?: Layer; view?: 'list' | 'map'; at?: string; z?: string } = {}) => {
       const current = new URLSearchParams(window.location.search);
       const value = {
-        layer: extra.layer ?? layer,
+        layer: extra.layer ?? chosenLayer,
         view: extra.view ?? view,
         at: extra.at ?? current.get('at') ?? undefined,
         z: extra.z ?? current.get('z') ?? undefined,
       };
-      return filtersHref('/map', next, { layer: value.layer === 'places' ? 'places' : undefined, view: value.view === 'list' ? 'list' : undefined, at: value.at, z: value.z });
+      return filtersHref('/map', next, { layer: value.layer, view: value.view === 'list' ? 'list' : undefined, at: value.at, z: value.z });
     },
-    [layer, view],
+    [chosenLayer, view],
   );
   const set = (patch: Partial<DiscoveryFilters>) => replaceUrl(url(patchFilters(filters, patch)));
   const openPanel = (next: 'dates' | 'price') => {
@@ -149,6 +153,9 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
     staleTime: 60_000,
     placeholderData: (previous) => previous,
   });
+  if (!chosenLayer && !autoLayer && events.data && !events.isPlaceholderData) {
+    setAutoLayer(events.data.pins.length === 0 && !when && !from && !to && !free && priceMax === undefined ? 'places' : 'events');
+  }
   const places = useQuery({
     queryKey: ['map-places', city.slug, bbox, filters.category, filters.q],
     queryFn: () =>

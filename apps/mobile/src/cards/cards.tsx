@@ -20,8 +20,8 @@ import { dateParts, eventWhen } from '@/util/dates';
 import { distanceText } from './EventCard';
 import { VISIBILITY_ICONS } from '@/going/VisibilitySheet';
 
-export function VenueCover({ venue, style, showCredit }: { venue: VenueSummary; style?: StyleProp<ViewStyle>; showCredit?: boolean }) {
-  return venue.cover ? <Img image={venue.cover} style={style} showCredit={showCredit} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} categoryId={venue.categoryIds[0]} style={style} />;
+export function VenueCover({ venue, style, showCredit, size }: { venue: VenueSummary; style?: StyleProp<ViewStyle>; showCredit?: boolean; size?: 'sm' }) {
+  return venue.cover ? <Img image={venue.cover} size={size} style={style} showCredit={showCredit} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} categoryId={venue.categoryIds[0]} style={style} />;
 }
 
 /** OpenStreetMap places must carry their credit wherever they appear. */
@@ -166,7 +166,7 @@ export const VenueRow = memo(function VenueRow({ venue, onPress, style, surface 
   return (
     <PressableScale kind="card" onPress={onPress} accessibilityLabel={`${venue.name}, ${line}`} style={[styles.row, style]}>
       <Animated.View {...coverTag} style={styles.thumb}>
-        <VenueCover venue={venue} style={StyleSheet.absoluteFill} />
+        <VenueCover venue={venue} size="sm" style={StyleSheet.absoluteFill} />
       </Animated.View>
       <View style={styles.rowText}>
         <Text variant="bodyStrong" numberOfLines={1}>
@@ -196,7 +196,7 @@ export const GoingPlanCard = memo(function GoingPlanCard({ plan, onPress, onMake
     <View style={[styles.boxed, { backgroundColor: colors.surfaceRaised }, style]}>
       <PressableScale kind="card" onPress={onPress} accessibilityLabel={`${plan.venue.name}, ${t('going.onDate', { date: day })}`} style={styles.goingTop}>
         <Animated.View {...coverTag} style={styles.thumb}>
-          <VenueCover venue={plan.venue} style={StyleSheet.absoluteFill} />
+          <VenueCover venue={plan.venue} size="sm" style={StyleSheet.absoluteFill} />
         </Animated.View>
         <View style={styles.rowText}>
           <View style={styles.goingRowTight}>

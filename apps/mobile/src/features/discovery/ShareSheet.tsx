@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
 import * as Clipboard from 'expo-clipboard';
-import { brand, radius, space, type EventCard as Event } from '@irl/shared';
+import { brand, priceText, radius, space, type EventCard as Event } from '@irl/shared';
 import { api } from '@/api/client';
 import { track } from '@/analytics/track';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -149,7 +149,7 @@ function StoryPreview({ event, onDone }: { event: Event; onDone: () => void }) {
                 {event.title}
               </Text>
               <Text variant="secondary" maxFontSizeMultiplier={1} style={styles.ivory} numberOfLines={2}>
-                {[eventPlace(event), event.price.label].filter(Boolean).join(' · ')}
+                {[eventPlace(event), priceText(event)].filter(Boolean).join(' · ')}
               </Text>
               {event.confidence !== 'confirmed' ? (
                 <Text variant="caption" maxFontSizeMultiplier={1} style={styles.muted}>

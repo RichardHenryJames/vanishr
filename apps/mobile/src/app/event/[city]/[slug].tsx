@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useQuery } from '@tanstack/react-query';
-import { dayLabel, eventPath, formatEventWhen, radius, space, type EventCard as Event, type EventDetail } from '@irl/shared';
+import { dayLabel, eventPath, formatEventWhen, priceText, radius, space, type EventCard as Event, type EventDetail } from '@irl/shared';
 import { api, ApiError } from '@/api/client';
 import { queryClient } from '@/api/queryClient';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -255,16 +255,18 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
                 onPress={card.venue ? () => openVenueBySlug(card.citySlug, card.venue!.slug) : location ? () => openDirections(location, venueName) : undefined}
               />
             ) : null}
-            <InfoRow
-              icon="pricetag-outline"
-              title={card.price.isFree ? t('common.free') : card.price.label}
-              subtitle={t('discovery.event.priceTitle')}
-              trailing={
-                booking ? (
-                  <Button testID="event-book" size="md" variant="secondary" icon="open-outline" label={t('entity.book')} onPress={openBooking} />
-                ) : null
-              }
-            />
+            {priceText(card) || booking ? (
+              <InfoRow
+                icon="pricetag-outline"
+                title={card.price.isFree ? t('common.free') : card.price.label}
+                subtitle={t('discovery.event.priceTitle')}
+                trailing={
+                  booking ? (
+                    <Button testID="event-book" size="md" variant="secondary" icon="open-outline" label={t('entity.book')} onPress={openBooking} />
+                  ) : null
+                }
+              />
+            ) : null}
             {card.organizer ? (
               <InfoRow
                 icon={card.organizer.verified ? 'checkmark-circle' : 'people-circle-outline'}

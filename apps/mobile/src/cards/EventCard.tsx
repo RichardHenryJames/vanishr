@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { aspect, radius, space, type EventCard as Event, type Lang } from '@irl/shared';
+import { aspect, priceText, radius, space, type EventCard as Event, type Lang } from '@irl/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
 import { useEventActions } from '@/features/eventActions';
@@ -59,7 +59,7 @@ export const EventCard = memo(function EventCard({ event, variant = 'large', onP
   const coverTag = useCoverTag('event', event.id, surface);
   const when = cardWhen(event, lang);
   const cancelled = event.status === 'cancelled';
-  const label = [event.title, cancelled ? t('plans.status_cancelled') : null, when, meta(event, lang), event.price.label].filter(Boolean).join(', ');
+  const label = [event.title, cancelled ? t('plans.status_cancelled') : null, when, meta(event, lang), priceText(event)].filter(Boolean).join(', ');
   const save = (
     <BurstButton
       active={saved}
@@ -97,7 +97,7 @@ export const EventCard = memo(function EventCard({ event, variant = 'large', onP
             </Text>
             <Text variant="secondary" tone="secondary" numberOfLines={1}>
               {meta(event, lang)}
-              {!event.price.isFree && event.price.label ? ` · ${event.price.label}` : ''}
+              {!event.price.isFree && priceText(event) ? ` · ${priceText(event)}` : ''}
             </Text>
             {event.friendsGoing.count > 0 ? (
               <View style={styles.friends}>

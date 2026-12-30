@@ -1,6 +1,6 @@
 'use client';
 
-import { dayLabel, formatDistance, formatEventWhen, type EventCard as EventCardData, type Lang } from '@irl/shared';
+import { dayLabel, formatDistance, formatEventWhen, priceText, type EventCard as EventCardData, type Lang } from '@irl/shared';
 import { Check, ChevronRight, Footprints, MapPin } from 'lucide-react';
 import { AvatarStack } from '@/components/motion/AvatarStack';
 import { BurstButton } from '@/components/motion/BurstButton';
@@ -113,7 +113,7 @@ export function EventCard({ event, variant = 'editorial', priority, className }:
             {distance ? <span className="shrink-0 font-bold text-fg">{place ? '· ' : ''}{t('cards.away', { distance })}</span> : null}
           </p>
           <div className="mt-1 flex items-center justify-between gap-2">
-            <span className="text-meta font-extrabold">{event.price.label}</span>
+            <span className="text-meta font-extrabold">{priceText(event)}</span>
             <SocialProof event={event} />
           </div>
         </div>
@@ -149,7 +149,7 @@ export function EventCard({ event, variant = 'editorial', priority, className }:
           {distance ? <span className="shrink-0 font-bold text-fg">{place ? '· ' : ''}{t('cards.away', { distance })}</span> : null}
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-          <span className="text-secondary font-extrabold">{event.price.label}</span>
+          <span className="text-secondary font-extrabold">{priceText(event)}</span>
           <SocialProof event={event} />
         </div>
       </div>
@@ -187,7 +187,7 @@ export function EventHeroContent({ event }: { event: EventCardData }) {
       <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-meta font-semibold opacity-90">
         {when ? <span>{when}</span> : null}
         {place ? <span className="flex items-center gap-1"><MapPin size={13} aria-hidden="true" />{place}</span> : null}
-        <span className="font-extrabold">{event.price.label}</span>
+        <span className="font-extrabold">{priceText(event)}</span>
       </p>
       <div className="relative z-10 flex flex-wrap items-center gap-2">
         <SaveEventButton event={event} />

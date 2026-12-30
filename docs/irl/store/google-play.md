@@ -12,12 +12,12 @@ and the screenshots come from the real app.** Character limits in brackets.
 **Full description** (4000):
 
 ```
-Find your people. Discover your city. Make real plans.
+Looking for things to do near you? Places to hang out this weekend? IRL Around shows what's around you, who's going and helps you make plans with friends.
 
 IRL Around helps you work out what to do this weekend and who to do it with. Live now in Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata and Ahmedabad, with more cities coming.
 
 DISCOVER
-• Events, cafes, restaurants, bars, parks, museums, markets and more, on a feed and a map
+• Cafes, restaurants, bars, parks, museums, markets, events and more, on a feed and a map
 • Search by what you fancy, filter by today, this weekend, free, distance or category
 • Browse without an account
 
@@ -48,7 +48,8 @@ IRL Around is for adults 18 and over. Events are published by organisers and per
 ## Graphics
 
 * App icon 512x512: `brand/dist/app/play-store-icon-512.png`. Feature graphic 1024x500: `store/play/feature-graphic.jpg`.
-* Phone screenshots: the five in `store/play/phone/en/`, in order. See [screenshots.md](screenshots.md).
+* Phone screenshots: the five in `store/play/phone/en/`, in order. 7" tablet, 10" tablet and Chromebook: `store/play/tablet-7/`,
+  `store/play/tablet-10/`, `store/play/chromebook/`, in order. See [screenshots.md](screenshots.md).
 
 ## Policy forms
 

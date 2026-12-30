@@ -1,6 +1,6 @@
 'use client';
 
-import { formatDistance, formatEventWhen, type EventCard as EventCardData, type EventDetail } from '@irl/shared';
+import { formatDistance, formatEventWhen, priceText, type EventCard as EventCardData, type EventDetail } from '@irl/shared';
 import { BadgeCheck, CalendarClock, CalendarPlus, Check, Clock3, ExternalLink, Footprints, MapPin, Navigation, Sparkles, Star, Ticket } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -214,9 +214,11 @@ export function EventScreen({ event, similar, breadcrumbs, cityName, now }: Even
           {distance ? <span className="block text-caption text-fg-2">{t('cards.away', { distance })}</span> : null}
         </Fact>
       ) : null}
-      <Fact icon={<Ticket size={18} />} label={t('event.price')}>
-        {event.price.label}
-      </Fact>
+      {priceText(event) ? (
+        <Fact icon={<Ticket size={18} />} label={t('event.price')}>
+          {event.price.label}
+        </Fact>
+      ) : null}
     </dl>
   );
 
