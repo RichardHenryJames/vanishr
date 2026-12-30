@@ -11,19 +11,20 @@ Branch: `irl-around` (pushed to origin). Docs: [ARCHITECTURE.md](ARCHITECTURE.md
 * Web: https://irl-web.salmonmoss-bbde18e4.centralindia.azurecontainerapps.io (rg `irl-web-rg`, scales to zero). Image: push a tag `irl-web-v*`,
   then `scripts\deploy-irl-web.ps1`. Budget alerts are set.
 * Email: Azure Communication Services (`irl-comm-keiaoh`, rg `vanishr-dev-rg`).
-* Android: signed Play AAB 1.0.0 (100) from commit 2dd9417 passed `verify-aab.ps1`: `apps\mobile\.irl-local\builds\production-play-self-20261230T0913\`.
+* Android: signed Play AAB 1.0.0 (100) from commit b57cf5a passed `verify-aab.ps1`: `apps\mobile\.irl-local\builds\production-play-self-20261230T1047\`.
+* Glass design: floating frosted tab bar, detail-page controls and bars over content (app); frosted bars (web, image 1.0.1). Never on
+  content; solid on Android below 12 and with "reduce transparency".
 * Name: **IRL Around**; Play title `IRL Around: Events Near Me`. Meta has its own "IRL: Discover local events" app due 27 April 2027: keep our own
   icon and colours, never mention Meta; if they object, only the store title needs to change (the package ID stays).
 * Content is India only (8 metros). The name is meant to work worldwide; add countries as cities are added.
 
 ### Left to do
 
-1. Publish the photo refresh to the VM (one publish with `IRL_CURATED_AUTOLOAD=true` in `local.env`, then remove it); check live.
-2. Retake store screenshots (1080x2160, English and Hindi), then `node scripts\store-screenshots.cjs <dir>`.
-3. Play Console: upload the AAB and the listing (docs/irl/store/google-play.md). Ask the owner before "Send for review".
-4. After release: `IRL_ANDROID_CERT_SHA256` on the web (Play signing and upload certificates); web origin in the Google OAuth client; test email
+1. Play Console: upload the AAB, the listing (docs/irl/store/google-play.md) and `store\play\phone\en\` screenshots. Ask the owner before
+   "Send for review".
+2. After release: `IRL_ANDROID_CERT_SHA256` on the web (Play signing and upload certificates); web origin in the Google OAuth client; test email
    code delivery; unset `IRL_REVIEW_*` after approval.
-5. Owner: keep an offline backup of `.secrets\ota\private-key.pem`.
+3. Owner: keep an offline backup of `.secrets\ota\private-key.pem`.
 
 ## Owner decisions recorded (28 Dec 2026)
 
@@ -49,7 +50,7 @@ Branch: `irl-around` (pushed to origin). Docs: [ARCHITECTURE.md](ARCHITECTURE.md
 | Mobile app (shell, discovery, social, organiser) | done; photo and explore changes not yet run on a device | typecheck, lint, 7 unit tests |
 | OTA updates | done; production key generated (`.secrets/ota`, **back up `private-key.pem`**), public cert in `apps/mobile/certs` | proven on the emulator earlier |
 | Deployment (DEPLOYMENT.md, web image and workflow, VM overlay, PostGIS migration) | done, live | health and pages checked on the live hosts; old chat data intact |
-| Store assets | icon, feature graphic; screenshots to retake with the new photos | map and privacy screenshots wait for a real phone |
+| Store assets | icon, feature graphic, 4 English screenshots from the live app | map screenshot waits for a real phone |
 | Store release build | done | `verify-aab.ps1`, all gates passed |
 
 ## Still to verify on a real phone
