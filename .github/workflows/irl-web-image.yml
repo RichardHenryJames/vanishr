@@ -1,6 +1,7 @@
 name: IRL web image
 
-# Manual only: publishes ghcr.io/<owner>/irl-web:<tag> for scripts/deploy-irl-web.ps1.
+# Publishes ghcr.io/<owner>/irl-web:<tag> for scripts/deploy-irl-web.ps1: run it manually, or push a git tag irl-web-v<version>
+# (works from a branch before it reaches the default branch).
 # After the first run, make the package public once (GitHub > Packages > irl-web > Package settings).
 on:
   workflow_dispatch:
@@ -8,6 +9,8 @@ on:
       tag:
         description: Version tag, for example 1.0.0
         required: true
+  push:
+    tags: ['irl-web-v*']
 
 permissions:
   contents: read
@@ -18,10 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate tag
-        run: '[[ "$TAG" =~ ^[0-9A-Za-z][0-9A-Za-z._-]{0,62}$ && "$TAG" != latest ]]'
+      - name: Choose and validate the tag
+        run: |
+          tag="${INPUT:-${GITHUB_REF_NAME#irl-web-v}}"
+          [[ "$tag" =~ ^[0-9A-Za-z][0-9A-Za-z._-]{0,62}$ && "$tag" != latest ]]
+          echo "TAG=$tag" >> "$GITHUB_ENV"
         env:
-          TAG: ${{ inputs.tag }}
+          INPUT: ${{ inputs.tag }}
       - name: Log in to GHCR
         run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
         env:
@@ -32,5 +38,4 @@ jobs:
           docker build -f apps/web/Dockerfile -t "$image" .
           docker push "$image"
         env:
-          TAG: ${{ inputs.tag }}
           DOCKER_BUILDKIT: "1"
