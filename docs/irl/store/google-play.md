@@ -91,7 +91,8 @@ Most content is visible without signing in. For signed-in features, provide the 
 ## Release
 * Track order: internal testing, closed testing if required by the account, then production with staged rollout (start 10%).
 * Upload the AAB built by `apps/mobile/scripts/build-aab-local.cjs` (verified by `verify-aab.ps1`), signed with the existing upload key.
-* Release notes (500): `IRL is now IRL Around: discover events and places in your city, see who's going and plan together. Random chat has been removed. Please sign in again; old on-device chats stay in the previous version.`
+* Release notes (500), en-US: `IRL is now IRL Around: discover events and places in your city, see who's going and plan together. Random chat has been removed, so old chats no longer appear. Please sign in again.`
+* hi-IN: `IRL अब IRL Around है। अपने शहर के इवेंट और घूमने की जगहें देखें, जानें कौन-कौन जा रहा है और साथ में प्लान बनाएँ। रैंडम चैट हटा दी गई है, इसलिए पुरानी चैट अब नहीं दिखेंगी। दोबारा साइन इन करें।`
 
 ## Owner actions before publishing
 Set the review credentials, publish the legal pages, add the Grievance Officer name, review the declarations, complete the Play forms, and confirm the web URL.

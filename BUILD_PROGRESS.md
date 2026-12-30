@@ -11,9 +11,9 @@ Branch: `irl-around` (pushed to origin). Docs: [ARCHITECTURE.md](ARCHITECTURE.md
 * Web: https://irl-web.salmonmoss-bbde18e4.centralindia.azurecontainerapps.io (rg `irl-web-rg`, scales to zero). Image: push a tag `irl-web-v*`,
   then `scripts\deploy-irl-web.ps1`. Budget alerts are set.
 * Email: Azure Communication Services (`irl-comm-keiaoh`, rg `vanishr-dev-rg`).
-* Android: signed Play AAB 1.0.0 (100) from commit 5088a27 passed `verify-aab.ps1`: `apps\mobile\.irl-local\builds\production-play-self-20261230T1440\`.
-  AdMob's native ad validator reports no issues on it.
-* Glass design: floating frosted tab bar, detail-page controls and bars over content (app); frosted bars (web, image 1.0.1). Never on
+* Android: signed Play AAB 1.0.0 (100) from commit f079f53 passed `verify-aab.ps1`: `apps\mobile\.irl-local\builds\production-play-self-20261230T1730\`.
+* Web image 1.0.4 (lime icon and favicons).
+* Glass design: floating frosted tab bar, detail-page controls and bars over content (app); frosted bars (web). Never on
   content; solid on Android below 12 and with "reduce transparency".
 * Name: **IRL Around**; Play title `IRL Around: Events Near Me`. Meta has its own "IRL: Discover local events" app due 27 April 2027: keep our own
   icon and colours, never mention Meta; if they object, only the store title needs to change (the package ID stays).
@@ -21,8 +21,10 @@ Branch: `irl-around` (pushed to origin). Docs: [ARCHITECTURE.md](ARCHITECTURE.md
 
 ### Left to do
 
-1. Play Console: upload the AAB, the listing (docs/irl/store/google-play.md), `store\play\phone\en\` screenshots and
-   `store\play\feature-graphic.jpg` (all approved by the owner). Ask the owner before "Send for review".
+1. Play Console (30 Dec): listing (en-US, hi-IN), graphics, app content forms, data safety and content rating saved. Production release
+   100 (1.0.0) saved as a **draft, not yet sent for review**. To finish: Production > Edit release > Next; click "Release without permission"
+   (old builds 31/32 on the testing tracks lack AD_ID; build 100 has it) and "Proceed anyway" (31 devices dropped, about 2,100 added);
+   Save; then Publishing overview > Send for review (owner approved). Store settings website still points to the old download site.
 2. After release: `IRL_ANDROID_CERT_SHA256` on the web (Play signing and upload certificates); web origin in the Google OAuth client; test email
    code delivery; unset `IRL_REVIEW_*` after approval.
 3. Owner: keep an offline backup of `.secrets\ota\private-key.pem`.
