@@ -1,5 +1,34 @@
 {
   "schema": 1,
   "note": "Maintained by scripts/build-aab-local.cjs after every successful build that can receive OTAs. ota-gate.cjs publish refuses a runtime that is not listed for the target channel. Do not edit by hand.",
-  "runtimes": []
+  "runtimes": [
+    {
+      "runtime": "f7733497c295f35dbd3edbef1d92eaf6b878dbae",
+      "channel": "production-play",
+      "provider": "self",
+      "profile": "production-play",
+      "version": "1.0.0",
+      "versionCode": 100,
+      "updateUrl": "https://vanishr-dev-ec0d36067d.hhb5hebdbfagapbu.centralindia.sysgen.cloudapp.azure.com/v1/ota/manifest",
+      "envNames": [
+        "EXPO_PUBLIC_ADMOB_ANDROID_APP_ID",
+        "EXPO_PUBLIC_ADMOB_ANDROID_BANNER",
+        "EXPO_PUBLIC_ADMOB_ANDROID_INTERSTITIAL",
+        "EXPO_PUBLIC_ADMOB_ANDROID_NATIVE",
+        "EXPO_PUBLIC_API_URL",
+        "EXPO_PUBLIC_APP_ENV",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID",
+        "EXPO_PUBLIC_WEB_BASE_URL",
+        "IRL_BUILD_PROFILE",
+        "IRL_GOOGLE_SERVICES_JSON",
+        "IRL_UPDATES_CHANNEL",
+        "IRL_UPDATES_PROVIDER",
+        "IRL_WEB_HOST"
+      ],
+      "envHash": "381277f4200d302d3e948dca03219a82fc855561207380ecf6e2204bb3d685ec",
+      "commit": "2dd94170777972f28232374ee682e5b859e6412d",
+      "dirty": false,
+      "builtAt": "2026-12-30T09:30:35.940Z"
+    }
+  ]
 }

@@ -191,7 +191,9 @@ console.log(`${file} (${(fs.statSync(file).size / 1048576).toFixed(1)} MB)`);
 if (args.verify) {
   step(7, 'verify the artifact');
   const shell = process.platform === 'win32' ? 'powershell.exe' : 'pwsh';
-  const verify = spawnSync(shell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(lib.mobileRoot, 'scripts', 'verify-aab.ps1'), '-BuildJson', path.join(out, 'build.json')], { stdio: 'inherit' });
+  // Windows PowerShell started from PowerShell 7 inherits its PSModulePath and cannot find built-ins like Get-FileHash.
+  const verifyEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) => shell !== 'powershell.exe' || key.toLowerCase() !== 'psmodulepath'));
+  const verify = spawnSync(shell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(lib.mobileRoot, 'scripts', 'verify-aab.ps1'), '-BuildJson', path.join(out, 'build.json')], { stdio: 'inherit', env: verifyEnv });
   if (verify.status !== 0) fail('verification failed: do not ship this artifact');
 } else step(7, 'verification skipped');
 console.log(`\nDone. Output: ${out}`);
