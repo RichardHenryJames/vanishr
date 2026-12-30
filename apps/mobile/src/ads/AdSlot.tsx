@@ -91,6 +91,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingRight: space[6] },
   badge: { borderWidth: 1, borderRadius: radius.xs, paddingHorizontal: 5 },
   flex: { flex: 1 },
-  media: { height: 160, borderRadius: radius.md, overflow: 'hidden' },
+  // The library sizes the view from the video's shape; a tall video would shrink below AdMob's 120x120 minimum.
+  media: { width: '100%', height: 180, aspectRatio: undefined, borderRadius: radius.md, overflow: 'hidden' },
   cta: { borderWidth: 1.5, borderRadius: radius.pill, paddingVertical: space[2], overflow: 'hidden' },
 });
