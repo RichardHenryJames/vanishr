@@ -1,6 +1,7 @@
 import { AppState, Platform } from 'react-native';
 import type { AnalyticsEventInput, AnalyticsEventName } from '@irl/shared';
 import { api } from '@/api/client';
+import { currentCampaign } from '@/linking/campaign';
 import { prefs } from '@/state/prefs';
 
 /**
@@ -42,7 +43,7 @@ export async function flush() {
   sending = true;
   const events = queue.slice(0, 50);
   try {
-    await api.analytics.send({ anonId: p.anonId, platform: Platform.OS === 'ios' ? 'ios' : 'android', citySlug: p.citySlug, events });
+    await api.analytics.send({ anonId: p.anonId, platform: Platform.OS === 'ios' ? 'ios' : 'android', citySlug: p.citySlug, ...currentCampaign(), events });
     queue = queue.slice(events.length);
   } catch {
     // Keep the events for the next attempt; the queue is capped so this cannot grow without bound.

@@ -57,7 +57,7 @@ export default function HomeScreen() {
   const near = useNearMe();
   const offline = useOffline();
   const feed = useHomeFeed(slug, lang, near.coords, session.user?.id ?? '');
-  const { pulling, refresh } = usePullRefresh(() => Promise.all([feed.refetch(), meta.refetch()]));
+  const { pulling, refresh } = usePullRefresh(() => Promise.all([feed.shuffle(), meta.refetch()]));
   const [citySheet, setCitySheet] = useState(false);
   const [tab, setTab] = useState(0);
   const [surprise, setSurprise] = useState<{ open: boolean; round: number; deck: SurprisePick[] }>({ open: false, round: 0, deck: [] });

@@ -1,4 +1,5 @@
 import { env } from '@/config/env';
+import { noteCampaign } from '@/linking/campaign';
 import { parseLink } from '@/linking/parse';
 
 /**
@@ -8,6 +9,7 @@ import { parseLink } from '@/linking/parse';
  */
 export function redirectSystemPath({ path, initial }: { path: string; initial: boolean }): string {
   try {
+    noteCampaign(path);
     const route = parseLink(path, { webHost: env.webHost });
     if (route) return route;
   } catch {

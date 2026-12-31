@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
 import { useInfiniteQuery, useQuery, type QueryKey } from '@tanstack/react-query';
+import { rotated } from '@irl/shared';
 import { api } from '@/api/client';
 import { splitShowcase } from './showcase';
+import { otherVisit, useVisit } from './useVisit';
 
 export interface ShowcaseQuery {
   city: string;
@@ -15,6 +17,7 @@ export interface ShowcaseQuery {
 /** The photo gallery (paged) and the popular places for the rows below it; null while the places view is not shown. */
 export function usePlaceShowcase(query: ShowcaseQuery | null, lang: string, userId: string) {
   const sort = query?.lat !== undefined ? ('distance' as const) : ('popular' as const);
+  const [visit, setVisit] = useVisit();
   // Old results stay up while filters change, but never another city's.
   const sameCity = <T,>(previous: T | undefined, last: { queryKey: QueryKey } | undefined) =>
     (last?.queryKey[4] as ShowcaseQuery | null | undefined)?.city === query?.city ? previous : undefined;
@@ -33,7 +36,12 @@ export function usePlaceShowcase(query: ShowcaseQuery | null, lang: string, user
     enabled: query !== null,
     placeholderData: sameCity,
   });
-  const { pictured, rest } = useMemo(() => splitShowcase(photos.data?.pages.flatMap((p) => p.items) ?? [], popular.data?.items ?? []), [photos.data, popular.data]);
+  const { pictured, rest } = useMemo(() => {
+    // Popular places start somewhere else on each visit; distance order stays as the server sent it.
+    const lead = sort === 'popular' ? visit : 0;
+    const gallery = photos.data?.pages.flatMap((p, i) => (i === 0 ? rotated(p.items, lead) : p.items)) ?? [];
+    return splitShowcase(gallery, rotated(popular.data?.items ?? [], lead));
+  }, [photos.data, popular.data, sort, visit]);
   return {
     pictured,
     rest,
@@ -43,6 +51,9 @@ export function usePlaceShowcase(query: ShowcaseQuery | null, lang: string, user
     hasMore: Boolean(photos.hasNextPage),
     loadingMore: photos.isFetchingNextPage,
     loadMore: () => void photos.fetchNextPage(),
-    refetch: () => Promise.all([photos.refetch(), popular.refetch()]),
+    refetch: () => {
+      setVisit(otherVisit);
+      return Promise.all([photos.refetch(), popular.refetch()]);
+    },
   };
 }
