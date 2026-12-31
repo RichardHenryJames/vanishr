@@ -81,7 +81,7 @@ export function PlaceShowcase({ query, initial, empty, visit = 0 }: { query: Sho
           <ul className={`stagger ${GRID}`} aria-busy={photos.isFetching}>
             {pictured.map((p, i) => (
               <li key={p.id} className="aspect-[4/5]">
-                <PlacePhotoCard place={p} sizes="(min-width: 1280px) 300px, (min-width: 768px) 32vw, 48vw" priority={i < 2} />
+                <PlacePhotoCard place={p} sizes="(min-width: 1280px) 300px, (min-width: 768px) 32vw, 160px" priority={i < 2} />
               </li>
             ))}
           </ul>

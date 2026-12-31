@@ -38,6 +38,8 @@ interface HomeScreenProps {
 
 const chip = 'press inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-raised px-3.5 text-meta font-extrabold shadow-card hover:bg-sunken';
 const PHOTO_ITEM = 'aspect-[3/4] w-[62%] max-w-[240px] sm:w-[230px]';
+// Phones are told a smaller width so these cards use the 480px copy (sharp at this size) instead of the 960px one.
+const RAIL_SIZES = '(max-width: 640px) 160px, 240px';
 
 /** One composed block: a rail of photo cards, tabbed or plain place lists, or a server section with its own card. */
 function BlockView({ block, timezone }: { block: HomeBlock; timezone: string }) {
@@ -50,8 +52,8 @@ function BlockView({ block, timezone }: { block: HomeBlock; timezone: string }) 
           <SectionHeader title={block.title} seeAllHref={seeAllHref(block.seeAll)} seeAllLabel={t('common.seeAll')} />
           <Rail label={block.title} itemClassName={PHOTO_ITEM}>
             {block.type === 'ideas'
-              ? block.events.map((e) => <EventPhotoCard key={e.id} event={e} sizes="240px" />)
-              : block.places.map((p) => <PlacePhotoCard key={p.id} place={p} sizes="240px" />)}
+              ? block.events.map((e) => <EventPhotoCard key={e.id} event={e} sizes={RAIL_SIZES} />)
+              : block.places.map((p) => <PlacePhotoCard key={p.id} place={p} sizes={RAIL_SIZES} />)}
           </Rail>
         </section>
       );

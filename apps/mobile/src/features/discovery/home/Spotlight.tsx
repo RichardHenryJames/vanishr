@@ -157,7 +157,7 @@ export function EventPhotoCard({ event, surface, large = false, still = false, s
         onPress={open}
         cover={
           <Animated.View {...(still ? {} : tag)} style={StyleSheet.absoluteFill}>
-            <EventCover event={event} size={large ? 'lg' : 'md'} style={StyleSheet.absoluteFill} />
+            <EventCover event={event} size="md" style={StyleSheet.absoluteFill} />
           </Animated.View>
         }
         chips={
@@ -215,7 +215,7 @@ export function PlacePhotoCard({ place, surface, large = false, still = false, s
         onPress={open}
         cover={
           <Animated.View {...(still ? {} : tag)} style={StyleSheet.absoluteFill}>
-            <VenueCover venue={place} size={large ? 'lg' : 'md'} style={StyleSheet.absoluteFill} />
+            <VenueCover venue={place} size="md" style={StyleSheet.absoluteFill} />
           </Animated.View>
         }
         chips={
