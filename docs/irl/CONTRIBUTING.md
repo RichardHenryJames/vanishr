@@ -34,7 +34,7 @@ Backend streams add new DTOs and response records **inside their own package** (
 * **Web host:** the free Azure Container Apps hostname for now (baked into Android App Links, so it cannot change without a store build).
 * **OTA:** self-hosted update server (the `ota` stream) is the primary provider; EAS Update remains a build-time switch.
 * **Credits:** stay on the Visual Studio credit; revisit at about 1,000 daily users.
-* **Lead changes to shared contracts** (`packages/shared`, `Dtos.java`, `V1004+` migrations, `Spi`, API.md) arrive on branch `irl-around`. Merge them into your branch with `git merge irl-around` (clean, disjoint files) at a quiet moment and at the start of every session.
+* **Lead changes to shared contracts** (`packages/shared`, `Dtos.java`, `V1004+` migrations, `Spi`, API.md) arrive on branch `main`. Merge them into your branch with `git merge main` (clean, disjoint files) at a quiet moment and at the start of every session.
 
 ## 1b. If you are restarted
 

@@ -31,14 +31,12 @@ Android chat product, not a web product.
 
 1. **Same `applicationId`, different app.** An in-place Play update from the native app to a React Native app keeps the signing
    identity, but the Keystore-sealed Signal vault is not readable by the new code. Existing users lose local chats and keys.
-   Mitigation: the legacy 0.8.0 build is the last native release; the new app announces the change; the install base of a
-   development-stage app is small. Documented in [docs/irl/KNOWN-LIMITATIONS.md](docs/irl/KNOWN-LIMITATIONS.md).
+   Accepted: the install base of a development-stage app is small, and the owner wants no in-app notice (31 December 2026).
 2. **PostGIS on ARM64.** Official `postgis/postgis` images are amd64-only; the VM is ARM64. A custom Debian-based image is required.
 3. **1 GiB VM.** No second runtime fits; the new backend must run inside the existing JVM.
 4. **Vercel Hobby forbids commercial use** (ads count as commercial). The static download site predates ads; the new web app must not use Hobby.
 5. **Flyway numbering.** Legacy continues below V1000; the new platform owns V1000 and up so neither can collide.
-6. **Public data vs. the relay's "opaque ciphertext" promise.** Discovery content is public by design; the threat model and privacy policy must say so
-   (see [docs/irl/SECURITY-REVIEW.md](docs/irl/SECURITY-REVIEW.md)).
+6. **Public data vs. the relay's "opaque ciphertext" promise.** Discovery content is public by design; the threat model and privacy policy must say so.
 7. **Repo rules written for private chat** (no analytics etc.) are scoped to the legacy relay/app; the platform has its own rules (ARCHITECTURE.md section 9).
 
 ## 2. Phases

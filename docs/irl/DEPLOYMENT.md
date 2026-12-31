@@ -1,6 +1,6 @@
 # IRL Around: deployment
 
-Nothing here has been run yet. Every step that changes Azure, Google Play or a production database needs the owner's go-ahead.
+Live since 30 December 2026 (BUILD_PROGRESS.md). Every step that changes Azure, Google Play or a production database needs the owner's go-ahead.
 Costs: [AZURE.md](AZURE.md). Settings: [ENVIRONMENT.md](ENVIRONMENT.md). Updates: [OTA-SERVER.md](OTA-SERVER.md).
 
 ## 0. Before the first deployment
@@ -62,9 +62,10 @@ Vanishr chat must still connect. Delete the database dump afterwards (it holds p
 
 ## Running it
 
-`start-host.sh` (every deploy runs it) keeps two things automatic: internal certificates are issued for ten years (older one-year ones are replaced
-on the next run), and `/etc/cron.daily/vanishr-db-backup` dumps the database nightly to `/opt/vanishr/backups`, keeping seven days. The public
-HTTPS certificate renews itself (Caddy). To restore a dump: `docker exec -i <postgres container> pg_restore -U vanishr -d vanishr --clean < dump`.
+`start-host.sh` (every deploy runs it) keeps three things automatic: internal certificates are issued for ten years (older one-year ones are replaced
+on the next run); the `vanishr-db-backup.timer` systemd timer dumps the database to `/opt/vanishr/backups` at about 03:00 IST, keeping seven days;
+and `vanishr-relay-watchdog.timer` restarts the relay when its health check keeps failing (`systemctl list-timers 'vanishr-*'`). The host has no cron.
+The public HTTPS certificate renews itself (Caddy). To restore a dump: `docker exec -i <postgres container> pg_restore -U vanishr -d vanishr --clean < dump`.
 
 ## Roll back
 

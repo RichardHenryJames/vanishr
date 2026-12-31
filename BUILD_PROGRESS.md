@@ -2,7 +2,7 @@
 
 Updated after each phase. "Verified" means demonstrated by a command or test recorded here; anything else is "not verified".
 
-Branch: `irl-around` (pushed to origin). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [docs/irl/AZURE.md](docs/irl/AZURE.md) (owner's subscription analysis), [docs/irl/CONTRIBUTING.md](docs/irl/CONTRIBUTING.md) (stream ownership).
+Branch: `main` (pushed to origin; the `irl-around` work was merged into it on 31 December 2026). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [docs/irl/AZURE.md](docs/irl/AZURE.md) (owner's subscription analysis), [docs/irl/CONTRIBUTING.md](docs/irl/CONTRIBUTING.md) (stream ownership).
 
 ## Live (30 Dec 2026)
 
@@ -27,6 +27,16 @@ Branch: `irl-around` (pushed to origin). Docs: [ARCHITECTURE.md](ARCHITECTURE.md
 2. After release: `IRL_ANDROID_CERT_SHA256` on the web (Play signing and upload certificates); web origin in the Google OAuth client; test email
    code delivery; unset `IRL_REVIEW_*` after approval.
 3. Owner: keep an offline backup of `.secrets\ota\private-key.pem`.
+4. Store build 101: the old-chats message is gone from onboarding in `main`, but build 100 still has it, and a first launch runs the built-in
+   bundle, so an OTA cannot fix it for new installs. Needs the upload keystore. Also drop the old-chats sentence from the Play release notes.
+
+## Fixed on 31 December 2026
+
+* API outage (502): Tomcat's Poller thread had died (metaspace 91 of 96 MB), so no connection was read and nothing restarted it. Now: 128 MB
+  metaspace, exit on out-of-memory, unhealthy after five misses, and `vanishr-relay-watchdog.timer`. Verified `/health` and `/v1/meta` 200.
+* The `wget` health check and the nightly backup timer, both set up by hand on the VM, are now in the repo; `start-host.sh` installs the timers
+  before starting the containers (the host has no cron).
+* "This week" now includes events already under way today (they were hidden, which failed CI near midnight).
 
 ## Owner decisions recorded (28 Dec 2026)
 

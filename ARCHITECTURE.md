@@ -97,7 +97,7 @@ Full runbook: [docs/irl/OTA.md](docs/irl/OTA.md).
 * Public URLs are `/{citySlug}/events/{slug}` (for example `/blr/events/live-music-weekend`).
 * UI strings live in message catalogues (`en`, `hi`); category and interest names have per-locale columns. More languages are a catalogue plus a column.
 
-## 5. Security model (summary; full review in docs/irl/SECURITY-REVIEW.md)
+## 5. Security model
 
 * TLS only (Caddy). HSTS, `nosniff`, `no-referrer` on the `/v1` chain; CORS allows only the configured web origins; CSRF is not applicable (bearer tokens, no cookies on the API).
 * Passwords are never stored. Email codes and refresh tokens are stored as SHA-256 hashes; refresh rotation detects reuse and revokes the family.
