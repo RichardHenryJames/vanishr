@@ -22,8 +22,8 @@ services:
     cap_drop: [ALL]
     cap_add: [NET_BIND_SERVICE]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 80m
-    memswap_limit: 80m
+    mem_limit: 128m
+    memswap_limit: 128m
     pids_limit: 64
     restart: unless-stopped
     logging: {driver: none}
@@ -32,7 +32,7 @@ services:
     environment:
       VANISHR_HOSTNAME: ${VANISHR_HOSTNAME:?A verified public hostname is required}
       VANISHR_CERT_EMAIL: ${VANISHR_CERT_EMAIL:?Certificate notification email is required}
-      GOMEMLIMIT: 48MiB
+      GOMEMLIMIT: 80MiB
       GOMAXPROCS: 2
     ports:
       - "443:8444"
