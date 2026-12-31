@@ -19,7 +19,7 @@ export interface FilterSheetProps {
   value: EventFilters;
   categories: CategoryChip[];
   today: string;
-  currency: string;
+  currency: string | null;
   onApply: (filters: EventFilters) => void;
   onClose: () => void;
   /**
@@ -38,11 +38,12 @@ export function FilterSheet({ visible, onClose, ...props }: FilterSheetProps) {
   );
 }
 
-export function formatAmount(amount: number, currency: string, lang: 'en' | 'hi'): string {
+/** A bare number when no city says which currency. */
+export function formatAmount(amount: number, currency: string | null, lang: 'en' | 'hi'): string {
   try {
-    return new Intl.NumberFormat(localeTag(lang), { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
+    return new Intl.NumberFormat(localeTag(lang), { style: currency ? 'currency' : 'decimal', currency: currency ?? undefined, maximumFractionDigits: 0 }).format(amount);
   } catch {
-    return `₹${amount}`;
+    return String(amount);
   }
 }
 

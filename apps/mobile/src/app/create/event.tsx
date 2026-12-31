@@ -20,7 +20,8 @@ import { Switch } from '@/ui/Switch';
 import { TextField } from '@/ui/TextField';
 import { showToast } from '@/ui/Toast';
 import { haptics } from '@/util/haptics';
-import { shareLink } from '@/util/share';
+import { eventShareFacts, shareLink } from '@/util/share';
+import { deviceTimeZone } from '@/util/dates';
 import { onFlowCompleted } from '@/ads/ads';
 import { cityName } from '@/state/cities';
 import { keys } from '@/features/social/kit/keys';
@@ -177,8 +178,8 @@ function EventFlow({ meta, existing, organizerId, onAgain }: { meta: MetaRespons
 
   const cities = meta.cities.filter((c) => c.status === 'live' || c.id === form.cityId);
   const city: City | null = meta.cities.find((c) => c.id === form.cityId) ?? null;
-  const timezone = existing?.timezone ?? city?.timezone ?? 'Asia/Kolkata';
-  const currency = existing?.price.currency ?? city?.currency ?? 'INR';
+  const timezone = existing?.timezone ?? city?.timezone ?? deviceTimeZone();
+  const currency = existing?.price.currency ?? city?.currency;
   const category = meta.categories.find((c) => c.id === form.categoryId) ?? null;
   const organiser: OrganizerDetail | null = organisers.data?.find((o) => o.id === form.organizerId) ?? null;
   const trusted = Boolean(organiser?.verified) || user?.role === 'admin' || user?.role === 'moderator';
@@ -354,7 +355,14 @@ function EventFlow({ meta, existing, organizerId, onAgain }: { meta: MetaRespons
               if (!existing) setTimeout(onFlowCompleted, 600);
             }}
           />
-          {!inReview ? <Button label={t('social.event.shareEvent')} variant="secondary" icon="share-outline" onPress={() => void shareLink(result.title, path)} /> : null}
+          {!inReview ? (
+            <Button
+              label={t('social.event.shareEvent')}
+              variant="secondary"
+              icon="share-outline"
+              onPress={() => void shareLink(t('share.event', { title: result.title }), path, eventShareFacts(result, lang, city ? cityName(city, lang) : undefined))}
+            />
+          ) : null}
           {!existing ? (
             <Button label={t('social.event.createAnother')} variant="ghost" onPress={onAgain} />
           ) : (
@@ -507,7 +515,7 @@ function EventFlow({ meta, existing, organizerId, onAgain }: { meta: MetaRespons
             </View>
             {!form.isFree ? (
               <View style={styles.prices}>
-                <TextField style={styles.flex} label={t('social.event.priceMin', { currency })} value={form.priceMin} keyboardType="decimal-pad" maxLength={9} onChangeText={(v) => update({ priceMin: v })} error={errors.priceMin} />
+                <TextField style={styles.flex} label={currency ? t('social.event.priceMin', { currency }) : t('discovery.filters.price')} value={form.priceMin} keyboardType="decimal-pad" maxLength={9} onChangeText={(v) => update({ priceMin: v })} error={errors.priceMin} />
                 <TextField style={styles.flex} label={t('social.event.priceMax')} value={form.priceMax} keyboardType="decimal-pad" maxLength={9} onChangeText={(v) => update({ priceMax: v })} error={errors.priceMax} />
               </View>
             ) : null}

@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { radius, space, type City, type EventCard as Event, type Page, type UserSummary, type VenueSummary } from '@irl/shared';
 import { api } from '@/api/client';
-import { useMeta, useVenueTypeName } from '@/api/meta';
+import { useMeta, useShownImage, useVenueTypeName } from '@/api/meta';
 import { useSession } from '@/auth/session';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
@@ -69,6 +69,7 @@ function VenueSearch({ city, onPick }: { city: City; onPick: (venue: VenueSummar
   const { colors } = useTheme();
   const { t, lang } = useT();
   const typeName = useVenueTypeName();
+  const shown = useShownImage();
   const [text, setText] = useState('');
   const q = useDebounced(text.trim());
   const query = useQuery({ queryKey: ['pickVenue', city.slug, q], queryFn: () => api.venues.list({ city: city.slug, q: q || undefined }), placeholderData: keepPreviousData });
@@ -81,6 +82,7 @@ function VenueSearch({ city, onPick }: { city: City; onPick: (venue: VenueSummar
         keyFor={(v) => v.id}
         render={(v) => {
           const line = [typeName(v.venueType), v.locality].filter(Boolean).join(' · ');
+          const cover = shown(v.cover);
           return (
             <PressableScale
               kind="card"
@@ -89,7 +91,7 @@ function VenueSearch({ city, onPick }: { city: City; onPick: (venue: VenueSummar
               accessibilityLabel={`${v.name}, ${line}`}
               style={styles.row}>
               <View style={styles.thumb}>
-                {v.cover ? <Img image={v.cover} size="sm" style={StyleSheet.absoluteFill} showCredit={false} /> : <PlaceArt seed={v.id} venueType={v.venueType} style={StyleSheet.absoluteFill} />}
+                {cover ? <Img image={cover} size="sm" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={v.id} venueType={v.venueType} style={StyleSheet.absoluteFill} />}
               </View>
               <View style={styles.fill}>
                 <Text variant="bodyStrong" numberOfLines={2}>
@@ -98,11 +100,6 @@ function VenueSearch({ city, onPick }: { city: City; onPick: (venue: VenueSummar
                 <Text variant="caption" tone="secondary" numberOfLines={1}>
                   {line}
                 </Text>
-                {v.attribution ? (
-                  <Text variant="caption" tone="tertiary" numberOfLines={1}>
-                    {v.attribution}
-                  </Text>
-                ) : null}
               </View>
               <Icon name="add-circle-outline" color={colors.violet} />
             </PressableScale>

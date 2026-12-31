@@ -1,5 +1,11 @@
+import * as Localization from 'expo-localization';
 import { dayLabel, formatEventWhen, type Lang } from '@irl/shared';
 import { localeTag } from '@/i18n';
+
+/** The phone's IANA time zone, for times that no city decides. */
+export function deviceTimeZone(): string {
+  return Localization.getCalendars()[0]?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
 
 /** YYYY-MM-DD of an instant in a time zone. */
 export function dateKey(date: Date, timezone: string): string {
@@ -34,7 +40,12 @@ export function eventWhen(startsAt: string | null, timezone: string, lang: Lang,
   return `${dayLabel(startsAt, timezone, lang, now)} · ${time}`;
 }
 
-/** The date line for an event card. Curated suggestions have no date, so they show none (as on web). */
+/** An undated suggestion: it gets an "Idea" badge instead of a date line. */
+export function isIdea(event: { startsAt: string | null; confidence: string }): boolean {
+  return !event.startsAt && event.confidence === 'suggestion';
+}
+
+/** The date line for an event card. Ideas have no date, so they show none (as on web). */
 export function cardWhen(event: { startsAt: string | null; timezone: string; confidence: string }, lang: Lang): string {
-  return !event.startsAt && event.confidence === 'suggestion' ? '' : eventWhen(event.startsAt, event.timezone, lang);
+  return isIdea(event) ? '' : eventWhen(event.startsAt, event.timezone, lang);
 }

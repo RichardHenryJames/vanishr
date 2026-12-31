@@ -5,6 +5,7 @@ import { Stack, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { space, type CollectionItem, type CollectionRef } from '@irl/shared';
 import { api, ApiError } from '@/api/client';
+import { useShownImage } from '@/api/meta';
 import { queryClient } from '@/api/queryClient';
 import { useSession } from '@/auth/session';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -15,6 +16,7 @@ import { Entrance } from '@/motion/Entrance';
 import { useReducedMotionPref } from '@/motion/useMotion';
 import { Text } from '@/ui/Text';
 import { Img } from '@/ui/Img';
+import { CreditButton } from '@/ui/Credit';
 import { PlaceArt } from '@/ui/PlaceArt';
 import { Skeleton } from '@/ui/Skeleton';
 import { Button } from '@/ui/Button';
@@ -49,6 +51,8 @@ export default function CollectionScreen() {
   const head: CollectionRef | undefined = query.data ?? preview;
   const { pulling, refresh } = usePullRefresh(() => query.refetch());
   const publicLink = usePublicUrl();
+  const shown = useShownImage();
+  const cover = shown(head?.cover);
 
   const goHome = () => router.replace('/home' as Href);
   const notFound = query.error instanceof ApiError && [400, 404, 410].includes(query.error.status);
@@ -97,7 +101,8 @@ export default function CollectionScreen() {
         heroHeight={Math.round(Math.min(width * 0.75, height * 0.45, 360))}
         hero={
           <Animated.View {...coverTag} style={StyleSheet.absoluteFill}>
-            {head.cover ? <Img image={head.cover} size="lg" showCredit style={StyleSheet.absoluteFill} /> : <PlaceArt seed={head.id} categoryId="culture" style={StyleSheet.absoluteFill} />}
+            {cover ? <Img image={cover} size="lg" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={head.id} categoryId="culture" style={StyleSheet.absoluteFill} />}
+            <CreditButton image={cover} />
           </Animated.View>
         }
         actions={

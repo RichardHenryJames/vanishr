@@ -70,6 +70,7 @@ export interface ExploreParams {
   category?: string;
   when?: string;
   sort?: string;
+  free?: '1';
   segment?: 'events' | 'places';
 }
 

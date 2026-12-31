@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { radius, space, type CommunitySummary, type OrganizerSummary, type Suggestion } from '@irl/shared';
+import { useShownImage } from '@/api/meta';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
 import { PressableScale } from '@/motion/PressableScale';
@@ -45,11 +46,13 @@ export function SuggestionRow({ suggestion, onPress }: { suggestion: Suggestion;
 
 export const CommunityRow = memo(function CommunityRow({ community, onPress }: { community: CommunitySummary; onPress: () => void }) {
   const { t, tp } = useT();
+  const shown = useShownImage();
+  const cover = shown(community.cover);
   const line = [community.category?.name, tp('cards.members', community.memberCount)].filter(Boolean).join(' · ');
   return (
     <PressableScale kind="card" onPress={onPress} accessibilityLabel={`${community.name}, ${line}`} style={styles.row}>
       <View style={styles.thumb}>
-        {community.cover ? <Img image={community.cover} size="sm" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={community.id} categoryId={community.category?.id} style={StyleSheet.absoluteFill} />}
+        {cover ? <Img image={cover} size="sm" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={community.id} categoryId={community.category?.id} style={StyleSheet.absoluteFill} />}
       </View>
       <View style={styles.text}>
         <Text variant="bodyStrong" numberOfLines={2}>

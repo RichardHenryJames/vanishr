@@ -44,10 +44,12 @@ export function ToggleButton({ active, onPress, icon, activeIcon, label, activeL
   const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
   const background =
-    look === 'solid' ? (active ? colors.inverse : colors.accent) : look === 'onImage' ? (active ? colors.accent : colors.overlay) : active ? colors.accentSoft : colors.surfaceSunken;
+    look === 'solid' ? (active ? colors.inverse : colors.accent) : look === 'onImage' ? (active ? colors.accent : `${colors.textOnDark}33`) : active ? colors.accentSoft : colors.surfaceSunken;
   const foreground =
     look === 'solid' ? (active ? colors.inverseText : colors.textOnAccent) : look === 'onImage' ? (active ? colors.textOnAccent : colors.textOnDark) : colors.text;
   const text = active ? (activeLabel ?? label) : label;
+  // Frosted with an edge, so it reads on dark and bright photos alike.
+  const edge = look === 'onImage' && !active ? { borderWidth: 1, borderColor: `${colors.textOnDark}66` } : null;
 
   return (
     <Animated.View style={[animated, style]}>
@@ -58,7 +60,7 @@ export function ToggleButton({ active, onPress, icon, activeIcon, label, activeL
         onPress={onPress}
         accessibilityLabel={text}
         accessibilityState={{ selected: active, disabled }}
-        style={[styles.button, { backgroundColor: background }]}>
+        style={[styles.button, { backgroundColor: background }, edge]}>
         <View style={styles.row}>
           <Icon name={active ? activeIcon : icon} size={20} color={foreground} />
           <Text variant="meta" weight={800} numberOfLines={2} align="center" maxFontSizeMultiplier={1.4} style={{ color: foreground, flexShrink: 1 }}>

@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { radius, space, type GoingPlan } from '@irl/shared';
-import { useVenueTypeName } from '@/api/meta';
+import { useShownImage, useVenueTypeName } from '@/api/meta';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
 import { PressableScale } from '@/motion/PressableScale';
@@ -21,6 +21,8 @@ export const GoingRow = memo(function GoingRow({ plan, onMenu }: { plan: GoingPl
   const { t, tp, lang } = useT();
   const typeName = useVenueTypeName();
   const { venue, entry, overlap } = plan;
+  const shown = useShownImage();
+  const cover = shown(venue.cover);
   const parts = dateParts(entry.date, lang);
   return (
     <View style={[styles.card, { backgroundColor: colors.surfaceRaised }]}>
@@ -37,7 +39,7 @@ export const GoingRow = memo(function GoingRow({ plan, onMenu }: { plan: GoingPl
           </Text>
         </View>
         <View style={styles.thumb}>
-          {venue.cover ? <Img image={venue.cover} size="sm" style={StyleSheet.absoluteFill} showCredit={false} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} style={StyleSheet.absoluteFill} />}
+          {cover ? <Img image={cover} size="sm" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} style={StyleSheet.absoluteFill} />}
         </View>
         <View style={styles.flex}>
           <Text variant="bodyStrong" numberOfLines={2}>
@@ -56,11 +58,6 @@ export const GoingRow = memo(function GoingRow({ plan, onMenu }: { plan: GoingPl
                 {tp('social.profile.overlap', overlap.count)}
               </Text>
             </View>
-          ) : null}
-          {venue.attribution ? (
-            <Text variant="caption" tone="tertiary" numberOfLines={1}>
-              {venue.attribution}
-            </Text>
           ) : null}
         </View>
       </PressableScale>

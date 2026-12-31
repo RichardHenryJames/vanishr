@@ -4,11 +4,10 @@ import Animated, { ZoomIn } from 'react-native-reanimated';
 import { aspect, radius, space, type CollectionRef, type CommunitySummary, type GoingPlan, type HangoutCard as Hangout, type Lang, type PlanSummary, type UserSummary, type VenueSummary } from '@irl/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
-import { useVenueTypeName } from '@/api/meta';
+import { useCity, useShownImage, useVenueTypeName } from '@/api/meta';
 import { PressableScale } from '@/motion/PressableScale';
 import { sharedCover } from '@/motion/shared';
 import { useCoverTag } from '@/features/discovery/transition';
-import { DEFAULT_TIMEZONE } from '@/features/discovery/city';
 import { addDays, todayKey } from '@/features/discovery/time';
 import { Text } from '@/ui/Text';
 import { Img } from '@/ui/Img';
@@ -16,21 +15,14 @@ import { PlaceArt } from '@/ui/PlaceArt';
 import { Badge } from '@/ui/Badge';
 import { Avatar, AvatarStack } from '@/ui/Avatar';
 import { Icon } from '@/ui/Icon';
-import { dateParts, eventWhen } from '@/util/dates';
+import { dateParts, deviceTimeZone, eventWhen } from '@/util/dates';
 import { distanceText } from './EventCard';
 import { VISIBILITY_ICONS } from '@/going/VisibilitySheet';
 
-export function VenueCover({ venue, style, showCredit, size }: { venue: VenueSummary; style?: StyleProp<ViewStyle>; showCredit?: boolean; size?: 'sm' }) {
-  return venue.cover ? <Img image={venue.cover} size={size} style={style} showCredit={showCredit} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} categoryId={venue.categoryIds[0]} style={style} />;
-}
-
-/** OpenStreetMap places must carry their credit wherever they appear. */
-export function Attribution({ text }: { text: string | null }) {
-  return text ? (
-    <Text variant="caption" tone="tertiary" numberOfLines={1} maxFontSizeMultiplier={1.4}>
-      {text}
-    </Text>
-  ) : null;
+export function VenueCover({ venue, style, size }: { venue: VenueSummary; style?: StyleProp<ViewStyle>; size?: 'sm' | 'md' | 'lg' }) {
+  const shown = useShownImage();
+  const cover = shown(venue.cover);
+  return cover ? <Img image={cover} size={size} style={style} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} categoryId={venue.categoryIds[0]} style={style} />;
 }
 
 export interface PlaceCardProps<T> {
@@ -67,9 +59,10 @@ export const HangoutCard = memo(function HangoutCard({
   const count = hangout.going.count;
   const line = [typeName, hangout.locality].filter(Boolean).join(' · ');
   const going = hangout.viewerGoing === true;
+  const timezone = useCity(hangout.citySlug)?.timezone ?? deviceTimeZone();
   const youGoing = going
     ? hangout.viewerDate
-      ? t('discovery.hangouts.youreGoingOn', { day: shortDay(hangout.viewerDate, lang, todayKey(DEFAULT_TIMEZONE), t) })
+      ? t('discovery.hangouts.youreGoingOn', { day: shortDay(hangout.viewerDate, lang, todayKey(timezone), t) })
       : t('discovery.event.goingDone')
     : null;
   return (
@@ -103,7 +96,6 @@ export const HangoutCard = memo(function HangoutCard({
               {count > 0 ? tp('going.count', count) : t('going.nobody')}
             </Text>
           </View>
-          <Attribution text={hangout.attribution} />
         </View>
       </PressableScale>
       {onGoing && !going ? (
@@ -151,7 +143,6 @@ export const VenueCard = memo(function VenueCard({ venue, onPress, style, testID
             {t('cards.goingThisWeek', { count: venue.goingThisWeek })}
           </Text>
         ) : null}
-        <Attribution text={venue.attribution} />
       </View>
     </PressableScale>
   );
@@ -180,7 +171,6 @@ export const VenueRow = memo(function VenueRow({ venue, onPress, style, surface 
             {t('cards.goingThisWeek', { count: venue.goingThisWeek })}
           </Text>
         ) : null}
-        <Attribution text={venue.attribution} />
       </View>
     </PressableScale>
   );
@@ -212,7 +202,6 @@ export const GoingPlanCard = memo(function GoingPlanCard({ plan, onPress, onMake
           <Text variant="caption" tone="secondary" numberOfLines={2}>
             {t('going.onDate', { date: day })}
           </Text>
-          <Attribution text={plan.venue.attribution} />
         </View>
       </PressableScale>
       <View style={styles.goingBottom}>
@@ -241,11 +230,13 @@ export const GoingPlanCard = memo(function GoingPlanCard({ plan, onPress, onMake
 export const CollectionCard = memo(function CollectionCard({ collection, onPress, style, testID, surface = 'list' }: Omit<PlaceCardProps<CollectionRef>, 'item'> & { collection: CollectionRef }) {
   const { colors } = useTheme();
   const coverTag = useCoverTag('collection', collection.id, surface);
+  const shown = useShownImage();
+  const cover = shown(collection.cover);
   return (
     <PressableScale testID={testID} kind="card" onPress={onPress} accessibilityLabel={[collection.title, collection.subtitle].filter(Boolean).join(', ')} style={style}>
       <View style={styles.collection}>
         <Animated.View {...coverTag} style={StyleSheet.absoluteFill}>
-          {collection.cover ? <Img image={collection.cover} style={StyleSheet.absoluteFill} /> : <PlaceArt seed={collection.id} categoryId="culture" style={StyleSheet.absoluteFill} />}
+          {cover ? <Img image={cover} style={StyleSheet.absoluteFill} /> : <PlaceArt seed={collection.id} categoryId="culture" style={StyleSheet.absoluteFill} />}
         </Animated.View>
         <View style={[styles.collectionText, { backgroundColor: colors.overlay }]}>
           <View style={styles.flex}>
@@ -268,10 +259,12 @@ export const CollectionCard = memo(function CollectionCard({ collection, onPress
 export const CommunityCard = memo(function CommunityCard({ community, onPress, style, testID }: { community: CommunitySummary; onPress: () => void; style?: StyleProp<ViewStyle>; testID?: string }) {
   const { colors } = useTheme();
   const { t, tp } = useT();
+  const shown = useShownImage();
+  const cover = shown(community.cover);
   return (
     <PressableScale testID={testID} kind="card" onPress={onPress} accessibilityLabel={`${community.name}, ${tp('cards.members', community.memberCount)}`} style={[styles.boxed, { backgroundColor: colors.surfaceRaised }, style]}>
       <Animated.View {...sharedCover('community', community.id)} style={styles.communityCover}>
-        {community.cover ? <Img image={community.cover} style={StyleSheet.absoluteFill} /> : <PlaceArt seed={community.id} categoryId={community.category?.id} style={StyleSheet.absoluteFill} />}
+        {cover ? <Img image={cover} style={StyleSheet.absoluteFill} /> : <PlaceArt seed={community.id} categoryId={community.category?.id} style={StyleSheet.absoluteFill} />}
       </Animated.View>
       <View style={styles.boxBody}>
         <Text variant="bodyStrong" numberOfLines={2}>
@@ -292,7 +285,7 @@ export const CommunityCard = memo(function CommunityCard({ community, onPress, s
 export const PlanCard = memo(function PlanCard({ plan, onPress, style, testID }: { plan: PlanSummary; onPress: () => void; style?: StyleProp<ViewStyle>; testID?: string }) {
   const { colors } = useTheme();
   const { t, tp, lang } = useT();
-  const when = plan.startsAt ? eventWhen(plan.startsAt, plan.timeZone ?? 'Asia/Kolkata', lang) : (plan.timeLabel ?? '');
+  const when = plan.startsAt ? eventWhen(plan.startsAt, plan.timeZone ?? deviceTimeZone(), lang) : (plan.timeLabel ?? '');
   const statusTone = plan.status === 'finalized' ? 'accent' : plan.status === 'cancelled' ? 'danger' : 'violet';
   return (
     <PressableScale testID={testID} kind="card" onPress={onPress} accessibilityLabel={`${plan.title}, ${when}, ${t(`plans.status_${plan.status}`)}`} style={[styles.boxed, styles.plan, { backgroundColor: colors.surfaceRaised }, style]}>

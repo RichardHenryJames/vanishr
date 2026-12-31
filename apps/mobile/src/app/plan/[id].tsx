@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Share, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { useLocalSearchParams } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -23,8 +23,11 @@ import { Sheet } from '@/ui/Sheet';
 import { TextField } from '@/ui/TextField';
 import { showToast } from '@/ui/Toast';
 import { UserRow } from '@/cards/cards';
-import { eventWhen } from '@/util/dates';
+import { eventWhen, deviceTimeZone } from '@/util/dates';
 import { haptics } from '@/util/haptics';
+import { planShareFacts, shareUrl as openShareSheet } from '@/util/share';
+import { useCity } from '@/api/meta';
+import { cityName } from '@/state/cities';
 import { keys } from '@/features/social/kit/keys';
 import { errorText, failToast } from '@/features/social/kit/errors';
 import { go, goBack, paths } from '@/features/social/kit/nav';
@@ -132,6 +135,7 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
   const [idea, setIdea] = useState(false);
 
   const id = plan.id;
+  const city = useCity(plan.city?.slug ?? null);
   const voteKey = ['planVote', id];
   const joined = plan.me?.status === 'joined';
   const invited = plan.me?.status === 'invited';
@@ -142,7 +146,7 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
   const canVote = joined && voting && !closed;
   const lead = leaders(plan);
   const chosen = plan.options.find((o) => o.id === plan.chosenOptionId) ?? null;
-  const timezone = plan.timeZone ?? 'Asia/Kolkata';
+  const timezone = plan.timeZone ?? deviceTimeZone();
   const when = plan.startsAt ? eventWhen(plan.startsAt, timezone, lang) : plan.timeLabel;
   const joinedMembers = plan.members.filter((m) => m.status === 'joined');
   const canInvite = joined && open && (plan.joinPolicy === 'link' || host);
@@ -291,7 +295,7 @@ function Loaded({ plan, justCreated, justJoined, pulling, onRefresh, refreshLabe
   const share = () => {
     if (!shareUrl) return;
     track('invite_sent', { entityType: 'plan', entityId: id, props: { channel: 'share' } });
-    void Share.share({ message: `${t('social.plan.shareMessage', { title: plan.title })}\n${shareUrl}`, url: shareUrl }).catch(() => undefined);
+    void openShareSheet(t('social.plan.shareMessage', { title: plan.title }), shareUrl, planShareFacts(plan, lang, city ? cityName(city, lang) : plan.city?.name));
   };
   const copy = (url = shareUrl) => {
     if (!url) return;

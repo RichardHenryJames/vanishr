@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, View, type FlatListProps } from 'react-native';
+import { Linking, ScrollView, StyleSheet, useWindowDimensions, View, type FlatListProps } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { radius, space, type HomeSection } from '@irl/shared';
+import { composeHome, momentOf, offered, radius, space } from '@irl/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
+import { localeTag } from '@/i18n';
 import { useSession } from '@/auth/session';
 import { AdSlot } from '@/ads/AdSlot';
 import { useNearMe } from '@/location/useNearMe';
 import { useOffline } from '@/hooks/useOffline';
 import { PressableScale } from '@/motion/PressableScale';
 import { PullToRefresh } from '@/motion/PullToRefresh';
-import { Entrance } from '@/motion/Entrance';
 import { Text } from '@/ui/Text';
 import { Icon } from '@/ui/Icon';
 import { useTabBarSpace } from '@/features/shell/TabBar';
@@ -21,34 +21,29 @@ import { Chip } from '@/ui/Chip';
 import { Skeleton } from '@/ui/Skeleton';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { showToast } from '@/ui/Toast';
-import { SearchPill } from '@/features/discovery/bits';
 import { CitySheet } from '@/features/discovery/CitySheet';
 import { cityDisplayName, useCurrentCity } from '@/features/discovery/city';
-import { HomeSectionView, useHeroHeight } from '@/features/discovery/HomeSections';
+import { CategoryTiles } from '@/features/discovery/home/CategoryTiles';
+import { ComingUp } from '@/features/discovery/home/ComingUp';
+import { HomeBlockView } from '@/features/discovery/home/HomeBlockView';
+import { homeRows, surpriseDeck, type HomeRow, type SurprisePick } from '@/features/discovery/home/rows';
+import { Spotlight, spotlightSize } from '@/features/discovery/home/Spotlight';
+import { SurpriseSheet } from '@/features/discovery/home/SurpriseSheet';
 import { useHomeFeed } from '@/features/discovery/useHomeFeed';
 import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 import { trackImpression } from '@/features/discovery/impressions';
-import { openExplore, openHangouts, openMap, openSearch } from '@/features/discovery/nav';
-
-type Row = { key: string; section: HomeSection } | { key: string; section: null };
-
-/** Ads sit between sections, never first and never right after the hero. */
-function withAds(sections: HomeSection[]): Row[] {
-  const rows: Row[] = [];
-  sections.forEach((section, i) => {
-    rows.push({ key: section.id, section });
-    if (i === 2 || i === 7) rows.push({ key: `ad-${i}`, section: null });
-  });
-  return rows;
-}
+import { openExplore, openMap, openSearch } from '@/features/discovery/nav';
 
 const viewability = { itemVisiblePercentThreshold: 40, minimumViewTime: 500 };
 
-const onViewable: NonNullable<FlatListProps<Row>['onViewableItemsChanged']> = ({ viewableItems }) => {
+const onViewable: NonNullable<FlatListProps<HomeRow>['onViewableItemsChanged']> = ({ viewableItems }) => {
   for (const token of viewableItems) {
-    const section = (token.item as Row).section;
-    if (section?.kind !== 'events') continue;
-    for (const event of section.items.slice(0, section.layout === 'hero' ? 1 : 3)) trackImpression('event', event.id, `home:${section.id}`);
+    const row = token.item as HomeRow;
+    if (row.type === 'soon') row.events.forEach((e) => trackImpression('event', e.id, 'home:soon'));
+    else if (row.type === 'block' && row.block.type === 'ideas') {
+      const { id, events } = row.block;
+      events.slice(0, 3).forEach((e) => trackImpression('event', e.id, `home:${id}`));
+    }
   }
 };
 
@@ -64,8 +59,17 @@ export default function HomeScreen() {
   const feed = useHomeFeed(slug, lang, near.coords, session.user?.id ?? '');
   const { pulling, refresh } = usePullRefresh(() => Promise.all([feed.refetch(), meta.refetch()]));
   const [citySheet, setCitySheet] = useState(false);
+  const [tab, setTab] = useState(0);
+  const [surprise, setSurprise] = useState<{ open: boolean; round: number; deck: SurprisePick[] }>({ open: false, round: 0, deck: [] });
 
-  const rows = useMemo(() => withAds(feed.feed?.sections ?? []), [feed.feed]);
+  const sections = feed.feed?.sections;
+  // Tiles only for interests the city has something for.
+  const offeredCategories = city?.content?.categoryIds;
+  const rows = useMemo(() => {
+    if (!sections) return [];
+    const layout = composeHome(sections);
+    return homeRows({ ...layout, categories: offered(layout.categories, offeredCategories) });
+  }, [sections, offeredCategories]);
 
   const toggleNear = async () => {
     if (near.coords) {
@@ -78,11 +82,18 @@ export default function HomeScreen() {
     }
   };
 
-  const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: timezone }).format(new Date()));
-  const greeting = t(hour < 5 ? 'home.greetingNight' : hour < 12 ? 'home.greetingMorning' : hour < 17 ? 'home.greetingAfternoon' : hour < 22 ? 'home.greetingEvening' : 'home.greetingNight');
-  const firstName = session.user?.displayName.trim().split(/\s+/)[0];
-  const cityName = cityDisplayName(city, lang) || slug || '';
-  const sample = feed.feed?.sections.some((s) => s.kind === 'events' && s.items.some((e) => e.confidence === 'demo'));
+  const surpriseMe = () => {
+    const deck = surpriseDeck(sections ?? []);
+    if (deck.length) setSurprise((s) => ({ open: true, round: s.round + 1, deck }));
+  };
+
+  const shownCity = city ?? feed.feed?.city ?? null;
+  const cityName = cityDisplayName(shownCity, lang) || slug || '';
+  const zone = shownCity?.timezone ?? timezone;
+  const now = new Date();
+  const dateLine = new Intl.DateTimeFormat(localeTag(lang), { weekday: 'long', day: 'numeric', month: 'short', timeZone: zone }).format(now);
+  const heading = cityName ? t(`discovery.home.heading.${momentOf(zone, now)}`, { city: cityName }) : 'IRL Around';
+  const sample = sections?.some((s) => s.kind === 'events' && s.items.some((e) => e.confidence === 'demo'));
 
   const header = (
     <View style={styles.header}>
@@ -100,13 +111,16 @@ export default function HomeScreen() {
           <Icon name="chevron-down" size={16} color={colors.textSecondary} />
         </PressableScale>
         <View style={styles.flex} />
+        <IconButton testID="home-search" icon="search" label={t('home.searchPlaceholder')} onPress={() => openSearch()} background={colors.surfaceRaised} />
         <IconButton testID="home-map" icon="map-outline" label={t('discovery.home.map')} onPress={() => openMap()} background={colors.surfaceRaised} />
       </View>
       <View style={styles.pad}>
-        <Text variant="headline" accessibilityRole="header">
-          {firstName ? t('home.greetingName', { greeting, name: firstName }) : greeting}
+        <Text variant="label" tone="tertiary">
+          {dateLine}
         </Text>
-        <SearchPill label={t('home.searchPlaceholder')} onPress={() => openSearch()} style={styles.search} />
+        <Text testID="home-heading" variant="headline" accessibilityRole="header" maxFontSizeMultiplier={1.5}>
+          {heading}
+        </Text>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
         <Chip
@@ -116,26 +130,24 @@ export default function HomeScreen() {
           selected={Boolean(near.coords)}
           onPress={() => void toggleNear()}
         />
+        {sections ? <Chip testID="home-surprise" label={t('discovery.home.surprise')} icon="shuffle" onPress={surpriseMe} /> : null}
         <Chip label={t('discovery.home.today')} icon="today-outline" onPress={() => openExplore({ when: 'today' })} />
+        <Chip label={t('common.tomorrow')} icon="calendar-outline" onPress={() => openExplore({ when: 'tomorrow' })} />
         <Chip label={t('discovery.home.weekend')} icon="sunny-outline" onPress={() => openExplore({ when: 'weekend' })} />
-        <Chip label={t('discovery.home.hangouts')} icon="people-outline" onPress={() => openHangouts()} />
+        <Chip label={t('discovery.explore.free')} icon="pricetag-outline" onPress={() => openExplore({ free: '1' })} />
       </ScrollView>
-      {feed.feed?.curatedOnly ? (
-        <Entrance>
-          <View style={[styles.curated, { backgroundColor: colors.violetSoft }]}>
-            <Icon name="sparkles" size={20} color={colors.violet} />
-            <View style={styles.flex}>
-              <Text variant="bodyStrong">{t('discovery.home.curatedTitle')}</Text>
-              <Text variant="secondary" tone="secondary">
-                {t('home.curatedBanner', { city: cityName })}
-              </Text>
-            </View>
-          </View>
-        </Entrance>
-      ) : null}
     </View>
   );
 
+  const emptyFeed = (
+    <EmptyState
+      illustration="no-events"
+      title={t('home.emptyTitle')}
+      body={t('home.emptyBody', { city: cityName })}
+      actionLabel={t('discovery.home.explore')}
+      onAction={() => openExplore()}
+    />
+  );
   // While offline React Query pauses instead of failing, so say so rather than shimmer for ever.
   const loading = !feed.feed && !feed.isError && !offline;
   const empty = loading ? (
@@ -147,14 +159,26 @@ export default function HomeScreen() {
       <ErrorState title={t('home.errorTitle')} body={t('home.errorBody')} onRetry={refresh} />
     )
   ) : (
-    <EmptyState
-      illustration="no-events"
-      title={t('home.emptyTitle')}
-      body={t('home.emptyBody', { city: cityName })}
-      actionLabel={t('discovery.home.explore')}
-      onAction={() => openExplore()}
-    />
+    emptyFeed
   );
+
+  const renderRow = ({ item }: { item: HomeRow }) => {
+    if (item.type === 'ad') return <AdSlot kind="native" style={styles.ad} />;
+    if (item.type === 'empty') return <View style={styles.row}>{emptyFeed}</View>;
+    return (
+      <View style={styles.row}>
+        {item.type === 'spotlight' ? (
+          <Spotlight spots={item.spots} />
+        ) : item.type === 'categories' ? (
+          <CategoryTiles categories={item.items} />
+        ) : item.type === 'soon' ? (
+          <ComingUp events={item.events} startPlan={item.startPlan} />
+        ) : (
+          <HomeBlockView block={item.block} tab={tab} onTab={setTab} />
+        )}
+      </View>
+    );
+  };
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
@@ -164,7 +188,7 @@ export default function HomeScreen() {
           <Animated.FlatList
             testID="home-feed"
             data={rows}
-            keyExtractor={(row: Row) => row.key}
+            keyExtractor={(row: HomeRow) => row.key}
             onScroll={onScroll}
             scrollEventThrottle={16}
             ListHeaderComponent={header}
@@ -176,18 +200,10 @@ export default function HomeScreen() {
                 </Text>
               ) : undefined
             }
-            renderItem={({ item }: { item: Row }) =>
-              item.section ? (
-                <View style={styles.section}>
-                  <HomeSectionView section={item.section} />
-                </View>
-              ) : (
-                <AdSlot kind="native" style={styles.ad} />
-              )
-            }
+            renderItem={renderRow}
             onViewableItemsChanged={onViewable}
             viewabilityConfig={viewability}
-            initialNumToRender={3}
+            initialNumToRender={4}
             maxToRenderPerBatch={3}
             windowSize={7}
             contentContainerStyle={{ paddingBottom: space[5] + tabBarSpace }}
@@ -197,24 +213,26 @@ export default function HomeScreen() {
       </PullToRefresh>
       </View>
       <CitySheet visible={citySheet} onClose={() => setCitySheet(false)} />
+      <SurpriseSheet visible={surprise.open} round={surprise.round} deck={surprise.deck} onClose={() => setSurprise((s) => ({ ...s, open: false }))} />
     </View>
   );
 }
 
+/** The shape of the page to come: a spotlight card, the category tiles and two tickets. */
 function HomeSkeleton() {
-  const hero = useHeroHeight();
+  const { width, height } = useWindowDimensions();
+  const card = spotlightSize(width, height, 2);
   return (
     <View style={styles.skeleton}>
-      <Skeleton height={hero} radius={radius.xl} />
-      <Skeleton height={24} width="50%" />
+      <Skeleton height={card.height} width={card.width} radius={22} />
       <View style={styles.skeletonRow}>
-        <Skeleton height={100} width={84} />
-        <Skeleton height={100} width={84} />
-        <Skeleton height={100} width={84} />
-        <Skeleton height={100} width={84} />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Skeleton key={i} height={64} width={64} radius={22} />
+        ))}
       </View>
       <Skeleton height={24} width="40%" />
-      <Skeleton height={170} />
+      <Skeleton height={96} radius={20} />
+      <Skeleton height={96} radius={20} />
     </View>
   );
 }
@@ -223,15 +241,13 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1 },
   shrink: { flexShrink: 1 },
-  header: { gap: space[3], paddingBottom: space[5] },
+  header: { gap: space[3], paddingBottom: space[4] },
   topRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space[4], paddingTop: space[2], gap: space[2] },
-  cityButton: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, borderRadius: radius.pill, paddingHorizontal: space[3], maxWidth: '75%' },
+  cityButton: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, borderRadius: radius.pill, paddingHorizontal: space[3], maxWidth: '65%' },
   pad: { paddingHorizontal: space[4] },
-  search: { marginTop: space[3] },
   chips: { paddingHorizontal: space[4], gap: space[2] },
-  curated: { flexDirection: 'row', gap: space[3], marginHorizontal: space[4], borderRadius: radius.card, padding: space[3] },
-  section: { paddingBottom: space[7] },
-  ad: { marginHorizontal: space[4], marginBottom: space[7] },
+  row: { paddingBottom: space[6] },
+  ad: { marginHorizontal: space[4], marginBottom: space[6] },
   footer: { paddingHorizontal: space[6], paddingBottom: space[4] },
   skeleton: { paddingHorizontal: space[4], gap: space[4] },
   skeletonRow: { flexDirection: 'row', gap: space[2], overflow: 'hidden' },

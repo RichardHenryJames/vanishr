@@ -10,7 +10,7 @@ cd apps\mobile
 npm ci
 Copy-Item .env.example .env.local     # edit: API URL (emulator http://10.0.2.2:8080, or "mock" for sample data)
 npm run typecheck; npm run lint
-npm test                              # Jest is set up but there are no tests yet (they come in the test phase)
+npm test                              # Jest unit tests
 npx expo run:android                  # development build on an emulator or device (the first run takes a while)
 npx expo start                        # then open the installed development build
 ```
@@ -62,6 +62,13 @@ Public web paths (`/:city/events|venues|communities/:slug`, `/p/:token`, `/u/:us
   against `en.ts`. Use `Text` variants and tokens from `@irl/shared`, never hard-coded colours.
 * **Sign-in:** wrap actions with `requireSignIn(reason, action)`; it opens the sign-in modal and resumes the action.
 * **City and language:** change `prefs`; the shell keeps the profile in step.
+* **Home:** `composeHome` in `@irl/shared` (also used by the web) decides the layout; the pieces are in
+  `features/discovery/home`.
+* **Filters:** offer categories and place types through `useCityOptions`, so a city never shows a filter that finds
+  nothing (creation forms and onboarding offer all).
+* **Photos and credits:** cards and rows carry no captions. Detail screens offer the credit behind an "i" (`ui/Credit`), maps
+  behind MapLibre's attribution dialog, and About links the web `/credits`. Stand-in (`representative`) photos show only while
+  `/v1/meta` has `features.standInPhotos` (`useShownImage`).
 * **Overlays:** `Sheet`, `Dialog`, `showToast`; Android back closes the top one. A dialog with a text field renders
   `DialogFrame` inside its own component inside a `Portal` (see `DeleteAccountDialog`).
 * **Motion:** `PressableScale`, `Entrance`, `HeroCarousel`, `Rail`, `BurstButton`, `CountTicker`; respect

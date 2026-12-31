@@ -8,13 +8,21 @@ export const discoveryEn = {
     title: 'Choose your city', change: '{city}. Change city', selected: 'Selected', soonBadge: 'Coming soon',
   },
   home: {
-    near: 'Near me', nearOn: 'Near you', today: 'Today', weekend: 'Weekend', hangouts: 'Hangouts', map: 'Map',
-    slide: '{title}, {index} of {total}', going: "I'm going", goingDone: 'Going', curatedTitle: 'Curated suggestions',
+    near: 'Near me', nearOn: 'Near you', today: 'Today', weekend: 'Weekend', map: 'Map', spotlight: 'Picks for you',
+    heading: {
+      morning: 'This morning in {city}', afternoon: 'This afternoon in {city}', evening: 'This evening in {city}',
+      tonight: 'Tonight in {city}', weekend: 'This weekend in {city}',
+    },
+    going: "I'm going", goingDone: 'Going', planIt: 'Plan it', ideasTitle: 'Ideas for you',
+    comingUp: 'Coming up', startSomething: 'Start something', startPlan: 'Start a plan',
+    startPlanHint: 'Pick a place and a day, then ask your friends along.', placesToTry: 'More around you',
+    surprise: 'Surprise me', surpriseTitle: 'How about this?', surpriseAnother: 'Show me another',
     friendsToo_one: '{count} friend too', friendsToo_other: '{count} friends too', yourPlan: 'Your plan',
     explore: 'Explore',
   },
   explore: {
-    hangoutsTitle: 'Hangouts', hangoutsBody: 'See where people are heading', mapTitle: 'Map', mapBody: "What's on around you",
+    hangoutsTitle: 'Hangouts', mapTitle: 'Map', allTypes: 'Everything', loadMore: 'Load more', morePlaces: 'More places',
+    seeEvents: 'See events', allPlaces: 'All places',
     clearFilters: 'Clear filters', pickDate: 'Pick a date', free: 'Free', segment: 'Show events or places',
   },
   filters: {
@@ -36,7 +44,7 @@ export const discoveryEn = {
   },
   map: {
     title: 'Map', events: 'Events', places: 'Places', showList: 'Show as list', showMap: 'Show map', searchArea: 'Search this area',
-    locate: 'Show my location', zoomIn: 'Zoom in', zoomOut: 'Zoom out', attribution: '© OpenStreetMap contributors · OpenFreeMap',
+    locate: 'Show my location', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
     attributionHint: 'Show map data credits', truncated: 'Showing the top {count}. Zoom in for more.', emptyTitle: 'Nothing in this area',
     emptyBody: 'Move the map or change the filters.', failedTitle: "The map couldn't load", loading: 'Finding places…',
     foundEvents_one: '{count} event', foundEvents_other: '{count} events', foundPlaces_one: '{count} place', foundPlaces_other: '{count} places',
@@ -50,7 +58,7 @@ export const discoveryEn = {
     seeEveryone: 'See everyone', readMore: 'Read more', readLess: 'Show less', photos: 'Photos', photo: 'Photo {index} of {total}', location: 'Location',
     similar: 'You might also like', listedBy: 'Listed by {name}', checkedOn: 'Checked on {date}', report: 'Report this event',
     cancelledTitle: 'This event was cancelled', completedTitle: 'This event has ended', pendingTitle: 'Waiting for review. Only you and moderators can see it.',
-    suggestionNote: 'A curated idea, not a confirmed event. Check the details before you go.', sampleNote: 'Sample event for demonstration. It is not real.',
+    suggestionNote: 'An idea, not a confirmed event. Check the details before you go.', sampleNote: 'Sample event for demonstration. It is not real.',
     planWithFriends: 'Plan this with friends', unlisted: 'Unlisted: only people with the link can see it.',
     invite: 'Invite friends', invited: 'Invites sent', chat: 'Event chat',
   },
@@ -67,7 +75,7 @@ export const discoveryEn = {
   },
   venue: {
     goingWeek_one: '{count} person going this week', goingWeek_other: '{count} people going this week', events: 'Events here', hours: 'Opening hours',
-    hoursSource: 'From OpenStreetMap, may be out of date', about: 'About', instagram: 'Instagram', report: 'Report this place',
+    hoursOutdated: 'May be out of date', about: 'About', instagram: 'Instagram', report: 'Report this place',
     sampleNote: 'Sample place for demonstration.', runBy: 'Run by', mapData: 'Place data: {credit}',
     addPhoto: 'Add a photo', addPhotoHint: 'A real photo you took here. No close-ups of other people’s faces.', photoAdded: 'Your photo is up. Thank you!',
     reportPhoto: 'Report this photo',

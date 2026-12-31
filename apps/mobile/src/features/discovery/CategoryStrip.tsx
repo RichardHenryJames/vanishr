@@ -9,7 +9,7 @@ import { apiIcon } from './icons';
 
 export const TILE_WIDTH = 84;
 
-export function CategoryTile({ category, selected = false, onPress, fill = false }: { category: CategoryChip; selected?: boolean; onPress: () => void; fill?: boolean }) {
+export function CategoryTile({ category, onPress, fill = false }: { category: CategoryChip; onPress: () => void; fill?: boolean }) {
   const { colors } = useTheme();
   return (
     <PressableScale
@@ -17,8 +17,7 @@ export function CategoryTile({ category, selected = false, onPress, fill = false
       haptic="selection"
       onPress={onPress}
       accessibilityLabel={category.name}
-      accessibilityState={{ selected }}
-      style={[styles.tile, fill && styles.fill, { backgroundColor: selected ? colors.accentSoft : colors.surfaceRaised, borderColor: selected ? colors.accent : 'transparent' }]}>
+      style={[styles.tile, fill && styles.fill, { backgroundColor: colors.surfaceRaised }]}>
       <View style={[styles.circle, { backgroundColor: category.color }]}>
         <Icon name={apiIcon(category.icon)} size={22} color="#FFFFFF" />
       </View>
@@ -30,7 +29,7 @@ export function CategoryTile({ category, selected = false, onPress, fill = false
 }
 
 /** A horizontal strip of category tiles, in one row or two. On wide screens the two-row strip is a grid that fills the width. */
-export function CategoryStrip({ categories, selected, onPress, rows = 1 }: { categories: CategoryChip[]; selected?: string | null; onPress: (id: string) => void; rows?: 1 | 2 }) {
+export function CategoryStrip({ categories, onPress, rows = 1 }: { categories: CategoryChip[]; onPress: (id: string) => void; rows?: 1 | 2 }) {
   const { width } = useWindowDimensions();
   if (rows === 2 && width >= 600) {
     const perRow = Math.ceil(categories.length / 2);
@@ -39,7 +38,7 @@ export function CategoryStrip({ categories, selected, onPress, rows = 1 }: { cat
         {[categories.slice(0, perRow), categories.slice(perRow)].map((row, i) => (
           <View key={i} style={styles.gridRow}>
             {row.map((c) => (
-              <CategoryTile key={c.id} fill category={c} selected={selected === c.id} onPress={() => onPress(c.id)} />
+              <CategoryTile key={c.id} fill category={c} onPress={() => onPress(c.id)} />
             ))}
             {Array.from({ length: perRow - row.length }, (_, j) => (
               <View key={j} style={styles.fill} />
@@ -56,7 +55,7 @@ export function CategoryStrip({ categories, selected, onPress, rows = 1 }: { cat
       {columns.map((column, i) => (
         <Entrance key={column[0]!.id} index={i} from="right" style={styles.column}>
           {column.map((c) => (
-            <CategoryTile key={c.id} category={c} selected={selected === c.id} onPress={() => onPress(c.id)} />
+            <CategoryTile key={c.id} category={c} onPress={() => onPress(c.id)} />
           ))}
         </Entrance>
       ))}

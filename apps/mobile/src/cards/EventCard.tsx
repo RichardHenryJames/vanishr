@@ -5,10 +5,11 @@ import { aspect, priceText, radius, space, type EventCard as Event, type Lang } 
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
 import { useEventActions } from '@/features/eventActions';
+import { useShownImage } from '@/api/meta';
 import { PressableScale } from '@/motion/PressableScale';
 import { BurstButton } from '@/motion/BurstButton';
 import { useCoverTag } from '@/features/discovery/transition';
-import { cardWhen } from '@/util/dates';
+import { cardWhen, isIdea } from '@/util/dates';
 import { Text } from '@/ui/Text';
 import { Img } from '@/ui/Img';
 import { PlaceArt } from '@/ui/PlaceArt';
@@ -24,18 +25,25 @@ export function distanceText(km: number | null): string | null {
   return km < 1 ? `${Math.max(100, Math.round(km * 10) * 100)} m` : `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
 }
 
-export function EventCover({ event, style, size = 'md', showCredit }: { event: Event; style?: StyleProp<ViewStyle>; size?: 'sm' | 'md' | 'lg'; showCredit?: boolean }) {
-  return event.cover ? (
-    <Img image={event.cover} size={size} style={style} showCredit={showCredit} />
+export function EventCover({ event, style, size = 'md' }: { event: Event; style?: StyleProp<ViewStyle>; size?: 'sm' | 'md' | 'lg' }) {
+  const shown = useShownImage();
+  const cover = shown(event.cover);
+  return cover ? (
+    <Img image={cover} size={size} style={style} />
   ) : (
     <PlaceArt seed={event.id} categoryId={event.category.id} style={style} />
   );
 }
 
-export function ConfidenceBadge({ confidence, onImage = true }: { confidence: Event['confidence']; onImage?: boolean }) {
+/** "Sample" for demo content, "Idea" for an undated suggestion; anything else needs no label. */
+export function useConfidenceLabel() {
   const { t } = useT();
-  if (confidence === 'confirmed') return null;
-  return <Badge tone={onImage ? 'onImage' : 'violet'} label={confidence === 'demo' ? t('common.sample') : t('common.suggestion')} />;
+  return (event: Pick<Event, 'confidence' | 'startsAt'>) => (event.confidence === 'demo' ? t('common.sample') : isIdea(event) ? t('common.idea') : null);
+}
+
+export function ConfidenceBadge({ event, onImage = true }: { event: Pick<Event, 'confidence' | 'startsAt'>; onImage?: boolean }) {
+  const label = useConfidenceLabel()(event);
+  return label ? <Badge tone={onImage ? 'onImage' : 'violet'} label={label} /> : null;
 }
 
 function meta(event: Event, lang: Lang) {
@@ -82,7 +90,7 @@ export const EventCard = memo(function EventCard({ event, variant = 'large', onP
             <EventCover event={event} style={StyleSheet.absoluteFill} />
             <View style={styles.badges}>
               {cancelled ? <Badge tone="danger" label={t('plans.status_cancelled')} /> : null}
-              <ConfidenceBadge confidence={event.confidence} />
+              <ConfidenceBadge event={event} />
               {event.price.isFree ? <Badge tone="accent" label={t('common.free')} /> : null}
             </View>
           </Animated.View>
@@ -133,7 +141,7 @@ export const EventCard = memo(function EventCard({ event, variant = 'large', onP
           <Text variant="caption" tone="secondary" numberOfLines={1}>
             {meta(event, lang)}
           </Text>
-          <ConfidenceBadge confidence={event.confidence} onImage={false} />
+          <ConfidenceBadge event={event} onImage={false} />
         </View>
       </PressableScale>
       {save}

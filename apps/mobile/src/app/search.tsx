@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { radius, space, type CategoryChip, type SearchResults, type Suggestion } from '@irl/shared';
 import { api } from '@/api/client';
-import { useMeta } from '@/api/meta';
+import { useCityOptions } from '@/api/meta';
 import { queryClient } from '@/api/queryClient';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fontFor } from '@/theme/fonts';
@@ -79,7 +79,7 @@ export default function SearchScreen() {
     if (s.type === 'location') return submit(s.label, 'places');
     if (s.type === 'category') {
       const category = /category=([^&]+)/.exec(s.path ?? '')?.[1];
-      return openExplore({ category: category ? decodeURIComponent(category) : undefined, segment: 'events' });
+      return openExplore({ category: category ? decodeURIComponent(category) : undefined });
     }
     const route = s.path ? parseLink(s.path) : null;
     recent.add(s.label);
@@ -140,7 +140,7 @@ export default function SearchScreen() {
           <Results query={submitted} tab={tab} city={slug} onTab={setTab} />
         </View>
       ) : (
-        <Start recent={recent} onSearch={(q) => submit(q, 'all')} />
+        <Start recent={recent} city={slug} onSearch={(q) => submit(q, 'all')} />
       )}
       </View>
     </View>
@@ -191,12 +191,11 @@ function Suggestions({ query, city, lang, typed, onSearch, onPick }: { query: st
   );
 }
 
-function Start({ recent, onSearch }: { recent: ReturnType<typeof useRecentSearches>; onSearch: (q: string) => void }) {
+function Start({ recent, city, onSearch }: { recent: ReturnType<typeof useRecentSearches>; city: string | null; onSearch: (q: string) => void }) {
   const { colors } = useTheme();
   const { t, lang } = useT();
-  const meta = useMeta();
   const insets = useSafeAreaInsets();
-  const categories: CategoryChip[] = (meta.data?.categories ?? []).map((c) => ({ id: c.id, name: c.names[lang], color: c.color, icon: c.icon }));
+  const categories: CategoryChip[] = useCityOptions(city).categories.map((c) => ({ id: c.id, name: c.names[lang], color: c.color, icon: c.icon }));
   return (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.start, { paddingBottom: insets.bottom + space[8] }]}>
       {recent.items.length > 0 ? (
@@ -237,7 +236,7 @@ function Start({ recent, onSearch }: { recent: ReturnType<typeof useRecentSearch
       {categories.length ? (
         <View style={styles.bleed}>
           <SectionHeader title={t('discovery.search.browse')} />
-          <CategoryStrip rows={2} categories={categories} onPress={(category) => openExplore({ category, segment: 'events' })} />
+          <CategoryStrip rows={2} categories={categories} onPress={(category) => openExplore({ category })} />
         </View>
       ) : null}
       <View style={styles.row}>

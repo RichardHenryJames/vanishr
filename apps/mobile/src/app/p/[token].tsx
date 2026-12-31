@@ -20,7 +20,7 @@ import { Avatar } from '@/ui/Avatar';
 import { Badge } from '@/ui/Badge';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { showToast } from '@/ui/Toast';
-import { eventWhen } from '@/util/dates';
+import { deviceTimeZone, eventWhen } from '@/util/dates';
 import { keys } from '@/features/social/kit/keys';
 import { errorText, failToast, isStatus } from '@/features/social/kit/errors';
 import { go, paths, replaceWith } from '@/features/social/kit/nav';
@@ -75,7 +75,7 @@ export default function SharedPlan() {
 
   const p = preview.data;
   const block = joinBlock(p);
-  const when = p.startsAt ? eventWhen(p.startsAt, p.timeZone ?? 'Asia/Kolkata', lang) : p.timeLabel;
+  const when = p.startsAt ? eventWhen(p.startsAt, p.timeZone ?? deviceTimeZone(), lang) : p.timeLabel;
   const filled = Math.min(1, p.memberCount / Math.max(1, p.maxMembers));
 
   return (

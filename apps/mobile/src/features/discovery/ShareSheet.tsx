@@ -19,7 +19,10 @@ import { PlaceArt } from '@/ui/PlaceArt';
 import { showToast } from '@/ui/Toast';
 import { eventWhen } from '@/util/dates';
 import { haptics } from '@/util/haptics';
-import { eventPlace } from '@/cards/EventCard';
+import { eventPlace, useConfidenceLabel } from '@/cards/EventCard';
+import { useCity, useShownImage } from '@/api/meta';
+import { eventShareFacts } from '@/util/share';
+import { cityDisplayName } from './city';
 import { shareUrl } from './links';
 
 type Channel = 'native' | 'copy_link' | 'instagram_story';
@@ -31,7 +34,8 @@ function recordShare(event: Event, channel: Channel) {
 }
 
 export function ShareSheet({ event, url, visible, onClose }: { event: Event; url: string; visible: boolean; onClose: () => void }) {
-  const { t } = useT();
+  const { t, lang } = useT();
+  const city = useCity(event.citySlug);
   const [story, setStory] = useState(false);
   const close = () => {
     setStory(false);
@@ -51,7 +55,7 @@ export function ShareSheet({ event, url, visible, onClose }: { event: Event; url
             onPress={() => {
               close();
               recordShare(event, 'native');
-              void shareUrl(t('share.event', { title: event.title }), url);
+              void shareUrl(t('share.event', { title: event.title }), url, eventShareFacts(event, lang, cityDisplayName(city, lang)));
             }}
           />
           <Option
@@ -95,7 +99,10 @@ function StoryPreview({ event, onDone }: { event: Event; onDone: () => void }) {
   const { t, lang } = useT();
   const { height } = useWindowDimensions();
   const ref = useRef<ComponentRef<typeof View>>(null);
-  const [loaded, setLoaded] = useState(!event.cover);
+  const shown = useShownImage();
+  const cover = shown(event.cover);
+  const note = useConfidenceLabel()(event);
+  const [loaded, setLoaded] = useState(!cover);
   const [busy, setBusy] = useState(false);
   const scale = Math.min(1, (height * 0.55) / STORY.height);
 
@@ -126,8 +133,8 @@ function StoryPreview({ event, onDone }: { event: Event; onDone: () => void }) {
         <View style={{ width: STORY.width, height: STORY.height, transform: [{ scale }], transformOrigin: 'top left' }}>
           <View ref={ref} collapsable={false} style={styles.card}>
             <View style={styles.cover}>
-              {event.cover ? (
-                <Image source={{ uri: event.cover.urls.md }} style={StyleSheet.absoluteFill} resizeMode="cover" onLoadEnd={() => setLoaded(true)} />
+              {cover ? (
+                <Image source={{ uri: cover.urls.md }} style={StyleSheet.absoluteFill} resizeMode="cover" onLoadEnd={() => setLoaded(true)} />
               ) : (
                 <PlaceArt seed={event.id} categoryId={event.category.id} style={StyleSheet.absoluteFill} />
               )}
@@ -151,9 +158,9 @@ function StoryPreview({ event, onDone }: { event: Event; onDone: () => void }) {
               <Text variant="secondary" maxFontSizeMultiplier={1} style={styles.ivory} numberOfLines={2}>
                 {[eventPlace(event), priceText(event)].filter(Boolean).join(' · ')}
               </Text>
-              {event.confidence !== 'confirmed' ? (
+              {note ? (
                 <Text variant="caption" maxFontSizeMultiplier={1} style={styles.muted}>
-                  {event.confidence === 'demo' ? t('common.sample') : t('common.suggestion')}
+                  {note}
                 </Text>
               ) : null}
             </View>

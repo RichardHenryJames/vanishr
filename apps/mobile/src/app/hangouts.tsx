@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { radius, space, type HangoutCard as Hangout } from '@irl/shared';
 import { api } from '@/api/client';
+import { useCityOptions } from '@/api/meta';
 import { queryClient } from '@/api/queryClient';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fontFor } from '@/theme/fonts';
@@ -56,7 +57,7 @@ export default function HangoutsScreen() {
   const insets = useSafeAreaInsets();
   const userId = useSession().user?.id ?? '';
   const [cityOverride, setCityOverride] = useState(params.city ?? null);
-  const { slug, city, timezone, meta } = useCurrentCity(cityOverride);
+  const { slug, city, timezone } = useCurrentCity(cityOverride);
   const near = useNearMe();
   const offline = useOffline();
   const today = todayKey(timezone);
@@ -131,7 +132,7 @@ export default function HangoutsScreen() {
   const { pulling, refresh } = usePullRefresh(() => places.refetch());
 
   const cityName = cityDisplayName(city, lang);
-  const venueTypes = meta.data?.venueTypes ?? [];
+  const { venueTypes } = useCityOptions(slug, types);
   const bounds = calendarBounds(today);
   const custom = selectedDate !== today && selectedDate !== tomorrow && selectedDate !== saturday;
 

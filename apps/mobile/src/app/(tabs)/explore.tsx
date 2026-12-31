@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View, type FlatListProps } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Linking, ScrollView, StyleSheet, View, type FlatListProps } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { radius, space, type CategoryChip, type EventCard as Event, type VenueSummary } from '@irl/shared';
+import { radius, space, type CategoryChip, type EventCard as Event, type HangoutCard as Place } from '@irl/shared';
 import { api } from '@/api/client';
+import { useCityOptions } from '@/api/meta';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
 import { useSession } from '@/auth/session';
@@ -17,37 +17,47 @@ import { PressableScale } from '@/motion/PressableScale';
 import { PullToRefresh } from '@/motion/PullToRefresh';
 import { Entrance } from '@/motion/Entrance';
 import { Text } from '@/ui/Text';
-import { Icon, type IconName } from '@/ui/Icon';
+import { Icon } from '@/ui/Icon';
 import { useTabBarSpace } from '@/features/shell/TabBar';
 import { centred, maxWidths, useColumns } from '@/ui/layout';
 import { IconButton } from '@/ui/IconButton';
 import { Chip } from '@/ui/Chip';
+import { Button } from '@/ui/Button';
+import { SectionHeader } from '@/ui/SectionHeader';
 import { SegmentedControl } from '@/ui/SegmentedControl';
+import { Skeleton } from '@/ui/Skeleton';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
+import { showToast } from '@/ui/Toast';
 import { EventCard } from '@/cards/EventCard';
-import { VenueCard } from '@/cards/cards';
 import { dateParts } from '@/util/dates';
 import { SearchPill } from '@/features/discovery/bits';
-import { CategoryStrip } from '@/features/discovery/CategoryStrip';
 import { CitySheet } from '@/features/discovery/CitySheet';
 import { cityDisplayName, useCurrentCity } from '@/features/discovery/city';
 import { FilterSheet } from '@/features/discovery/FilterSheet';
-import { activeCount, filtersFromParams, NO_FILTERS, toEventQuery, type EventFilters, type WhenFilter } from '@/features/discovery/filters';
+import { activeCount, exploreView, filtersFromParams, initialSegment, NO_FILTERS, toEventQuery, type EventFilters, type ExploreSegment as Segment, type WhenFilter } from '@/features/discovery/filters';
+import { CategoryTiles } from '@/features/discovery/home/CategoryTiles';
+import { PlaceRows } from '@/features/discovery/home/PlaceList';
+import { PlacePhotoCard } from '@/features/discovery/home/Spotlight';
+import { apiIcon } from '@/features/discovery/icons';
 import { trackImpression } from '@/features/discovery/impressions';
 import { CardSkeletons, PageFooter } from '@/features/discovery/listBits';
-import { openEvent, openHangouts, openMap, openSearch, openVenue, type ExploreParams } from '@/features/discovery/nav';
+import { openEvent, openHangouts, openMap, openSearch, type ExploreParams } from '@/features/discovery/nav';
+import { placeTypeChips } from '@/features/discovery/showcase';
 import { todayKey } from '@/features/discovery/time';
+import { usePlaceShowcase } from '@/features/discovery/usePlaceShowcase';
 import { usePullRefresh } from '@/features/discovery/usePullRefresh';
 
-type Segment = 'events' | 'places';
-type Item = { key: string; event: Event } | { key: string; venue: VenueSummary };
-/** One list row holds one card on phones and several side by side on wide screens. */
-type Row = { key: string; items: Item[] } | { key: string; ad: true };
+/** Event cards (several per row on wide screens), or the places view: photo rows, "load more", compact rows, all places. */
+type Row =
+  | { key: string; type: 'events'; items: Event[] }
+  | { key: string; type: 'photos'; places: Place[] }
+  | { key: string; type: 'rest'; places: Place[]; afterPhotos: boolean }
+  | { key: string; type: 'more' | 'all' | 'ad' };
 
 const onViewable: NonNullable<FlatListProps<Row>['onViewableItemsChanged']> = ({ viewableItems }) => {
   for (const token of viewableItems) {
     const row = token.item as Row;
-    if ('items' in row) row.items.forEach((item) => 'event' in item && trackImpression('event', item.event.id, 'explore'));
+    if (row.type === 'events') row.items.forEach((event) => trackImpression('event', event.id, 'explore'));
   }
 };
 const viewability = { itemVisiblePercentThreshold: 50, minimumViewTime: 500 };
@@ -59,11 +69,14 @@ export default function ExploreScreen() {
   const insets = useSafeAreaInsets();
   const tabBarSpace = useTabBarSpace();
   const userId = useSession().user?.id ?? '';
-  const { slug, city, timezone, currency, meta } = useCurrentCity();
+  const { slug, city, timezone, currency } = useCurrentCity();
   const near = useNearMe();
   const offline = useOffline();
   const [filters, setFilters] = useState<EventFilters>(() => filtersFromParams(params));
-  const [segment, setSegment] = useState<Segment>(params.segment === 'places' ? 'places' : 'events');
+  const [segment, setSegment] = useState<Segment>(() => initialSegment(params));
+  /** A kind of place picked in the places view. */
+  const [type, setType] = useState<string | null>(null);
+  const [askedForEvents, setAskedForEvents] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [citySheet, setCitySheet] = useState(false);
   const [appliedAt, setAppliedAt] = useState(params.at);
@@ -72,13 +85,18 @@ export default function ExploreScreen() {
   if (params.at !== appliedAt) {
     setAppliedAt(params.at);
     setFilters(filtersFromParams(params));
-    setSegment(params.segment === 'places' ? 'places' : 'events');
+    setSegment(initialSegment(params));
+    setType(null);
+    setAskedForEvents(false);
   }
+  const choose = (next: Segment) => {
+    setSegment(next);
+    setAskedForEvents(next === 'events');
+  };
 
-  const categories = useMemo<CategoryChip[]>(
-    () => (meta.data?.categories ?? []).map((c) => ({ id: c.id, name: c.names[lang], color: c.color, icon: c.icon })),
-    [meta.data, lang],
-  );
+  const options = useCityOptions(slug, [filters.category, type]);
+  const categories: CategoryChip[] = options.categories.map((c) => ({ id: c.id, name: c.names[lang], color: c.color, icon: c.icon }));
+  const typeChips = placeTypeChips(options.venueTypes, filters.category);
   const today = todayKey(timezone);
   const eventQuery = slug ? toEventQuery(filters, slug, timezone, near.coords) : null;
 
@@ -91,55 +109,76 @@ export default function ExploreScreen() {
   });
 
   const count = activeCount(filters);
-  const filtered = count > 0;
-  // Nothing scheduled yet (production starts this way): show places instead of an empty list.
-  const meanwhile = segment === 'events' && count === (filters.category ? 1 : 0) && events.data?.pages[0]?.items.length === 0;
-  const showEvents = segment === 'events' && !meanwhile;
+  const filtered = count > 0 || type !== null;
+  const { view, nothingScheduled } = exploreView(segment, filters, events.data?.pages[0]?.items.length, askedForEvents);
+  const meanwhile = view !== segment;
+  const showEvents = view === 'events';
 
-  const placeQuery = { city: slug ?? undefined, category: filters.category ?? undefined, ...(near.coords ?? {}), ...(near.coords && filters.radiusKm ? { radiusKm: filters.radiusKm } : {}) };
-  const places = useInfiniteQuery({
-    queryKey: ['explore-places', lang, placeQuery],
-    queryFn: ({ pageParam }) => api.venues.list({ ...placeQuery, cursor: pageParam }),
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last) => last.nextCursor ?? undefined,
-    enabled: !showEvents && Boolean(slug),
-  });
+  const places = usePlaceShowcase(
+    !showEvents && slug
+      ? {
+          city: slug,
+          category: filters.category ?? undefined,
+          type: type ?? undefined,
+          ...(near.coords ?? {}),
+          ...(near.coords && filters.radiusKm ? { radiusKm: filters.radiusKm } : {}),
+        }
+      : null,
+    lang,
+    userId,
+  );
 
-  const list = showEvents ? events : places;
+  const { pictured, rest, pending, hasMore } = places;
   const columns = useColumns();
+  const photoColumns = columns + 1;
 
   const rows = useMemo<Row[]>(() => {
-    const items: Item[] = showEvents
-      ? (events.data?.pages.flatMap((p) => p.items) ?? []).map((event) => ({ key: event.id, event }))
-      : (places.data?.pages.flatMap((p) => p.items) ?? []).map((venue) => ({ key: venue.id, venue }));
     const out: Row[] = [];
-    for (let i = 0; i < items.length; i += columns) out.push({ key: items[i]!.key, items: items.slice(i, i + columns) });
-    if (items.length > 4) out.splice(Math.ceil(4 / columns), 0, { key: 'ad', ad: true });
+    if (showEvents) {
+      const items = events.data?.pages.flatMap((p) => p.items) ?? [];
+      for (let i = 0; i < items.length; i += columns) out.push({ key: items[i]!.id, type: 'events', items: items.slice(i, i + columns) });
+      if (items.length > 4) out.splice(Math.ceil(4 / columns), 0, { key: 'ad', type: 'ad' });
+      return out;
+    }
+    if (pending) return out;
+    for (let i = 0; i < pictured.length; i += photoColumns) out.push({ key: pictured[i]!.id, type: 'photos', places: pictured.slice(i, i + photoColumns) });
+    if (pictured.length > 4) out.splice(Math.ceil(4 / photoColumns), 0, { key: 'ad', type: 'ad' });
+    if (pictured.length && hasMore) out.push({ key: 'more', type: 'more' });
+    if (rest.length) out.push({ key: 'rest', type: 'rest', places: rest, afterPhotos: pictured.length > 0 });
+    if (out.length) out.push({ key: 'all', type: 'all' });
     return out;
-  }, [showEvents, events.data, places.data, columns]);
-
-  const card = (item: Item) =>
-    'event' in item ? (
-      <EventCard event={item.event} surface="explore" onPress={() => openEvent(item.event, 'explore')} testID={`explore-event-${item.event.id}`} />
-    ) : (
-      <VenueCard venue={item.venue} surface="explore" onPress={() => openVenue(item.venue, 'explore')} />
-    );
+  }, [showEvents, events.data, pending, pictured, rest, hasMore, columns, photoColumns]);
 
   const ensureLocation = async () => Boolean(near.coords ?? (await near.request()));
+  const toggleNear = async () => {
+    if (near.coords) return near.clear();
+    if (!(await near.request())) {
+      showToast({ message: t('home.nearMeDenied'), icon: 'location-outline', actionLabel: t('discovery.common.openSettings'), onAction: () => void Linking.openSettings() });
+    }
+  };
   // The map opens with the same choices as the list.
   const openFilteredMap = () =>
     openMap({
-      mode: segment === 'places' ? 'places' : undefined,
+      mode: view === 'places' ? 'places' : undefined,
       category: filters.category ?? undefined,
       when: filters.date ? undefined : (filters.when ?? undefined),
       date: filters.date ?? undefined,
       free: filters.free ? '1' : undefined,
       priceMax: filters.priceMax ?? undefined,
     });
-  const update = (patch: Partial<EventFilters>) => setFilters((f) => ({ ...f, ...patch }));
+  // "All places" (who is going where) keeps the kind, or the kinds of the chosen category.
+  const openAllPlaces = () => openHangouts({ type: type ?? (filters.category ? typeChips.slice(0, 10).map((v) => v.id).join(',') : undefined) });
+  const update = (patch: Partial<EventFilters>) => {
+    if (patch.category !== undefined && patch.category !== filters.category) setType(null);
+    setFilters((f) => ({ ...f, ...patch }));
+  };
+  const clearFilters = () => {
+    setType(null);
+    setFilters(NO_FILTERS);
+  };
   const quick = (when: WhenFilter) => update({ when: filters.when === when && !filters.date ? null : when, date: null });
 
-  const { pulling, refresh } = usePullRefresh(() => (meanwhile ? Promise.all([events.refetch(), places.refetch()]) : list.refetch()));
+  const { pulling, refresh } = usePullRefresh(() => (meanwhile ? Promise.all([events.refetch(), places.refetch()]) : showEvents ? events.refetch() : places.refetch()));
 
   const header = (
     <View style={styles.header}>
@@ -156,79 +195,170 @@ export default function ExploreScreen() {
             <Icon name="chevron-down" size={12} color={colors.violet} />
           </PressableScale>
         </View>
+        <IconButton testID="explore-hangouts" icon="people-outline" label={t('discovery.explore.hangoutsTitle')} onPress={() => openHangouts()} background={colors.surfaceRaised} />
         <IconButton testID="explore-map" icon="map-outline" label={t('discovery.explore.mapTitle')} onPress={openFilteredMap} background={colors.surfaceRaised} />
       </View>
       <View style={styles.pad}>
         <SearchPill label={t('explore.searchPlaceholder', { city: cityDisplayName(city, lang) })} onPress={() => openSearch()} />
       </View>
-      {categories.length ? (
-        <CategoryStrip rows={2} categories={categories} selected={filters.category} onPress={(id) => update({ category: filters.category === id ? null : id })} />
-      ) : null}
-      <View style={[styles.pad, styles.features]}>
-        <Feature icon="people" title={t('discovery.explore.hangoutsTitle')} body={t('discovery.explore.hangoutsBody')} colors={[colors.violet, '#6E57E0']} onPress={() => openHangouts()} />
-        <Feature icon="map" title={t('discovery.explore.mapTitle')} body={t('discovery.explore.mapBody')} colors={['#2F9E8F', '#1F6F65']} onPress={openFilteredMap} />
-      </View>
+      {categories.length ? <CategoryTiles categories={categories} selected={filters.category} onSelect={(category) => update({ category })} /> : null}
       <View style={styles.pad}>
         <SegmentedControl
           accessibilityLabel={t('discovery.explore.segment')}
           segments={[
-            { value: 'events', label: t('explore.events') },
             { value: 'places', label: t('explore.places') },
+            { value: 'events', label: t('explore.events') },
           ]}
-          value={segment}
-          onChange={setSegment}
+          value={view}
+          onChange={choose}
         />
       </View>
+      {meanwhile ? (
+        <View style={styles.pad}>
+          <View testID="explore-showing-places" style={[styles.notice, { backgroundColor: colors.violetSoft }]}>
+            <View style={styles.noticeLine} accessible accessibilityLiveRegion="polite">
+              <Icon name="information-circle-outline" size={20} color={colors.violet} />
+              <Text variant="bodyStrong" style={styles.flex}>
+                {t(filters.category ? 'explore.showingPlacesInCategory' : 'explore.showingPlaces')}
+              </Text>
+            </View>
+            <Button testID="explore-back-to-events" size="md" variant="secondary" icon="arrow-undo-outline" label={t('explore.backToEvents')} onPress={() => choose('events')} />
+          </View>
+        </View>
+      ) : null}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-        <Chip
-          testID="explore-filters"
-          icon="options-outline"
-          label={count ? t('discovery.common.filtersCount', { count }) : t('discovery.common.filters')}
-          selected={count > 0}
-          onPress={() => setSheet(true)}
-        />
-        {segment === 'events' ? (
+        {showEvents ? (
           <>
+            <Chip
+              testID="explore-filters"
+              icon="options-outline"
+              label={count ? t('discovery.common.filtersCount', { count }) : t('discovery.common.filters')}
+              selected={count > 0}
+              onPress={() => setSheet(true)}
+            />
             {filters.date ? <Chip icon="close" label={dateParts(filters.date, lang).long} selected onPress={() => update({ date: null })} /> : null}
             <Chip testID="explore-today" label={t('common.today')} selected={!filters.date && filters.when === 'today'} onPress={() => quick('today')} />
             <Chip label={t('common.tomorrow')} selected={!filters.date && filters.when === 'tomorrow'} onPress={() => quick('tomorrow')} />
             <Chip label={t('common.weekend')} selected={!filters.date && filters.when === 'weekend'} onPress={() => quick('weekend')} />
             <Chip label={t('discovery.explore.free')} selected={filters.free} onPress={() => update({ free: !filters.free, priceMax: null })} />
           </>
-        ) : null}
-        {filtered ? <Chip icon="refresh" label={t('discovery.explore.clearFilters')} onPress={() => setFilters(NO_FILTERS)} /> : null}
+        ) : (
+          <>
+            <Chip
+              testID="explore-near"
+              icon={near.coords ? 'close-circle' : 'navigate-outline'}
+              label={near.busy ? t('common.loading') : near.coords ? t('discovery.home.nearOn') : t('discovery.home.near')}
+              selected={Boolean(near.coords)}
+              onPress={() => void toggleNear()}
+            />
+            {typeChips.length > 1 ? (
+              <>
+                <Chip testID="explore-type-all" label={t('discovery.explore.allTypes')} selected={!type} onPress={() => setType(null)} />
+                {typeChips.map((v) => (
+                  <Chip key={v.id} testID={`explore-type-${v.id}`} label={v.names[lang]} icon={apiIcon(v.icon)} selected={type === v.id} onPress={() => setType(type === v.id ? null : v.id)} />
+                ))}
+              </>
+            ) : null}
+          </>
+        )}
+        {filtered ? <Chip icon="refresh" label={t('discovery.explore.clearFilters')} onPress={clearFilters} /> : null}
       </ScrollView>
-      {meanwhile ? (
-        <View style={styles.pad}>
-          <Text variant="section" accessibilityRole="header">
-            {t('explore.noneYetTitle')}
-          </Text>
-          <Text variant="secondary" tone="secondary">
-            {t('explore.noneYetBody')}
-          </Text>
-        </View>
-      ) : null}
     </View>
   );
 
-  const empty =
-    list.isPending && !offline ? (
+  const offlineState = <EmptyState illustration="offline" title={t('discovery.common.offlineTitle')} body={t('discovery.common.offlineBody')} actionLabel={t('common.retry')} onAction={refresh} />;
+  const emptyEvents =
+    events.isPending && !offline ? (
       <CardSkeletons />
-    ) : list.isError || (list.isPending && offline) ? (
+    ) : events.isError || (events.isPending && offline) ? (
       offline ? (
-        <EmptyState illustration="offline" title={t('discovery.common.offlineTitle')} body={t('discovery.common.offlineBody')} actionLabel={t('common.retry')} onAction={refresh} />
+        offlineState
       ) : (
         <ErrorState title={t('explore.errorTitle')} onRetry={refresh} />
+      )
+    ) : nothingScheduled && !filters.category ? (
+      <EmptyState illustration="no-events" title={t('explore.noneYetTitle')} body={t('explore.noneYetBody')} actionLabel={t('explore.showPlaces')} onAction={() => choose('places')} />
+    ) : (
+      <EmptyState
+        illustration={filtered ? 'no-results' : 'no-events'}
+        title={t('explore.emptyTitle')}
+        body={t('explore.emptyBody')}
+        actionLabel={filtered ? t('discovery.explore.clearFilters') : t('discovery.explore.hangoutsTitle')}
+        onAction={filtered ? clearFilters : () => openHangouts()}
+      />
+    );
+  const emptyPlaces =
+    places.pending && !offline && !places.failed ? (
+      <PhotoSkeletons columns={photoColumns} />
+    ) : places.failed || (places.pending && offline) ? (
+      offline ? (
+        offlineState
+      ) : (
+        <ErrorState title={t('discovery.hangouts.errorTitle')} onRetry={refresh} />
       )
     ) : (
       <EmptyState
         illustration={filtered ? 'no-results' : 'no-events'}
-        title={segment === 'events' ? t('explore.emptyTitle') : t('explore.placesEmptyTitle')}
-        body={segment === 'events' ? t('explore.emptyBody') : t('explore.placesEmptyBody')}
-        actionLabel={filtered ? t('discovery.explore.clearFilters') : t('discovery.explore.hangoutsTitle')}
-        onAction={filtered ? () => setFilters(NO_FILTERS) : () => openHangouts()}
+        title={t('explore.placesEmptyTitle')}
+        body={t('explore.placesEmptyBody')}
+        actionLabel={filtered ? t('discovery.explore.clearFilters') : t('discovery.explore.seeEvents')}
+        onAction={filtered ? clearFilters : () => choose('events')}
       />
     );
+
+  const renderRow = ({ item, index }: { item: Row; index: number }) => {
+    switch (item.type) {
+      case 'ad':
+        return <AdSlot kind="native" style={styles.ad} />;
+      case 'events':
+        return (
+          <Entrance index={index} style={columns > 1 ? [styles.item, styles.grid] : styles.item}>
+            {Array.from({ length: columns }, (_, i) => {
+              const event = item.items[i];
+              return (
+                <View key={event?.id ?? `gap-${i}`} style={styles.flex}>
+                  {event ? <EventCard event={event} surface="explore" onPress={() => openEvent(event, 'explore')} testID={`explore-event-${event.id}`} /> : null}
+                </View>
+              );
+            })}
+          </Entrance>
+        );
+      case 'photos':
+        return (
+          <Entrance index={index} style={[styles.photoRow, places.stale && styles.stale]}>
+            {Array.from({ length: photoColumns }, (_, i) => {
+              const place = item.places[i];
+              return (
+                <View key={place?.id ?? `gap-${i}`} style={styles.photo}>
+                  {place ? <PlacePhotoCard place={place} surface="explore" /> : null}
+                </View>
+              );
+            })}
+          </Entrance>
+        );
+      case 'more':
+        return (
+          <View style={styles.more}>
+            <Button testID="explore-load-more" size="md" variant="secondary" label={t('discovery.explore.loadMore')} loading={places.loadingMore} onPress={places.loadMore} />
+          </View>
+        );
+      case 'rest':
+        return (
+          <View style={[styles.rest, places.stale && styles.stale]}>
+            <SectionHeader title={item.afterPhotos ? t('discovery.explore.morePlaces') : t('explore.places')} />
+            <View style={styles.pad}>
+              <PlaceRows places={item.places} surface="explore" />
+            </View>
+          </View>
+        );
+      case 'all':
+        return (
+          <View style={styles.more}>
+            <Button testID="explore-all-places" size="md" variant="ghost" icon="people-outline" label={t('discovery.explore.allPlaces')} onPress={openAllPlaces} />
+          </View>
+        );
+    }
+  };
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
@@ -243,38 +373,26 @@ export default function ExploreScreen() {
             scrollEventThrottle={16}
             keyboardShouldPersistTaps="handled"
             ListHeaderComponent={header}
-            ListEmptyComponent={empty}
+            ListEmptyComponent={showEvents ? emptyEvents : emptyPlaces}
             ListFooterComponent={
               <View>
-                <PageFooter
-                  show={rows.length > 0}
-                  loading={list.isFetchingNextPage}
-                  failed={list.isFetchNextPageError}
-                  hasMore={Boolean(list.hasNextPage)}
-                  onRetry={() => void list.fetchNextPage()}
-                />
+                {showEvents ? (
+                  <PageFooter
+                    show={rows.length > 0}
+                    loading={events.isFetchingNextPage}
+                    failed={events.isFetchNextPageError}
+                    hasMore={Boolean(events.hasNextPage)}
+                    onRetry={() => void events.fetchNextPage()}
+                  />
+                ) : null}
                 {rows.length > 0 ? <AdSlot kind="banner" /> : null}
               </View>
             }
-            renderItem={({ item, index }: { item: Row; index: number }) =>
-              'ad' in item ? (
-                <AdSlot kind="native" style={styles.ad} />
-              ) : (
-                <Entrance index={index} style={columns > 1 ? [styles.item, styles.grid] : styles.item}>
-                  {columns > 1
-                    ? Array.from({ length: columns }, (_, i) => (
-                        <View key={item.items[i]?.key ?? `gap-${i}`} style={styles.flex}>
-                          {item.items[i] ? card(item.items[i]) : null}
-                        </View>
-                      ))
-                    : card(item.items[0]!)}
-                </Entrance>
-              )
-            }
+            renderItem={renderRow}
             onViewableItemsChanged={onViewable}
             viewabilityConfig={viewability}
             onEndReached={() => {
-              if (list.hasNextPage && !list.isFetchingNextPage && !list.isFetchNextPageError) void list.fetchNextPage();
+              if (showEvents && events.hasNextPage && !events.isFetchingNextPage && !events.isFetchNextPageError) void events.fetchNextPage();
             }}
             onEndReachedThreshold={0.6}
             initialNumToRender={4}
@@ -292,7 +410,7 @@ export default function ExploreScreen() {
         today={today}
         currency={currency}
         ensureLocation={ensureLocation}
-        onApply={setFilters}
+        onApply={update}
         onClose={() => setSheet(false)}
       />
       <CitySheet visible={citySheet} onClose={() => setCitySheet(false)} />
@@ -300,21 +418,20 @@ export default function ExploreScreen() {
   );
 }
 
-function Feature({ icon, title, body, colors, onPress }: { icon: IconName; title: string; body: string; colors: [string, string]; onPress: () => void }) {
+/** Two rows of card shapes while the gallery loads. */
+function PhotoSkeletons({ columns }: { columns: number }) {
   return (
-    <Animated.View entering={FadeIn.duration(220)} style={styles.feature}>
-      <PressableScale kind="card" haptic="tick" onPress={onPress} accessibilityLabel={`${title}. ${body}`}>
-        <LinearGradient colors={colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.featureBody}>
-          <Icon name={icon} size={24} color="#FFFFFF" />
-          <Text variant="subsection" style={styles.white}>
-            {title}
-          </Text>
-          <Text variant="caption" style={styles.white} numberOfLines={2}>
-            {body}
-          </Text>
-        </LinearGradient>
-      </PressableScale>
-    </Animated.View>
+    <View style={styles.skeletons}>
+      {[0, 1].map((row) => (
+        <View key={row} style={styles.photoRow}>
+          {Array.from({ length: columns }, (_, i) => (
+            <View key={i} style={styles.photo}>
+              <Skeleton height="100%" radius={22} />
+            </View>
+          ))}
+        </View>
+      ))}
+    </View>
   );
 }
 
@@ -322,15 +439,19 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1 },
   header: { gap: space[4], paddingBottom: space[4] },
-  titleRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space[4], paddingTop: space[2] },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[4], paddingTop: space[2] },
   cityLink: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, alignSelf: 'flex-start' },
   pad: { paddingHorizontal: space[4] },
-  features: { flexDirection: 'row', gap: space[3] },
-  feature: { flex: 1 },
-  featureBody: { borderRadius: radius.card, padding: space[3], gap: 2, minHeight: 104 },
-  white: { color: '#FFFFFF' },
   chips: { paddingHorizontal: space[4], gap: space[2] },
+  notice: { borderRadius: radius.card, padding: space[3], gap: space[2] },
+  noticeLine: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   item: { paddingHorizontal: space[4], paddingBottom: space[5] },
   grid: { flexDirection: 'row', alignItems: 'flex-start', gap: space[4] },
+  photoRow: { flexDirection: 'row', gap: space[3], paddingHorizontal: space[4], paddingBottom: space[3] },
+  photo: { flex: 1, aspectRatio: 4 / 5 },
+  skeletons: { gap: 0 },
+  stale: { opacity: 0.5 },
+  more: { paddingHorizontal: space[4], paddingBottom: space[4] },
+  rest: { paddingTop: space[3], paddingBottom: space[3] },
   ad: { marginHorizontal: space[4], marginBottom: space[5] },
 });

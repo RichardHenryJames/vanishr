@@ -9,13 +9,21 @@ export const discoveryHi: typeof discoveryEn = {
     title: 'अपना शहर चुनिए', change: '{city}. शहर बदलें', selected: 'चुना हुआ', soonBadge: 'जल्द आ रहा है',
   },
   home: {
-    near: 'मेरे आस-पास', nearOn: 'आपके पास', today: 'आज', weekend: 'वीकेंड', hangouts: 'अड्डे', map: 'नक्शा',
-    slide: '{title}, {total} में से {index}', going: 'मैं जा रहा/रही हूँ', goingDone: 'जा रहे हैं', curatedTitle: 'चुनिंदा सुझाव',
+    near: 'मेरे आस-पास', nearOn: 'आपके पास', today: 'आज', weekend: 'वीकेंड', map: 'नक्शा', spotlight: 'आपके लिए खास',
+    heading: {
+      morning: 'आज सुबह {city} में', afternoon: 'आज दोपहर {city} में', evening: 'आज शाम {city} में',
+      tonight: 'आज रात {city} में', weekend: 'इस वीकेंड {city} में',
+    },
+    going: 'मैं जा रहा/रही हूँ', goingDone: 'जा रहे हैं', planIt: 'प्लान बनाएँ', ideasTitle: 'आपके लिए आइडिया',
+    comingUp: 'आगे क्या है', startSomething: 'कुछ शुरू कीजिए', startPlan: 'अपना प्लान बनाइए',
+    startPlanHint: 'जगह और दिन तय कीजिए, फिर दोस्तों को बुला लीजिए।', placesToTry: 'आसपास और भी',
+    surprise: 'कुछ भी दिखाएँ', surpriseTitle: 'ये कैसा रहेगा?', surpriseAnother: 'कुछ और दिखाएँ',
     friendsToo_one: '{count} दोस्त भी', friendsToo_other: '{count} दोस्त भी', yourPlan: 'आपका प्लान',
     explore: 'और खोजें',
   },
   explore: {
-    hangoutsTitle: 'अड्डे', hangoutsBody: 'देखिए लोग कहाँ जा रहे हैं', mapTitle: 'नक्शा', mapBody: 'आपके आस-पास क्या चल रहा है',
+    hangoutsTitle: 'अड्डे', mapTitle: 'नक्शा', allTypes: 'सब कुछ', loadMore: 'और दिखाएँ', morePlaces: 'और जगहें',
+    seeEvents: 'इवेंट देखें', allPlaces: 'सारी जगहें',
     clearFilters: 'फ़िल्टर हटाएँ', pickDate: 'तारीख़ चुनें', free: 'मुफ़्त', segment: 'इवेंट या जगहें दिखाएँ',
   },
   filters: {
@@ -37,7 +45,7 @@ export const discoveryHi: typeof discoveryEn = {
   },
   map: {
     title: 'नक्शा', events: 'इवेंट', places: 'जगहें', showList: 'सूची में देखें', showMap: 'नक्शा देखें', searchArea: 'इस इलाक़े में खोजें',
-    locate: 'मेरी जगह दिखाएँ', zoomIn: 'ज़ूम इन', zoomOut: 'ज़ूम आउट', attribution: '© OpenStreetMap योगदानकर्ता · OpenFreeMap',
+    locate: 'मेरी जगह दिखाएँ', zoomIn: 'ज़ूम इन', zoomOut: 'ज़ूम आउट',
     attributionHint: 'नक्शे के डेटा का श्रेय देखें', truncated: 'सबसे ख़ास {count} दिख रहे हैं। और देखने के लिए ज़ूम करें।',
     emptyTitle: 'इस इलाक़े में कुछ नहीं', emptyBody: 'नक्शा खिसकाएँ या फ़िल्टर बदलें।', failedTitle: 'नक्शा लोड नहीं हो पाया', loading: 'जगहें ढूँढ रहे हैं…',
     foundEvents_one: '{count} इवेंट', foundEvents_other: '{count} इवेंट', foundPlaces_one: '{count} जगह', foundPlaces_other: '{count} जगहें',
@@ -51,7 +59,7 @@ export const discoveryHi: typeof discoveryEn = {
     seeEveryone: 'सब देखें', readMore: 'पूरा पढ़ें', readLess: 'कम दिखाएँ', photos: 'तस्वीरें', photo: '{total} में से तस्वीर {index}', location: 'पता',
     similar: 'आपको ये भी पसंद आ सकते हैं', listedBy: '{name} की लिस्टिंग', checkedOn: '{date} को जाँचा गया', report: 'इस इवेंट की शिकायत करें',
     cancelledTitle: 'यह इवेंट रद्द हो गया है', completedTitle: 'यह इवेंट हो चुका है', pendingTitle: 'जाँच बाक़ी है। अभी सिर्फ़ आप और मॉडरेटर इसे देख सकते हैं।',
-    suggestionNote: 'यह एक सुझाव है, पक्का इवेंट नहीं। जाने से पहले जानकारी जाँच लें।', sampleNote: 'यह सिर्फ़ नमूना इवेंट है, असली नहीं।',
+    suggestionNote: 'यह बस एक आइडिया है, पक्का इवेंट नहीं। जाने से पहले जानकारी जाँच लें।', sampleNote: 'यह सिर्फ़ नमूना इवेंट है, असली नहीं।',
     planWithFriends: 'दोस्तों के साथ प्लान बनाएँ', unlisted: 'निजी लिंक: जिसके पास लिंक है वही देख सकता है।',
     invite: 'दोस्तों को बुलाएँ', invited: 'न्योते भेज दिए', chat: 'इवेंट चैट',
   },
@@ -68,7 +76,7 @@ export const discoveryHi: typeof discoveryEn = {
   },
   venue: {
     goingWeek_one: 'इस हफ़्ते {count} व्यक्ति जा रहा है', goingWeek_other: 'इस हफ़्ते {count} लोग जा रहे हैं', events: 'यहाँ होने वाले इवेंट', hours: 'खुलने का समय',
-    hoursSource: 'OpenStreetMap से, हो सकता है पुराना हो', about: 'इस जगह के बारे में', instagram: 'Instagram', report: 'इस जगह की शिकायत करें',
+    hoursOutdated: 'हो सकता है पुराना हो', about: 'इस जगह के बारे में', instagram: 'Instagram', report: 'इस जगह की शिकायत करें',
     sampleNote: 'यह सिर्फ़ नमूना जगह है।', runBy: 'इन्हें संभालते हैं', mapData: 'जगह की जानकारी: {credit}',
     addPhoto: 'फ़ोटो जोड़ें', addPhotoHint: 'यहाँ आपकी खींची असली फ़ोटो लगाएँ। किसी और का चेहरा पास से न दिखे।', photoAdded: 'आपकी फ़ोटो लग गई। धन्यवाद!',
     reportPhoto: 'इस फ़ोटो की शिकायत करें',

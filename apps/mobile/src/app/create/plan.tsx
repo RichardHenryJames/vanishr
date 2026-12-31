@@ -19,7 +19,7 @@ import { TextField } from '@/ui/TextField';
 import { Icon, type IconName } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
 import { showToast } from '@/ui/Toast';
-import { cardWhen, dateParts } from '@/util/dates';
+import { cardWhen, dateParts, deviceTimeZone } from '@/util/dates';
 import { haptics } from '@/util/haptics';
 import { onFlowCompleted } from '@/ads/ads';
 import { keys } from '@/features/social/kit/keys';
@@ -76,7 +76,7 @@ function PlanForm({ existing, venueId, eventId, date }: { existing: PlanDetail |
   const user = useSession().user;
   const citySlug = prefs.use((s) => s.citySlug) ?? user?.citySlug ?? null;
   const city = meta.data?.cities.find((c) => c.slug === (existing?.city?.slug ?? citySlug)) ?? null;
-  const timezone = existing?.timeZone ?? city?.timezone ?? 'Asia/Kolkata';
+  const timezone = existing?.timeZone ?? city?.timezone ?? deviceTimeZone();
 
   const venue = useQuery({ queryKey: ['venue', venueId], queryFn: () => api.venues.get(venueId!), enabled: Boolean(venueId) && !existing });
   const event = useQuery({ queryKey: ['event', 'id', eventId], queryFn: () => api.events.get(eventId!), enabled: Boolean(eventId) && !existing });

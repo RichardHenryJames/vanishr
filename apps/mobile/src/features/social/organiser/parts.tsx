@@ -10,7 +10,7 @@ export function OrganizerLogo({ organizer, size = 56 }: { organizer: Pick<Organi
   const { colors } = useTheme();
   return (
     <View style={[styles.logo, { width: size, height: size, borderRadius: size / 4, backgroundColor: colors.violetSoft }]} accessible accessibilityRole="image" accessibilityLabel={organizer.name}>
-      {organizer.logo ? <Img image={organizer.logo} size="sm" style={StyleSheet.absoluteFill} showCredit={false} /> : <Icon name="megaphone" size={size * 0.45} />}
+      {organizer.logo ? <Img image={organizer.logo} size="sm" style={StyleSheet.absoluteFill} /> : <Icon name="megaphone" size={size * 0.45} />}
     </View>
   );
 }

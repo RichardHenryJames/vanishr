@@ -1,6 +1,9 @@
 import { QueryClient } from '@tanstack/react-query';
 import { ApiError } from '@irl/shared';
 
+/** Reference data (/v1/meta: cities, categories, venue types, flags) rarely changes; user data keeps the short default. */
+export const STATIC_STALE_MS = 60 * 60_000;
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

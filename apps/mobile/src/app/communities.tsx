@@ -4,7 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { radius, space, type CommunitySummary } from '@irl/shared';
 import { api } from '@/api/client';
-import { useMeta } from '@/api/meta';
+import { useCityOptions, useMeta, useShownImage } from '@/api/meta';
 import { useSession } from '@/auth/session';
 import { requireSignIn } from '@/auth/gate';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -34,31 +34,35 @@ import { usePickerCity } from '@/features/social/kit/pickers';
 function YourCommunities({ communities }: { communities: CommunitySummary[] }) {
   const { colors } = useTheme();
   const { t } = useT();
+  const shown = useShownImage();
   return (
     <View style={styles.yours}>
       <Text variant="subsection" style={styles.pad} accessibilityRole="header">
         {t('social.community.yours')}
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.rail}>
-        {communities.map((c, i) => (
-          <Entrance key={c.id} index={i} from="right">
-            <PressableScale kind="card" onPress={() => go(paths.community(c.citySlug, c.slug))} accessibilityLabel={c.name} style={styles.mine}>
-              <View style={[styles.round, { borderColor: c.me?.status === 'pending' ? colors.borderStrong : colors.accent }]}>
-                <View style={styles.roundInner}>
-                  {c.cover ? <Img image={c.cover} size="sm" style={StyleSheet.absoluteFill} showCredit={false} /> : <PlaceArt seed={c.id} categoryId={c.category?.id} style={StyleSheet.absoluteFill} />}
+        {communities.map((c, i) => {
+          const cover = shown(c.cover);
+          return (
+            <Entrance key={c.id} index={i} from="right">
+              <PressableScale kind="card" onPress={() => go(paths.community(c.citySlug, c.slug))} accessibilityLabel={c.name} style={styles.mine}>
+                <View style={[styles.round, { borderColor: c.me?.status === 'pending' ? colors.borderStrong : colors.accent }]}>
+                  <View style={styles.roundInner}>
+                    {cover ? <Img image={cover} size="sm" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={c.id} categoryId={c.category?.id} style={StyleSheet.absoluteFill} />}
+                  </View>
                 </View>
-              </View>
-              <Text variant="caption" align="center" numberOfLines={2}>
-                {c.name}
-              </Text>
-              {c.me?.status === 'pending' ? (
-                <Text variant="caption" tone="tertiary" align="center" numberOfLines={1}>
-                  {t('social.community.requested')}
+                <Text variant="caption" align="center" numberOfLines={2}>
+                  {c.name}
                 </Text>
-              ) : null}
-            </PressableScale>
-          </Entrance>
-        ))}
+                {c.me?.status === 'pending' ? (
+                  <Text variant="caption" tone="tertiary" align="center" numberOfLines={1}>
+                    {t('social.community.requested')}
+                  </Text>
+                ) : null}
+              </PressableScale>
+            </Entrance>
+          );
+        })}
       </ScrollView>
     </View>
   );
@@ -74,6 +78,7 @@ export default function Communities() {
   const [category, setCategory] = useState<string | null>(params.category ?? null);
   const q = useDebounced(text.trim());
   const citySlug = city?.slug ?? null;
+  const { categories } = useCityOptions(citySlug, [category]);
 
   const list = useInfinitePage(keys.communities(citySlug, q, category), (cursor) => api.communities.list({ city: citySlug ?? undefined, q: q || undefined, category: category ?? undefined, cursor }), {
     enabled: Boolean(citySlug) || meta.isError,
@@ -98,7 +103,7 @@ export default function Communities() {
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
           <Chip label={t('common.all')} selected={!category} onPress={() => setCategory(null)} />
-          {meta.data?.categories.map((c) => (
+          {categories.map((c) => (
             <Chip key={c.id} label={c.names[lang]} icon={categoryIcon(c.icon)} selected={category === c.id} onPress={() => setCategory(category === c.id ? null : c.id)} />
           ))}
         </ScrollView>

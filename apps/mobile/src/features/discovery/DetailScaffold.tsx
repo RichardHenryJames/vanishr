@@ -14,7 +14,7 @@ import { useT } from '@/i18n/useT';
 import { useReducedMotionPref } from '@/motion/useMotion';
 import { Text } from '@/ui/Text';
 import { IconButton } from '@/ui/IconButton';
-import { CreditInset } from '@/ui/Img';
+import { CreditInset } from '@/ui/Credit';
 import { GlassFill, GlassTargetContext } from '@/ui/Glass';
 import { centred, maxWidths } from '@/ui/layout';
 

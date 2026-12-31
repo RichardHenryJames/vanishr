@@ -5,11 +5,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { radius, space, type GoingWindow, type VenueGoing, type VenueSummary, type Visibility3 } from '@irl/shared';
 import { api } from '@/api/client';
-import { useVenueTypeName } from '@/api/meta';
+import { useShownImage, useVenueTypeName } from '@/api/meta';
 import { useSession } from '@/auth/session';
 import { track } from '@/analytics/track';
 import { maybeAskForPush } from '@/push/push';
 import { applyGoing } from '@/going/useVenueGoing';
+import { forgetQuickGoing } from '@/going/useQuickGoing';
 import { DateStrip } from '@/going/DateStrip';
 import { VisibilitySheet, VISIBILITY_ICONS } from '@/going/VisibilitySheet';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -23,7 +24,7 @@ import { Button } from '@/ui/Button';
 import { TextField } from '@/ui/TextField';
 import { Skeleton } from '@/ui/Skeleton';
 import { AvatarStack } from '@/ui/Avatar';
-import { dateParts, upcomingDates } from '@/util/dates';
+import { dateParts, deviceTimeZone, upcomingDates } from '@/util/dates';
 import { haptics } from '@/util/haptics';
 import { keys } from '@/features/social/kit/keys';
 import { failToast, fieldErrors } from '@/features/social/kit/errors';
@@ -77,11 +78,13 @@ function GoingForm() {
 
   const paramVenue = useQuery({ queryKey: ['venue', params.venueId], queryFn: () => api.venues.get(params.venueId!), enabled: Boolean(params.venueId) });
   const venue: VenueSummary | null = picked ?? paramVenue.data ?? null;
+  const shown = useShownImage();
+  const cover = shown(venue?.cover);
   const venueId = venue?.id;
   const queryKey = ['venueGoing', venueId, 'create'];
   const going = useQuery({ queryKey, queryFn: () => api.venues.going(venueId!, { days: 30 }), enabled: Boolean(venueId) });
 
-  const timezone = going.data?.timezone ?? 'Asia/Kolkata';
+  const timezone = going.data?.timezone ?? deviceTimeZone();
   const today = upcomingDates(1, timezone)[0]!;
   const days = going.data?.days ?? [];
   const day = days.find((d) => d.date === draft.date) ?? days[0];
@@ -102,8 +105,11 @@ function GoingForm() {
     },
     onSuccess: (data) => {
       client.setQueryData(queryKey, data);
+      forgetQuickGoing(venueId!);
       void client.invalidateQueries({ queryKey: ['venueGoing', venueId] });
       void client.invalidateQueries({ queryKey: ['me', 'going'] });
+      void client.invalidateQueries({ queryKey: ['home'] });
+      void client.invalidateQueries({ queryKey: ['hangouts'] });
       track('going_set', { entityType: 'venue', entityId: venueId });
       void maybeAskForPush();
     },
@@ -120,7 +126,10 @@ function GoingForm() {
     onMutate: () => setDone((d) => (d ? { ...d, removed: true } : d)),
     onSuccess: (data) => {
       client.setQueryData(queryKey, data);
+      forgetQuickGoing(venueId!);
       void client.invalidateQueries({ queryKey: keys.myGoing('upcoming') });
+      void client.invalidateQueries({ queryKey: ['home'] });
+      void client.invalidateQueries({ queryKey: ['hangouts'] });
       track('going_cleared', { entityType: 'venue', entityId: venueId });
       haptics.toggle();
     },
@@ -185,7 +194,7 @@ function GoingForm() {
         {venue ? (
           <View style={[styles.venue, { backgroundColor: colors.surfaceRaised }]}>
             <View style={styles.thumb}>
-              {venue.cover ? <Img image={venue.cover} size="sm" style={StyleSheet.absoluteFill} showCredit={false} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} style={StyleSheet.absoluteFill} />}
+              {cover ? <Img image={cover} size="sm" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={venue.id} venueType={venue.venueType} style={StyleSheet.absoluteFill} />}
             </View>
             <View style={styles.flex}>
               <Text variant="bodyStrong" numberOfLines={2}>
@@ -194,11 +203,6 @@ function GoingForm() {
               <Text variant="caption" tone="secondary" numberOfLines={1}>
                 {[typeName(venue.venueType), venue.locality].filter(Boolean).join(' · ')}
               </Text>
-              {venue.attribution ? (
-                <Text variant="caption" tone="tertiary" numberOfLines={1}>
-                  {venue.attribution}
-                </Text>
-              ) : null}
             </View>
             <Button label={t('social.common.change')} variant="ghost" size="md" onPress={() => setPicking(true)} />
           </View>

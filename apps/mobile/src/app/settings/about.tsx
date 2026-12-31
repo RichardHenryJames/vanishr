@@ -8,6 +8,7 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, space } from '@irl/shared';
 import { isDevSurface } from '@/config/env';
+import { openLegal } from '@/features/shell/openLegal';
 import { localeTag } from '@/i18n';
 import { useT } from '@/i18n/useT';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -114,6 +115,10 @@ export default function About() {
           ))}
         </Section>
         <Button label={t('about.copyDetails')} variant="ghost" size="md" icon="copy-outline" onPress={() => void copy()} style={styles.copy} />
+
+        <Section>
+          <ListRow testID="about-credits" icon="images-outline" title={t('about.credits')} onPress={() => void openLegal('credits')} />
+        </Section>
 
         {isDevSurface ? (
           <Section title={t('about.debugSection')}>

@@ -30,6 +30,7 @@ import { showToast } from '@/ui/Toast';
 import { haptics } from '@/util/haptics';
 import { shareLink } from '@/util/share';
 import { keys } from '@/features/social/kit/keys';
+import { forgetQuickGoing } from '@/going/useQuickGoing';
 import { go, paths } from '@/features/social/kit/nav';
 import { errorText, failToast } from '@/features/social/kit/errors';
 import { ActionSheet, useConfirm, type SheetAction } from '@/features/social/kit/actions';
@@ -136,7 +137,10 @@ function OwnProfile({ me }: { me: Me }) {
       return { previous };
     },
     onSuccess: (_d, plan) => {
+      forgetQuickGoing(plan.venue.id);
       void client.invalidateQueries({ queryKey: ['venueGoing', plan.venue.id] });
+      void client.invalidateQueries({ queryKey: ['home'] });
+      void client.invalidateQueries({ queryKey: ['hangouts'] });
       track('going_cleared', { entityType: 'venue', entityId: plan.venue.id });
       showToast({ message: t('social.going.removed'), icon: 'checkmark-circle' });
     },

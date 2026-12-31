@@ -10,9 +10,9 @@ import { Text } from '@/ui/Text';
 import { Icon, type IconName } from '@/ui/Icon';
 import { eventWhen } from '@/util/dates';
 
-export function priceText(isFree: boolean, min: number | null, max: number | null, currency: string, lang: Lang, freeLabel: string): string {
+export function priceText(isFree: boolean, min: number | null, max: number | null, currency: string | undefined, lang: Lang, freeLabel: string): string {
   if (isFree) return freeLabel;
-  const money = (v: number) => new Intl.NumberFormat(localeTag(lang), { style: 'currency', currency, maximumFractionDigits: 0 }).format(v);
+  const money = (v: number) => new Intl.NumberFormat(localeTag(lang), { style: currency ? 'currency' : 'decimal', currency, maximumFractionDigits: 0 }).format(v);
   if (min === null && max === null) return '';
   if (min !== null && max !== null && max !== min) return `${money(min)} – ${money(max)}`;
   return money(min ?? max!);

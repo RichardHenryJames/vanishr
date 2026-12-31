@@ -59,3 +59,22 @@ export function activeCount(filters: EventFilters): number {
   return [filters.when || filters.date, filters.category, filters.free || filters.priceMax !== null, filters.radiusKm !== null, filters.sort !== 'relevance'].filter(Boolean)
     .length;
 }
+
+export type ExploreSegment = 'events' | 'places';
+
+/** Explore opens on places, photo first, unless the link asks for events or for something dated or priced. */
+export function initialSegment(params: { segment?: string; when?: string; date?: string; free?: string; priceMax?: string }): ExploreSegment {
+  if (params.segment === 'places' || params.segment === 'events') return params.segment;
+  return params.when || params.date || params.free || params.priceMax ? 'events' : 'places';
+}
+
+/**
+ * Events asked for by a link fall back to places while nothing is scheduled (production starts this way), but not once the
+ * person has asked for events. `found` is the size of the first page of events, undefined until it arrives.
+ */
+export function exploreView(segment: ExploreSegment, filters: EventFilters, found: number | undefined, askedForEvents: boolean) {
+  // A category alone still counts: places can be filtered by it too.
+  const nothingScheduled = found === 0 && activeCount(filters) === (filters.category ? 1 : 0);
+  const view: ExploreSegment = segment === 'events' && nothingScheduled && !askedForEvents ? 'places' : segment;
+  return { view, nothingScheduled };
+}

@@ -6,6 +6,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useQuery } from '@tanstack/react-query';
 import { dayLabel, eventPath, formatEventWhen, priceText, radius, space, type EventCard as Event, type EventDetail } from '@irl/shared';
 import { api, ApiError } from '@/api/client';
+import { useShownImage } from '@/api/meta';
 import { queryClient } from '@/api/queryClient';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
@@ -24,6 +25,7 @@ import { Badge } from '@/ui/Badge';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { AvatarStack } from '@/ui/Avatar';
+import { CreditButton } from '@/ui/Credit';
 import { Skeleton } from '@/ui/Skeleton';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { showToast } from '@/ui/Toast';
@@ -130,13 +132,16 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
 
   const publicLink = usePublicUrl();
   const url = event?.shareUrl || publicLink(eventPath(card.citySlug, card.slug));
+  const shown = useShownImage();
+  const photos = event?.images.filter(shown) ?? [];
   const open = card.status === 'published';
   const when = formatEventWhen(card.startsAt, card.timezone, lang, card.endsAt);
   const relative = card.startsAt ? dayLabel(card.startsAt, card.timezone, lang) : null;
   const venueName = card.venue?.name ?? card.locationName;
   const location = card.location ?? event?.venueDetail?.location ?? null;
   const distance = distanceText(card.distanceKm);
-  const attribution = event?.venueDetail?.attribution;
+  // Ideas come from our own list ("IRL Around curated suggestions"): not worth naming.
+  const source = card.confidence === 'suggestion' ? null : event?.source;
   const booking = event?.bookingUrl && event.bookingUrl.startsWith('https://') ? event.bookingUrl : null;
   const description = event?.description?.trim() ?? '';
   const long = description.length > 260 || description.split('\n').length > 6;
@@ -187,7 +192,8 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
         heroHeight={Math.min(400, Math.round(screenHeight * 0.52))}
         hero={
           <Animated.View {...sharedCover('event', card.id)} style={StyleSheet.absoluteFill}>
-            <EventCover event={card} size="lg" showCredit style={StyleSheet.absoluteFill} />
+            <EventCover event={card} size="lg" style={StyleSheet.absoluteFill} />
+            <CreditButton image={shown(card.cover)} placeData={event?.venueDetail?.attribution} />
           </Animated.View>
         }
         actions={
@@ -215,7 +221,7 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
               </Text>
             </View>
             {event?.categories.filter((c) => c.id !== card.category.id).map((c) => <Badge key={c.id} label={c.name} />)}
-            <ConfidenceBadge confidence={card.confidence} onImage={false} />
+            <ConfidenceBadge event={card} onImage={false} />
             {card.price.isFree ? <Badge tone="accent" label={t('common.free')} /> : null}
           </View>
           <Text variant="headline" accessibilityRole="header" testID="event-title">
@@ -320,12 +326,12 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
           </View>
         ) : null}
 
-        {event && event.images.length > 1 ? (
+        {event && photos.length > 1 ? (
           <View style={styles.block}>
             <Text variant="section" accessibilityRole="header" style={styles.padX}>
               {t('discovery.event.photos')}
             </Text>
-            <Gallery images={event.images} />
+            <Gallery images={photos} />
           </View>
         ) : null}
 
@@ -335,11 +341,6 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
               {t('discovery.event.location')}
             </Text>
             <MiniMap location={location} name={venueName ?? card.title} />
-            {attribution ? (
-              <Text variant="caption" tone="tertiary">
-                {attribution}
-              </Text>
-            ) : null}
           </View>
         ) : null}
 
@@ -393,15 +394,15 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
         ) : null}
 
         <View style={[styles.pad, styles.foot]}>
-          {event?.source ? (
+          {source ? (
             <PressableScale
-              disabled={!event.source.url?.startsWith('https://')}
-              onPress={() => event.source?.url && void WebBrowser.openBrowserAsync(event.source.url)}
-              accessibilityRole={event.source.url ? 'link' : 'text'}
-              accessibilityLabel={t('discovery.event.listedBy', { name: event.source.name })}
+              disabled={!source.url?.startsWith('https://')}
+              onPress={() => source.url && void WebBrowser.openBrowserAsync(source.url)}
+              accessibilityRole={source.url ? 'link' : 'text'}
+              accessibilityLabel={t('discovery.event.listedBy', { name: source.name })}
               style={styles.link}>
               <Text variant="caption" tone="tertiary">
-                {[t('discovery.event.listedBy', { name: event.source.name }), checked ? t('discovery.event.checkedOn', { date: checked }) : null].filter(Boolean).join(' · ')}
+                {[t('discovery.event.listedBy', { name: source.name }), checked ? t('discovery.event.checkedOn', { date: checked }) : null].filter(Boolean).join(' · ')}
               </Text>
             </PressableScale>
           ) : checked ? (

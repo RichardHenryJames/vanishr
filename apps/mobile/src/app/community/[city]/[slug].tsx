@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { radius, space, type CommunityDetail, type CommunityMember, type CommunityPost, type EventCard as Event, type Page, type UserSummary } from '@irl/shared';
 import { api } from '@/api/client';
-import { useMeta } from '@/api/meta';
+import { useMeta, useShownImage } from '@/api/meta';
 import { useSession } from '@/auth/session';
 import { requireSignIn } from '@/auth/gate';
 import { track } from '@/analytics/track';
@@ -25,6 +25,7 @@ import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { Button } from '@/ui/Button';
 import { Img } from '@/ui/Img';
+import { CreditButton } from '@/ui/Credit';
 import { PlaceArt } from '@/ui/PlaceArt';
 import { Badge } from '@/ui/Badge';
 import { Icon } from '@/ui/Icon';
@@ -88,6 +89,8 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
   const insets = useSafeAreaInsets();
   const client = useQueryClient();
   const meta = useMeta();
+  const shown = useShownImage();
+  const cover = shown(c.cover);
   const session = useSession();
   const me = session.user;
   const [tab, setTab] = useState<Tab>('posts');
@@ -432,8 +435,9 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
   const header = (
     <View>
       <Animated.View {...sharedCover('community', c.id)} style={[styles.cover, { paddingTop: insets.top }]}>
-        {c.cover ? <Img image={c.cover} size="lg" showCredit style={StyleSheet.absoluteFill} /> : <PlaceArt seed={c.id} categoryId={c.category?.id} style={StyleSheet.absoluteFill} />}
+        {cover ? <Img image={cover} size="lg" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={c.id} categoryId={c.category?.id} style={StyleSheet.absoluteFill} />}
         <LinearGradient colors={[colors.overlay, 'transparent']} style={styles.scrim} />
+        <CreditButton image={cover} />
       </Animated.View>
       <View style={styles.info}>
         <View style={styles.badges}>

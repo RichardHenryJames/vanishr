@@ -7,6 +7,7 @@ import { maybeAskForPush } from '@/push/push';
 import { tNow } from '@/i18n/useT';
 import { showToast } from '@/ui/Toast';
 import { haptics } from '@/util/haptics';
+import { forgetQuickGoing } from './useQuickGoing';
 
 /** Optimistic day update: the person appears in (or leaves) the count at once. */
 export function applyGoing(going: VenueGoing, date: string, visibility: Visibility3 | null): VenueGoing {
@@ -47,6 +48,7 @@ export function useVenueGoing(venueId: string | undefined, range: { from?: strin
     },
     onSuccess: (data, { visibility }) => {
       client.setQueryData<VenueGoing>(key, (current) => mergeGoing(current, data));
+      forgetQuickGoing(venueId!);
       void client.invalidateQueries({ queryKey: ['me'] });
       void client.invalidateQueries({ queryKey: ['home'] });
       void client.invalidateQueries({ queryKey: ['hangouts'] });

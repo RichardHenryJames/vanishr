@@ -6,7 +6,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useQuery } from '@tanstack/react-query';
 import { radius, space, venuePath, type VenueDetail, type VenueSummary, type Visibility3 } from '@irl/shared';
 import { api, ApiError } from '@/api/client';
-import { useVenueTypeName, useMeta } from '@/api/meta';
+import { useShownImage, useVenueTypeName, useMeta } from '@/api/meta';
 import { queryClient } from '@/api/queryClient';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT, tNow } from '@/i18n/useT';
@@ -26,6 +26,7 @@ import { Icon } from '@/ui/Icon';
 import { Badge } from '@/ui/Badge';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
+import { CreditButton } from '@/ui/Credit';
 import { Skeleton } from '@/ui/Skeleton';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { EventCard, distanceText } from '@/cards/EventCard';
@@ -42,7 +43,7 @@ import { MiniMap, openDirections } from '@/features/discovery/maps';
 import { openCreatePlan, openEvent, openOrganizer, openUser, venuePreviewKey } from '@/features/discovery/nav';
 import { addDays, todayKey } from '@/features/discovery/time';
 import { usePullRefresh } from '@/features/discovery/usePullRefresh';
-import { DEFAULT_TIMEZONE } from '@/features/discovery/city';
+import { deviceTimeZone } from '@/util/dates';
 
 export default function VenueScreen() {
   const params = useLocalSearchParams<{ city: string; slug: string; date?: string }>();
@@ -114,7 +115,9 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
   const meta = useMeta();
   const typeName = useVenueTypeName()(venue.venueType);
   const typeIcon = apiIcon(meta.data?.venueTypes.find((v) => v.id === venue.venueType)?.icon);
-  const timezone = meta.data?.cities.find((c) => c.slug === venue.citySlug)?.timezone ?? DEFAULT_TIMEZONE;
+  const timezone = meta.data?.cities.find((c) => c.slug === venue.citySlug)?.timezone ?? deviceTimeZone();
+  const shown = useShownImage();
+  const photos = detail?.images.filter(shown) ?? [];
   const today = todayKey(timezone);
   const [report, setReport] = useState<ReportTarget | null>(null);
   const going = useVenueGoing(venue.id, goingRange(today, date));
@@ -152,7 +155,8 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
         heroHeight={300}
         hero={
           <Animated.View {...sharedCover('venue', venue.id)} style={StyleSheet.absoluteFill}>
-            <VenueCover venue={venue} showCredit style={StyleSheet.absoluteFill} />
+            <VenueCover venue={venue} style={StyleSheet.absoluteFill} />
+            <CreditButton image={shown(venue.cover)} placeData={venue.attribution} />
           </Animated.View>
         }
         actions={
@@ -182,11 +186,6 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
           {venue.goingThisWeek > 0 ? (
             <Text variant="meta" tone="violet">
               {tp('discovery.venue.goingWeek', venue.goingThisWeek)}
-            </Text>
-          ) : null}
-          {venue.attribution ? (
-            <Text variant="caption" tone="tertiary" testID="venue-attribution">
-              {t('discovery.venue.mapData', { credit: venue.attribution })}
             </Text>
           ) : null}
           {venue.confidence === 'demo' ? <Notice icon="flask-outline" text={t('discovery.venue.sampleNote')} /> : null}
@@ -262,12 +261,12 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
           </View>
         ) : null}
 
-        {detail && (detail.images.length > 1 || detail.visitorPhotoIds.length > 0) ? (
+        {detail && (photos.length > 1 || detail.visitorPhotoIds.length > 0) ? (
           <View style={styles.block}>
             <Text variant="section" accessibilityRole="header" style={styles.padX}>
               {t('discovery.event.photos')}
             </Text>
-            <Gallery images={detail.images} reportable={detail.visitorPhotoIds} onReport={(photo) => requireSignIn('generic', () => setReport({ type: 'venue_photo', id: photo }))} />
+            <Gallery images={photos} reportable={detail.visitorPhotoIds} onReport={(photo) => requireSignIn('generic', () => setReport({ type: 'venue_photo', id: photo }))} />
           </View>
         ) : null}
 
@@ -288,7 +287,7 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
             </View>
             {hours.fromOsm ? (
               <Text variant="caption" tone="tertiary">
-                {t('discovery.venue.hoursSource')}
+                {t('discovery.venue.hoursOutdated')}
               </Text>
             ) : null}
           </View>
@@ -313,11 +312,6 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
         ) : null}
 
         <View style={[styles.pad, styles.foot]}>
-          {venue.attribution ? (
-            <Text variant="caption" tone="tertiary">
-              {venue.attribution}
-            </Text>
-          ) : null}
           <Button
             testID="venue-report"
             size="md"

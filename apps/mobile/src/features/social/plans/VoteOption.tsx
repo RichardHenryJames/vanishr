@@ -4,7 +4,7 @@ import Animated, { FadeIn, LinearTransition, useAnimatedStyle, useSharedValue, w
 import { radius, space, type PlanOption } from '@irl/shared';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
-import { useVenueTypeName } from '@/api/meta';
+import { useShownImage, useVenueTypeName } from '@/api/meta';
 import { PressableScale } from '@/motion/PressableScale';
 import { BurstButton } from '@/motion/BurstButton';
 import { CountTicker } from '@/motion/CountTicker';
@@ -21,11 +21,12 @@ import { cardWhen } from '@/util/dates';
 
 export function OptionThumb({ option, size = 56 }: { option: PlanOption; size?: number }) {
   const { colors } = useTheme();
-  const cover = option.event?.cover ?? option.venue?.cover ?? null;
+  const shown = useShownImage();
+  const cover = shown(option.event?.cover) ?? shown(option.venue?.cover);
   return (
     <View style={[styles.thumb, { width: size, height: size, backgroundColor: colors.violetSoft }]}>
       {cover ? (
-        <Img image={cover} size="sm" style={StyleSheet.absoluteFill} showCredit={false} />
+        <Img image={cover} size="sm" style={StyleSheet.absoluteFill} />
       ) : option.venue ? (
         <PlaceArt seed={option.venue.id} venueType={option.venue.venueType} style={StyleSheet.absoluteFill} />
       ) : option.event ? (

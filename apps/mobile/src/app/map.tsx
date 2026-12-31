@@ -7,6 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Camera, GeoJSONSource, Layer, Map, Marker, type CameraRef, type GeoJSONSourceRef, type LngLatBounds, type MapRef, type PressEventWithFeatures } from '@maplibre/maplibre-react-native';
 import { radius, space, type LatLng, type MapPin, type Page, type VenueSummary } from '@irl/shared';
 import { api } from '@/api/client';
+import { useCityOptions } from '@/api/meta';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useT } from '@/i18n/useT';
 import { track } from '@/analytics/track';
@@ -19,6 +20,7 @@ import { Chip } from '@/ui/Chip';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { EmptyState } from '@/ui/EmptyState';
 import { showToast } from '@/ui/Toast';
+import { InfoButton } from '@/ui/Credit';
 import { VenueRow } from '@/cards/cards';
 import { CitySheet } from '@/features/discovery/CitySheet';
 import { cityDisplayName, useCurrentCity } from '@/features/discovery/city';
@@ -70,6 +72,7 @@ export default function MapScreen() {
   const [selection, setSelection] = useState<{ key: string; id: string } | null>(null);
   const [failed, setFailed] = useState(false);
   const [mapKey, setMapKey] = useState(0);
+  const [styledMap, setStyledMap] = useState('');
   const [citySheet, setCitySheet] = useState(false);
 
   const camera = useRef<CameraRef>(null);
@@ -182,7 +185,9 @@ export default function MapScreen() {
     setMoved(null);
   };
 
-  const categories = meta.data?.categories ?? [];
+  const { categories } = useCityOptions(slug, [category]);
+  // A new city or a retry mounts a new native map; its attribution "i" waits for that map's style.
+  const mapId = `${city?.slug}-${mapKey}`;
   const count = activeCount(filters);
   // Places only use the category filter.
   const filtered = mode === 'events' ? count > 0 : category !== null;
@@ -296,7 +301,7 @@ export default function MapScreen() {
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
       {origin && city ? (
         <Map
-          key={`${city.slug}-${mapKey}`}
+          key={mapId}
           ref={map}
           style={styles.fill}
           mapStyle={mapStyle}
@@ -306,6 +311,7 @@ export default function MapScreen() {
           compass={false}
           touchPitch={false}
           onDidFailLoadingMap={() => setFailed(true)}
+          onDidFinishLoadingStyle={() => setStyledMap(mapId)}
           onDidFinishLoadingMap={() => setFailed(false)}
           onRegionDidChange={(event) => {
             const state = event.nativeEvent;
@@ -407,13 +413,7 @@ export default function MapScreen() {
       {!listView ? (
         <View style={[styles.bottom, { paddingBottom: insets.bottom + space[2] }]} pointerEvents="box-none">
           <View style={styles.controls} pointerEvents="box-none">
-            <PressableScale haptic="tick" onPress={() => void map.current?.showAttribution()} accessibilityLabel={t('discovery.map.attributionHint')} style={styles.attributionTouch}>
-              <View style={[styles.attribution, { backgroundColor: colors.overlay }]}>
-                <Text variant="caption" tone="onDark" maxFontSizeMultiplier={1.2} style={styles.attributionText}>
-                  {t('discovery.map.attribution')}
-                </Text>
-              </View>
-            </PressableScale>
+            {styledMap === mapId ? <InfoButton label={t('discovery.map.attributionHint')} onPress={() => void map.current?.showAttribution()} /> : <View />}
             <View style={styles.side}>
               <Round icon="add" label={t('discovery.map.zoomIn')} onPress={() => camera.current?.zoomTo(zoom.current + 1, { duration: 250 })} />
               <Round icon="remove" label={t('discovery.map.zoomOut')} onPress={() => camera.current?.zoomTo(zoom.current - 1, { duration: 250 })} />
@@ -532,9 +532,6 @@ const styles = StyleSheet.create({
   listContent: { padding: space[4], gap: space[3] },
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, gap: space[2] },
   controls: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', paddingHorizontal: space[3] },
-  attributionTouch: { minHeight: 44, justifyContent: 'flex-end', flexShrink: 1 },
-  attribution: { borderRadius: radius.xs, paddingHorizontal: 6, paddingVertical: 2 },
-  attributionText: { fontSize: 10, lineHeight: 14 },
   side: { gap: space[2] },
   round: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', elevation: 4 },
   pager: { paddingHorizontal: space[4], paddingVertical: space[1] },
