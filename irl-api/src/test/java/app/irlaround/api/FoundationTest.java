@@ -10,7 +10,9 @@ class FoundationTest extends IrlIntegrationTest {
     @Test
     void migrationsCreateTheSchemaAndReferenceData() {
         assertTrue(db.count("SELECT count(*) FROM information_schema.tables WHERE table_schema = 'irl'", app.irlaround.api.common.Db.p()) >= 50);
-        assertEquals(9, db.count("SELECT count(*) FROM irl.cities WHERE status = 'live'", app.irlaround.api.common.Db.p()));
+        // the seeded cities only: other tests add their own to the shared database
+        assertEquals(9, db.count("SELECT count(*) FROM irl.cities WHERE status = 'live' AND slug IN ('blr','bom','del','hyd','pnq','maa','ccu','amd','ixr')",
+                app.irlaround.api.common.Db.p()));
         assertEquals(12, db.count("SELECT count(*) FROM irl.categories", app.irlaround.api.common.Db.p()));
             assertTrue(db.count("SELECT count(*) FROM irl.venue_types", app.irlaround.api.common.Db.p()) >= 30);
     }
