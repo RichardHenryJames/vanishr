@@ -9,6 +9,9 @@ email=$(jq -er '.notificationEmail' cloud-config.json)
 printf '%s' "$hostname" | grep -Eq '^[a-z0-9.-]+\.cloudapp\.azure\.com$'
 printf '%s' "$email" | grep -Eq '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
 test "$(wc -l < /proc/swaps)" -eq 1
+# Ubuntu's crash reporter re-enables dumps of privileged processes at every boot, and they could hold secrets.
+if systemctl is-enabled --quiet apport.service 2>/dev/null; then systemctl disable --now --quiet apport.service; fi
+sysctl -q -w fs.suid_dumpable=0
 test "$(cat /proc/sys/fs/suid_dumpable)" -eq 0
 mkdir -p .secrets
 chmod 700 .secrets

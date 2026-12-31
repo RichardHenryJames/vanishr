@@ -19,7 +19,7 @@
 - No sensitive backups, analytics, plaintext cache files, cleartext network fallback or committed secrets.
 - Tests and documentation must distinguish demonstrated behavior from unverified production claims.
 - Cloud changes are restricted to vanishr-dev-rg in the approved Visual Studio subscription. Never modify, reuse, stop or delete resources in other groups. Keep the subscription spending limit on.
-- The approved Azure dev/test planning budget is INR 1,200/month (not a hard cap); the current fixed baseline is about INR 901/month. Do not enlarge the VM or enable paid add-ons without approval. Shared credit exhaustion can affect other groups.
+- The approved Azure dev/test planning budget is INR 1,200/month (not a hard cap). Since the owner approved a 4 GB VM on 31 December 2026 the fixed baseline is about INR 2,000/month. Do not enlarge the VM or enable paid add-ons without approval. Shared credit exhaustion can affect other groups.
 - Vercel hosting is static-only on the Vanishr Hobby team. Upload only the audited distribution folder, never the repository root, .secrets, signing keys or server configuration.
 ## IRL Around platform (irl-api, apps/web, apps/mobile, packages/shared, brand)
 

@@ -765,10 +765,10 @@ checked on 2026-09-16:
 
 | Item | Monthly estimate (INR) |
 | --- | ---: |
-| One Standard_B2pts_v2 ARM VM, 1 GiB RAM | 390.62 |
+| One Standard_B2pls_v2 ARM VM, 4 GiB RAM (owner approved 31 December 2026; price checked then) | 1,519 |
 | One 32 GiB Standard HDD OS disk | 161.43 |
 | One Standard public IPv4 address | 348.72 |
-| Fixed baseline | **900.77** |
+| Fixed baseline | **~2,029** |
 
 Disk operations and outbound traffic are additional metered usage. Temporary
 private artifact storage was created only for deployment and deleted afterward;

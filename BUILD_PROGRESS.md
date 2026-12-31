@@ -7,7 +7,8 @@ Branch: `main` (pushed to origin; the `irl-around` work was merged into it on 31
 ## Live (30 Dec 2026)
 
 * API: https://vanishr-dev-ec0d36067d.hhb5hebdbfagapbu.centralindia.sysgen.cloudapp.azure.com (existing VM `vanishr-dev`, OTA signing on).
-  Publish with `pwsh scripts\publish-azure.ps1 -Action Publish`. The first data load on the 1 GB VM takes over 15 minutes; later ones are quick.
+  4 GB (B2pls_v2) since 31 December 2026, about INR 1,140 a month more; owner approved.
+  Publish with `pwsh scripts\publish-azure.ps1 -Action Publish`. The first data load takes a while; later ones are quick.
 * Web: https://irl-web.salmonmoss-bbde18e4.centralindia.azurecontainerapps.io (rg `irl-web-rg`, scales to zero). Image: push a tag `irl-web-v*`,
   then `scripts\deploy-irl-web.ps1`. Budget alerts are set.
 * Email: Azure Communication Services (`irl-comm-keiaoh`, rg `vanishr-dev-rg`).
@@ -37,6 +38,8 @@ Branch: `main` (pushed to origin; the `irl-around` work was merged into it on 31
 * The `wget` health check and the nightly backup timer, both set up by hand on the VM, are now in the repo; `start-host.sh` installs the timers
   before starting the containers (the host has no cron).
 * "This week" now includes events already under way today (they were hidden, which failed CI near midnight).
+* Moved to a 4 GB VM (B2pls_v2) and published the server with that fix. The reboot showed Ubuntu's apport re-enabling dumps of privileged
+  processes (`fs.suid_dumpable=2`), which also stopped deploys without a message; `start-host.sh` now disables it.
 
 ## Owner decisions recorded (28 Dec 2026)
 

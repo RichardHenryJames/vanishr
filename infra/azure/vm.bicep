@@ -192,7 +192,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-07-01' = {
   tags: tags
   properties: {
     hardwareProfile: {
-      vmSize: 'Standard_B2pts_v2'
+      vmSize: 'Standard_B2pls_v2'
     }
     storageProfile: {
       imageReference: {

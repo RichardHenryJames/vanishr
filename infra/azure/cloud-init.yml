@@ -43,6 +43,7 @@ runcmd:
   - [swapoff, -a]
   - [sed, -i, '/^[^#].*[[:space:]]swap[[:space:]]/s/^/#/', /etc/fstab]
   - [systemctl, mask, swap.target]
+  - [systemctl, disable, --now, apport]
   - [sysctl, --system]
   - [mkdir, -p, /opt/vanishr]
   - [chown, 'vanishradmin:vanishradmin', /opt/vanishr]

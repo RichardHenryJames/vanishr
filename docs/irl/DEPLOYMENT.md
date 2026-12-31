@@ -11,7 +11,7 @@ Costs: [AZURE.md](AZURE.md). Settings: [ENVIRONMENT.md](ENVIRONMENT.md). Updates
 | OTA signing key and publish token | `node scripts\ota-self\gen-signing-key.mjs --out .secrets\ota --with-token`. Commit `irl-ota.crt` as `apps\mobile\certs\irl-ota.crt`. **Back up the private key offline**: without it installed apps can never be updated |
 | Email codes | A free Brevo account, a verified sender and an API key |
 | Google sign-in (optional) | Web and Android OAuth client ids (the existing Firebase project) |
-| VM memory check | Measured: it fits, with Postgres capped at 192 MB by `compose.irl.yml` (AZURE.md). After the switch check `free -m` and `check-host.sh`; resizing the VM costs money and needs approval |
+| VM memory check | 4 GB VM since 31 December 2026; container limits are in `infra/compose.low-memory.yml`. Check `free -m` and `check-host.sh`; resizing the VM costs money and needs approval |
 
 The web hostname is baked into the Android App Links, so deploy the web app (step 1) and confirm its hostname before the first store build.
 
