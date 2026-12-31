@@ -21,10 +21,9 @@ Branch: `irl-around` (pushed to origin). Docs: [ARCHITECTURE.md](ARCHITECTURE.md
 
 ### Left to do
 
-1. Play Console (30 Dec): listing (en-US, hi-IN), graphics, app content forms, data safety and content rating saved. Production release
-   100 (1.0.0) saved as a **draft, not yet sent for review**. To finish: Production > Edit release > Next; click "Release without permission"
-   (old builds 31/32 on the testing tracks lack AD_ID; build 100 has it) and "Proceed anyway" (31 devices dropped, about 2,100 added);
-   Save; then Publishing overview > Send for review (owner approved). Store settings website still points to the old download site.
+1. Play Console: **in review since 31 Dec 2026** (production 100 (1.0.0) full rollout, en-US and hi-IN listing, graphics, app content).
+   Managed publishing is off, so it goes live by itself on approval: check Publishing overview for the result. Store settings website still
+   points to the old download site. The closed (31/32) testing tracks still carry the old app.
 2. After release: `IRL_ANDROID_CERT_SHA256` on the web (Play signing and upload certificates); web origin in the Google OAuth client; test email
    code delivery; unset `IRL_REVIEW_*` after approval.
 3. Owner: keep an offline backup of `.secrets\ota\private-key.pem`.

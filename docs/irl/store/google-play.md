@@ -1,7 +1,7 @@
 # Google Play listing: IRL Around
 
-Updates the existing listing (`app.vanishr.android`, developer AiEdu Services). **Draft: publish only after the features named here pass the integration tests
-and the screenshots come from the real app.** Character limits in brackets.
+Updates the existing listing (`app.vanishr.android`, developer AiEdu Services). **Submitted for review on 31 Dec 2026** with production release 100 (1.0.0).
+Character limits in brackets.
 
 ## Store listing
 
