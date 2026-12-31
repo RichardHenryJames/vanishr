@@ -4,21 +4,23 @@ Updated after each phase. "Verified" means demonstrated by a command or test rec
 
 Branch: `main` (pushed to origin; the `irl-around` work was merged into it on 31 December 2026). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [docs/irl/AZURE.md](docs/irl/AZURE.md) (owner's subscription analysis), [docs/irl/CONTRIBUTING.md](docs/irl/CONTRIBUTING.md) (stream ownership).
 
-## Live (30 Dec 2026)
+## Live (1 January 2027)
 
 * API: https://vanishr-dev-ec0d36067d.hhb5hebdbfagapbu.centralindia.sysgen.cloudapp.azure.com (existing VM `vanishr-dev`, OTA signing on).
-  4 GB (B2pls_v2) since 31 December 2026, about INR 1,140 a month more; owner approved.
-  Publish with `pwsh scripts\publish-azure.ps1 -Action Publish`. The first data load takes a while; later ones are quick.
-* Web: https://irl-web.salmonmoss-bbde18e4.centralindia.azurecontainerapps.io (rg `irl-web-rg`, scales to zero). Image: push a tag `irl-web-v*`,
-  then `scripts\deploy-irl-web.ps1`. Budget alerts are set.
+  4 GB (B2pls_v2) since 31 December 2026. Publish with `pwsh scripts\publish-azure.ps1 -Action Publish`, or without the publish
+  config: build the jar on the VM from the commit, copy `data/` and run `infra/azure/start-host.sh`. A data release needs
+  `IRL_PLACES_IMPORT=all` and `IRL_CURATED_AUTOLOAD=true` in `.secrets/local.env` for one start, then remove them and start again.
+  Updated 1 January 2027: 9 cities (Ranchi added), 23,595 places, 940 curated places, 778 photos. Restoring the nightly dump was tested.
+* Web 1.0.8: https://irl-web.salmonmoss-bbde18e4.centralindia.azurecontainerapps.io (rg `irl-web-rg`, scales to zero). Image: push a tag
+  `irl-web-v*`, then `scripts\deploy-irl-web.ps1`. Budget alerts are set.
 * Email: Azure Communication Services (`irl-comm-keiaoh`, rg `vanishr-dev-rg`).
 * Android: signed Play AAB 1.0.0 (100) from commit f079f53 passed `verify-aab.ps1`: `apps\mobile\.irl-local\builds\production-play-self-20261230T1730\`.
-* Web image 1.0.4 (lime icon and favicons).
+  The new home, Explore, fresh feed and other app changes of 31 December and 1 January are in `main` only; they need build 101 or an OTA.
 * Glass design: floating frosted tab bar, detail-page controls and bars over content (app); frosted bars (web). Never on
   content; solid on Android below 12 and with "reduce transparency".
 * Name: **IRL Around**; Play title `IRL Around: Events Near Me`. Meta has its own "IRL: Discover local events" app due 27 April 2027: keep our own
   icon and colours, never mention Meta; if they object, only the store title needs to change (the package ID stays).
-* Content is India only (8 metros). The name is meant to work worldwide; add countries as cities are added.
+* Content is India only (9 cities), but countries, cities, their text and what each city has are data. The name is meant to work worldwide.
 
 ### Left to do
 
@@ -30,6 +32,15 @@ Branch: `main` (pushed to origin; the `irl-around` work was merged into it on 31
 3. Owner: keep an offline backup of `.secrets\ota\private-key.pem`.
 4. Store build 101: the old-chats message is gone from onboarding in `main`, but build 100 still has it, and a first launch runs the built-in
    bundle, so an OTA cannot fix it for new installs. Needs the upload keystore. Also drop the old-chats sentence from the Play release notes.
+5. Product: let people vote or reply on a shared plan without an account; follow places and hosts.
+
+## Changes of 31 December 2026 and 1 January 2027
+
+* Web and app: picture-first home and Explore, slim sidebar, city picker dropdown, filters only for what a city has, credits page with every photo.
+* Server: once-only items with real photos first, 60 s cache and a different mix per visit, time-of-day sections, countries and city text as
+  data, photo licences, photo takedown, campaign fields, patched libraries (Tomcat, Jackson, Netty, Log4j API, PostgreSQL driver).
+* Data: 940 curated places in 9 cities, higher import limits, new types (comedy club, live music, campus), verified photos.
+* Verified: irl-api 710 tests, web 44 unit and 3 browser tests, mobile 23, shared 13; CI green. Not verified: the app on a real device.
 
 ## Fixed on 31 December 2026
 
