@@ -41,8 +41,9 @@ public final class Windows {
         return new Window(friday.atTime(17, 0).atZone(zone).toInstant(), friday.plusDays(3).atStartOfDay(zone).toInstant());
     }
 
+    /** The next seven days, plus what is already under way today, so "this week" never hides what "today" shows. */
     public static Window week(Instant now, ZoneId zone) {
-        return new Window(now, now.plusSeconds(7 * 24 * 3600L));
+        return new Window(today(now, zone).start(), now.plusSeconds(7 * 24 * 3600L));
     }
 
     /** One of today, tomorrow, weekend, week; null for no filter; anything else is a validation error. */

@@ -37,6 +37,13 @@ class EventsUnitTest {
     }
 
     @Test
+    void weekKeepsWhatIsAlreadyUnderWayToday() {
+        Windows.Window week = Windows.week(ist(2026, 12, 30, 23, 59), IST);
+        assertTrue(week.contains(ist(2026, 12, 30, 23, 30)));
+        assertFalse(week.contains(ist(2026, 12, 29, 23, 30)));
+    }
+
+    @Test
     void weekendIsFridayFivePmToSundayEndAndTheComingOneOnWeekdays() {
         // Wednesday 30 Dec 2026: the coming weekend starts Friday 1 Jan 17:00 and ends Monday 4 Jan 00:00
         Instant wednesday = ist(2026, 12, 30, 10, 0);
