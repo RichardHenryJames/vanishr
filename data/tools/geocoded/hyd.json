@@ -1,0 +1,1649 @@
+{
+ "Charminar": {
+  "ref": "way/238186115",
+  "name": "Charminar",
+  "lat": 17.3616,
+  "lng": 78.47464,
+  "via": "dataset",
+  "address": {
+   "road": "Charminar Circle",
+   "suburb": "Khilwat",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal",
+   "postcode": "500002"
+  },
+  "wikidata": "Q1771696",
+  "commons": "File:Charminar-Pride of Hyderabad.jpg"
+ },
+ "Hussain Sagar": {
+  "ref": "relation/2833155",
+  "name": "Hussain Sagar",
+  "lat": 17.42298,
+  "lng": 78.47455,
+  "via": "dataset",
+  "address": {
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal",
+   "postcode": "500080"
+  },
+  "wikidata": "Q3275994",
+  "commons": "File:View of Hussainsagar on a rainy day from Tankbund.JPG"
+ },
+ "Golconda Fort": {
+  "ref": "relation/9128913",
+  "name": "Golconda Fort",
+  "lat": 17.3834,
+  "lng": 78.401,
+  "via": "dataset",
+  "address": {
+   "road": "Commoner Stairs",
+   "neighbourhood": "Bada Bazaar",
+   "suburb": "Golconda",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Golconda mandal",
+   "postcode": "500008"
+  },
+  "wikidata": "Q4141623",
+  "commons": "File:Golkonda Fort 12.jpg"
+ },
+ "Chowmahalla Palace": {
+  "ref": "way/116031164",
+  "name": "Chowmahalla Palace",
+  "lat": 17.35754,
+  "lng": 78.47157,
+  "via": "dataset",
+  "address": {
+   "road": "Khilwat road",
+   "suburb": "Khilwat",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal",
+   "postcode": "500065"
+  },
+  "wikidata": "Q3380670",
+  "commons": "File:Hyderabad, Chowmahalla Palace, edificio centrale 02.jpg"
+ },
+ "Qutb Shahi Tombs": {
+  "ref": "node/4683200894",
+  "via": "pinned",
+  "address": {
+   "road": "Abdul Waheed Khan Marg",
+   "neighbourhood": "Samatha Colony",
+   "suburb": "Tolichowki",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500096"
+  },
+  "name": "Qutb Shahi Tombs complex",
+  "lat": 17.39737,
+  "lng": 78.40016,
+  "wikidata": null
+ },
+ "Salar Jung Museum": {
+  "ref": "way/238284090",
+  "name": "Salar Jung Museum",
+  "lat": 17.37135,
+  "lng": 78.48056,
+  "via": "dataset",
+  "address": {
+   "road": "Darul Shifa Road",
+   "neighbourhood": "Dar-Ul-Shifa",
+   "suburb": "Purani Haveli",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Charminar mandal",
+   "postcode": "500005"
+  },
+  "wikidata": "Q1864572",
+  "commons": "File:Salar Jung Museum, the building and complex in Hyderabad 21.jpg"
+ },
+ "Birla Mandir": {
+  "ref": "way/105726070",
+  "name": "Birla Mandir",
+  "lat": 17.40606,
+  "lng": 78.4692,
+  "via": "dataset",
+  "address": {
+   "road": "Birla Temple Road",
+   "neighbourhood": "Adarsh Nagar",
+   "suburb": "Ward 78 Gunfoundry",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal",
+   "postcode": "500004"
+  }
+ },
+ "Mecca Masjid": {
+  "ref": "way/116029684",
+  "name": "Mecca Masjid",
+  "lat": 17.36047,
+  "lng": 78.47358,
+  "via": "dataset",
+  "address": {
+   "road": "Makbara Shahi",
+   "suburb": "Khilwat",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal",
+   "postcode": "500065"
+  },
+  "wikidata": "Q536288",
+  "commons": "File:Mecca Masjid Hyderabad.JPG"
+ },
+ "Laad Bazaar": {
+  "ref": "way/1159182081",
+  "name": "Laad Bazaar",
+  "lat": 17.36251,
+  "lng": 78.47298,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Khilwat",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal",
+   "postcode": "500002"
+  },
+  "wikidata": "Q6466530",
+  "commons": "File:Laad Bazaar.jpg"
+ },
+ "Paigah Tombs": {
+  "ref": "way/971970307",
+  "name": "Paigah Tombs",
+  "lat": 17.34429,
+  "lng": 78.50386,
+  "via": "dataset",
+  "address": {
+   "road": "Qalender Nagar Road",
+   "neighbourhood": "Jawahar Nagar Colony",
+   "suburb": "Ward 39 Santhosh Nagar",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bandlaguda mandal",
+   "postcode": "500059"
+  },
+  "wikidata": "Q7124701",
+  "commons": "File:Paigah Tombs 03.jpg"
+ },
+ "Shilparamam": {
+  "ref": "way/29251806",
+  "name": "Shilparamam",
+  "lat": 17.4515,
+  "lng": 78.37821,
+  "via": "pinned",
+  "address": {
+   "suburb": "Kothaguda",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500084"
+  }
+ },
+ "Durgam Cheruvu (Secret Lake)": {
+  "ref": "way/28131043",
+  "name": "Durgam Cheruvu",
+  "lat": 17.43105,
+  "lng": 78.39,
+  "via": "dataset",
+  "address": {
+   "suburb": "Ward 104 Kondapur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal"
+  },
+  "wikidata": "Q5316410",
+  "commons": "File:Durgam cheruvu (4957037892).jpg"
+ },
+ "Ananthagiri Hills": {
+  "ref": "way/177760375",
+  "name": "Ananthagiri Hills",
+  "lat": 17.32283,
+  "lng": 77.86186,
+  "via": "nominatim",
+  "address": {
+   "village": "Godamguda",
+   "county": "Vikarabad mandal"
+  },
+  "wikidata": "Q4751479",
+  "commons": "File:Ananthagiri Hills.JPG"
+ },
+ "Bhongir Fort": {
+  "ref": "way/244004785",
+  "name": "Bhongir fort",
+  "lat": 17.51489,
+  "lng": 78.8924,
+  "via": "nominatim",
+  "address": {
+   "road": "Hussainabad Rd",
+   "town": "Bhongir",
+   "county": "Bhongiri mandal",
+   "postcode": "508116"
+  },
+  "wikidata": "Q4901951",
+  "commons": "File:A view of Bhongir Fort, AP W IMG 3108.jpg"
+ },
+ "Falaknuma Palace": {
+  "ref": "way/435588871",
+  "name": "Falaknuma Palace",
+  "lat": 17.33185,
+  "lng": 78.46586,
+  "via": "dataset",
+  "address": {
+   "road": "Falaknuma Road",
+   "neighbourhood": "Al Jubail Colony",
+   "suburb": "Falaknuma",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bandlaguda mandal",
+   "postcode": "500005"
+  },
+  "wikidata": "Q2263539",
+  "commons": "File:Falaknuma Palace 01.jpg"
+ },
+ "Purani Haveli (Nizam's Museum)": {
+  "ref": "way/238192345",
+  "name": "Purani Haveli",
+  "lat": 17.36514,
+  "lng": 78.48269,
+  "via": "dataset",
+  "address": {
+   "suburb": "Purani Haveli",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Charminar mandal",
+   "postcode": "500005"
+  }
+ },
+ "Telangana State Archaeology Museum": {
+  "ref": "way/378458224",
+  "name": "Telangana State Archaeology Museum",
+  "lat": 17.39922,
+  "lng": 78.47029,
+  "via": "dataset",
+  "address": {
+   "road": "NH44;NH65;NH163",
+   "suburb": "Nampally",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500004"
+  }
+ },
+ "Birla Science Museum and Planetarium": {
+  "ref": "way/105725101",
+  "name": "B M Birla Planetarium",
+  "lat": 17.40332,
+  "lng": 78.47072,
+  "via": "dataset",
+  "address": {
+   "road": "Adarsh Nagar",
+   "neighbourhood": "Hill Fort",
+   "suburb": "Ward 78 Gunfoundry",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500063"
+  }
+ },
+ "Sudha Cars Museum": {
+  "ref": "wikidata/Q26700417",
+  "name": "Sudha Cars Museum",
+  "lat": 17.35699,
+  "lng": 78.45441,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q26700417",
+  "commons": "File:Snap from Sudha Cars Museum Hyderabad 3767.JPG"
+ },
+ "Taramati Baradari": {
+  "ref": "node/4683189592",
+  "name": "Taramati Baradari",
+  "lat": 17.37612,
+  "lng": 78.37816,
+  "via": "dataset",
+  "address": {
+   "road": "Ibrahimbagh Road",
+   "suburb": "Ward 66 Langar Houz",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Gandipet mandal",
+   "postcode": "500031"
+  },
+  "wikidata": "Q7685364",
+  "commons": "File:Taramati-Baradari.jpg"
+ },
+ "British Residency": {
+  "ref": "way/417169810",
+  "name": "British Residency",
+  "lat": 17.38367,
+  "lng": 78.48698,
+  "via": "dataset",
+  "address": {
+   "road": "Esamia Bazar Rd",
+   "neighbourhood": "Esamia Bazaar",
+   "suburb": "Ward 78 Gunfoundry",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500095"
+  },
+  "wikidata": "Q6434047",
+  "commons": "File:British Residency of Hyderabad 2.jpg"
+ },
+ "Osmania University Arts College": {
+  "ref": "way/121543671",
+  "name": "Arts College",
+  "lat": 17.4192,
+  "lng": 78.52631,
+  "via": "dataset",
+  "address": {
+   "road": "Osmania University Road",
+   "neighbourhood": "DD Colony",
+   "suburb": "Ram Nagar",
+   "city": "Hyderabad",
+   "county": "Musheerabad mandal",
+   "postcode": "500007"
+  }
+ },
+ "Jagannath Temple, Banjara Hills": {
+  "ref": "node/4432377892",
+  "via": "pinned",
+  "address": {
+   "road": "Road No 10",
+   "neighbourhood": "Venkateswara Colony",
+   "suburb": "Ward 93 Banjara Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500096"
+  },
+  "name": "Puri jagannath temple",
+  "lat": 17.415,
+  "lng": 78.42593,
+  "wikidata": null
+ },
+ "Chilkur Balaji Temple": {
+  "ref": "way/225880080",
+  "name": "Chilkur Balaji Temple",
+  "lat": 17.35878,
+  "lng": 78.29884,
+  "via": "dataset",
+  "address": {
+   "road": "4",
+   "village": "Himayath Nagar",
+   "county": "Moinabad mandal",
+   "postcode": "501404"
+  },
+  "wikidata": "Q5098989",
+  "commons": "File:Gopuram at Chilkur Temple1.jpg"
+ },
+ "Yadadri Temple": {
+  "ref": "node/3937918147",
+  "name": "Yadagirigutta",
+  "lat": 17.58406,
+  "lng": 78.94673,
+  "via": "nominatim",
+  "address": {
+   "town": "Yadagirigutta",
+   "county": "Yadagirigutta mandal",
+   "postcode": "508115"
+  },
+  "wikidata": "Q8046501",
+  "commons": "File:Yadagirigutta temple view.JPG"
+ },
+ "Moula Ali Hill": {
+  "ref": "way/357991201",
+  "name": "Moula Ali Dargah",
+  "lat": 17.46869,
+  "lng": 78.55673,
+  "via": "dataset",
+  "address": {
+   "road": "Road Number 5",
+   "neighbourhood": "Gandhi Nagar",
+   "suburb": "Moula Ali",
+   "city_district": "Greater Hyderabad Municipal Corporation North Zone",
+   "city": "Hyderabad",
+   "county": "Malkajgiri mandal",
+   "postcode": "500040"
+  },
+  "wikidata": "Q125784778",
+  "commons": "File:Moula Ali Dargah.jpg"
+ },
+ "KBR National Park": {
+  "ref": "way/28268610",
+  "name": "Kasu Brahmananda Reddy National Park",
+  "lat": 17.42023,
+  "lng": 78.4201,
+  "via": "dataset",
+  "address": {
+   "road": "Road Number 45",
+   "neighbourhood": "Nandagiri Hills",
+   "suburb": "Jubilee Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500033"
+  },
+  "wikidata": "Q969593",
+  "commons": "File:Kbrpark.jpg"
+ },
+ "Mrugavani National Park": {
+  "ref": "relation/12490378",
+  "name": "Mrugavani National Park",
+  "lat": 17.35898,
+  "lng": 78.33926,
+  "via": "dataset",
+  "address": {
+   "village": "Manchirevula",
+   "county": "Gandipet mandal"
+  },
+  "wikidata": "Q3092307",
+  "commons": "File:Daboia head.jpg"
+ },
+ "Mahavir Harina Vanasthali National Park": {
+  "ref": "way/1025484565",
+  "name": "Mahavir Harina Vanasthali National Park",
+  "lat": 17.34081,
+  "lng": 78.58488,
+  "via": "dataset",
+  "address": {
+   "suburb": "Hayathnagar mandal",
+   "city_district": "Greater Hyderabad Municipal Corporation East Zone",
+   "city": "Hyderabad"
+  }
+ },
+ "Botanical Garden, Kondapur": {
+  "ref": "way/29124485",
+  "name": "Botanical Gardens",
+  "lat": 17.45505,
+  "lng": 78.35698,
+  "via": "dataset",
+  "address": {
+   "suburb": "Ward 106 Serilingampally",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal"
+  },
+  "wikidata": "Q6434103",
+  "commons": "File:Green Bee-eater (Merops orientalis) in Hyderabad, AP W IMG 1351.jpg"
+ },
+ "NTR Gardens": {
+  "ref": "way/29124126",
+  "name": "NTR Gardens",
+  "lat": 17.41238,
+  "lng": 78.46811,
+  "via": "dataset",
+  "address": {
+   "suburb": "Ward 91 Khairatabad",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal"
+  },
+  "wikidata": "Q6955496",
+  "commons": "File:NTR Memorial.jpg"
+ },
+ "Lumbini Park": {
+  "ref": "way/29124134",
+  "name": "Lumbini Park",
+  "lat": 17.40973,
+  "lng": 78.47315,
+  "via": "dataset",
+  "address": {
+   "suburb": "Saifabad",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal"
+  },
+  "wikidata": "Q1650886",
+  "commons": "File:Lumbini Park, Hyderabad.jpg"
+ },
+ "Indira Park": {
+  "ref": "way/29124111",
+  "name": "Indira Park",
+  "lat": 17.41466,
+  "lng": 78.48267,
+  "via": "dataset",
+  "address": {
+   "suburb": "Ward 90 Kavadiguda",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Himayatnagar mandal"
+  },
+  "wikidata": "Q11219005",
+  "commons": "File:Indira Park Hyderabad-Dr Murali Mohan Gurram (13).jpg"
+ },
+ "Osman Sagar (Gandipet)": {
+  "ref": "way/28130557",
+  "name": "Osman Sagar",
+  "lat": 17.37468,
+  "lng": 78.29972,
+  "via": "dataset",
+  "address": {
+   "village": "Khanapur",
+   "county": "Gandipet mandal"
+  },
+  "wikidata": "Q7107102",
+  "commons": "File:BalancingRocks OsmanSagar.jpg"
+ },
+ "Himayat Sagar": {
+  "ref": "relation/5411363",
+  "name": "Himayat Sagar",
+  "lat": 17.3135,
+  "lng": 78.35363,
+  "via": "dataset",
+  "address": {
+   "village": "Nagireddyguda",
+   "county": "Moinabad mandal"
+  },
+  "wikidata": "Q5765170",
+  "commons": "File:Himayat Sagar.jpg"
+ },
+ "Shamirpet Lake": {
+  "ref": "way/45056467",
+  "name": "Shamirpet Lake",
+  "lat": 17.60969,
+  "lng": 78.56394,
+  "via": "dataset",
+  "address": {
+   "village": "Shamirpet mandal",
+   "county": "Medchal mandal"
+  },
+  "wikidata": "Q7348705",
+  "commons": "File:Shamirpet Lake.jpg"
+ },
+ "Mir Alam Tank": {
+  "ref": "relation/39024",
+  "name": "Mir Alam Tank",
+  "lat": 17.34493,
+  "lng": 78.43799,
+  "via": "dataset",
+  "address": {
+   "suburb": "Ward 58 Shastripuram",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal"
+  },
+  "wikidata": "Q6872013",
+  "commons": "File:Mir Alam tank.jpg"
+ },
+ "Ameenpur Lake": {
+  "ref": "way/115772000",
+  "name": "Ameenpur Lake",
+  "lat": 17.52361,
+  "lng": 78.33344,
+  "via": "dataset",
+  "address": {
+   "suburb": "Ameenpur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Ameenpur mandal",
+   "postcode": "502033"
+  },
+  "wikidata": "Q58379737",
+  "commons": "File:Flamingos at Ameenpur Lake, Hyderabad.jpg"
+ },
+ "Nehru Zoological Park": {
+  "ref": "way/27937605",
+  "name": "Nehru Zoological Park",
+  "lat": 17.35142,
+  "lng": 78.44547,
+  "via": "dataset",
+  "address": {
+   "road": "Flyover",
+   "suburb": "Bahadurpura",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal",
+   "postcode": "500064"
+  },
+  "wikidata": "Q3493970",
+  "commons": "File:Hyderabad zoo.jpg"
+ },
+ "Ramoji Film City": {
+  "ref": "relation/19917367",
+  "name": "Ramoji Film City",
+  "lat": 17.25217,
+  "lng": 78.68023,
+  "via": "dataset",
+  "address": {
+   "road": "Ramoji Film City Main Road",
+   "city": "Hyderabad",
+   "village": "Anajpur",
+   "postcode": "501512"
+  },
+  "wikidata": "Q1786944",
+  "commons": "File:Ramoji Film City.jpg"
+ },
+ "Wonderla Hyderabad": {
+  "ref": "way/682819772",
+  "name": "Wonderla amusement park",
+  "lat": 17.21687,
+  "lng": 78.52897,
+  "via": "pinned",
+  "address": {
+   "city": "Hyderabad",
+   "county": "Maheswaram mandal",
+   "postcode": "501510"
+  }
+ },
+ "Jalavihar Water Park": {
+  "ref": "way/558535323",
+  "name": "Jalavihar Water Park",
+  "lat": 17.43203,
+  "lng": 78.46531,
+  "via": "dataset",
+  "address": {
+   "road": "Necklace Road",
+   "suburb": "Panjagutta",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal",
+   "postcode": "500016"
+  }
+ },
+ "Sultan Bazaar": {
+  "ref": "node/2948168578",
+  "name": "Sultan Bazar",
+  "lat": 17.38704,
+  "lng": 78.48696,
+  "via": "nominatim",
+  "address": {
+   "neighbourhood": "Sultan Bazar",
+   "suburb": "Ward 78 Gunfoundry",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500095"
+  },
+  "wikidata": "Q7636646"
+ },
+ "Begum Bazaar": {
+  "ref": "node/2942998818",
+  "name": "Begum Bazaar",
+  "lat": 17.37308,
+  "lng": 78.47055,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Begum Bazaar",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500012"
+  },
+  "wikidata": "Q4880619"
+ },
+ "Monda Market": {
+  "ref": "node/13437156195",
+  "name": "monda market",
+  "lat": 17.43534,
+  "lng": 78.49735,
+  "via": "dataset",
+  "address": {
+   "road": "Market Road",
+   "suburb": "Boiguda",
+   "city_district": "Greater Hyderabad Municipal Corporation North Zone",
+   "city": "Hyderabad",
+   "county": "Secunderabad mandal",
+   "postcode": "500003"
+  }
+ },
+ "Moazzam Jahi Market": {
+  "ref": "way/170860198",
+  "name": "Moazzam Jahi Market",
+  "lat": 17.3844,
+  "lng": 78.47521,
+  "via": "nominatim",
+  "address": {
+   "road": "Abids to MJ Market Road",
+   "neighbourhood": "Jambagh",
+   "suburb": "Abids",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500095"
+  }
+ },
+ "Inorbit Mall, Cyberabad": {
+  "ref": "way/68871414",
+  "name": "Inorbit Mall Cyberabad",
+  "lat": 17.43454,
+  "lng": 78.38669,
+  "via": "dataset",
+  "address": {
+   "road": "Inorbit Mall Road",
+   "suburb": "Madhapur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500081"
+  }
+ },
+ "AMB Cinemas": {
+  "ref": "node/6771713703",
+  "name": "AMB Cinemas",
+  "lat": 17.45732,
+  "lng": 78.36348,
+  "via": "pinned",
+  "address": {
+   "road": "Gachibowli - Miyapur Highway",
+   "neighbourhood": "Whitefields",
+   "suburb": "Kothaguda",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500084"
+  }
+ },
+ "GVK One": {
+  "ref": "way/202656013",
+  "name": "GVK One",
+  "lat": 17.41928,
+  "lng": 78.44854,
+  "via": "dataset",
+  "address": {
+   "road": "Road Number 1",
+   "suburb": "Banjara Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500034"
+  },
+  "wikidata": "Q5514848",
+  "commons": "File:GVK Mall Hyderabad.jpg"
+ },
+ "Lulu Mall": {
+  "ref": "way/880054935",
+  "name": "Lulu Mall",
+  "lat": 17.48996,
+  "lng": 78.39312,
+  "via": "dataset",
+  "address": {
+   "road": "JNTU Malaysian Twp Flyover",
+   "neighbourhood": "Phase 3",
+   "suburb": "Ward 114 KPHB Colony",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Kukatpally mandal",
+   "postcode": "500085"
+  }
+ },
+ "Paradise, Secunderabad": {
+  "ref": "way/357140975",
+  "name": "Paradise",
+  "lat": 17.4122,
+  "lng": 78.46551,
+  "via": "dataset",
+  "address": {
+   "road": "Mint Road",
+   "suburb": "Khairatabad",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal",
+   "postcode": "500004"
+  }
+ },
+ "Shah Ghouse": {
+  "ref": "node/7248877413",
+  "name": "Shah Ghouse",
+  "lat": 17.42668,
+  "lng": 78.37645,
+  "via": "dataset",
+  "address": {
+   "road": "Old Bombay Highway",
+   "neighbourhood": "Madhura Nagar Colony",
+   "suburb": "Khajaguda",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500104"
+  }
+ },
+ "Bawarchi": {
+  "ref": "node/675646784",
+  "name": "Bawarchi",
+  "lat": 17.40631,
+  "lng": 78.49741,
+  "via": "dataset",
+  "address": {
+   "road": "RTC X Road",
+   "suburb": "Chikkadpally",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Musheerabad mandal",
+   "postcode": "500020"
+  }
+ },
+ "Shadab": {
+  "ref": "node/626897444",
+  "name": "Shadab Hotel",
+  "lat": 17.36875,
+  "lng": 78.47554,
+  "via": "dataset",
+  "address": {
+   "road": "High Court Road",
+   "neighbourhood": "Riqab Gunj",
+   "suburb": "Khilwat",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal",
+   "postcode": "500012"
+  }
+ },
+ "Chutneys": {
+  "ref": "node/513016922",
+  "name": "Chutneys",
+  "lat": 17.42633,
+  "lng": 78.4475,
+  "via": "dataset",
+  "address": {
+   "road": "Road No. 3",
+   "neighbourhood": "Nagarjuna Hills",
+   "suburb": "Banjara Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal",
+   "postcode": "500073"
+  }
+ },
+ "Cafe Niloufer": {
+  "ref": "node/11771783710",
+  "name": "Cafe Niloufer",
+  "lat": 17.41333,
+  "lng": 78.42773,
+  "via": "dataset",
+  "address": {
+   "road": "Road No 12",
+   "neighbourhood": "Bhavani Nagar",
+   "suburb": "Ward 93 Banjara Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500096"
+  }
+ },
+ "Nimrah Cafe": {
+  "ref": "node/2710929650",
+  "name": "Nimrah",
+  "lat": 17.36139,
+  "lng": 78.47429,
+  "via": "dataset",
+  "address": {
+   "road": "Charminar Circle",
+   "suburb": "Khilwat",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal",
+   "postcode": "500065"
+  }
+ },
+ "Ram Ki Bandi": {
+  "ref": "node/11690897406",
+  "name": "ram ki bandi",
+  "lat": 17.36026,
+  "lng": 78.54463,
+  "via": "dataset",
+  "address": {
+   "road": "LB Nagar Service Road",
+   "neighbourhood": "NTR Nagar",
+   "suburb": "Ward 20 RK Puram",
+   "city_district": "Greater Hyderabad Municipal Corporation East Zone",
+   "city": "Hyderabad",
+   "county": "Saroornagar mandal",
+   "postcode": "500102"
+  }
+ },
+ "Gokul Chat": {
+  "ref": "node/2429976498",
+  "name": "Gokul Chat",
+  "lat": 17.38508,
+  "lng": 78.48617,
+  "via": "dataset",
+  "address": {
+   "road": "Koti Women's College Road",
+   "neighbourhood": "Sultan Bazar",
+   "suburb": "Ward 78 Gunfoundry",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500095"
+  }
+ },
+ "Pista House": {
+  "ref": "node/8978050171",
+  "name": "Pista House",
+  "lat": 17.35638,
+  "lng": 78.47349,
+  "via": "dataset",
+  "address": {
+   "road": "Charminar Road",
+   "suburb": "Ward 49 Ghansi Bazar",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal",
+   "postcode": "500065"
+  }
+ },
+ "Karachi Bakery": {
+  "ref": "node/1038346116",
+  "name": "Karachi Bakery",
+  "lat": 17.38346,
+  "lng": 78.4749,
+  "via": "dataset",
+  "address": {
+   "road": "Goshamahal North 14 street",
+   "neighbourhood": "Jambagh",
+   "suburb": "Abids",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500001"
+  }
+ },
+ "Subhan Bakery": {
+  "ref": "node/6195718085",
+  "name": "Subhan Bakery",
+  "lat": 17.39224,
+  "lng": 78.46513,
+  "via": "dataset",
+  "address": {
+   "road": "Dargah Road",
+   "neighbourhood": "Red Hills",
+   "suburb": "Nampally",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500001"
+  }
+ },
+ "Famous Ice Cream": {
+  "ref": "node/7039571989",
+  "name": "Famous Ice Cream",
+  "lat": 17.38436,
+  "lng": 78.47477,
+  "via": "dataset",
+  "address": {
+   "road": "Mukharam Jahi Road",
+   "neighbourhood": "Jambagh",
+   "suburb": "Abids",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500012"
+  }
+ },
+ "Minerva Coffee Shop": {
+  "ref": "node/817354361",
+  "name": "Minerva Coffee Shop",
+  "lat": 17.42896,
+  "lng": 78.45572,
+  "via": "dataset",
+  "address": {
+   "road": "Raj Bhavan Road",
+   "neighbourhood": "MS Makta",
+   "suburb": "Somajiguda",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal",
+   "postcode": "500082"
+  }
+ },
+ "Prost Brewpub": {
+  "ref": "node/11597256217",
+  "name": "Prost",
+  "lat": 17.42953,
+  "lng": 78.40278,
+  "via": "pinned",
+  "address": {
+   "road": "Road Number 45",
+   "neighbourhood": "CBI Colony",
+   "suburb": "Madhapur",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500081"
+  }
+ },
+ "The Moonshine Project": {
+  "ref": "node/8113625320",
+  "name": "moonshine",
+  "lat": 17.41424,
+  "lng": 78.4077,
+  "via": "pinned",
+  "address": {
+   "road": "Film Nagar Main Road",
+   "neighbourhood": "Giani Zail Singh Nagar",
+   "suburb": "Navirman Nagar",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500096"
+  }
+ },
+ "Zero40 Brewing": {
+  "ref": "node/6285797989",
+  "name": "Zero 40",
+  "lat": 17.43565,
+  "lng": 78.41177,
+  "via": "pinned",
+  "address": {
+   "road": "Road No 10",
+   "neighbourhood": "Gayatri Hills",
+   "suburb": "Jubilee Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500033"
+  }
+ },
+ "Lamakaan": {
+  "ref": "way/202655141",
+  "name": "Lamakaan",
+  "lat": 17.42095,
+  "lng": 78.44737,
+  "via": "dataset",
+  "address": {
+   "road": "Road No 1",
+   "neighbourhood": "Vimal Nagar",
+   "suburb": "Banjara Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500034"
+  }
+ },
+ "Ravindra Bharathi": {
+  "ref": "way/116018037",
+  "name": "Ravindra Bharathi",
+  "lat": 17.40345,
+  "lng": 78.46693,
+  "via": "dataset",
+  "address": {
+   "road": "Lakdikapul Road",
+   "neighbourhood": "Red Hills",
+   "suburb": "Nampally",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal",
+   "postcode": "500004"
+  },
+  "wikidata": "Q7296726",
+  "commons": "File:Hyderabad, spazio culturale Ravindra Bharathi.jpg"
+ },
+ "Shilpakala Vedika": {
+  "ref": "way/108237849",
+  "name": "Shilpakala Vedika",
+  "lat": 17.45149,
+  "lng": 78.3794,
+  "via": "dataset",
+  "address": {
+   "road": "HITEC City Road",
+   "suburb": "Madhapur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500081"
+  }
+ },
+ "T-Hub": {
+  "ref": "way/1122214529",
+  "via": "pinned",
+  "address": {
+   "road": "Inorbit Mall Road",
+   "suburb": "Madhapur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500032"
+  },
+  "name": "T-hub 2.0",
+  "lat": 17.43398,
+  "lng": 78.37917,
+  "wikidata": null
+ },
+ "36 Downtown": {
+  "ref": "node/7035151509",
+  "name": "36 DownTown",
+  "lat": 17.43583,
+  "lng": 78.40067,
+  "via": "pinned",
+  "address": {
+   "road": "Jubilee Hills Road No 36",
+   "suburb": "Jubilee Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500033"
+  }
+ },
+ "Chicane Circuit": {
+  "ref": "node/13027796660",
+  "name": "Chicane circuit",
+  "lat": 17.58428,
+  "lng": 78.59953,
+  "via": "pinned",
+  "address": {}
+ },
+ "Sky Zone": {
+  "ref": "way/759651612",
+  "name": "Sky Zone",
+  "lat": 17.39759,
+  "lng": 78.30867,
+  "via": "pinned",
+  "address": {
+   "road": "Shankarpalli Road",
+   "suburb": "Gandipet",
+   "village": "Khanapur",
+   "county": "Gandipet mandal",
+   "postcode": "500075"
+  }
+ },
+ "Rajiv Gandhi International Stadium": {
+  "ref": "way/839364278",
+  "name": "Rajiv Gandhi International Cricket Stadium",
+  "lat": 17.40594,
+  "lng": 78.55053,
+  "via": "dataset",
+  "address": {
+   "road": "espi rd",
+   "neighbourhood": "VV Nagar",
+   "suburb": "Habsiguda",
+   "city_district": "Greater Hyderabad Municipal Corporation East Zone",
+   "city": "Hyderabad",
+   "county": "Uppal mandal",
+   "postcode": "500039"
+  },
+  "wikidata": "Q7286209",
+  "commons": "File:Uppal stadium Rajiv Gandhi International Cricket Stadium.jpg"
+ },
+ "GMC Balayogi Athletic Stadium": {
+  "ref": "way/665330878",
+  "name": "GMC Balayogi Athletic Stadium",
+  "lat": 17.44624,
+  "lng": 78.34413,
+  "via": "dataset",
+  "address": {
+   "road": "OBH Circle",
+   "suburb": "Gachibowli",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500032"
+  },
+  "wikidata": "Q5516199",
+  "commons": "File:StadiumHyderabad.jpg"
+ },
+ "Hyderabad Race Club": {
+  "ref": "way/27955354",
+  "name": "Malakpet Race Course",
+  "lat": 17.38015,
+  "lng": 78.50756,
+  "via": "pinned",
+  "address": {
+   "road": "friends colony st",
+   "neighbourhood": "MCH Colony",
+   "suburb": "Ward 26 Old Malakpet",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Amberpet mandal",
+   "postcode": "500036"
+  }
+ },
+ "Heart Cup Coffee, Jubilee Hills": {
+  "ref": "node/6213061586",
+  "name": "Heart Cup Cafe",
+  "lat": 17.42784,
+  "lng": 78.40622,
+  "via": "pinned",
+  "address": {
+   "road": "Road number 54",
+   "neighbourhood": "Nandagiri Hills",
+   "suburb": "Jubilee Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500033"
+  }
+ },
+ "Aaromale": {
+  "ref": "node/10795095589",
+  "name": "Aaromale",
+  "lat": 17.41279,
+  "lng": 78.40655,
+  "via": "pinned",
+  "address": {
+   "road": "Road No 13",
+   "neighbourhood": "Giani Zail Singh Nagar",
+   "suburb": "Navirman Nagar",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500096"
+  }
+ },
+ "Rangbhoomi Spaces": {
+  "ref": "node/10790345915",
+  "name": "Rangbhoomi spaces and events",
+  "lat": 17.43121,
+  "lng": 78.37117,
+  "via": "pinned",
+  "address": {
+   "road": "Old Bombay Highway",
+   "suburb": "Madhapur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500019"
+  }
+ },
+ "Hyderabad International Convention Centre": {
+  "ref": "way/95971680",
+  "name": "Hyderabad International Convention Centre",
+  "lat": 17.4729,
+  "lng": 78.37387,
+  "via": "pinned",
+  "address": {
+   "road": "Hafeezpet to KPHB Road",
+   "neighbourhood": "Marthanda Nagar",
+   "suburb": "Kondapur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500084"
+  },
+  "wikidata": "Q39974131"
+ },
+ "Lalita Kala Thoranam": {
+  "ref": "node/728853927",
+  "name": "Lalita Kala Thoranam",
+  "lat": 17.39531,
+  "lng": 78.46907,
+  "via": "pinned",
+  "address": {
+   "road": "NH44;NH65;NH163",
+   "suburb": "Nampally",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500001"
+  }
+ },
+ "Indira Priyadarshini Auditorium": {
+  "ref": "way/357311082",
+  "name": "Indira Priyadarshini Auditorium",
+  "lat": 17.39778,
+  "lng": 78.46833,
+  "via": "pinned",
+  "address": {
+   "road": "FTAPCCI Marg",
+   "neighbourhood": "Red Hills",
+   "suburb": "Nampally",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500004"
+  }
+ },
+ "Kalakriti Art Gallery": {
+  "ref": "node/7021221185",
+  "name": "Kalakriti art Gallery",
+  "lat": 17.41608,
+  "lng": 78.44341,
+  "via": "pinned",
+  "address": {
+   "road": "Banjara Hills Road Number 10",
+   "neighbourhood": "Gauri Shankar Nagar",
+   "suburb": "Banjara Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500034"
+  }
+ },
+ "State Art Gallery": {
+  "ref": "way/122090771",
+  "name": "State Art Gallery",
+  "lat": 17.43647,
+  "lng": 78.39797,
+  "via": "pinned",
+  "address": {
+   "road": "Road No. 44",
+   "suburb": "Jubilee Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500033"
+  },
+  "wikidata": "Q125768244",
+  "commons": "File:Telangana State Art Gallery at Madhapur, Hyderabad.jpg"
+ },
+ "Alliance Française de Hyderabad": {
+  "ref": "way/339877535",
+  "via": "pinned",
+  "address": {
+   "road": "Sri Nagar Colony Temple Complex Road",
+   "suburb": "Navirman Nagar",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal",
+   "postcode": "500073"
+  },
+  "wikidata": null,
+  "name": "Alliance Française Hyderabad",
+  "lat": 17.42754,
+  "lng": 78.4347
+ },
+ "T-Works": {
+  "ref": "way/1410024118",
+  "via": "pinned",
+  "address": {
+   "suburb": "Madhapur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500081"
+  },
+  "wikidata": null,
+  "name": "T-Works",
+  "lat": 17.43505,
+  "lng": 78.37859
+ },
+ "WE Hub": {
+  "ref": "node/7385438419",
+  "via": "pinned",
+  "address": {
+   "road": "Durgam Cheruvu Bridge",
+   "neighbourhood": "CBI Colony",
+   "suburb": "Madhapur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500081"
+  },
+  "wikidata": null,
+  "name": "WE Hub, Govt. of Telangana",
+  "lat": 17.43282,
+  "lng": 78.3935
+ },
+ "Centre for Innovation and Entrepreneurship, IIIT Hyderabad": {
+  "ref": "way/31355320",
+  "via": "pinned",
+  "address": {
+   "postcode": "500032"
+  },
+  "wikidata": "Q1666653",
+  "name": "International Institute of Information Technology, Hyderabad",
+  "lat": 17.44519,
+  "lng": 78.34835,
+  "commons": "File:Golden shower tree (46945).jpg"
+ },
+ "91springboard, HITEC City": {
+  "ref": "way/356193059",
+  "via": "pinned",
+  "address": {
+   "road": "100 Feet Road",
+   "suburb": "HITEC City",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500081"
+  },
+  "wikidata": null,
+  "name": "91Springboard",
+  "lat": 17.44071,
+  "lng": 78.3983
+ },
+ "WeWork Krishe Emerald": {
+  "ref": "way/776432080",
+  "via": "pinned",
+  "address": {
+   "road": "Hitec City - Kondapur Main Road",
+   "neighbourhood": "jubilee gardens",
+   "suburb": "Kondapur",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500084"
+  },
+  "wikidata": null,
+  "name": "Wework Krishe Emerald",
+  "lat": 17.45796,
+  "lng": 78.36832
+ },
+ "Deepa's Reading Room": {
+  "ref": "node/12538789711",
+  "name": "Deepa's Reading Room",
+  "lat": 17.47647,
+  "lng": 78.56682,
+  "via": "pinned",
+  "address": {
+   "road": "Sainikpuri-ECIL Main Road",
+   "neighbourhood": "DAE Colony",
+   "suburb": "Ward 2 Dr A S Rao Nagar",
+   "city_district": "Greater Hyderabad Municipal Corporation East Zone",
+   "city": "Hyderabad",
+   "county": "Kapra mandal",
+   "postcode": "500062"
+  }
+ },
+ "Crossword, Banjara Hills": {
+  "ref": "node/890308901",
+  "name": "Crossword",
+  "lat": 17.41521,
+  "lng": 78.44928,
+  "via": "pinned",
+  "address": {
+   "road": "Road Number 1",
+   "suburb": "Banjara Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500034"
+  }
+ },
+ "Haziq & Mohi Rare Books": {
+  "ref": "node/7039571991",
+  "name": "Haziq & Mohi Rare Books",
+  "lat": 17.36199,
+  "lng": 78.47007,
+  "via": "pinned",
+  "address": {
+   "road": "Purana Pul Road",
+   "neighbourhood": "Ghansi Bazaar",
+   "suburb": "Khilwat",
+   "city_district": "Greater Hyderabad Municipal Corporation South Zone",
+   "city": "Hyderabad",
+   "county": "Bahadurpura mandal",
+   "postcode": "500064"
+  }
+ },
+ "Awfis Somajiguda": {
+  "ref": "node/12385809957",
+  "via": "pinned",
+  "address": {
+   "road": "Greenlands Road",
+   "neighbourhood": "Nishat Bagh Colony",
+   "suburb": "Somajiguda",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Khairatabad mandal",
+   "postcode": "500082"
+  },
+  "wikidata": null,
+  "name": "Sharkify Insurance",
+  "lat": 17.42939,
+  "lng": 78.45601
+ },
+ "Book Selection Centre": {
+  "ref": "node/602908701",
+  "name": "Book Selection Centre",
+  "lat": 17.44168,
+  "lng": 78.48882,
+  "via": "pinned",
+  "address": {
+   "road": "Sarojini Devi Road",
+   "neighbourhood": "Jawahar Nagar Colony",
+   "suburb": "Boiguda",
+   "city_district": "Greater Hyderabad Municipal Corporation North Zone",
+   "city": "Hyderabad",
+   "county": "Secunderabad mandal",
+   "postcode": "500003"
+  }
+ },
+ "Just Books": {
+  "ref": "node/5405059613",
+  "name": "Just books",
+  "lat": 17.44524,
+  "lng": 78.36289,
+  "via": "pinned",
+  "address": {
+   "road": "Street No.3",
+   "neighbourhood": "J V Colony",
+   "suburb": "Ward 106 Serilingampally",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500032"
+  }
+ },
+ "Broadway Brewery, Jubilee Hills": {
+  "ref": "node/7019068696",
+  "name": "Broadway brewery",
+  "lat": 17.42891,
+  "lng": 78.40349,
+  "via": "pinned",
+  "address": {
+   "road": "Road No 46A",
+   "neighbourhood": "Nandagiri Hills",
+   "suburb": "Jubilee Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500033"
+  }
+ },
+ "Prism Club & Kitchen": {
+  "ref": "node/11448994811",
+  "name": "Prism Club & Kitchen",
+  "lat": 17.41996,
+  "lng": 78.32829,
+  "via": "pinned",
+  "address": {
+   "road": "Prism road",
+   "suburb": "Ward 105 Gachibowli",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Gandipet mandal",
+   "postcode": "500107"
+  }
+ },
+ "10 Downing Street, Begumpet": {
+  "ref": "node/889647307",
+  "name": "10 Downing Street",
+  "lat": 17.43611,
+  "lng": 78.45721,
+  "via": "pinned",
+  "address": {
+   "road": "kundan bagh road",
+   "neighbourhood": "Kundanbagh",
+   "suburb": "Ameerpet",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Ameerpet mandal",
+   "postcode": "500016"
+  }
+ },
+ "Firangi Paani": {
+  "ref": "node/890310642",
+  "name": "Firangi Paani",
+  "lat": 17.41196,
+  "lng": 78.45053,
+  "via": "pinned",
+  "address": {
+   "road": "Road Number 1",
+   "neighbourhood": "Sri Ram Nagar Colony",
+   "suburb": "Ward 93 Banjara Hills",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Shaikpet mandal",
+   "postcode": "500034"
+  }
+ },
+ "Lal Bahadur Shastri Stadium": {
+  "ref": "way/318508279",
+  "name": "Lal Bahadur Shastri Stadium",
+  "lat": 17.39973,
+  "lng": 78.47294,
+  "via": "pinned",
+  "address": {
+   "road": "KK Estate Lane",
+   "neighbourhood": "Fateh Maidan",
+   "suburb": "Ward 78 Gunfoundry",
+   "city_district": "Greater Hyderabad Municipal Corporation Central Zone",
+   "city": "Hyderabad",
+   "county": "Nampally mandal",
+   "postcode": "500001"
+  },
+  "wikidata": "Q287770",
+  "commons": "File:Lal Bahadur Shastri Stadium.jpg"
+ },
+ "Saroor Nagar Indoor Stadium": {
+  "ref": "way/138289630",
+  "name": "Saroor Nagar Indoor Stadium",
+  "lat": 17.36342,
+  "lng": 78.54107,
+  "via": "pinned",
+  "address": {
+   "road": "doctors colony road no 1",
+   "suburb": "Saroor Nagar",
+   "city_district": "Greater Hyderabad Municipal Corporation East Zone",
+   "city": "Hyderabad",
+   "county": "Saroornagar mandal",
+   "postcode": "500035"
+  },
+  "wikidata": "Q7424475"
+ },
+ "Gymkhana Grounds, Secunderabad": {
+  "ref": "way/29252465",
+  "via": "pinned",
+  "address": {
+   "suburb": "Rasoolpura",
+   "county": "Tirumalagiri mandal"
+  },
+  "wikidata": null,
+  "name": "Gymkhana Grounds",
+  "lat": 17.44679,
+  "lng": 78.48965
+ },
+ "IIIT Hyderabad": {
+  "ref": "way/31355320",
+  "via": "pinned",
+  "address": {
+   "postcode": "500032"
+  },
+  "wikidata": "Q1666653",
+  "name": "International Institute of Information Technology, Hyderabad",
+  "lat": 17.44519,
+  "lng": 78.34835,
+  "commons": "File:Golden shower tree (46945).jpg"
+ },
+ "University of Hyderabad": {
+  "ref": "way/277804473",
+  "via": "pinned",
+  "address": {
+   "road": "TGSRTC Hyderabad Central University Bus Depot Inner Road",
+   "suburb": "Ward 105 Gachibowli",
+   "city_district": "Greater Hyderabad Municipal Corporation West Zone",
+   "city": "Hyderabad",
+   "county": "Serilingampalle mandal",
+   "postcode": "500046"
+  },
+  "wikidata": "Q1191166",
+  "name": "University of Hyderabad",
+  "lat": 17.45304,
+  "lng": 78.32703,
+  "commons": "File:Centre for Integrated Studies, University of Hyderabad.jpg"
+ }
+}

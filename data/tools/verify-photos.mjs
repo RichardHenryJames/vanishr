@@ -1,4 +1,5 @@
-// Verify data/photos: every manifest entry has an existing file with the stated size, dimensions and sha256, an allowed licence and a display-ready attribution.
+// Verify data/photos: every manifest entry has an existing file with the stated size, dimensions and sha256, an allowed licence and a display-ready
+// attribution; photos are 1200-1600 px on the long edge, encoded at quality 72+ and at most 450 KB.
 // Entries marked "ai" are our own generated category/type pictures: no source page and no credit, but the model and prompt are recorded.
 // Usage: node verify-photos.mjs [--online]     (--online re-checks every licence against the Wikimedia Commons API, 1 request/second)
 import fs from 'node:fs';
@@ -6,12 +7,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
 import { DATA_DIR, imageInfoForTitles, describePage, licenceAllowed } from './lib.mjs';
+import { MAX_EDGE, MAX_BYTES, MIN_QUALITY } from './encode.mjs';
 import { CITIES, CATEGORIES } from './cities.mjs';
 
 const PHOTOS = path.join(DATA_DIR, 'photos');
-const MAX_BYTES = 200 * 1024;
-const OSM_MAX_BYTES = 450 * 1024;
-const MIN_EDGE = { category: 1200, type: 1200, place: 1400 }; // exact place photos keep their own, sometimes smaller, resolution
+const MIN_EDGE = 1200;
 const online = process.argv.includes('--online');
 const errors = [];
 const fail = (m) => errors.push(m);
@@ -22,6 +22,9 @@ const attribution = fs.existsSync(path.join(PHOTOS, 'ATTRIBUTION.md')) ? fs.read
 
 const FIELDS = ['file', 'kind', 'category', 'place', 'city', 'subject', 'alt', 'width', 'height', 'dominantColor', 'sourceUrl', 'author', 'license', 'licenseUrl', 'attributionText', 'retrievedAt', 'sha256'];
 const seen = new Set();
+const osmRefs = new Set();
+// The loader stores identical files once, so a stand-in that is byte-identical to a place photo would label the place's own photo "representative".
+const standInHashes = new Set(manifest.filter((m) => m.kind === 'category' || m.kind === 'type').map((m) => m.sha256));
 let total = 0;
 const perCategory = Object.fromEntries(CATEGORIES.map((c) => [c, 0]));
 const perCity = Object.fromEntries(Object.keys(CITIES).map((c) => [c, 0]));
@@ -47,7 +50,10 @@ for (const m of manifest) {
     if (m.type && !m.file.startsWith(`type-${m.type.replace(/_/g, '-')}-`)) fail(`${id}: name does not match type`);
   } else if (m.kind === 'place-osm') {
     if (!/^(node|way|relation)\/\d+$/.test(m.osmRef ?? '')) fail(`${id}: place-osm images need an osmRef like node/123`);
+    if (osmRefs.has(m.osmRef)) fail(`${id}: ${m.osmRef} already has a photo`);
+    osmRefs.add(m.osmRef);
   } else fail(`${id}: kind must be category, type, place or place-osm`);
+  if ((m.kind === 'place' || m.kind === 'place-osm') && standInHashes.has(m.sha256)) fail(`${id}: same file as a representative photo`);
   if (!m.alt || m.alt.length < 10) fail(`${id}: alt text too short`);
   if (!/^#[0-9a-f]{6}$/.test(m.dominantColor ?? '')) fail(`${id}: bad dominantColor`);
   if (m.ai) {
@@ -60,6 +66,7 @@ for (const m of manifest) {
     if (!/^https?:\/\/(creativecommons\.org|www\.wikimedia\.org|commons\.wikimedia\.org)\//.test(m.licenseUrl ?? '')) fail(`${id}: licenseUrl "${m.licenseUrl}" missing or unexpected`);
     if (!m.author || m.author.length < 2 || /^(unknown|anonymous|n\/a)$/i.test(m.author)) fail(`${id}: author missing`);
     if (!(m.attributionText ?? '').includes(m.author) || !m.attributionText.includes(m.license) || !m.attributionText.includes('Wikimedia Commons')) fail(`${id}: attributionText must name author, licence and Wikimedia Commons`);
+    if (!(m.quality >= MIN_QUALITY)) fail(`${id}: encoded below quality ${MIN_QUALITY} (rebuild it)`);
   }
   if (!/^\d{4}-\d{2}-\d{2}/.test(m.retrievedAt ?? '')) fail(`${id}: retrievedAt must be an ISO date`);
   if (!attribution.includes(`\`${m.file}\``)) fail(`${id}: not listed in ATTRIBUTION.md`);
@@ -71,12 +78,13 @@ for (const m of manifest) {
   }
   const buf = fs.readFileSync(file);
   total += buf.length;
-  if (buf.length > (m.kind === 'place-osm' ? OSM_MAX_BYTES : MAX_BYTES)) fail(`${id}: ${buf.length} bytes is too large`);
+  if (buf.length > MAX_BYTES) fail(`${id}: ${buf.length} bytes is too large`);
   if (crypto.createHash('sha256').update(buf).digest('hex') !== m.sha256) fail(`${id}: sha256 mismatch`);
   const meta = await sharp(buf).metadata();
   if (meta.format !== 'jpeg') fail(`${id}: not a JPEG`);
   if (meta.width !== m.width || meta.height !== m.height) fail(`${id}: dimensions ${meta.width}x${meta.height} differ from manifest ${m.width}x${m.height}`);
-  if (Math.max(meta.width, meta.height) < MIN_EDGE[m.kind]) fail(`${id}: long edge ${Math.max(meta.width, meta.height)} < ${MIN_EDGE[m.kind]}`);
+  if (Math.max(meta.width, meta.height) < MIN_EDGE && !m.ai) fail(`${id}: long edge ${Math.max(meta.width, meta.height)} < ${MIN_EDGE}`);
+  if (Math.max(meta.width, meta.height) > MAX_EDGE) fail(`${id}: long edge ${Math.max(meta.width, meta.height)} > ${MAX_EDGE}`);
   if (meta.width < meta.height) fail(`${id}: portrait image (landscape expected)`);
   if (meta.exif || meta.xmp || meta.iptc) fail(`${id}: still carries metadata`);
 }

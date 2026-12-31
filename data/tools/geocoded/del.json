@@ -1,0 +1,2002 @@
+{
+ "India Gate": {
+  "ref": "way/361709652",
+  "name": "India Gate",
+  "lat": 28.61293,
+  "lng": 77.22949,
+  "via": "dataset",
+  "address": {
+   "road": "Shahjahan Road",
+   "neighbourhood": "Pandara Park",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110003"
+  },
+  "wikidata": "Q245347",
+  "commons": "File:India Gate in New Delhi 03-2016.jpg"
+ },
+ "Humayun's Tomb": {
+  "ref": "way/220385654",
+  "name": "Humayun's Tomb",
+  "lat": 28.59329,
+  "lng": 77.25065,
+  "via": "dataset",
+  "address": {
+   "road": "Mathura Road",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110013"
+  },
+  "wikidata": "Q189648",
+  "commons": "File:Humayun Tomb UNESCO world heritage site.jpg"
+ },
+ "Red Fort": {
+  "ref": "way/264863907",
+  "name": "Red Fort",
+  "lat": 28.65572,
+  "lng": 77.24074,
+  "via": "dataset",
+  "address": {
+   "road": "Shyama Prasad Mukherji Marg",
+   "suburb": "Old Delhi",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110003"
+  },
+  "wikidata": "Q45957",
+  "commons": "File:Red Fort, Delhi by alexfurr.jpg"
+ },
+ "Qutub Minar": {
+  "ref": "way/818709474",
+  "name": "Qutub Minar Complex",
+  "lat": 28.52478,
+  "lng": 77.18588,
+  "via": "dataset",
+  "address": {
+   "road": "Kalka Das Marg",
+   "suburb": "Lado Sarai",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110030"
+  },
+  "wikidata": "Q1074330",
+  "commons": "File:Qutb Minar Tower.jpg"
+ },
+ "Lotus Temple": {
+  "ref": "way/44827278",
+  "name": "Lotus Temple",
+  "lat": 28.55336,
+  "lng": 77.25862,
+  "via": "dataset",
+  "address": {
+   "road": "Lotus Temple Road",
+   "suburb": "Govindpuri",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110020"
+  },
+  "wikidata": "Q940843",
+  "commons": "File:Lotus temple daytime.jpg"
+ },
+ "Jama Masjid, Delhi": {
+  "ref": "relation/3926057",
+  "name": "Jama Masjid",
+  "lat": 28.65069,
+  "lng": 77.23347,
+  "via": "dataset",
+  "address": {
+   "road": "Meena Bazaar",
+   "neighbourhood": "Meena Bazaar",
+   "suburb": "Old Delhi",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  },
+  "wikidata": "Q233678",
+  "commons": "File:Jama Masjid, Delhi.jpg"
+ },
+ "Lodhi Garden": {
+  "ref": "way/80442502",
+  "name": "Lodhi Gardens",
+  "lat": 28.59348,
+  "lng": 77.21956,
+  "via": "dataset",
+  "address": {
+   "suburb": "Central Vista",
+   "city": "New Delhi"
+  },
+  "wikidata": "Q2985076",
+  "commons": "File:Lodhi Gardens on a sunny day.jpg"
+ },
+ "Agrasen ki Baoli": {
+  "ref": "way/500411689",
+  "name": "Agrasen ki Baoli",
+  "lat": 28.62609,
+  "lng": 77.22501,
+  "via": "dataset",
+  "address": {
+   "road": "Hailey Road",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  },
+  "wikidata": "Q4693773",
+  "commons": "File:Ugrasen ki Baoli in Delhi 01.jpg"
+ },
+ "Jantar Mantar": {
+  "ref": "way/223456559",
+  "name": "Jantar Mantar Astronomical Observatory, Delhi",
+  "lat": 28.6271,
+  "lng": 77.2166,
+  "via": "dataset",
+  "address": {
+   "road": "Sansad Marg",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  },
+  "wikidata": "Q2045115",
+  "commons": "File:India Delhi Jantar Mantar observatory 1.jpg"
+ },
+ "Purana Qila": {
+  "ref": "way/370944284",
+  "name": "Bada Darwaza",
+  "lat": 28.60886,
+  "lng": 77.24231,
+  "via": "pinned",
+  "address": {
+   "road": "Sher Shah Road",
+   "neighbourhood": "Cornwallis Colony",
+   "city": "New Delhi",
+   "postcode": "110003"
+  }
+ },
+ "Sunder Nursery": {
+  "ref": "way/1127484002",
+  "name": "Sunder Nursery",
+  "lat": 28.59685,
+  "lng": 77.24743,
+  "via": "dataset",
+  "address": {
+   "city_district": "Central",
+   "city": "Delhi"
+  },
+  "wikidata": "Q15628824",
+  "commons": "File:Sunder Nursery (Garden).jpg"
+ },
+ "Hauz Khas Village and Deer Park": {
+  "ref": "node/11264482804",
+  "name": "Deer park",
+  "lat": 28.56063,
+  "lng": 77.20049,
+  "via": "pinned",
+  "address": {
+   "suburb": "Hauz Khas",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110016"
+  }
+ },
+ "Chandni Chowk": {
+  "ref": "node/3268564739",
+  "name": "Chandni Chowk",
+  "lat": 28.65598,
+  "lng": 77.23219,
+  "via": "dataset",
+  "address": {
+   "neighbourhood": "Chandni Chowk",
+   "suburb": "Old Delhi",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  },
+  "wikidata": "Q3236763",
+  "commons": "File:Chandni Chowk, 2008 (10).JPG"
+ },
+ "Sultanpur National Park": {
+  "ref": "relation/21132682",
+  "name": "Sultanpur National Park",
+  "lat": 28.4605,
+  "lng": 76.89023,
+  "via": "dataset",
+  "address": {
+   "county": "Farrukhnagar"
+  },
+  "wikidata": "Q2985097",
+  "commons": "File:Sultanpur Bird Sanctuary, Haryana..JPG"
+ },
+ "Safdarjung's Tomb": {
+  "ref": "way/80950088",
+  "name": "Safdarjung's Tomb",
+  "lat": 28.58958,
+  "lng": 77.2108,
+  "via": "dataset",
+  "address": {
+   "suburb": "Kidwai Nagar",
+   "city": "New Delhi",
+   "postcode": "110023"
+  },
+  "wikidata": "Q375624",
+  "commons": "File:Tomb of Safdar Jang in Delhi (10).jpg"
+ },
+ "Tughlaqabad Fort": {
+  "ref": "way/102684251",
+  "name": "Tughlakabad Fort",
+  "lat": 28.51397,
+  "lng": 77.25996,
+  "via": "pinned",
+  "address": {
+   "road": "Path to Tughlaqabad Fort",
+   "suburb": "Tughlakabad",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110080"
+  },
+  "wikidata": "Q2511605",
+  "commons": "File:A King's View.JPG"
+ },
+ "Feroz Shah Kotla": {
+  "ref": "way/97230893",
+  "name": "Kotla Firoz Shah Ruins",
+  "lat": 28.63527,
+  "lng": 77.24433,
+  "via": "pinned",
+  "address": {
+   "road": "Mahatma Gandhi Marg",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110002"
+  },
+  "wikidata": "Q1187568",
+  "commons": "File:Feroz shah kotla02 by ashish.jpg"
+ },
+ "Mehrauli Archaeological Park": {
+  "ref": "way/89583607",
+  "name": "Mehrauli Archaeological Park",
+  "lat": 28.5212,
+  "lng": 77.18588,
+  "via": "dataset",
+  "address": {
+   "suburb": "Lado Sarai",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110030"
+  },
+  "wikidata": "Q6809814",
+  "commons": "File:Tomb in Mehrauli Archaeological Park.jpg"
+ },
+ "Hazrat Nizamuddin Dargah": {
+  "ref": "way/103505909",
+  "name": "Nizamuddin Dargah",
+  "lat": 28.59138,
+  "lng": 77.24198,
+  "via": "dataset",
+  "address": {
+   "road": "Lodhi Road",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110013"
+  },
+  "wikidata": "Q2983384",
+  "commons": "File:Nezamaldin complex 11-2010 (3).JPG"
+ },
+ "Gurudwara Bangla Sahib": {
+  "ref": "way/839844482",
+  "name": "Sri Bangla Sahib Gurudwara",
+  "lat": 28.62646,
+  "lng": 77.20883,
+  "via": "pinned",
+  "address": {
+   "road": "Hanuman Road",
+   "neighbourhood": "Ashok Place",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  },
+  "wikidata": "Q2375435",
+  "commons": "File:Front view of Gurudwara Bangla Sahib, Delhi.jpg"
+ },
+ "Akshardham Temple": {
+  "ref": "way/400921719",
+  "name": "Akshardham",
+  "lat": 28.61251,
+  "lng": 77.27736,
+  "via": "dataset",
+  "address": {
+   "road": "NH24 Bypass",
+   "suburb": "Mayur Vihar",
+   "city_district": "Shahdara South",
+   "city": "Delhi",
+   "postcode": "110091"
+  },
+  "wikidata": "Q1849858",
+  "commons": "File:Akshardham Delhi.jpg"
+ },
+ "ISKCON Temple Delhi": {
+  "ref": "node/6799113785",
+  "name": "ISKCON Temple",
+  "lat": 28.55645,
+  "lng": 77.25361,
+  "via": "nominatim",
+  "address": {
+   "road": "Raja Dheer Sen Marg",
+   "neighbourhood": "Sant Nagar",
+   "suburb": "Greater Kailash",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110048"
+  },
+  "wikidata": null
+ },
+ "Laxminarayan Temple (Birla Mandir)": {
+  "ref": "node/2833952243",
+  "name": "Lakshmi Narayan Temple",
+  "lat": 28.63275,
+  "lng": 77.19897,
+  "via": "pinned",
+  "address": {
+   "road": "Mandir Marg",
+   "suburb": "Central Ridge Reserve Forest",
+   "city_district": "DIZ Area",
+   "city": "New Delhi",
+   "postcode": "110060"
+  },
+  "wikidata": "Q2426584",
+  "commons": "File:Laxminarayan Temple in New Delhi 03-2016.jpg"
+ },
+ "Jamali Kamali Mosque and Tomb": {
+  "ref": "way/89583596",
+  "name": "Jamali Kamali Mosque",
+  "lat": 28.51946,
+  "lng": 77.18719,
+  "via": "pinned",
+  "address": {
+   "road": "Mehrauli Archeological Park Path",
+   "suburb": "Lado Sarai",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110030"
+  }
+ },
+ "Rashtrapati Bhavan": {
+  "ref": "relation/5354966",
+  "name": "Rashtrapati Bhavan",
+  "lat": 28.61437,
+  "lng": 77.19953,
+  "via": "dataset",
+  "address": {
+   "road": "Kartavya Path",
+   "suburb": "Raisina Hill",
+   "city": "New Delhi",
+   "postcode": "110004"
+  },
+  "wikidata": "Q677555",
+  "commons": "File:Rashtrapati Bhavan-2.jpg"
+ },
+ "National War Memorial": {
+  "ref": "way/839844477",
+  "name": "National War Memorial",
+  "lat": 28.61276,
+  "lng": 77.23304,
+  "via": "dataset",
+  "address": {
+   "road": "Tilak Marg",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110503"
+  },
+  "wikidata": "Q17747063",
+  "commons": "File:National War Memorial India.jpg"
+ },
+ "National Museum": {
+  "ref": "relation/17080654",
+  "name": "National Museum",
+  "lat": 28.61162,
+  "lng": 77.21931,
+  "via": "dataset",
+  "address": {
+   "road": "Janpath",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110011"
+  },
+  "wikidata": "Q1356138",
+  "commons": "File:India national museum 01.jpg"
+ },
+ "National Gallery of Modern Art, Delhi": {
+  "ref": "way/292194565",
+  "name": "National Gallery of Modern Art",
+  "lat": 28.60964,
+  "lng": 77.23424,
+  "via": "dataset",
+  "address": {
+   "road": "Sher Shah Road",
+   "neighbourhood": "Cornwallis Colony",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110003"
+  },
+  "wikidata": "Q1338832",
+  "commons": "File:Jaipur House Delhi.jpg"
+ },
+ "National Rail Museum": {
+  "ref": "way/44351917",
+  "name": "National Rail Museum of India",
+  "lat": 28.58505,
+  "lng": 77.18132,
+  "via": "dataset",
+  "address": {
+   "road": "Shanti Path",
+   "suburb": "Chanakyapuri",
+   "city": "New Delhi",
+   "postcode": "110021"
+  },
+  "wikidata": "Q1138924",
+  "commons": "File:National-Rail-Museum-Entrée.JPG"
+ },
+ "National Crafts Museum": {
+  "ref": "way/895122216",
+  "name": "National Handicrafts Museum",
+  "lat": 28.61386,
+  "lng": 77.24223,
+  "via": "pinned",
+  "address": {
+   "road": "Pragati Maidan Tunnel",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110503"
+  },
+  "wikidata": "Q3630755",
+  "commons": "File:शिल्प कला कौशल कार्यक्रम का क्षेत्र.JPG"
+ },
+ "Gandhi Smriti": {
+  "ref": "way/168873339",
+  "name": "Gandhi Smriti",
+  "lat": 28.60186,
+  "lng": 77.21436,
+  "via": "dataset",
+  "address": {
+   "road": "Tees January Road",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110011"
+  },
+  "wikidata": "Q1381516",
+  "commons": "File:Birla HouseGandhi Smriti, New Delhi.jpg"
+ },
+ "National Science Centre": {
+  "ref": "way/1248096979",
+  "name": "National Science Center",
+  "lat": 28.61323,
+  "lng": 77.24556,
+  "via": "pinned",
+  "address": {
+   "road": "Bhairon Marg",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110001"
+  },
+  "wikidata": "Q6978272",
+  "commons": "File:National Science Centre 2.jpg"
+ },
+ "Pradhanmantri Sangrahalaya": {
+  "ref": "way/359830366",
+  "name": "Prime Minister Museum",
+  "lat": 28.60264,
+  "lng": 77.19874,
+  "via": "dataset",
+  "address": {
+   "road": "Teen Murti Marg",
+   "suburb": "Raisina Hill",
+   "city": "New Delhi",
+   "postcode": "110011"
+  },
+  "wikidata": "Q111538262"
+ },
+ "Kiran Nadar Museum of Art": {
+  "ref": "node/1580633220",
+  "name": "Kiran Nadar Museum of Art",
+  "lat": 28.52888,
+  "lng": 77.22037,
+  "via": "dataset",
+  "address": {
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110017"
+  },
+  "wikidata": "Q55616048",
+  "commons": "File:The Minister of State for Culture (Independent Charge), Tourism (Independent Charge) and Civil Aviation, Dr. Mahesh Sharma visiting the exhibition-Constructs Constructions, organised by the Kiran Nadar Museum of Art (KNMA).jpg"
+ },
+ "Sulabh International Museum of Toilets": {
+  "ref": "way/1266808270",
+  "name": "Sulabh International Museum of Toilets",
+  "lat": 28.59694,
+  "lng": 77.08044,
+  "via": "dataset",
+  "address": {
+   "road": "Dabri Palam Road",
+   "suburb": "Raj Nagar II",
+   "city_district": "Najafgarh",
+   "city": "Delhi",
+   "postcode": "110045"
+  },
+  "wikidata": "Q18953525",
+  "commons": "File:Sulabh ecosan toilet.jpg"
+ },
+ "India Habitat Centre": {
+  "ref": "way/287659125",
+  "name": "India Habitat Centre",
+  "lat": 28.58974,
+  "lng": 77.22501,
+  "via": "nominatim",
+  "address": {
+   "road": "Lodhi Road",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110003"
+  },
+  "wikidata": "Q6019319",
+  "commons": "File:IndiaHabitatCentre.jpg"
+ },
+ "Triveni Kala Sangam": {
+  "ref": "way/664976714",
+  "name": "Triveni Kalasangam",
+  "lat": 28.62738,
+  "lng": 77.23253,
+  "via": "dataset",
+  "address": {
+   "road": "Tansen Marg",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Kamani Auditorium": {
+  "ref": "way/581751465",
+  "name": "Kamani Auditorium",
+  "lat": 28.62313,
+  "lng": 77.23126,
+  "via": "dataset",
+  "address": {
+   "road": "Copernicus Marg",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "National School of Drama": {
+  "ref": "way/446259177",
+  "via": "pinned",
+  "address": {
+   "road": "Bhagwan Das Road",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  },
+  "name": "National School of Drama",
+  "lat": 28.62456,
+  "lng": 77.23422,
+  "wikidata": null
+ },
+ "Delite Cinema": {
+  "ref": "node/938409465",
+  "name": "Delite Diamond",
+  "lat": 28.64126,
+  "lng": 77.23605,
+  "via": "pinned",
+  "address": {
+   "road": "Asaf Ali Road",
+   "suburb": "Old Delhi",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  }
+ },
+ "Nehru Park": {
+  "ref": "way/1238152531",
+  "name": "Nehru Park",
+  "lat": 28.59132,
+  "lng": 77.1927,
+  "via": "dataset",
+  "address": {
+   "suburb": "Chanakyapuri",
+   "city": "New Delhi"
+  }
+ },
+ "Garden of Five Senses": {
+  "ref": "way/414336477",
+  "name": "The Garden of Five Senses",
+  "lat": 28.51379,
+  "lng": 77.1988,
+  "via": "dataset",
+  "address": {
+   "city_district": "South",
+   "city": "Delhi"
+  },
+  "wikidata": "Q5522390",
+  "commons": "File:Sun clock inside the Garden of Five Senses.jpg"
+ },
+ "Aravalli Biodiversity Park": {
+  "ref": "relation/3724428",
+  "name": "Aravalli Biodiversity Park",
+  "lat": 28.55663,
+  "lng": 77.15315,
+  "via": "dataset",
+  "address": {
+   "city_district": "South",
+   "city": "Delhi"
+  }
+ },
+ "Yamuna Biodiversity Park": {
+  "ref": "way/528700911",
+  "name": "Yamuna Biodiversity Park",
+  "lat": 28.73947,
+  "lng": 77.21412,
+  "via": "dataset",
+  "address": {
+   "suburb": "Wazirabad",
+   "city_district": "Civil Lines",
+   "city": "Delhi",
+   "postcode": "110084"
+  }
+ },
+ "Sanjay Van": {
+  "ref": "relation/3760983",
+  "name": "Sanjay Van",
+  "lat": 28.53249,
+  "lng": 77.18058,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Sanjay Van",
+   "city_district": "South",
+   "city": "Delhi"
+  },
+  "wikidata": "Q7418489"
+ },
+ "Asola Bhatti Wildlife Sanctuary": {
+  "ref": "relation/1943211",
+  "name": "Asola-Bhatti Wildlife Sanctuary",
+  "lat": 28.45472,
+  "lng": 77.2296,
+  "via": "dataset",
+  "address": {
+   "city": "Delhi"
+  },
+  "wikidata": "Q4807575"
+ },
+ "Okhla Bird Sanctuary": {
+  "ref": "way/28208892",
+  "name": "Okhla Bird Sanctuary",
+  "lat": 28.55849,
+  "lng": 77.30762,
+  "via": "dataset",
+  "address": {
+   "city_district": "Central",
+   "city": "Noida",
+   "county": "Dadri"
+  },
+  "wikidata": "Q7081968",
+  "commons": "File:Okhla bird sanctuary Entrance.jpeg"
+ },
+ "Damdama Lake": {
+  "ref": "way/143476055",
+  "name": "Damdama Lake",
+  "lat": 28.30727,
+  "lng": 77.13175,
+  "via": "dataset",
+  "address": {
+   "village": "Damdama",
+   "county": "Sohna"
+  }
+ },
+ "Sanjay Lake": {
+  "ref": "way/76849338",
+  "name": "Sanjay Lake",
+  "lat": 28.61551,
+  "lng": 77.30638,
+  "via": "dataset",
+  "address": {
+   "suburb": "Mayur Vihar",
+   "city_district": "Shahdara South",
+   "city": "Delhi",
+   "postcode": "110091"
+  },
+  "wikidata": "Q7418449",
+  "commons": "File:Sanjay Lake.jpg"
+ },
+ "Leisure Valley Park": {
+  "ref": "way/24501701",
+  "name": "Leisure Valley Park",
+  "lat": 28.4692,
+  "lng": 77.06609,
+  "via": "dataset",
+  "address": {
+   "suburb": "Sector 29",
+   "city": "Gurgaon",
+   "county": "Gurgaon"
+  }
+ },
+ "Botanical Garden of Indian Republic": {
+  "ref": "way/188106889",
+  "name": "Noida Botanical Garden",
+  "lat": 28.56235,
+  "lng": 77.32912,
+  "via": "pinned",
+  "address": {
+   "city": "Noida",
+   "county": "Dadri"
+  }
+ },
+ "National Zoological Park": {
+  "ref": "way/80439686",
+  "name": "National Zoological Park",
+  "lat": 28.60444,
+  "lng": 77.24634,
+  "via": "dataset",
+  "address": {
+   "road": "path r6",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110503"
+  },
+  "wikidata": "Q3364809",
+  "commons": "File:Delhi Zoo.jpg"
+ },
+ "Waste to Wonder Park": {
+  "ref": "way/1036372983",
+  "name": "Waste to Wonders Dinosaur Park",
+  "lat": 28.59166,
+  "lng": 77.25641,
+  "via": "pinned",
+  "address": {
+   "road": "Mahatma Gandhi Marg",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110013"
+  }
+ },
+ "Adventure Island": {
+  "ref": "node/267609907",
+  "name": "Unitech Adventure Island",
+  "lat": 28.72517,
+  "lng": 77.11513,
+  "via": "pinned",
+  "address": {
+   "road": "Ram Murthi Pasi Marg",
+   "neighbourhood": "Sector 10",
+   "suburb": "Rohini",
+   "city_district": "Rohini",
+   "city": "Delhi",
+   "postcode": "110085"
+  }
+ },
+ "Worlds of Wonder": {
+  "ref": "way/188106888",
+  "name": "Worlds of Wonder",
+  "lat": 28.56488,
+  "lng": 77.32651,
+  "via": "dataset",
+  "address": {
+   "road": "Maharaja Agrasen Marg",
+   "suburb": "Nithari",
+   "city": "Noida",
+   "county": "Dadri",
+   "postcode": "201301"
+  },
+  "wikidata": "Q25212072",
+  "commons": "File:Worlds Of Wonder amusement park.jpg"
+ },
+ "Dilli Haat INA": {
+  "ref": "way/44315454",
+  "name": "Dilli Haat",
+  "lat": 28.57319,
+  "lng": 77.20725,
+  "via": "dataset",
+  "address": {
+   "road": "Maharaja Agrasen Marg",
+   "neighbourhood": "Laxmi Bai Nagar",
+   "suburb": "Kidwai Nagar",
+   "city": "New Delhi",
+   "postcode": "110023"
+  },
+  "wikidata": "Q3595641",
+  "commons": "File:Buying and selling at Dilli Haat's Nature Bazaar.jpg"
+ },
+ "Sarojini Nagar Market": {
+  "ref": "way/287240064",
+  "name": "Sarojini Nagar Market",
+  "lat": 28.57692,
+  "lng": 77.19626,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Sarojini Nagar",
+   "city": "New Delhi",
+   "postcode": "110023"
+  },
+  "wikidata": null
+ },
+ "Khan Market": {
+  "ref": "way/80442501",
+  "name": "Khan Market",
+  "lat": 28.60019,
+  "lng": 77.22661,
+  "via": "dataset",
+  "address": {
+   "road": "Khan Market",
+   "neighbourhood": "Rabindra Nagar",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110003"
+  }
+ },
+ "Lajpat Nagar Central Market": {
+  "ref": "node/1796122204",
+  "name": "Central Market",
+  "lat": 28.56892,
+  "lng": 77.24216,
+  "via": "dataset",
+  "address": {
+   "road": "Feroze Gandhi Road",
+   "neighbourhood": "Lajpat Nagar III",
+   "quarter": "Lajpat Nagar",
+   "suburb": "Lajpat Nagar",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110124"
+  }
+ },
+ "Janpath Market": {
+  "ref": "way/563679821",
+  "name": "Janpath",
+  "lat": 28.62824,
+  "lng": 77.21937,
+  "via": "nominatim",
+  "address": {
+   "road": "Janpath",
+   "neighbourhood": "Kashmiri Market",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  },
+  "wikidata": "Q3635068",
+  "commons": "File:Janpath, a road in New Delhi 09.jpg"
+ },
+ "Khari Baoli": {
+  "ref": "node/4839810499",
+  "name": "Khari Baoli Spice Market",
+  "lat": 28.6572,
+  "lng": 77.22285,
+  "via": "pinned",
+  "address": {
+   "road": "Khari Baoli Road",
+   "neighbourhood": "Naya Bazaar",
+   "suburb": "Sadar Bazar",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  }
+ },
+ "Majnu ka Tila": {
+  "ref": "node/1184383537",
+  "name": "Majnu Ka Tila",
+  "lat": 28.69868,
+  "lng": 77.22601,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Majnu Ka Tila",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110054"
+  },
+  "wikidata": "Q6737971",
+  "commons": "File:Sasha India, View from rooftop in Majnu-ka-tilla.jpg"
+ },
+ "Select Citywalk": {
+  "ref": "relation/19112421",
+  "name": "Select Citywalk",
+  "lat": 28.52871,
+  "lng": 77.21899,
+  "via": "dataset",
+  "address": {
+   "road": "Pandit Trilok Chandra Sharma Marg",
+   "neighbourhood": "Khirki",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110017"
+  }
+ },
+ "DLF Promenade": {
+  "ref": "way/191980803",
+  "name": "DLF Promenade",
+  "lat": 28.54247,
+  "lng": 77.156,
+  "via": "dataset",
+  "address": {
+   "road": "Nelson Mandela Marg",
+   "suburb": "Vasant Kunj",
+   "city_district": "South",
+   "city": "New Delhi",
+   "postcode": "110070"
+  }
+ },
+ "DLF Mall of India": {
+  "ref": "way/351621425",
+  "name": "DLF Mall Of India",
+  "lat": 28.56744,
+  "lng": 77.32116,
+  "via": "dataset",
+  "address": {
+   "road": "Maharaja Agrasen Marg",
+   "suburb": "Nithari",
+   "city": "Noida",
+   "county": "Dadri",
+   "postcode": "201301"
+  }
+ },
+ "Ambience Mall": {
+  "ref": "relation/17653225",
+  "name": "Ambience Mall",
+  "lat": 28.54117,
+  "lng": 77.15491,
+  "via": "dataset",
+  "address": {
+   "road": "Nelson Mandela Marg",
+   "suburb": "Vasant Kunj",
+   "city_district": "South",
+   "city": "New Delhi",
+   "postcode": "110070"
+  }
+ },
+ "DLF CyberHub": {
+  "ref": "node/5350937424",
+  "name": "DLF Cyber Hub",
+  "lat": 28.49629,
+  "lng": 77.08919,
+  "via": "nominatim",
+  "address": {
+   "road": "DLF Tower 10th Road",
+   "suburb": "Sector 25A",
+   "city": "Gurgaon",
+   "county": "Gurgaon",
+   "postcode": "122010"
+  }
+ },
+ "Karim's": {
+  "ref": "node/2106101596",
+  "name": "Karim's",
+  "lat": 28.64943,
+  "lng": 77.23374,
+  "via": "dataset",
+  "address": {
+   "road": "Kalan Mahal Road",
+   "neighbourhood": "Meena Bazaar",
+   "suburb": "Old Delhi",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  },
+  "wikidata": "Q17064086",
+  "commons": "File:Karim's Hotel, Old Delhi.jpg"
+ },
+ "Moti Mahal": {
+  "ref": "node/2106114484",
+  "name": "Moti Mahal",
+  "lat": 28.64689,
+  "lng": 77.23998,
+  "via": "dataset",
+  "address": {
+   "road": "Dakhni Rai Street",
+   "neighbourhood": "Meena Bazaar",
+   "suburb": "Old Delhi",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  }
+ },
+ "Paranthe Wali Gali": {
+  "ref": "way/44141276",
+  "name": "Paranthe Wali Gali",
+  "lat": 28.65608,
+  "lng": 77.23048,
+  "via": "nominatim",
+  "address": {
+   "road": "Paranthe Wali Gali",
+   "neighbourhood": "Dharampura",
+   "suburb": "Sadar Bazar",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  },
+  "wikidata": null
+ },
+ "Natraj Dahi Bhalla Corner": {
+  "ref": "node/2591114290",
+  "name": "Natraj Dahibhalla",
+  "lat": 28.65645,
+  "lng": 77.2305,
+  "via": "dataset",
+  "address": {
+   "road": "Chandni Chowk",
+   "neighbourhood": "Dharampura",
+   "suburb": "Sadar Bazar",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  }
+ },
+ "Old Famous Jalebi Wala": {
+  "ref": "node/4455506391",
+  "name": "Jalebi Wala",
+  "lat": 28.65601,
+  "lng": 77.23349,
+  "via": "dataset",
+  "address": {
+   "road": "Dariba Kalan",
+   "neighbourhood": "Chandni Chowk",
+   "suburb": "Old Delhi",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  }
+ },
+ "Wenger's": {
+  "ref": "node/4709852091",
+  "name": "Wenger's",
+  "lat": 28.63338,
+  "lng": 77.21807,
+  "via": "dataset",
+  "address": {
+   "road": "Inner Circle",
+   "neighbourhood": "Kashmiri Market",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Indian Coffee House, Connaught Place": {
+  "ref": "node/2591114289",
+  "name": "Indian Coffee House",
+  "lat": 28.63069,
+  "lng": 77.21605,
+  "via": "dataset",
+  "address": {
+   "road": "Baba Kharak Singh Marg",
+   "neighbourhood": "Ashok Place",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "United Coffee House": {
+  "ref": "node/6161689896",
+  "name": "United Coffee House",
+  "lat": 28.63238,
+  "lng": 77.22137,
+  "via": "dataset",
+  "address": {
+   "road": "Inner Circle",
+   "neighbourhood": "Kashmiri Market",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Nizam's Kathi Kabab": {
+  "ref": "node/2106104833",
+  "name": "Nizam's Kathi Kabab",
+  "lat": 28.63502,
+  "lng": 77.21942,
+  "via": "dataset",
+  "address": {
+   "road": "Middle Circle",
+   "neighbourhood": "Kashmiri Market",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Andhra Pradesh Bhavan Canteen": {
+  "ref": "way/369638066",
+  "name": "Andhra Bhavan",
+  "lat": 28.617,
+  "lng": 77.22553,
+  "via": "nominatim",
+  "address": {
+   "road": "Jaswant Singh Road",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110001"
+  },
+  "wikidata": null
+ },
+ "Kake Da Hotel": {
+  "ref": "node/11558063771",
+  "name": "Kake-Da-Hotel",
+  "lat": 28.63497,
+  "lng": 77.22203,
+  "via": "dataset",
+  "address": {
+   "road": "Outer Circle",
+   "neighbourhood": "Kashmiri Market",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Kuremal Mohan Lal Kulfi": {
+  "ref": "node/14318227665",
+  "name": "Kuremal Mohan Lal Kulfi",
+  "lat": 28.53894,
+  "lng": 77.36522,
+  "via": "dataset",
+  "address": {
+   "road": "Vishwakarma Road",
+   "city": "Noida",
+   "village": "Hazipur",
+   "county": "Dadri",
+   "postcode": "201303"
+  }
+ },
+ "Roshan di Kulfi": {
+  "ref": "node/10570466809",
+  "name": "Roshan Di Kulfi",
+  "lat": 28.65044,
+  "lng": 77.1923,
+  "via": "dataset",
+  "address": {
+   "road": "Ajmal Khan Road",
+   "suburb": "Karol Bagh",
+   "city_district": "Karol Bagh",
+   "city": "Delhi",
+   "postcode": "110060"
+  }
+ },
+ "The Piano Man Jazz Club": {
+  "ref": "node/4694734989",
+  "name": "The Piano Man",
+  "lat": 28.5595,
+  "lng": 77.19686,
+  "via": "dataset",
+  "address": {
+   "road": "Chaudhary Harsukh Marg",
+   "neighbourhood": "Humayunpur",
+   "suburb": "Hauz Khas",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110029"
+  }
+ },
+ "Hauz Khas Social": {
+  "ref": "node/6473646422",
+  "name": "Social",
+  "lat": 28.55442,
+  "lng": 77.19437,
+  "via": "pinned",
+  "address": {
+   "road": "Hauz Khas Village Road",
+   "suburb": "Hauz Khas",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110016"
+  }
+ },
+ "Game Palacio, Rohini": {
+  "ref": "node/13227436855",
+  "name": "Game Palacio",
+  "lat": 28.70342,
+  "lng": 77.13121,
+  "via": "pinned",
+  "address": {
+   "road": "30 futa road",
+   "neighbourhood": "Kapil Vihar",
+   "suburb": "Pitampura",
+   "city_district": "Keshavpuram",
+   "city": "Delhi",
+   "postcode": "110034"
+  }
+ },
+ "Mystery Rooms, Gurugram": {
+  "ref": "node/13246707650",
+  "name": "Mystery Rooms",
+  "lat": 28.46473,
+  "lng": 77.09559,
+  "via": "pinned",
+  "address": {
+   "road": "F-9",
+   "suburb": "Sector 26A",
+   "city": "Gurgaon",
+   "county": "Gurgaon",
+   "postcode": "122002"
+  }
+ },
+ "Kitty Su": {
+  "ref": "node/5517324826",
+  "name": "Kitty Su",
+  "lat": 28.63135,
+  "lng": 77.2271,
+  "via": "dataset",
+  "address": {
+   "road": "Fire Brigade Lane",
+   "neighbourhood": "Kashmiri Market",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Bahrisons Booksellers": {
+  "ref": "node/11393862542",
+  "name": "Bahrisons Booksellers",
+  "lat": 28.6,
+  "lng": 77.22718,
+  "via": "dataset",
+  "address": {
+   "road": "Subramaniyam Bharti Marg",
+   "neighbourhood": "Rabindra Nagar",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110003"
+  },
+  "wikidata": "Q126870423"
+ },
+ "Oxford Bookstore, Connaught Place": {
+  "ref": "node/4936989322",
+  "name": "Oxford Bookstore",
+  "lat": 28.63104,
+  "lng": 77.22189,
+  "via": "dataset",
+  "address": {
+   "road": "Outer Circle",
+   "neighbourhood": "Kashmiri Market",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Arun Jaitley Stadium": {
+  "ref": "way/44195469",
+  "name": "Arun Jaitley Stadium",
+  "lat": 28.6377,
+  "lng": 77.24311,
+  "via": "nominatim",
+  "address": {
+   "city_district": "Central",
+   "city": "Delhi"
+  },
+  "wikidata": "Q15217611",
+  "commons": "File:Arun Jaitley Stadium during India vs Australia 2019 ODI.jpg"
+ },
+ "Jawaharlal Nehru Stadium": {
+  "ref": "way/44278129",
+  "name": "Jawaharlal Nehru Stadium",
+  "lat": 28.58336,
+  "lng": 77.23329,
+  "via": "dataset",
+  "address": {
+   "road": "Bhishma Pitamah Marg",
+   "suburb": "South Extension",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110003"
+  },
+  "wikidata": "Q864849",
+  "commons": "File:Jawaharlal Nehru Stadium1.jpg"
+ },
+ "Buddh International Circuit": {
+  "ref": "relation/2261609",
+  "name": "Buddh International Circuit",
+  "lat": 28.3492,
+  "lng": 77.53501,
+  "via": "dataset",
+  "address": {
+   "road": "Yamuna Expressway",
+   "town": "Dankaur",
+   "county": "Gautam Buddha Nagar",
+   "postcode": "203200"
+  },
+  "wikidata": "Q172906",
+  "commons": "File:Buddh international circuit.jpg"
+ },
+ "The Laugh Store": {
+  "ref": "node/13703530369",
+  "name": "The Laugh Store",
+  "lat": 28.494,
+  "lng": 77.08909,
+  "via": "pinned",
+  "address": {
+   "road": "DLF Tower 10th Road",
+   "suburb": "Sector 25A",
+   "city": "Gurgaon",
+   "county": "Gurgaon",
+   "postcode": "122002"
+  }
+ },
+ "The Comedy Theatre, Gurugram": {
+  "ref": "node/13720418889",
+  "name": "The Comedy Theatre",
+  "lat": 28.44321,
+  "lng": 77.10061,
+  "via": "pinned",
+  "address": {
+   "road": "Central Plaza Road",
+   "suburb": "Sector 53",
+   "city": "Gurgaon",
+   "county": "Gurgaon",
+   "postcode": "122011"
+  }
+ },
+ "The Comedy Theatre, Hauz Khas": {
+  "ref": "node/13745320801",
+  "name": "The Comedy Theatre",
+  "lat": 28.55455,
+  "lng": 77.19482,
+  "via": "pinned",
+  "address": {
+   "road": "Hauz Khas Village Road",
+   "suburb": "Hauz Khas",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110016"
+  }
+ },
+ "Laughter Nation": {
+  "ref": "node/13378026082",
+  "name": "Laughter Nation",
+  "lat": 28.55425,
+  "lng": 77.19425,
+  "via": "pinned",
+  "address": {
+   "road": "Hauz Khas Village Road",
+   "suburb": "Hauz Khas",
+   "city_district": "South",
+   "city": "New Delhi",
+   "postcode": "110016"
+  }
+ },
+ "Highlane Comedy Club": {
+  "ref": "node/13028365347",
+  "via": "pinned",
+  "address": {
+   "road": "Maharaja Agrasen Marg",
+   "suburb": "Nithari",
+   "city": "Noida",
+   "county": "Dadri",
+   "postcode": "201313"
+  },
+  "wikidata": null,
+  "name": "Highlane Comedy Club",
+  "lat": 28.56866,
+  "lng": 77.32391
+ },
+ "Nerds Of Comedy": {
+  "ref": "node/11813711802",
+  "name": "Nerds Of Comedy",
+  "lat": 28.58805,
+  "lng": 77.16823,
+  "via": "pinned",
+  "address": {
+   "road": "Satya Niketan Road",
+   "neighbourhood": "Satya Niketan",
+   "suburb": "Moti Bagh",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110021"
+  }
+ },
+ "The Laughter Foyer": {
+  "ref": "way/267251480",
+  "via": "pinned",
+  "address": {
+   "suburb": "Sector 43",
+   "city": "Gurgaon",
+   "county": "Gurgaon"
+  },
+  "wikidata": null,
+  "name": "Global Foyer Mall",
+  "lat": 28.46037,
+  "lng": 77.09498
+ },
+ "Akshara Theatre": {
+  "ref": "node/5338584665",
+  "name": "Akshara",
+  "lat": 28.62598,
+  "lng": 77.20327,
+  "via": "pinned",
+  "address": {
+   "road": "Baba Kharak Singh Marg",
+   "neighbourhood": "Ashok Place",
+   "suburb": "Raisina Hill",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Siri Fort Auditorium": {
+  "ref": "way/350570139",
+  "name": "Siri Fort Auditorium",
+  "lat": 28.55297,
+  "lng": 77.21321,
+  "via": "pinned",
+  "address": {
+   "road": "August Kranti Marg",
+   "suburb": "Hauz Khas",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110016"
+  },
+  "wikidata": "Q17081761",
+  "commons": "File:Siri Fort auditorium.JPG"
+ },
+ "Sri Shankar Lal Concert Hall": {
+  "ref": "way/351082418",
+  "name": "Sri Shankar Lal Concert Hall",
+  "lat": 28.69272,
+  "lng": 77.21755,
+  "via": "pinned",
+  "address": {
+   "road": "University Road",
+   "neighbourhood": "Cavalry Line",
+   "suburb": "North Campus",
+   "city_district": "Civil Lines",
+   "city": "Delhi",
+   "postcode": "110007"
+  }
+ },
+ "Gandharva Mahavidyalaya": {
+  "ref": "way/1295586603",
+  "via": "pinned",
+  "address": {
+   "road": "Deen Dayal Upadhyay Road",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110002"
+  },
+  "wikidata": null,
+  "name": "Gandharva Mahavidyalaya",
+  "lat": 28.62957,
+  "lng": 77.2379
+ },
+ "Rabindra Bhavan and Meghdoot Theatre": {
+  "ref": "way/656933878",
+  "name": "Rabindra Bhavan",
+  "lat": 28.62438,
+  "lng": 77.23103,
+  "via": "pinned",
+  "address": {
+   "road": "Firoz Shah Road",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "The Piano Man, Saket": {
+  "ref": "node/12009654837",
+  "name": "The Piano Man New Delhi",
+  "lat": 28.52842,
+  "lng": 77.2059,
+  "via": "pinned",
+  "address": {
+   "road": "Pandit Trilok Chandra Sharma Marg",
+   "neighbourhood": "Press Enclave",
+   "suburb": "Lado Sarai",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110044"
+  }
+ },
+ "India International Centre": {
+  "ref": "way/1355894099",
+  "name": "India International Center",
+  "lat": 28.5937,
+  "lng": 77.22221,
+  "via": "pinned",
+  "address": {
+   "road": "K. K. Birla Lane",
+   "city": "New Delhi",
+   "postcode": "110003"
+  }
+ },
+ "Kathika Cultural Centre and Museum": {
+  "ref": "node/12460502646",
+  "via": "pinned",
+  "address": {
+   "road": "Gali Kucha Sharif Beg",
+   "neighbourhood": "Sita Ram Bazaar",
+   "suburb": "Sadar Bazar",
+   "city_district": "City & Sadar",
+   "city": "Delhi",
+   "postcode": "110006"
+  },
+  "wikidata": null,
+  "name": "Kathika Cultural Centre And Museum",
+  "lat": 28.64605,
+  "lng": 77.22731
+ },
+ "Khoj Studios": {
+  "ref": "node/541347410",
+  "via": "pinned",
+  "address": {
+   "road": "Pandit Trilok Chandra Sharma Marg",
+   "neighbourhood": "Khirki",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110017"
+  },
+  "wikidata": null,
+  "name": "KHOJ International Artists' Association",
+  "lat": 28.53104,
+  "lng": 77.21727
+ },
+ "Sanskriti Kendra": {
+  "ref": "node/7040336785",
+  "name": "Sanskriti Kendra",
+  "lat": 28.48791,
+  "lng": 77.12777,
+  "via": "pinned",
+  "address": {
+   "road": "Acharya Shri Tulsi Marg",
+   "suburb": "Chhattarpur",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110074"
+  }
+ },
+ "Naveen Chhaya Pottery Studio": {
+  "ref": "node/12068146331",
+  "via": "pinned",
+  "address": {
+   "road": "Hauz Khas Village Road",
+   "suburb": "Hauz Khas",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110016"
+  },
+  "wikidata": null,
+  "name": "Naveen Chhaya Pottery Studio",
+  "lat": 28.55477,
+  "lng": 77.19412
+ },
+ "Studio Safdar": {
+  "ref": "node/6764043897",
+  "name": "Studio Safdar",
+  "lat": 28.6468,
+  "lng": 77.15965,
+  "via": "pinned",
+  "address": {
+   "road": "Shadipur Main Bazar Road",
+   "neighbourhood": "Ranjeet Nagar",
+   "suburb": "Patel Nagar",
+   "city_district": "Karol Bagh",
+   "city": "Delhi",
+   "postcode": "110008"
+  }
+ },
+ "91springboard, Noida": {
+  "ref": "way/351421115",
+  "via": "pinned",
+  "address": {
+   "road": "Sector 63 Road",
+   "suburb": "Mamura",
+   "city": "Noida",
+   "county": "Dadri",
+   "postcode": "201301"
+  },
+  "wikidata": null,
+  "name": "91springboard",
+  "lat": 28.61893,
+  "lng": 77.37879
+ },
+ "91springboard, Gurugram": {
+  "ref": "way/904065659",
+  "via": "pinned",
+  "address": {
+   "road": "August Kranti Marg",
+   "neighbourhood": "Ardee City",
+   "suburb": "Sector 44",
+   "city": "Gurgaon",
+   "county": "Gurgaon",
+   "postcode": "122002"
+  },
+  "wikidata": null,
+  "name": "91springboard Sector 44 Gurgaon",
+  "lat": 28.44975,
+  "lng": 77.07522
+ },
+ "Cowrks Aerocity": {
+  "ref": "node/6308639224",
+  "name": "Cowrks Aerocity New Delhi",
+  "lat": 28.55046,
+  "lng": 77.12144,
+  "via": "pinned",
+  "address": {
+   "road": "Manhattan Drive",
+   "city_district": "Najafgarh",
+   "city": "Delhi",
+   "postcode": "110037"
+  }
+ },
+ "Innov8 Saket": {
+  "ref": "node/13681435919",
+  "via": "pinned",
+  "address": {
+   "road": "Birla Vidya Niketan Marg",
+   "neighbourhood": "Saket District Centre",
+   "suburb": "Saket",
+   "city_district": "South",
+   "city": "New Delhi",
+   "postcode": "110017"
+  },
+  "wikidata": null,
+  "name": "D1, Saket District Center, INNOV8 Ras Vilas",
+  "lat": 28.52783,
+  "lng": 77.22008
+ },
+ "NASSCOM Startup Warehouse": {
+  "ref": "way/687599007",
+  "via": "pinned",
+  "address": {
+   "suburb": "Sector 20",
+   "city": "Gurgaon",
+   "county": "Gurgaon"
+  },
+  "wikidata": null,
+  "name": "NASSCOM Startup Warehouse",
+  "lat": 28.5169,
+  "lng": 77.08062
+ },
+ "IIIT Delhi Innovation and Incubation Centre": {
+  "ref": "way/220356974",
+  "via": "pinned",
+  "address": {
+   "suburb": "Govindpuri",
+   "city_district": "Central",
+   "city": "New Delhi",
+   "postcode": "110020"
+  },
+  "wikidata": "Q17056472",
+  "name": "IIIT-Delhi",
+  "lat": 28.54633,
+  "lng": 77.27326,
+  "commons": "File:IIITD Campus 2024.jpg"
+ },
+ "Foundation for Innovation and Technology Transfer": {
+  "ref": "way/283148869",
+  "via": "pinned",
+  "address": {
+   "postcode": "110016"
+  },
+  "wikidata": "Q1194650",
+  "name": "Indian Institute of Technology Delhi",
+  "lat": 28.545,
+  "lng": 77.18915,
+  "commons": "File:IIT Delhi.JPG"
+ },
+ "Altogether Experimental": {
+  "ref": "way/1477879934",
+  "name": "Altogether Experimental",
+  "lat": 28.51809,
+  "lng": 77.19785,
+  "via": "pinned",
+  "address": {
+   "road": "Westend Marg",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110030"
+  }
+ },
+ "Full Circle Bookstore": {
+  "ref": "node/4484634889",
+  "name": "Full Circle Bookstore",
+  "lat": 28.60015,
+  "lng": 77.22728,
+  "via": "pinned",
+  "address": {
+   "road": "Subramaniyam Bharti Marg",
+   "neighbourhood": "Rabindra Nagar",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110003"
+  }
+ },
+ "Midland Book Shop": {
+  "ref": "node/14100954596",
+  "name": "Mid Land",
+  "lat": 28.56954,
+  "lng": 77.21985,
+  "via": "pinned",
+  "address": {
+   "road": "Rajeswar Arya Marg",
+   "neighbourhood": "South Extension I",
+   "suburb": "South Extension",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110049"
+  }
+ },
+ "May Day Bookstore": {
+  "ref": "node/6763955887",
+  "name": "May Day",
+  "lat": 28.64686,
+  "lng": 77.15972,
+  "via": "pinned",
+  "address": {
+   "road": "Shadipur Main Bazar Road",
+   "neighbourhood": "Ranjeet Nagar",
+   "suburb": "Patel Nagar",
+   "city_district": "Karol Bagh",
+   "city": "Delhi",
+   "postcode": "110008"
+  }
+ },
+ "Faqir Chand & Sons": {
+  "ref": "node/7040218886",
+  "name": "Faqir Chand & Sons",
+  "lat": 28.5997,
+  "lng": 77.22667,
+  "via": "pinned",
+  "address": {
+   "road": "Subramaniyam Bharti Marg",
+   "neighbourhood": "Rabindra Nagar",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110003"
+  }
+ },
+ "The Bookshop Inc.": {
+  "ref": "node/12334823942",
+  "name": "The Bookshop Inc.",
+  "lat": 28.58471,
+  "lng": 77.22358,
+  "via": "pinned",
+  "address": {
+   "road": "Fourth Avenue Road",
+   "neighbourhood": "Lodhi Art District",
+   "suburb": "Lodhi Colony",
+   "city": "New Delhi",
+   "postcode": "110003"
+  }
+ },
+ "Om Book Shop": {
+  "ref": "node/13890672516",
+  "name": "Om Bookshop",
+  "lat": 28.48105,
+  "lng": 77.08042,
+  "via": "pinned",
+  "address": {
+   "road": "Parking Road",
+   "suburb": "Sector 25",
+   "city": "Gurgaon",
+   "county": "Gurgaon",
+   "postcode": "122002"
+  }
+ },
+ "Perch Wine & Coffee Bar": {
+  "ref": "node/4857802525",
+  "name": "Perch - Wine & Coffee Bar",
+  "lat": 28.59993,
+  "lng": 77.2263,
+  "via": "pinned",
+  "address": {
+   "road": "Khan Market",
+   "neighbourhood": "Rabindra Nagar",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110003"
+  }
+ },
+ "Ministry of Beer": {
+  "ref": "node/11442913958",
+  "name": "Ministry of Beer",
+  "lat": 28.63341,
+  "lng": 77.22261,
+  "via": "pinned",
+  "address": {
+   "road": "Outer Circle",
+   "neighbourhood": "Kashmiri Market",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Warehouse Cafe": {
+  "ref": "way/1233269501",
+  "name": "Warehouse Café",
+  "lat": 28.63378,
+  "lng": 77.22104,
+  "via": "pinned",
+  "address": {
+   "road": "Inner Circle",
+   "neighbourhood": "Kashmiri Market",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "Lord of the Drinks": {
+  "ref": "node/6225482608",
+  "name": "Lord of the Drinks",
+  "lat": 28.63183,
+  "lng": 77.21682,
+  "via": "pinned",
+  "address": {
+   "road": "Outer Circle",
+   "suburb": "Connaught Place",
+   "city": "New Delhi",
+   "postcode": "110001"
+  }
+ },
+ "The Library Bar": {
+  "ref": "node/14128600201",
+  "name": "The Library Bar",
+  "lat": 28.58006,
+  "lng": 77.18957,
+  "via": "pinned",
+  "address": {
+   "road": "Africa Avenue",
+   "neighbourhood": "Netaji Nagar Market",
+   "suburb": "Kidwai Nagar",
+   "city": "New Delhi",
+   "postcode": "110023"
+  }
+ },
+ "Public Affair": {
+  "ref": "node/10570583510",
+  "name": "Public Affair",
+  "lat": 28.59993,
+  "lng": 77.22663,
+  "via": "pinned",
+  "address": {
+   "road": "Subramaniyam Bharti Marg",
+   "neighbourhood": "Rabindra Nagar",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110003"
+  }
+ },
+ "Thyagaraj Stadium": {
+  "ref": "way/488890904",
+  "name": "Thyagaraj Stadium",
+  "lat": 28.57718,
+  "lng": 77.21697,
+  "via": "pinned",
+  "address": {
+   "road": "Shri Jagannath Marg",
+   "neighbourhood": "Kotla Mubarak",
+   "suburb": "South Extension",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110003"
+  }
+ },
+ "Major Dhyan Chand National Stadium": {
+  "ref": "way/58719551",
+  "name": "Major Dhyan Chand National Stadium",
+  "lat": 28.61233,
+  "lng": 77.23733,
+  "via": "pinned",
+  "address": {
+   "road": "Sher Shah Road",
+   "neighbourhood": "Pandara Park",
+   "suburb": "Central Vista",
+   "city": "New Delhi",
+   "postcode": "110003"
+  }
+ },
+ "Dr. Karni Singh Shooting Range": {
+  "ref": "way/484401839",
+  "name": "Dr. Karni Singh Shooting Range",
+  "lat": 28.50024,
+  "lng": 77.26732,
+  "via": "pinned",
+  "address": {
+   "road": "Mehrauli Badarpur Road",
+   "suburb": "Tughlakabad",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110080"
+  },
+  "wikidata": "Q3531246"
+ },
+ "Siri Fort Sports Complex": {
+  "ref": "way/80513396",
+  "name": "Siri Fort Sports Complex",
+  "lat": 28.55182,
+  "lng": 77.21918,
+  "via": "pinned",
+  "address": {
+   "road": "Fashion Lane",
+   "suburb": "Shahpur Jat",
+   "city_district": "South",
+   "city": "Delhi",
+   "postcode": "110017"
+  },
+  "wikidata": "Q3530699"
+ },
+ "Yamuna Sports Complex": {
+  "ref": "way/287418434",
+  "name": "Yamuna Sports Complex",
+  "lat": 28.66311,
+  "lng": 77.3119,
+  "via": "pinned",
+  "address": {
+   "city_district": "Shahdara South",
+   "city": "Delhi",
+   "postcode": "110092"
+  },
+  "wikidata": "Q8048119",
+  "commons": "File:Jawaharlal Nehru Stadium CWG opening ceremony.jpg"
+ },
+ "IIT Delhi": {
+  "ref": "way/283148869",
+  "via": "pinned",
+  "address": {
+   "postcode": "110016"
+  },
+  "wikidata": "Q1194650",
+  "name": "Indian Institute of Technology Delhi",
+  "lat": 28.545,
+  "lng": 77.18915,
+  "commons": "File:IIT Delhi.JPG"
+ },
+ "Shri Ram College of Commerce": {
+  "ref": "way/818318820",
+  "via": "pinned",
+  "address": {
+   "suburb": "North Campus",
+   "city_district": "Civil Lines",
+   "city": "Delhi",
+   "postcode": "110007"
+  },
+  "wikidata": "Q4788786",
+  "name": "Shri Ram College of Commerce",
+  "lat": 28.69028,
+  "lng": 77.20558,
+  "commons": "File:Shriramcollegeofcommerce.JPG"
+ },
+ "Lady Shri Ram College": {
+  "ref": "way/1512168754",
+  "via": "pinned",
+  "address": {
+   "road": "Gurumukh Nihal Singh Marg",
+   "neighbourhood": "Lajpat Nagar IV",
+   "quarter": "Lajpat Nagar",
+   "city_district": "Central",
+   "city": "Delhi",
+   "postcode": "110048"
+  },
+  "wikidata": null,
+  "name": "Lady Shri Ram College",
+  "lat": 28.55993,
+  "lng": 77.23805
+ },
+ "Hindu College": {
+  "ref": "way/1266065702",
+  "via": "pinned",
+  "address": {
+   "suburb": "North Campus",
+   "city_district": "Civil Lines",
+   "city": "Delhi",
+   "postcode": "110007"
+  },
+  "wikidata": "Q5766269",
+  "name": "Hindu College",
+  "lat": 28.68381,
+  "lng": 77.21119,
+  "commons": "File:Hindu College, University of Delhi.jpg"
+ },
+ "Delhi Technological University": {
+  "ref": "way/111212532",
+  "via": "pinned",
+  "address": {
+   "road": "Yamuna Marg",
+   "neighbourhood": "Sector 27",
+   "suburb": "Rohini",
+   "city_district": "Narela",
+   "city": "Delhi",
+   "postcode": "110042"
+  },
+  "wikidata": "Q3630445",
+  "name": "Delhi Technological University",
+  "lat": 28.75082,
+  "lng": 77.11628,
+  "commons": "File:DelhiCollegeOfEngineering BawanaCampus.jpg"
+ }
+}

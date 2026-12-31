@@ -23,10 +23,6 @@
    "alt": "Diners on a warmly lit restaurant terrace at night"
   },
   {
-   "title": "File:Heart Cup Coffee, Gachibowli 2.jpg",
-   "alt": "A rooftop terrace restaurant glowing with string lights and coloured windows at night"
-  },
-  {
    "title": "File:Wiki Loves Cocktails 2017, Berlin, 20170716 (DSC06538).jpg",
    "alt": "Two people at a dim bar counter under warm filament bulbs"
   }
@@ -184,10 +180,6 @@
    "alt": "People relaxing on the lawn in front of a domed monument in a city garden"
   },
   {
-   "title": "File:Introspection - Sunset.jpg",
-   "alt": "A person sitting by the sea watching the sun go down"
-  },
-  {
    "title": "File:Festival of kite flying. - panoramio (1).jpg",
    "alt": "A long string of colourful kites flying against a blue sky"
   },
@@ -269,7 +261,12 @@
   {
    "title": "File:St. Mary's Basilica in Bangalore.jpg",
    "alt": "St. Mary's Basilica, Bengaluru",
-   "crop": [0, 0.03, 1, 0.6667]
+   "crop": [
+    0,
+    0.03,
+    1,
+    0.6667
+   ]
   }
  ],
  "savandurga": [
@@ -582,13 +579,13 @@
  ],
  "government-museum-chennai": [
   {
-   "title": "File:Bhadrakali, bronze, 14th century, Government Museum, Chennai (3) (23601025808).jpg",
+   "title": "File:Govt museum chennai auditorium2.jpg",
    "alt": "Government Museum, Chennai"
   }
  ],
  "elliots-beach": [
   {
-   "title": "File:Nature at its best, Sunrise at Besant Nagar beach, Chennai.jpg",
+   "title": "File:Elliots Beach at Besant Nagar, Chennai.JPG",
    "alt": "Elliot's Beach (Besant Nagar), Chennai"
   }
  ],
@@ -717,6 +714,12 @@
   {
    "title": "File:1st floor.JPG",
    "alt": "Adalaj Stepwell, Ahmedabad"
+  }
+ ],
+ "sidi-saiyyed-mosque": [
+  {
+   "title": "File:Front view Sidi saiyad mosque ahmedabad.jpg",
+   "alt": "Sidi Saiyyed Mosque, Ahmedabad"
   }
  ],
  "jama-masjid-ahmedabad": [
@@ -901,14 +904,1874 @@
  ],
  "sundarbans-sajnekhali": [
   {
-   "title": "File:Sajnekhali wildlife Sanctuary in Sundarban 02.jpg",
-   "alt": "Sundarbans (Sajnekhali), West Bengal"
+   "title": "File:Sajnekhali wildlife sanctuary and others part of Sundarbans 03.jpg",
+   "alt": "Sundarbans (Sajnekhali), Kolkata"
   }
  ],
  "bhadra-fort": [
   {
    "title": "File:Bhadra Fort 5 jpeg.jpg",
    "alt": "Bhadra Fort, Ahmedabad"
+  }
+ ],
+ "attara-kacheri": [
+  {
+   "title": "File:Entrance of Karnataka High Court, Bengaluru (2026) 01.jpg",
+   "alt": "Attara Kacheri, Bengaluru"
+  }
+ ],
+ "bangalore-fort": [
+  {
+   "title": "File:Old Bangalore Fort, Inside View.JPG",
+   "alt": "Bangalore Fort, Bengaluru"
+  }
+ ],
+ "museum-of-art-photography": [
+  {
+   "title": "File:Museum of Art and Photography, Bangalore (2025) 109.jpg",
+   "alt": "Museum of Art & Photography, Bengaluru"
+  }
+ ],
+ "hal-aerospace-museum": [
+  {
+   "title": "File:HAL heritage centre and aerospace museum bangalore 7641.JPG",
+   "alt": "HAL Aerospace Museum, Bengaluru"
+  }
+ ],
+ "ranga-shankara": [
+  {
+   "title": "File:Ranga Shankara, Bangalore (2024) 22.jpg",
+   "alt": "Ranga Shankara, Bengaluru"
+  }
+ ],
+ "babulnath-temple": [
+  {
+   "title": "File:Babulnath Entry Gate.jpg",
+   "alt": "Babulnath Temple, Mumbai"
+  }
+ ],
+ "mount-mary-basilica": [
+  {
+   "title": "File:Mount Mary Church (Bombay).jpg",
+   "alt": "Mount Mary Basilica, Mumbai"
+  }
+ ],
+ "knesset-eliyahoo-synagogue": [
+  {
+   "title": "File:Knesset Eliyahoo 2019.jpg",
+   "alt": "Knesset Eliyahoo Synagogue, Mumbai"
+  }
+ ],
+ "asiatic-society-town-hall": [
+  {
+   "title": "File:The Asiatic Society of Mumbai in May 2025.jpg",
+   "alt": "Asiatic Society Town Hall, Mumbai"
+  }
+ ],
+ "david-sassoon-library": [
+  {
+   "title": "File:David Sasson Library and Elphinstone College.jpg",
+   "alt": "David Sassoon Library, Mumbai"
+  }
+ ],
+ "global-vipassana-pagoda": [
+  {
+   "title": "File:Global Vipassana Pagoda 1.jpg",
+   "alt": "Global Vipassana Pagoda, Mumbai"
+  }
+ ],
+ "worli-fort": [
+  {
+   "title": "File:Worli Fort Mumbai.jpg",
+   "alt": "Worli Fort, Mumbai"
+  }
+ ],
+ "dr-bhau-daji-lad-museum": [
+  {
+   "title": "File:Dr. Bhau Daji Lad Museum, esterno 01.jpg",
+   "alt": "Dr. Bhau Daji Lad Museum, Mumbai"
+  }
+ ],
+ "mani-bhavan-gandhi-sangrahalaya": [
+  {
+   "title": "File:Mani Bhavan - Gandhi's house in Mumbai.jpg",
+   "alt": "Mani Bhavan Gandhi Sangrahalaya, Mumbai"
+  }
+ ],
+ "nehru-science-centre": [
+  {
+   "title": "File:Entrance of Nehru Science Center.JPG",
+   "alt": "Nehru Science Centre, Mumbai"
+  }
+ ],
+ "national-gallery-of-modern-art-mumbai": [
+  {
+   "title": "File:National Gallery of modern art.jpg",
+   "alt": "National Gallery of Modern Art, Mumbai"
+  }
+ ],
+ "jehangir-art-gallery": [
+  {
+   "title": "File:Jahangir art gallery ent.jpg",
+   "alt": "Jehangir Art Gallery, Mumbai"
+  }
+ ],
+ "regal-cinema": [
+  {
+   "title": "File:Regal Cinema Mumbai.jpg",
+   "alt": "Regal Cinema, Mumbai"
+  }
+ ],
+ "safdarjungs-tomb": [
+  {
+   "title": "File:Tomb of Safdar Jang in Delhi (10).jpg",
+   "alt": "Safdarjung's Tomb, Delhi NCR"
+  }
+ ],
+ "tughlaqabad-fort": [
+  {
+   "title": "File:A King's View.JPG",
+   "alt": "Tughlaqabad Fort, Delhi NCR"
+  }
+ ],
+ "feroz-shah-kotla": [
+  {
+   "title": "File:Feroz shah kotla02 by ashish.jpg",
+   "alt": "Feroz Shah Kotla, Delhi NCR"
+  }
+ ],
+ "hazrat-nizamuddin-dargah": [
+  {
+   "title": "File:Nezamaldin complex 11-2010 (3).JPG",
+   "alt": "Hazrat Nizamuddin Dargah, Delhi NCR"
+  }
+ ],
+ "gurudwara-bangla-sahib": [
+  {
+   "title": "File:Front view of Gurudwara Bangla Sahib, Delhi.jpg",
+   "alt": "Gurudwara Bangla Sahib, Delhi NCR"
+  }
+ ],
+ "laxminarayan-temple": [
+  {
+   "title": "File:Birla mandi evening images.jpg",
+   "alt": "Laxminarayan Temple, Delhi NCR"
+  }
+ ],
+ "jamali-kamali-mosque-and-tomb": [
+  {
+   "title": "File:Jamali Kamali mosque1.jpg",
+   "alt": "Jamali Kamali Mosque and Tomb, Delhi NCR"
+  }
+ ],
+ "rashtrapati-bhavan-del": [
+  {
+   "title": "File:Rashrapati Bhavan in September 2024.jpg",
+   "alt": "Rashtrapati Bhavan, Delhi NCR"
+  }
+ ],
+ "national-war-memorial": [
+  {
+   "title": "File:National War Memorial India.jpg",
+   "alt": "National War Memorial, Delhi NCR"
+  }
+ ],
+ "national-museum": [
+  {
+   "title": "File:India national museum 01.jpg",
+   "alt": "National Museum, Delhi NCR"
+  }
+ ],
+ "national-gallery-of-modern-art-delhi": [
+  {
+   "title": "File:National Gallery of Modern Art (NGMA), New Delhi.jpg",
+   "alt": "National Gallery of Modern Art, Delhi"
+  }
+ ],
+ "national-rail-museum": [
+  {
+   "title": "File:National-Rail-Museum-Entrée.JPG",
+   "alt": "National Rail Museum, Delhi NCR"
+  }
+ ],
+ "national-science-centre": [
+  {
+   "title": "File:National Science Centre 2.jpg",
+   "alt": "National Science Centre, Delhi NCR"
+  }
+ ],
+ "birla-science-museum-and-planetarium": [
+  {
+   "title": "File:Birla Science Museum Hyd.jpg",
+   "alt": "Birla Science Museum and Planetarium, Hyderabad"
+  }
+ ],
+ "british-residency": [
+  {
+   "title": "File:British Residency of Hyderabad 2.jpg",
+   "alt": "British Residency, Hyderabad"
+  }
+ ],
+ "chilkur-balaji-temple": [
+  {
+   "title": "File:Chilukuru temple.jpg",
+   "alt": "Chilkur Balaji Temple, Hyderabad"
+  }
+ ],
+ "shinde-chhatri": [
+  {
+   "title": "File:Shinde Chhatri 2a.jpg",
+   "alt": "Shinde Chhatri, Pune"
+  }
+ ],
+ "vishrambaug-wada": [
+  {
+   "title": "File:Punwadi to punyanagri on tulsi bagh,Pune,India.JPG",
+   "alt": "Vishrambaug Wada, Pune"
+  }
+ ],
+ "karla-caves": [
+  {
+   "title": "File:KARLA'S CAVES.JPG",
+   "alt": "Karla Caves, Pune"
+  }
+ ],
+ "bal-gandharva-ranga-mandir": [
+  {
+   "title": "File:Renovated entrance facade of Bal Gandharva Ranga Mandir.jpg",
+   "alt": "Bal Gandharva Ranga Mandir, Pune"
+  }
+ ],
+ "ashtalakshmi-temple": [
+  {
+   "title": "File:Ashtalakshmi temple 2.jpg",
+   "alt": "Ashtalakshmi Temple, Chennai"
+  }
+ ],
+ "vadapalani-andavar-temple": [
+  {
+   "title": "File:Vadapalani Temple 2.JPG",
+   "alt": "Vadapalani Andavar Temple, Chennai"
+  }
+ ],
+ "madras-war-cemetery": [
+  {
+   "title": "File:War Memorial Madras.jpg",
+   "alt": "Madras War Cemetery, Chennai"
+  }
+ ],
+ "pancha-rathas-mahabalipuram": [
+  {
+   "title": "File:CinqRathaGeneral (7).jpg",
+   "alt": "Pancha Rathas, Mahabalipuram, Chennai"
+  }
+ ],
+ "arjunas-penance": [
+  {
+   "title": "File:Descent of the Ganges 01.jpg",
+   "alt": "Arjuna's Penance, Chennai"
+  }
+ ],
+ "tiger-cave": [
+  {
+   "title": "File:Tiger-Headed Rock Cut Temple (2).jpg",
+   "alt": "Tiger Cave, Chennai"
+  }
+ ],
+ "jorasanko-thakur-bari": [
+  {
+   "title": "File:Kolkata 31, Tagores' House (24793725576).jpg",
+   "alt": "Jorasanko Thakur Bari, Kolkata"
+  }
+ ],
+ "netaji-bhawan": [
+  {
+   "title": "File:Building and statue infront of Netaji Bhawan 14.jpg",
+   "alt": "Netaji Bhawan, Kolkata"
+  }
+ ],
+ "birla-industrial-and-technological-museum": [
+  {
+   "title": "File:Birla Industrial & Technological Museum - Kolkata 2015-02-28 3367.JPG",
+   "alt": "Birla Industrial and Technological Museum, Kolkata"
+  }
+ ],
+ "mp-birla-planetarium": [
+  {
+   "title": "File:Birla Planetarium, Kolkata.jpg",
+   "alt": "M.P. Birla Planetarium, Kolkata"
+  }
+ ],
+ "star-theatre": [
+  {
+   "title": "File:Star Theatre Arnab Dutta.jpg",
+   "alt": "Star Theatre, Kolkata"
+  }
+ ],
+ "kalighat-kali-temple": [
+  {
+   "title": "File:Kalighat Temple Kolkata India - panoramio.jpg",
+   "alt": "Kalighat Kali Temple, Kolkata"
+  }
+ ],
+ "nakhoda-masjid": [
+  {
+   "title": "File:Nakhoda Masjid Wide Angle.jpg",
+   "alt": "Nakhoda Masjid, Kolkata"
+  }
+ ],
+ "south-park-street-cemetery": [
+  {
+   "title": "File:South Park Street Cemetery Kolkata (24455038378).jpg",
+   "alt": "South Park Street Cemetery, Kolkata"
+  }
+ ],
+ "town-hall-kolkata": [
+  {
+   "title": "File:Town Hall - Kolkata 2011-12-18 0337.JPG",
+   "alt": "Town Hall, Kolkata"
+  }
+ ],
+ "bandel-church": [
+  {
+   "title": "File:Bandel Basilica, Hooghly (West-Bengal).jpg",
+   "alt": "Bandel Church, Kolkata"
+  }
+ ],
+ "hooghly-imambara": [
+  {
+   "title": "File:Courtyard - Imambara - Chinsurah - Hooghly - 2013-05-19 7838.JPG",
+   "alt": "Hooghly Imambara, Kolkata"
+  }
+ ],
+ "amdavad-ni-gufa": [
+  {
+   "title": "File:Amdavad ni gufa.jpg",
+   "alt": "Amdavad ni Gufa, Ahmedabad"
+  }
+ ],
+ "jhulta-minar": [
+  {
+   "title": "File:Jhulta minara - Shidi Bashir Masjid - 3.jpg",
+   "alt": "Jhulta Minar, Ahmedabad"
+  }
+ ],
+ "lothal": [
+  {
+   "title": "File:Archeological Remains at the Lower Town of Lothal.jpg",
+   "alt": "Lothal, Ahmedabad"
+  }
+ ],
+ "pahari-mandir": [
+  {
+   "title": "File:Pahari Mandir - Ranchi Hill 9242.JPG",
+   "alt": "Pahari Mandir, Ranchi"
+  }
+ ],
+ "jagannath-temple-dhurwa": [
+  {
+   "title": "File:IMGJagannathpur Temple.jpg",
+   "alt": "Jagannath Temple, Dhurwa, Ranchi"
+  }
+ ],
+ "st-marys-cathedral": [
+  {
+   "title": "File:Ranchi - Cathédrale Sainte-Marie - 1.jpg",
+   "alt": "St. Mary's Cathedral, Ranchi"
+  }
+ ],
+ "gel-church": [
+  {
+   "title": "File:G.E.L.Church, Ranchi - 4.jpg",
+   "alt": "G.E.L. Church, Ranchi"
+  }
+ ],
+ "makalidurga": [
+  {
+   "title": "File:Trail to Makalidurg Fort.jpg",
+   "alt": "Makalidurga, Bengaluru"
+  }
+ ],
+ "devarayanadurga": [
+  {
+   "title": "File:Yoga Narasimha Temple Devarayanadurga.JPG",
+   "alt": "Devarayanadurga, Bengaluru"
+  }
+ ],
+ "anthargange": [
+  {
+   "title": "File:Antharagange.JPG",
+   "alt": "Anthargange, Bengaluru"
+  }
+ ],
+ "shivagange": [
+  {
+   "title": "File:Shivagange From Foot Hills.JPG",
+   "alt": "Shivagange, Bengaluru"
+  }
+ ],
+ "wonderla-bengaluru": [
+  {
+   "title": "File:Wonderla, Bangalore.jpg",
+   "alt": "Wonderla Bengaluru"
+  }
+ ],
+ "powai-lake": [
+  {
+   "title": "File:Powai Lake Summer.JPG",
+   "alt": "Powai Lake, Mumbai"
+  }
+ ],
+ "yeoor-hills": [
+  {
+   "title": "File:At the waterfalls, Yeoor Hills (48278812411).jpg",
+   "alt": "Yeoor Hills, Mumbai"
+  }
+ ],
+ "veermata-jijabai-bhosale-udyan": [
+  {
+   "title": "File:Bandstand, Jijamata Udyan, Byculla.jpg",
+   "alt": "Veermata Jijabai Bhosale Udyan, Mumbai"
+  }
+ ],
+ "imagicaa": [
+  {
+   "title": "File:Adlabs Imagica 2013 (10364145606).jpg",
+   "alt": "Imagicaa, Mumbai"
+  }
+ ],
+ "mehrauli-archaeological-park": [
+  {
+   "title": "File:Tomb in Mehrauli Archaeological Park.jpg",
+   "alt": "Mehrauli Archaeological Park, Delhi NCR"
+  }
+ ],
+ "asola-bhatti-wildlife-sanctuary": [
+  {
+   "title": "File:A side trail climbing down towards the lake (19898618251).jpg",
+   "alt": "Asola Bhatti Wildlife Sanctuary, Delhi NCR"
+  }
+ ],
+ "damdama-lake": [
+  {
+   "title": "File:Haryana Tourism restaurant on Damdama Lake.JPG",
+   "alt": "Damdama Lake, Delhi NCR"
+  }
+ ],
+ "sanjay-lake": [
+  {
+   "title": "File:Sanjay Lake.jpg",
+   "alt": "Sanjay Lake, Delhi NCR"
+  }
+ ],
+ "moula-ali-hill": [
+  {
+   "title": "File:Moula Ali Dargah.jpg",
+   "alt": "Moula Ali Hill, Hyderabad",
+   "crop": [
+    0.025,
+    0.035,
+    0.95,
+    0.93
+   ]
+  }
+ ],
+ "mahavir-harina-vanasthali-national-park": [
+  {
+   "title": "File:Mahavir Harina Vanasthali National Park,Hyderabad.jpg",
+   "alt": "Mahavir Harina Vanasthali National Park, Hyderabad"
+  }
+ ],
+ "mir-alam-tank": [
+  {
+   "title": "File:Mir Alam tank.jpg",
+   "alt": "Mir Alam Tank, Hyderabad"
+  }
+ ],
+ "ameenpur-lake": [
+  {
+   "title": "File:Flamingos at Ameenpur Lake, Hyderabad.jpg",
+   "alt": "Ameenpur Lake, Hyderabad"
+  }
+ ],
+ "nehru-zoological-park": [
+  {
+   "title": "File:Hyderabad zoo.jpg",
+   "alt": "Nehru Zoological Park, Hyderabad"
+  }
+ ],
+ "ramoji-film-city": [
+  {
+   "title": "File:Ramoji Film City.jpg",
+   "alt": "Ramoji Film City, Hyderabad"
+  }
+ ],
+ "wonderla-hyderabad": [
+  {
+   "title": "File:Wonderla.jpg",
+   "alt": "Wonderla Hyderabad"
+  }
+ ],
+ "pashan-lake": [
+  {
+   "title": "File:Boats in Pashan Lake.jpg",
+   "alt": "Pashan Lake, Pune"
+  }
+ ],
+ "pawna-lake": [
+  {
+   "title": "File:Lohgad fort lonavala.jpg",
+   "alt": "Pawna Lake, Pune"
+  }
+ ],
+ "torna-fort": [
+  {
+   "title": "File:Torna entrance.jpg",
+   "alt": "Torna Fort, Pune"
+  }
+ ],
+ "visapur-fort": [
+  {
+   "title": "File:Visapurfort.jpg",
+   "alt": "Visapur Fort, Pune"
+  }
+ ],
+ "tamhini-ghat": [
+  {
+   "title": "File:Nature 39.jpg",
+   "alt": "Tamhini Ghat, Pune"
+  }
+ ],
+ "st-thomas-mount": [
+  {
+   "title": "File:Aerial SE St Thomas Mount Chennai Jul25 R16 07931.jpg",
+   "alt": "St. Thomas Mount, Chennai"
+  }
+ ],
+ "vandalur-zoo": [
+  {
+   "title": "File:VandalurZoo 18Aug2012 Aviary Walkway5.JPG",
+   "alt": "Vandalur Zoo, Chennai"
+  }
+ ],
+ "madras-crocodile-bank": [
+  {
+   "title": "File:CrocBank Entrancce.jpg",
+   "alt": "Madras Crocodile Bank, Chennai"
+  }
+ ],
+ "muttukadu-boat-house": [
+  {
+   "title": "File:Muttukadu Boat House Tamilnadu Aug21 D72 20693-94.jpg",
+   "alt": "Muttukadu Boat House, Chennai"
+  }
+ ],
+ "mgm-dizzee-world": [
+  {
+   "title": "File:MGM Dizzee World.jpg",
+   "alt": "MGM Dizzee World, Chennai"
+  }
+ ],
+ "indian-botanic-garden": [
+  {
+   "title": "File:The Kyd Monument at Acharya Jagadish Chandra Bose Indian Botanic Garden, Shibpur, 711103.jpg",
+   "alt": "Indian Botanic Garden, Kolkata"
+  }
+ ],
+ "alipore-zoo": [
+  {
+   "title": "File:Alipore Zoological Garden - Kolkata 2011-05-03 2548.JPG",
+   "alt": "Alipore Zoo, Kolkata"
+  }
+ ],
+ "kamla-nehru-zoo": [
+  {
+   "title": "File:Ahmedabad2007-325.JPG",
+   "alt": "Kamla Nehru Zoo, Ahmedabad"
+  }
+ ],
+ "thol-bird-sanctuary": [
+  {
+   "title": "File:Thol Lake - Gujarat, India - Flickr - Emmanuel Dyan (12).jpg",
+   "alt": "Thol Bird Sanctuary, Ahmedabad"
+  }
+ ],
+ "tagore-hill": [
+  {
+   "title": "File:View from Tagore Hill, Ranchi, Jharkhand 02.jpg",
+   "alt": "Tagore Hill, Ranchi"
+  }
+ ],
+ "hundru-falls": [
+  {
+   "title": "File:Hundru Falls, Jharkhand, India 2.jpg",
+   "alt": "Hundru Falls, Ranchi"
+  }
+ ],
+ "dassam-falls": [
+  {
+   "title": "File:Dassam falls.jpg",
+   "alt": "Dassam Falls, Ranchi"
+  }
+ ],
+ "jonha-falls": [
+  {
+   "title": "File:Jonha Falls, Jharkhand, India 01.jpg",
+   "alt": "Jonha Falls, Ranchi"
+  }
+ ],
+ "dhurwa-dam": [
+  {
+   "title": "File:Dhurwa dam, ranchi.jpg",
+   "alt": "Dhurwa Dam, Ranchi"
+  }
+ ],
+ "orion-mall": [
+  {
+   "title": "File:Orion Mall, Rajajinagar, Bangalore (2025) 43.jpg",
+   "alt": "Orion Mall, Bengaluru"
+  }
+ ],
+ "kr-market": [
+  {
+   "title": "File:K R Market(City Market), Bengaluru, Karnataka, India.jpg",
+   "alt": "KR Market, Bengaluru"
+  }
+ ],
+ "russell-market": [
+  {
+   "title": "File:Russell Market.jpg",
+   "alt": "Russell Market, Bengaluru"
+  }
+ ],
+ "kamala-nehru-park": [
+  {
+   "title": "File:Shell in Kamala Nehru Park.jpg",
+   "alt": "Kamala Nehru Park, Mumbai"
+  }
+ ],
+ "joggers-park": [
+  {
+   "title": "File:Joggerspark.JPG",
+   "alt": "Joggers' Park, Mumbai"
+  }
+ ],
+ "versova-beach": [
+  {
+   "title": "File:Versova beach.JPG",
+   "alt": "Versova Beach, Mumbai"
+  }
+ ],
+ "sassoon-dock": [
+  {
+   "title": "File:Sassoon docks2.jpg",
+   "alt": "Sassoon Dock, Mumbai"
+  }
+ ],
+ "khan-market": [
+  {
+   "title": "File:Middle lane, Khan Market, New Delhi.jpg",
+   "alt": "Khan Market, Delhi NCR"
+  }
+ ],
+ "botanical-garden-kondapur": [
+  {
+   "title": "File:Botanical Garden's wilderness area (13131).jpg",
+   "alt": "Botanical Garden, Kondapur, Hyderabad"
+  }
+ ],
+ "ntr-gardens": [
+  {
+   "title": "File:NTR gardens view from Dr. B. R. Ambedkar Telangana State Secretariat.jpg",
+   "alt": "NTR Gardens, Hyderabad"
+  }
+ ],
+ "lumbini-park": [
+  {
+   "title": "File:Lumbini Park, Hyderabad.jpg",
+   "alt": "Lumbini Park, Hyderabad"
+  }
+ ],
+ "indira-park": [
+  {
+   "title": "File:Indira Park Hyderabad-Dr Murali Mohan Gurram (13).jpg",
+   "alt": "Indira Park, Hyderabad"
+  }
+ ],
+ "gvk-one": [
+  {
+   "title": "File:GVK Mall Hyderabad.jpg",
+   "alt": "GVK One, Hyderabad"
+  }
+ ],
+ "tulshibaug": [
+  {
+   "title": "File:Crowded street of Tulshibaug, Pune.jpg",
+   "alt": "Tulshibaug, Pune"
+  }
+ ],
+ "mahatma-phule-mandai": [
+  {
+   "title": "File:Mahatma Jyotiba Phule Mandai.jpg",
+   "alt": "Mahatma Phule Mandai, Pune"
+  }
+ ],
+ "phoenix-marketcity-pune": [
+  {
+   "title": "File:Closeup of Phoenix Marketcity Complex in Pune.jpg",
+   "alt": "Phoenix Marketcity, Pune"
+  }
+ ],
+ "anna-centenary-library": [
+  {
+   "title": "File:Anna Century library.jpg",
+   "alt": "Anna Centenary Library, Chennai"
+  }
+ ],
+ "anna-nagar-tower-park": [
+  {
+   "title": "File:Anna Nagar Tower Park From Entrance 20Jan2013.jpg",
+   "alt": "Anna Nagar Tower Park, Chennai"
+  }
+ ],
+ "express-avenue": [
+  {
+   "title": "File:Express Avenue Mall - panoramio.jpg",
+   "alt": "Express Avenue, Chennai"
+  }
+ ],
+ "phoenix-marketcity-chennai": [
+  {
+   "title": "File:Phoenix Market City (21812542780).jpg",
+   "alt": "Phoenix Marketcity, Chennai"
+  }
+ ],
+ "nexus-vijaya-mall": [
+  {
+   "title": "File:Forum Vijaya Arcot Road Entry.jpg",
+   "alt": "Nexus Vijaya Mall, Chennai"
+  }
+ ],
+ "eco-park": [
+  {
+   "title": "File:Lush green grass along the lake.jpg",
+   "alt": "Eco Park, Kolkata"
+  }
+ ],
+ "millennium-park": [
+  {
+   "title": "File:Millennium Park - Riverbank Hooghly - Kolkata 2017-09-02 2479.JPG",
+   "alt": "Millennium Park, Kolkata"
+  }
+ ],
+ "agri-horticultural-society-gardens": [
+  {
+   "title": "File:Garden - Agri-Horticultural Society of India - Alipore - Kolkata 2013-02-10 4805.JPG",
+   "alt": "Agri Horticultural Society Gardens, Kolkata"
+  }
+ ],
+ "rabindra-sarobar": [
+  {
+   "title": "File:Rabindra Sarovar Lake.jpg",
+   "alt": "Rabindra Sarobar, Kolkata"
+  }
+ ],
+ "new-market": [
+  {
+   "title": "File:Calcutta New Market (14652777729).jpg",
+   "alt": "New Market, Kolkata"
+  }
+ ],
+ "south-city-mall": [
+  {
+   "title": "File:SC Mall (2).JPG",
+   "alt": "South City Mall, Kolkata"
+  }
+ ],
+ "quest-mall": [
+  {
+   "title": "File:Quest - Mall - 33 Syad Amir Ali Avenue - Kolkata 2014-01-23 7159.JPG",
+   "alt": "Quest Mall, Kolkata"
+  }
+ ],
+ "law-garden": [
+  {
+   "title": "File:Law Garden, Ahmedabad - India (4050720558).jpg",
+   "alt": "Law Garden, Ahmedabad"
+  }
+ ],
+ "vastrapur-lake": [
+  {
+   "title": "File:VASTRAPUR LAKE2, AHMEDABAD GUFRAN KHAN.jpg",
+   "alt": "Vastrapur Lake, Ahmedabad"
+  }
+ ],
+ "mavalli-tiffin-rooms": [
+  {
+   "title": "File:Mavalli Tiffin Room (6), Lalbagh Road, Bengaluru.jpg",
+   "alt": "Mavalli Tiffin Rooms, Bengaluru"
+  }
+ ],
+ "koshys": [
+  {
+   "title": "File:Koshys.jpg",
+   "alt": "Koshy's, Bengaluru"
+  }
+ ],
+ "cafe-mondegar": [
+  {
+   "title": "File:Cafe Mondegar bar with mural.JPG",
+   "alt": "Cafe Mondegar, Mumbai"
+  }
+ ],
+ "yazdani-bakery": [
+  {
+   "title": "File:Yazdani Restaurant and Bakery, Mumbai.JPG",
+   "alt": "Yazdani Bakery, Mumbai"
+  }
+ ],
+ "bademiya": [
+  {
+   "title": "File:Bademiya restaurant, Mumbai.jpg",
+   "alt": "Bademiya, Mumbai"
+  }
+ ],
+ "karims": [
+  {
+   "title": "File:Karim's Hotel, Delhi(4) (cropped).jpg",
+   "alt": "Karim's, Delhi NCR"
+  }
+ ],
+ "vaishali": [
+  {
+   "title": "File:Vaishali hotel FC Road.jpg",
+   "alt": "Vaishali, Pune"
+  }
+ ],
+ "flurys": [
+  {
+   "title": "File:Flurys, Park Street, Kolkata, Interior, Sales Counter.jpg",
+   "alt": "Flurys, Kolkata"
+  }
+ ],
+ "indian-coffee-house-college-street": [
+  {
+   "title": "File:Coffee House in Kolkata - Interior 01.jpg",
+   "alt": "Indian Coffee House, College Street, Kolkata"
+  }
+ ],
+ "leopold-cafe": [
+  {
+   "title": "File:LeopoldCafe gobeirne.jpg",
+   "alt": "Leopold Cafe, Mumbai"
+  }
+ ],
+ "chowdiah-memorial-hall": [
+  {
+   "title": "File:Chowdiah Memorial Hall.jpg",
+   "alt": "Chowdiah Memorial Hall, Bengaluru"
+  }
+ ],
+ "national-centre-for-the-performing-arts": [
+  {
+   "title": "File:Campus of National Centre for the Performing Arts in Mumbai.jpg",
+   "alt": "National Centre for the Performing Arts, Mumbai"
+  }
+ ],
+ "royal-opera-house": [
+  {
+   "title": "File:Opera House Churni Road4.JPG",
+   "alt": "Royal Opera House, Mumbai"
+  }
+ ],
+ "india-international-centre": [
+  {
+   "title": "File:India International Centre.jpg",
+   "alt": "India International Centre, Delhi NCR"
+  }
+ ],
+ "taramati-baradari": [
+  {
+   "title": "File:Taramati-Baradari.jpg",
+   "alt": "Taramati Baradari, Hyderabad"
+  }
+ ],
+ "ravindra-bharathi": [
+  {
+   "title": "File:Hyderabad, spazio culturale Ravindra Bharathi.jpg",
+   "alt": "Ravindra Bharathi, Hyderabad"
+  }
+ ],
+ "shilpakala-vedika": [
+  {
+   "title": "File:Shilpa Kala Vedika, Hyderabad.jpg",
+   "alt": "Shilpakala Vedika, Hyderabad"
+  }
+ ],
+ "tilak-smarak-mandir": [
+  {
+   "title": "File:Tilak Smarak Mandir (1).JPG",
+   "alt": "Tilak Smarak Mandir, Pune"
+  }
+ ],
+ "rabindra-sadan": [
+  {
+   "title": "File:Rabindra Sadan - Kolkata 2011-10-16 160515.JPG",
+   "alt": "Rabindra Sadan, Kolkata"
+  }
+ ],
+ "rabindra-tirtha": [
+  {
+   "title": "File:RabindraTirtha 2013.jpg",
+   "alt": "Rabindra Tirtha, Kolkata"
+  }
+ ],
+ "tagore-hall": [
+  {
+   "title": "File:Tagore Hall Ahmedabad 3.jpg",
+   "alt": "Tagore Hall, Ahmedabad"
+  }
+ ],
+ "mahatma-mandir": [
+  {
+   "title": "File:2 Vibrant Gujarat summit 8th with Mahatma Mandir as backdrop 2017.jpg",
+   "alt": "Mahatma Mandir, Ahmedabad"
+  }
+ ],
+ "yashwantrao-chavan-natyagruha": [
+  {
+   "title": "File:Yashwant Rao Chavan Natyagriha On Karve Road by praveen thumma.jpg",
+   "alt": "Yashwantrao Chavan Natyagruha, Pune"
+  }
+ ],
+ "sree-kanteerava-stadium": [
+  {
+   "title": "File:Sree Kanteerava Stadium.jpg",
+   "alt": "Sree Kanteerava Stadium, Bengaluru"
+  }
+ ],
+ "wankhede-stadium": [
+  {
+   "title": "File:Wankhede ICC WCF.jpg",
+   "alt": "Wankhede Stadium, Mumbai"
+  }
+ ],
+ "mahalaxmi-racecourse": [
+  {
+   "title": "File:Bombay18.jpg",
+   "alt": "Mahalaxmi Racecourse, Mumbai"
+  }
+ ],
+ "mumbai-football-arena": [
+  {
+   "title": "File:Wug0reym7cv91.jpg",
+   "alt": "Mumbai Football Arena"
+  }
+ ],
+ "andheri-sports-complex": [
+  {
+   "title": "File:Andheri Sports Complex Swimming Pool.jpg",
+   "alt": "Andheri Sports Complex, Mumbai"
+  }
+ ],
+ "arun-jaitley-stadium": [
+  {
+   "title": "File:Arun Jaitley Stadium during India vs Australia 2019 ODI.jpg",
+   "alt": "Arun Jaitley Stadium, Delhi NCR"
+  }
+ ],
+ "rajiv-gandhi-international-stadium": [
+  {
+   "title": "File:Uppal stadium Rajiv Gandhi International Cricket Stadium.jpg",
+   "alt": "Rajiv Gandhi International Stadium, Hyderabad"
+  }
+ ],
+ "hyderabad-race-club": [
+  {
+   "title": "File:Aerial view of Hyderabad Race Club.jpg",
+   "alt": "Hyderabad Race Club"
+  }
+ ],
+ "maharashtra-cricket-association-stadium": [
+  {
+   "title": "File:Sahara Stadium Pune 4.jpg",
+   "alt": "Maharashtra Cricket Association Stadium, Pune"
+  }
+ ],
+ "royal-western-india-turf-club-pune": [
+  {
+   "title": "File:Pune Race Course By Neha Shrivastava 01.JPG",
+   "alt": "Royal Western India Turf Club, Pune"
+  }
+ ],
+ "ma-chidambaram-stadium": [
+  {
+   "title": "File:MA Chidambaram Stadium In the Night during a CSK Game.jpg",
+   "alt": "MA Chidambaram Stadium, Chennai"
+  }
+ ],
+ "jawaharlal-nehru-stadium-chennai": [
+  {
+   "title": "File:Nehru Stadium Chennai.jpg",
+   "alt": "Jawaharlal Nehru Stadium, Chennai"
+  }
+ ],
+ "salt-lake-stadium": [
+  {
+   "title": "File:Salt Lake Stadium, Vivekananda Yuba Bharati Krirangan (VYBK)- Kolkata - IRCTC 2017 (29).jpg",
+   "alt": "Salt Lake Stadium, Kolkata"
+  }
+ ],
+ "royal-calcutta-turf-club": [
+  {
+   "title": "File:Kolkata, Race course.JPG",
+   "alt": "Royal Calcutta Turf Club, Kolkata"
+  }
+ ],
+ "kishore-bharati-stadium": [
+  {
+   "title": "File:2026-27 AWCL match April25 vs Hồ Chí Minh City.jpg",
+   "alt": "Kishore Bharati Stadium, Kolkata"
+  }
+ ],
+ "mohun-bagan-ground": [
+  {
+   "title": "File:Mohun Bagan Ground and gallery 09.jpg",
+   "alt": "Mohun Bagan Ground, Kolkata"
+  }
+ ],
+ "east-bengal-ground": [
+  {
+   "title": "File:East Bengal ground.jpg",
+   "alt": "East Bengal Ground, Kolkata"
+  }
+ ],
+ "narendra-modi-stadium": [
+  {
+   "title": "File:Narendra Modi Stadium view from the gallery.jpg",
+   "alt": "Narendra Modi Stadium, Ahmedabad"
+  }
+ ],
+ "sardar-patel-stadium": [
+  {
+   "title": "File:Navrangpura Stadium 2.jpg",
+   "alt": "Sardar Patel Stadium, Ahmedabad"
+  }
+ ],
+ "jsca-international-stadium-complex": [
+  {
+   "title": "File:JSCA cricket stadium Entrance.jpg",
+   "alt": "JSCA International Stadium Complex, Ranchi"
+  }
+ ],
+ "nehru-centre": [
+  {
+   "title": "File:NehruCentreWorliPrd1.jpg",
+   "alt": "Nehru Centre, Mumbai"
+  }
+ ],
+ "national-crafts-museum": [
+  {
+   "title": "File:शिल्प कला कौशल कार्यक्रम का क्षेत्र.JPG",
+   "alt": "National Crafts Museum, Delhi NCR"
+  }
+ ],
+ "triveni-kala-sangam": [
+  {
+   "title": "File:Triveni Kala Sangam, New Delhi.jpg",
+   "alt": "Triveni Kala Sangam, Delhi NCR"
+  }
+ ],
+ "state-art-gallery": [
+  {
+   "title": "File:Telangana State Art Gallery at Madhapur, Hyderabad.jpg",
+   "alt": "State Art Gallery, Hyderabad"
+  }
+ ],
+ "vikram-a-sarabhai-community-science-centre": [
+  {
+   "title": "File:Vikram A. Sarabhai Community Science Centre Ahmedabad.jpg",
+   "alt": "Vikram A. Sarabhai Community Science Centre, Ahmedabad"
+  }
+ ],
+ "indian-institute-of-science": [
+  {
+   "title": "File:IISC Bangalore 01.jpg",
+   "alt": "Indian Institute of Science, Bengaluru"
+  }
+ ],
+ "iim-bangalore": [
+  {
+   "title": "File:IIM Bangalore Bennarghatta road Main gate.JPG",
+   "alt": "IIM Bangalore, Bengaluru"
+  }
+ ],
+ "rv-college-of-engineering": [
+  {
+   "title": "File:RV College Admin block.JPG",
+   "alt": "RV College of Engineering, Bengaluru"
+  }
+ ],
+ "iit-delhi": [
+  {
+   "title": "File:IIT Delhi.JPG",
+   "alt": "IIT Delhi campus building"
+  }
+ ],
+ "university-of-hyderabad": [
+  {
+   "title": "File:Centre for Integrated Studies, University of Hyderabad.jpg",
+   "alt": "University of Hyderabad"
+  }
+ ],
+ "college-of-engineering-pune": [
+  {
+   "title": "File:Boat club and other buildings of CoEP as seen from Sangamwadi Bridge in Pune.jpg",
+   "alt": "College of Engineering Pune"
+  }
+ ],
+ "fergusson-college": [
+  {
+   "title": "File:Fergusson College , Main Building.jpg",
+   "alt": "Fergusson College, Pune"
+  }
+ ],
+ "iit-madras": [
+  {
+   "title": "File:IITMmensa.jpg",
+   "alt": "IIT Madras, Chennai"
+  }
+ ],
+ "college-of-engineering-guindy": [
+  {
+   "title": "File:College of Engineering, Guindy red building.JPG",
+   "alt": "College of Engineering, Guindy, Chennai"
+  }
+ ],
+ "loyola-college": [
+  {
+   "title": "File:Loyola college entrance.jpg",
+   "alt": "Loyola College, Chennai"
+  }
+ ],
+ "jadavpur-university": [
+  {
+   "title": "File:Jadavpur University Gate No. 4.jpg",
+   "alt": "Jadavpur University, Kolkata"
+  }
+ ],
+ "iim-calcutta": [
+  {
+   "title": "File:IIM Calcutta Gate.jpg",
+   "alt": "IIM Calcutta, Kolkata"
+  }
+ ],
+ "iskcon-temple-bengaluru": [
+  {
+   "title": "File:ISKCON Bangalore Temple.jpg",
+   "alt": "ISKCON Temple Bengaluru"
+  }
+ ],
+ "gavi-gangadhareshwara-temple": [
+  {
+   "title": "File:Gavi Gangadhareshwara temple, Bengaluru.jpg",
+   "alt": "Gavi Gangadhareshwara Temple, Bengaluru"
+  }
+ ],
+ "shree-siddhivinayak-temple": [
+  {
+   "title": "File:Shree Siddhivinayak Mandir.jpg",
+   "alt": "Shree Siddhivinayak Temple, Mumbai"
+  }
+ ],
+ "afghan-church": [
+  {
+   "title": "File:Afghan Church, Mumbai.jpg",
+   "alt": "Afghan Church, Mumbai"
+  }
+ ],
+ "eros-cinema": [
+  {
+   "title": "File:Eros Cinema and Cambatta Building, Mumbai.jpg",
+   "alt": "Eros Cinema, Mumbai"
+  }
+ ],
+ "iskcon-temple-delhi": [
+  {
+   "title": "File:ISKCON, Delhi, India (20567115813).jpg",
+   "alt": "ISKCON Temple Delhi"
+  }
+ ],
+ "india-habitat-centre": [
+  {
+   "title": "File:India Habitat Centre, Delhi.jpg",
+   "alt": "India Habitat Centre, Delhi NCR"
+  }
+ ],
+ "national-school-of-drama": [
+  {
+   "title": "File:National School of Drama.jpg",
+   "alt": "National School of Drama, Delhi NCR"
+  }
+ ],
+ "falaknuma-palace": [
+  {
+   "title": "File:Falaknuma Palace 05.jpg",
+   "alt": "Falaknuma Palace, Hyderabad"
+  }
+ ],
+ "purani-haveli": [
+  {
+   "title": "File:Purani Haveli - Nizam Palace - Canon (1).jpg",
+   "alt": "Purani Haveli, Hyderabad"
+  }
+ ],
+ "chaturshringi-temple": [
+  {
+   "title": "File:Chatrusrungi devasthan entrance.JPG",
+   "alt": "Chaturshringi Temple, Pune"
+  }
+ ],
+ "ohel-david-synagogue": [
+  {
+   "title": "File:Ohel David Synagogue, Pune 02.jpg",
+   "alt": "Ohel David Synagogue, Pune"
+  }
+ ],
+ "alandi": [
+  {
+   "title": "File:Alandi Temple.jpg",
+   "alt": "Alandi, Pune"
+  }
+ ],
+ "jejuri-khandoba-temple": [
+  {
+   "title": "File:Jejuri gadkot.jpg",
+   "alt": "Jejuri Khandoba Temple, Pune"
+  }
+ ],
+ "national-war-memorial-southern-command": [
+  {
+   "title": "File:National War Memorial, Pune.JPG",
+   "alt": "National War Memorial Southern Command, Pune"
+  }
+ ],
+ "parthasarathy-temple": [
+  {
+   "title": "File:Arulmigu Sri Parthasarathyswamy Temple-Narayana Krishnaraja Puram,Triplicane,Chennai-Tamil Nadu 600005-DSC 0023 01.jpg",
+   "alt": "Parthasarathy Temple, Chennai"
+  }
+ ],
+ "thousand-lights-mosque": [
+  {
+   "title": "File:Mosque at Thousand Lights, Chennai (1).jpg",
+   "alt": "Thousand Lights Mosque, Chennai"
+  }
+ ],
+ "vivekananda-house": [
+  {
+   "title": "File:Infossible vivekanandar illam.jpg",
+   "alt": "Vivekananda House, Chennai"
+  }
+ ],
+ "birla-planetarium-chennai": [
+  {
+   "title": "File:B.M. Birla Planetarium in Chennai.jpg",
+   "alt": "Birla Planetarium, Chennai"
+  }
+ ],
+ "cholamandal-artists-village": [
+  {
+   "title": "File:Cholamandal-Center-for-Contemporary-Art-ECR-Chennai-9.JPG",
+   "alt": "Cholamandal Artists' Village, Chennai"
+  }
+ ],
+ "kailasanathar-temple-kanchipuram": [
+  {
+   "title": "File:Front View - Kailasanathar Temple, Kanchipuram (43604942765).jpg",
+   "alt": "Kailasanathar Temple, Kanchipuram, Chennai"
+  }
+ ],
+ "alipore-museum": [
+  {
+   "title": "File:Alipore Indepence Museum Premises 5.jpg",
+   "alt": "Alipore Museum, Kolkata"
+  }
+ ],
+ "general-post-office": [
+  {
+   "title": "File:General Post Office Building in B.B.D. Bagh Area of Kolkata 01.jpg",
+   "alt": "General Post Office, Kolkata"
+  }
+ ],
+ "swaminarayan-mandir-kalupur": [
+  {
+   "title": "File:Shree Swaminarayan Mandir Kalupur Ahmedabad.jpg",
+   "alt": "Swaminarayan Mandir, Kalupur, Ahmedabad"
+  }
+ ],
+ "dada-harir-stepwell": [
+  {
+   "title": "File:Dada Harir ni Vav 2.jpg",
+   "alt": "Dada Harir Stepwell, Ahmedabad"
+  }
+ ],
+ "agara-lake": [
+  {
+   "title": "File:Agara Lake view.jpg",
+   "alt": "Agara Lake, Bengaluru"
+  }
+ ],
+ "madiwala-lake": [
+  {
+   "title": "File:Island in Madiwala Lake.jpg",
+   "alt": "Madiwala Lake, Bengaluru"
+  }
+ ],
+ "turahalli-forest": [
+  {
+   "title": "File:Sunrise at Turahalli Forest.jpg",
+   "alt": "Turahalli Forest, Bengaluru"
+  }
+ ],
+ "skandagiri": [
+  {
+   "title": "File:Cloud over Skandagiri hills.jpg",
+   "alt": "Skandagiri, Bengaluru"
+  }
+ ],
+ "muthyala-maduvu": [
+  {
+   "title": "File:Muthyalamaduvu1.jpg",
+   "alt": "Muthyala Maduvu, Bengaluru"
+  }
+ ],
+ "aarey-milk-colony": [
+  {
+   "title": "File:Road arey milk colony.jpg",
+   "alt": "Aarey Milk Colony, Mumbai"
+  }
+ ],
+ "aksa-beach": [
+  {
+   "title": "File:Aksa Beach.JPG",
+   "alt": "Aksa Beach, Mumbai"
+  }
+ ],
+ "okhla-bird-sanctuary": [
+  {
+   "title": "File:Okhla bird sanctuary Entrance.jpeg",
+   "alt": "Okhla Bird Sanctuary, Delhi NCR"
+  }
+ ],
+ "himayat-sagar": [
+  {
+   "title": "File:Himayat Sagar.jpg",
+   "alt": "Himayat Sagar, Hyderabad"
+  }
+ ],
+ "shamirpet-lake": [
+  {
+   "title": "File:Shamirpet.JPG",
+   "alt": "Shamirpet Lake, Hyderabad"
+  }
+ ],
+ "rajgad-fort": [
+  {
+   "title": "File:Rajagad fort bale killa.jpg",
+   "alt": "Rajgad Fort, Pune"
+  }
+ ],
+ "tholkappia-poonga": [
+  {
+   "title": "File:Adyar Poonga's waterbody as seen from Karpagam Bridge, MRC Nagar2.jpg",
+   "alt": "Tholkappia Poonga, Chennai"
+  }
+ ],
+ "vgp-universal-kingdom": [
+  {
+   "title": "File:Ferris Wheel VGP Universal Kingdom.jpg",
+   "alt": "VGP Universal Kingdom, Chennai"
+  }
+ ],
+ "nicco-park": [
+  {
+   "title": "File:Nicco Park Entrance - Jheel Meel - Kolkata 2012-01-19 8336.JPG",
+   "alt": "Nicco Park, Kolkata"
+  }
+ ],
+ "indroda-nature-park": [
+  {
+   "title": "File:Dinosaur and Fossil Park.jpg",
+   "alt": "Indroda Nature Park, Ahmedabad"
+  }
+ ],
+ "sita-falls": [
+  {
+   "title": "File:Sita falls 015.jpg",
+   "alt": "Sita Falls, Ranchi"
+  }
+ ],
+ "hirni-falls": [
+  {
+   "title": "File:Hirni Falls.JPG",
+   "alt": "Hirni Falls, Ranchi"
+  }
+ ],
+ "mccluskieganj": [
+  {
+   "title": "File:McCluskieganj station.jpg",
+   "alt": "McCluskieganj, Ranchi"
+  }
+ ],
+ "freedom-park": [
+  {
+   "title": "File:Freedom Park, Bengaluru (2024) 03.jpg",
+   "alt": "Freedom Park, Bengaluru"
+  }
+ ],
+ "hanging-gardens": [
+  {
+   "title": "File:Southern Entrance to Hanging Gardens.jpg",
+   "alt": "Hanging Gardens, Mumbai"
+  }
+ ],
+ "crawford-market": [
+  {
+   "title": "File:Crawford Market (15282337115).jpg",
+   "alt": "Crawford Market, Mumbai"
+  }
+ ],
+ "colaba-causeway": [
+  {
+   "title": "File:Colaba Causeway,Mumbai - panoramio (1).jpg",
+   "alt": "Colaba Causeway, Mumbai"
+  }
+ ],
+ "chor-bazaar": [
+  {
+   "title": "File:Bazaarchitecture62 (4061084030).jpg",
+   "alt": "Chor Bazaar, Mumbai"
+  }
+ ],
+ "garden-of-five-senses": [
+  {
+   "title": "File:Modern Art Sculpture in Garden of Five Senses, Delhi.jpg",
+   "alt": "Garden of Five Senses, Delhi NCR"
+  }
+ ],
+ "janpath-market": [
+  {
+   "title": "File:India 2007 Delhi bracelets janpath market (2129389201).jpg",
+   "alt": "Janpath Market, Delhi NCR"
+  }
+ ],
+ "khari-baoli": [
+  {
+   "title": "File:A shop selling Dates in Khari Baoli market.jpg",
+   "alt": "Khari Baoli, Delhi NCR"
+  }
+ ],
+ "select-citywalk": [
+  {
+   "title": "File:Select Citywalk, Saket, New Delhi..jpg",
+   "alt": "Select Citywalk, Delhi NCR"
+  }
+ ],
+ "sultan-bazaar": [
+  {
+   "title": "File:సుల్తాన్ బజార్ లో చిరు వ్యాపారి స్టాల్.jpg",
+   "alt": "Sultan Bazaar, Hyderabad"
+  }
+ ],
+ "moazzam-jahi-market": [
+  {
+   "title": "File:MJ Market ,Abids.jpg",
+   "alt": "Moazzam Jahi Market, Hyderabad"
+  }
+ ],
+ "sambhaji-park": [
+  {
+   "title": "File:Sambhaji Udyan Balgandharva.JPG",
+   "alt": "Sambhaji Park, Pune"
+  }
+ ],
+ "theosophical-society-gardens": [
+  {
+   "title": "File:Banyan Tree (6708442469).jpg",
+   "alt": "Theosophical Society Gardens, Chennai"
+  }
+ ],
+ "sowcarpet": [
+  {
+   "title": "File:Jain Mandir,(BHAGWAN SHRI PARSVANATHJI) Mint Street, Chennai - panoramio (1).jpg",
+   "alt": "Sowcarpet, Chennai"
+  }
+ ],
+ "parimal-garden": [
+  {
+   "title": "File:Arbour with fountain Parimal Garden.jpg",
+   "alt": "Parimal Garden, Ahmedabad"
+  }
+ ],
+ "majnu-ka-tila": [
+  {
+   "title": "File:Sasha India, View from rooftop in Majnu-ka-tilla.jpg",
+   "alt": "Majnu ka Tila, Delhi NCR"
+  }
+ ],
+ "paranthe-wali-gali": [
+  {
+   "title": "File:Gali Paranthe Wali 2.jpg",
+   "alt": "Paranthe Wali Gali, Delhi NCR"
+  }
+ ],
+ "cafe-goodluck": [
+  {
+   "title": "File:Coffee Good Luck in Pune (2025).jpg",
+   "alt": "Cafe Goodluck, Pune"
+  }
+ ],
+ "nita-mukesh-ambani-cultural-centre": [
+  {
+   "title": "File:Nmacc-2023-0331-grandtheater.jpg",
+   "alt": "Nita Mukesh Ambani Cultural Centre, Mumbai"
+  }
+ ],
+ "ub-city": [
+  {
+   "title": "File:UB City at night .jpg",
+   "alt": "UB City, Bengaluru"
+  }
+ ],
+ "halasuru-someshwara-temple": [
+  {
+   "title": "File:Mantapa (hall) in Someshwara temple (16th century) in Bengaluru.JPG",
+   "alt": "Halasuru Someshwara Temple, Bengaluru"
+  }
+ ],
+ "st-marks-cathedral": [
+  {
+   "title": "File:Interiors of St Marks, Bangalore.jpg",
+   "alt": "St. Mark's Cathedral, Bengaluru"
+  }
+ ],
+ "pradhanmantri-sangrahalaya": [
+  {
+   "title": "File:Building and lawn of Pradhanmantri Sangrahalay.jpg",
+   "alt": "Pradhanmantri Sangrahalaya, Delhi NCR"
+  }
+ ],
+ "telangana-state-archaeology-museum": [
+  {
+   "title": "File:State archeological museum - 1.jpg",
+   "alt": "Telangana State Archaeology Museum, Hyderabad"
+  }
+ ],
+ "jagannath-temple-banjara-hills": [
+  {
+   "title": "File:Jagannatha temple,hyd.jpg",
+   "alt": "Jagannath Temple, Banjara Hills, Hyderabad"
+  }
+ ],
+ "academy-of-fine-arts": [
+  {
+   "title": "File:Entrance of Academy of Fine Arts Kolkata.jpg",
+   "alt": "Academy of Fine Arts, Kolkata"
+  }
+ ],
+ "hebbal-lake": [
+  {
+   "title": "File:Hebbal lake water.jpg",
+   "alt": "Hebbal Lake, Bengaluru"
+  }
+ ],
+ "kaikondrahalli-lake": [
+  {
+   "title": "File:KaikondrahalliLake.jpg",
+   "alt": "Kaikondrahalli Lake, Bengaluru"
+  }
+ ],
+ "sangama-and-mekedatu": [
+  {
+   "title": "File:Kaveri in mekedatu.jpg",
+   "alt": "Sangama and Mekedatu, Bengaluru"
+  }
+ ],
+ "jalavihar-water-park": [
+  {
+   "title": "File:Jalavihar.jpg",
+   "alt": "Jalavihar Water Park, Hyderabad"
+  }
+ ],
+ "mulshi-dam": [
+  {
+   "title": "File:Mulshi dam (1).jpg",
+   "alt": "Mulshi Dam, Pune"
+  }
+ ],
+ "patratu-lake": [
+  {
+   "title": "File:Patratu dam on cloudy day.jpg",
+   "alt": "Patratu Lake, Ranchi"
+  }
+ ],
+ "kanke-dam": [
+  {
+   "title": "File:View of Ranchi City from Rock Garden 02.jpg",
+   "alt": "Kanke Dam, Ranchi"
+  }
+ ],
+ "phoenix-marketcity": [
+  {
+   "title": "File:Night view of Phoenix market city.jpg",
+   "alt": "Phoenix Marketcity, Bengaluru"
+  }
+ ],
+ "commercial-street": [
+  {
+   "title": "File:Commercial Street, Bangalore (7870987476).jpg",
+   "alt": "Commercial Street, Bengaluru"
+  }
+ ],
+ "gandhi-bazaar": [
+  {
+   "title": "File:Gandhi Bazaar Circle.jpg",
+   "alt": "Gandhi Bazaar, Bengaluru"
+  }
+ ],
+ "lajpat-nagar-central-market": [
+  {
+   "title": "File:Lajpat Nagar marketplace in 2006.jpg",
+   "alt": "Lajpat Nagar Central Market, Delhi NCR"
+  }
+ ],
+ "monda-market": [
+  {
+   "title": "File:Aerial view of Monda market, Hyderabad (2).jpg",
+   "alt": "Monda Market, Hyderabad"
+  }
+ ],
+ "lulu-mall": [
+  {
+   "title": "File:LuLu Mall in Hyderabad.jpg",
+   "alt": "Lulu Mall, Hyderabad"
+  }
+ ],
+ "seasons-mall": [
+  {
+   "title": "File:Seasons Mall, Pune 01.jpg",
+   "alt": "Seasons Mall, Pune"
+  }
+ ],
+ "amanora-mall": [
+  {
+   "title": "File:Amanora Mall illuminated.jpg",
+   "alt": "Amanora Mall, Pune"
+  }
+ ],
+ "thiruvanmiyur-beach": [
+  {
+   "title": "File:Thiruvanmiyur Strand.jpg",
+   "alt": "Thiruvanmiyur Beach, Chennai"
+  }
+ ],
+ "vr-chennai": [
+  {
+   "title": "File:VR Chennai Facade.jpg",
+   "alt": "VR Chennai"
+  }
+ ],
+ "mullick-ghat-flower-market": [
+  {
+   "title": "File:Mallick Ghat Flower Market, Kolkata 01.jpg",
+   "alt": "Mullick Ghat Flower Market, Kolkata"
+  }
+ ],
+ "dakshinapan": [
+  {
+   "title": "File:Dakshinapan - Market Complex - Dhakuria - Kolkata 2014-02-12 2013.JPG",
+   "alt": "Dakshinapan, Kolkata"
+  }
+ ],
+ "vv-puram-food-street": [
+  {
+   "title": "File:Tindi Beedi, Bangalooru.JPG",
+   "alt": "VV Puram Food Street, Bengaluru"
+  }
+ ],
+ "nizams": [
+  {
+   "title": "File:Kolkata 2024 random Moments (13).jpg",
+   "alt": "Nizam's, Kolkata"
+  }
+ ],
+ "bangalore-gayana-samaja": [
+  {
+   "title": "File:Bengaluru-Gayana-Samaja.jpg",
+   "alt": "Bangalore Gayana Samaja, Bengaluru"
+  }
+ ],
+ "trincas": [
+  {
+   "title": "File:New Year's Eve on Park Street, Kolkata 04.jpg",
+   "alt": "Trincas, Kolkata"
+  }
+ ],
+ "natarani": [
+  {
+   "title": "File:Natrani Cafe.jpg",
+   "alt": "Natarani, Ahmedabad"
+  }
+ ],
+ "jawaharlal-nehru-memorial-hall": [
+  {
+   "title": "File:Jawaharlal Nehru Memorial Hall, Pune Camp.jpg",
+   "alt": "Jawaharlal Nehru Memorial Hall, Pune"
+  }
+ ],
+ "bangalore-football-stadium": [
+  {
+   "title": "File:BFS on a matchday May 2023.jpg",
+   "alt": "Bangalore Football Stadium, Bengaluru"
+  }
+ ],
+ "brabourne-stadium": [
+  {
+   "title": "File:Cricket Club Of India Bombay.jpg",
+   "alt": "Brabourne Stadium, Mumbai"
+  }
+ ],
+ "jawaharlal-nehru-stadium": [
+  {
+   "title": "File:Jawaharlal Nehru Stadium CWG opening ceremony.jpg",
+   "alt": "Jawaharlal Nehru Stadium, Delhi NCR"
+  }
+ ],
+ "thyagaraj-stadium": [
+  {
+   "title": "File:Netball at CWG 2010, India vs Jamaica.jpg",
+   "alt": "Thyagaraj Stadium, Delhi NCR"
+  }
+ ],
+ "siri-fort-sports-complex": [
+  {
+   "title": "File:Siri Forts Sports complex.JPG",
+   "alt": "Siri Fort Sports Complex, Delhi NCR"
+  }
+ ],
+ "mayor-radhakrishnan-stadium": [
+  {
+   "title": "File:Mayor Radhakrishnan hockey stadium.jpg",
+   "alt": "Mayor Radhakrishnan Stadium, Chennai"
+  }
+ ],
+ "karnataka-chitrakala-parishath": [
+  {
+   "title": "File:Citrakala Parishat.jpg",
+   "alt": "Karnataka Chitrakala Parishath, Bengaluru"
+  }
+ ],
+ "lamakaan": [
+  {
+   "title": "File:Lamakaan, Banjara Hills Hyderabad, Telangana JEG5440.jpg",
+   "alt": "Lamakaan, Hyderabad"
+  }
+ ],
+ "t-works": [
+  {
+   "title": "File:T-Works 1.jpg",
+   "alt": "T-Works, Hyderabad"
+  }
+ ],
+ "national-zoological-park": [
+  {
+   "title": "File:National Zoo Delhi.jpg",
+   "alt": "National Zoological Park, Delhi NCR"
+  }
+ ],
+ "national-gallery-of-modern-art-bengaluru": [
+  {
+   "title": "File:National Gallery of Modern Art - NGMA - Bangalore 6644.JPG",
+   "alt": "National Gallery of Modern Art, Bengaluru"
+  }
+ ],
+ "nsci-dome": [
+  {
+   "title": "File:Dome SVP Stadium.jpg",
+   "alt": "NSCI Dome, Mumbai"
+  }
+ ],
+ "m-chinnaswamy-stadium": [
+  {
+   "title": "File:IPL 2014 RR vs RCB 11th May 2014 (13996303948).jpg",
+   "alt": "M. Chinnaswamy Stadium, Bengaluru"
+  }
+ ],
+ "major-dhyan-chand-national-stadium": [
+  {
+   "title": "File:Major Dhyan Chand National Stadium.jpg",
+   "alt": "Major Dhyan Chand National Stadium, Delhi NCR"
+  }
+ ],
+ "sdat-tennis-stadium": [
+  {
+   "title": "File:Nungambakkam SDAT Tennis Stadium floodlit match panorama.jpg",
+   "alt": "SDAT Tennis Stadium, Chennai"
+  }
+ ],
+ "netaji-indoor-stadium": [
+  {
+   "title": "File:Entrance - Netaji Indoor Stadium - Kolkata 2013-09-07 2195.JPG",
+   "alt": "Netaji Indoor Stadium, Kolkata"
+  }
+ ],
+ "dakshinachitra": [
+  {
+   "title": "File:Calicut House.jpg",
+   "alt": "DakshinaChitra, Chennai"
+  }
+ ],
+ "st-xaviers-college": [
+  {
+   "title": "File:St. Xavier’s College, Mumbai 05.jpg",
+   "alt": "St. Xavier's College, Mumbai"
+  }
+ ],
+ "shri-ram-college-of-commerce": [
+  {
+   "title": "File:College Full view-1.jpg",
+   "alt": "Shri Ram College of Commerce, Delhi NCR"
+  }
+ ],
+ "delhi-technological-university": [
+  {
+   "title": "File:DTU Electrical department campus-2.jpg",
+   "alt": "Delhi Technological University"
+  }
+ ],
+ "iiit-hyderabad": [
+  {
+   "title": "File:International Institute of Information Technology, Hyderabad (12928).jpg",
+   "alt": "IIIT Hyderabad"
+  }
+ ],
+ "madras-christian-college": [
+  {
+   "title": "File:Madras Christian college Chennai - entrance.jpg",
+   "alt": "Madras Christian College, Chennai"
+  }
+ ],
+ "st-xaviers-college-kolkata": [
+  {
+   "title": "File:Building3sxc.JPG",
+   "alt": "St. Xavier's College, Kolkata"
+  }
+ ],
+ "iit-gandhinagar": [
+  {
+   "title": "File:IIT Gandhinagar 2024.jpg",
+   "alt": "IIT Gandhinagar, Ahmedabad"
   }
  ],
  "type-restaurant": [
@@ -931,8 +2794,8 @@
  ],
  "type-cafe": [
   {
-   "title": "File:Pondicherry, Cafe, India.jpg",
-   "alt": "A warm cafe interior with wooden tables"
+   "title": "File:Jubilee Campus MMB «28 The Exchange.jpg",
+   "alt": "A bright cafeteria with colourful chairs under a glass roof"
   },
   {
    "title": "File:18.9301546, 72.8262523, Cuisine of Mumbai; Latte art; India photographs taken on 2025-11-19.jpg",
@@ -953,8 +2816,8 @@
    "alt": "Colourful cocktails with fresh mint and fruit on a bar"
   },
   {
-   "title": "File:British Airways Heathrow Concorde First Lounge.jpg",
-   "alt": "A long modern bar counter with stools and glass shelves"
+   "title": "File:Lion Inn Blakey Ridge.jpg",
+   "alt": "A traditional pub counter with beer taps and shelves of bottles"
   }
  ],
  "type-pub": [
@@ -1091,8 +2954,8 @@
    "alt": "A paved garden path between palms and clipped hedges"
   },
   {
-   "title": "File:Bonsai Park in Lalbagh 1.jpg",
-   "alt": "Flowering arches over a lawn in a botanical garden"
+   "title": "File:Darjeeling Botanical Garden 04.jpg",
+   "alt": "A flower-filled glasshouse in a botanical garden"
   },
   {
    "title": "File:A a b c d e (16).JPG",
@@ -1101,20 +2964,20 @@
  ],
  "type-lake": [
   {
-   "title": "File:Sunrise on Ulsoor Lake 4.jpg",
-   "alt": "A still lake reflecting the sky at sunrise"
+   "title": "File:Idukki Dam Kurathi Kuravan Kerala Mar22 R16 05583.jpg",
+   "alt": "A wide blue reservoir between rocky hills"
   },
   {
    "title": "File:Sukhna Lake Chandigarh Evening.jpg",
    "alt": "Boats moored on a calm lake in the evening"
   },
   {
-   "title": "File:Ulsoor Lake in the Evening.jpg",
-   "alt": "A city lake under a glowing evening sky"
+   "title": "File:Kerala backwaters, Houseboats, India.jpg",
+   "alt": "Houseboats on calm, palm-lined backwaters"
   },
   {
-   "title": "File:Allalasandra Lake.jpg",
-   "alt": "A blue lake with city buildings behind"
+   "title": "File:Mangrove Shore Ashtamudi Lake Kerala Mar22 A7C 01472.jpg",
+   "alt": "Mangroves and coconut palms along a quiet lake shore"
   }
  ],
  "type-beach": [
@@ -1135,14 +2998,6 @@
   {
    "title": "File:Srinagar pano.jpg",
    "alt": "A city and lake seen from a hilltop"
-  },
-  {
-   "title": "File:Bharachukki Falls - panoramio.jpg",
-   "alt": "Waterfalls seen from a viewpoint"
-  },
-  {
-   "title": "File:View point of Gandipet lake.jpg",
-   "alt": "A stone lookout on a rocky hill"
   },
   {
    "title": "File:Srinagar to Pahalgam - vrvvkbjk2k23iph (409).jpg",
@@ -1177,8 +3032,8 @@
    "alt": "Rows of glass cases filled with sculptures in a museum hall"
   },
   {
-   "title": "File:001 General View of the Bharhut Room.jpg",
-   "alt": "Visitors in a museum gallery with carved stone railings"
+   "title": "File:Galeria Sztuki Polskiej XIX wieku w Sukiennicach - sala Siemiradzkiego.jpg",
+   "alt": "A museum gallery with red walls and large paintings"
   }
  ],
  "type-art-gallery": [
@@ -1213,16 +3068,16 @@
  ],
  "type-heritage": [
   {
-   "title": "File:Fort Side - panoramio.jpg",
-   "alt": "Old fort walls around a garden"
+   "title": "File:Jahangir Mahal Orchha 01.jpg",
+   "alt": "A sandstone palace with domed pavilions around a courtyard"
   },
   {
-   "title": "File:A long straight way within the fort - panoramio.jpg",
-   "alt": "A stone corridor between fort walls"
+   "title": "File:Perspective view of Bheema's Gateway.jpg",
+   "alt": "A carved stone gateway among ancient ruins"
   },
   {
-   "title": "File:Adalaj Step well.jpg",
-   "alt": "Carved sandstone pillars and arches inside a stepwell"
+   "title": "File:Vir Singh Deo ki Chhatri, Orchha 01.jpg",
+   "alt": "A tall stone memorial with carved spires"
   },
   {
    "title": "File:Bastian 2.jpg",
@@ -1252,10 +3107,6 @@
   {
    "title": "File:City centre mall Guwahati 02.jpg",
    "alt": "A mall atrium with several floors"
-  },
-  {
-   "title": "File:SC Mall atrium view.jpg",
-   "alt": "Shoppers walking through a bright mall atrium with escalators"
   },
   {
    "title": "File:DFC 2457 Interior view of a multi-level shopping mall with escalators glass railings and shoppers moving between floors under bright overhead lighting.jpg",
@@ -1290,10 +3141,6 @@
   {
    "title": "File:Marina Ground 2.jpg",
    "alt": "A cricket match on a green ground"
-  },
-  {
-   "title": "File:Lalbhai Contractor Stadium Wide view.jpg",
-   "alt": "A stadium pitch and stands"
   },
   {
    "title": "File:Badminton Court at IITD.jpg",
@@ -1360,10 +3207,6 @@
   {
    "title": "File:Jaipur evening 2011 (cropped).jpg",
    "alt": "A city seen from a hill in the evening"
-  },
-  {
-   "title": "File:Jaipur, India (21002705280).jpg",
-   "alt": "An auto-rickshaw and scooters on a sunny city street"
   }
  ]
 }

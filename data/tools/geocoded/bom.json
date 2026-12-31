@@ -1,0 +1,1959 @@
+{
+ "Gateway of India": {
+  "ref": "way/28845634",
+  "name": "Gateway of India",
+  "lat": 18.92196,
+  "lng": 72.83456,
+  "via": "dataset",
+  "address": {
+   "road": "Apollo Bandar",
+   "neighbourhood": "Apollo Bandar",
+   "suburb": "A Ward",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400021"
+  },
+  "wikidata": "Q864862",
+  "commons": "File:Mumbai 03-2016 30 Gateway of India.jpg"
+ },
+ "Marine Drive": {
+  "ref": "way/1136622918",
+  "name": "Marine Drive",
+  "lat": 18.94994,
+  "lng": 72.81881,
+  "via": "nominatim",
+  "address": {
+   "road": "Marine Drive",
+   "suburb": "Girgaon",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400004"
+  },
+  "wikidata": "Q985828",
+  "commons": "File:Mumbai 03-2016 46 evening at Marine Drive.jpg"
+ },
+ "Chhatrapati Shivaji Maharaj Terminus": {
+  "ref": "way/107441516",
+  "name": "Chhatrapati Shivaji Maharaj Terminus",
+  "lat": 18.93986,
+  "lng": 72.8354,
+  "via": "dataset",
+  "address": {
+   "road": "CSMT",
+   "neighbourhood": "Bori Bunder",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400038"
+  },
+  "wikidata": "Q235884",
+  "commons": "File:Chatrapati Shivaji Terminus Pano.jpg"
+ },
+ "Haji Ali Dargah": {
+  "ref": "node/674769829",
+  "name": "Haji Ali Dargah",
+  "lat": 18.98282,
+  "lng": 72.80899,
+  "via": "dataset",
+  "address": {
+   "road": "Haji Ali Causeway",
+   "suburb": "Mahalakshmi",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400027"
+  },
+  "wikidata": "Q542756",
+  "commons": "File:Mumbai 03-2016 13 Haji Ali Dargah.jpg"
+ },
+ "Bandra Bandstand Promenade": {
+  "ref": "node/14359780501",
+  "name": "Bandstand promenade",
+  "lat": 19.05435,
+  "lng": 72.82276,
+  "via": "dataset",
+  "address": {
+   "road": "Bandstand Promenade",
+   "neighbourhood": "Bandstand",
+   "suburb": "H/W Ward",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400150"
+  }
+ },
+ "Elephanta Caves": {
+  "ref": "way/1564169347",
+  "name": "Elephanta Caves",
+  "lat": 18.96279,
+  "lng": 72.93155,
+  "via": "dataset",
+  "address": {
+   "road": "Path to caves"
+  },
+  "wikidata": "Q649384",
+  "commons": "File:Elephanta Caves, India.jpg"
+ },
+ "Juhu Beach": {
+  "ref": "way/151253238",
+  "name": "Juhu Beach",
+  "lat": 19.10296,
+  "lng": 72.82306,
+  "via": "dataset",
+  "address": {
+   "suburb": "K/W Ward",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai"
+  },
+  "wikidata": "Q54859383",
+  "commons": "File:Juhu Beach in afternoon.jpg"
+ },
+ "Girgaum Chowpatty": {
+  "ref": "way/38718382",
+  "name": "Girgaum Chowpatty Beach",
+  "lat": 18.95439,
+  "lng": 72.81142,
+  "via": "pinned",
+  "address": {
+   "suburb": "Gamdevi",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai"
+  }
+ },
+ "Rajabai Clock Tower": {
+  "ref": "way/1466720480",
+  "name": "Rajabai Clock Tower",
+  "lat": 18.92967,
+  "lng": 72.83004,
+  "via": "nominatim",
+  "address": {
+   "road": "Karmaveer Bhaurao Patil Road",
+   "neighbourhood": "Churchgate",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400020"
+  },
+  "wikidata": null
+ },
+ "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya": {
+  "ref": "way/206808196",
+  "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+  "lat": 18.92688,
+  "lng": 72.83266,
+  "via": "dataset",
+  "address": {
+   "road": "Mahatma Gandhi Road",
+   "neighbourhood": "Kala Ghoda",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400023"
+  },
+  "wikidata": "Q1071500",
+  "commons": "File:Prince of Wales Museum, Mumbai 01.jpg"
+ },
+ "Banganga Tank": {
+  "ref": "way/38718204",
+  "name": "Banganga Tank",
+  "lat": 18.94549,
+  "lng": 72.79369,
+  "via": "dataset",
+  "address": {
+   "suburb": "Malabar Hill",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400006"
+  },
+  "wikidata": "Q4855094",
+  "commons": "File:Walkeshwar Balganga malbar hills4.JPG"
+ },
+ "Sanjay Gandhi National Park and Kanheri Caves": {
+  "ref": "relation/6245228",
+  "name": "Sanjay Gandhi National Park",
+  "lat": 19.21783,
+  "lng": 72.91761,
+  "via": "dataset",
+  "address": {
+   "city": "Thane",
+   "county": "Thane Subdistrict"
+  },
+  "wikidata": "Q648907",
+  "commons": "File:Sanjay Gandhi National Park.JPG"
+ },
+ "Karnala Bird Sanctuary": {
+  "ref": "relation/21066180",
+  "name": "Karnala Bird Sanctuary",
+  "lat": 18.87891,
+  "lng": 73.11968,
+  "via": "dataset",
+  "address": {
+   "village": "Apta",
+   "county": "Panvel Subdistrict"
+  },
+  "wikidata": "Q6372818",
+  "commons": "File:Karnala 006.jpg"
+ },
+ "Matheran": {
+  "ref": "node/658497719",
+  "name": "Matheran",
+  "lat": 18.99015,
+  "lng": 73.27002,
+  "via": "nominatim",
+  "address": {
+   "town": "Matheran",
+   "county": "Karjat Taluka",
+   "postcode": "410102"
+  },
+  "wikidata": "Q463526",
+  "commons": "File:Matheran in Summer - panoramio (66).jpg"
+ },
+ "Shree Siddhivinayak Temple": {
+  "ref": "way/27036332",
+  "name": "Siddhivinayak Temple",
+  "lat": 19.01688,
+  "lng": 72.8304,
+  "via": "nominatim",
+  "address": {
+   "road": "Swatantrya Veer Savarkar Marg",
+   "suburb": "Dadar West",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400014"
+  },
+  "wikidata": null
+ },
+ "Mahalaxmi Temple": {
+  "ref": "way/1573256008",
+  "name": "Mahalaxmi Mandir",
+  "lat": 18.97739,
+  "lng": 72.80602,
+  "via": "nominatim",
+  "address": {
+   "road": "Mumbai Coastal Road",
+   "neighbourhood": "Haji Ali",
+   "suburb": "Cumballa Hill",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400034"
+  },
+  "wikidata": null
+ },
+ "Babulnath Temple": {
+  "ref": "way/39838856",
+  "via": "pinned",
+  "address": {
+   "road": "1st Babulnath Cross Lane 1",
+   "suburb": "Gamdevi",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400036"
+  },
+  "name": "Babunath Temple",
+  "lat": 18.95878,
+  "lng": 72.80857,
+  "wikidata": null
+ },
+ "Mount Mary Basilica": {
+  "ref": "way/281241933",
+  "name": "Mount Mary Church",
+  "lat": 19.04657,
+  "lng": 72.82264,
+  "via": "dataset",
+  "address": {
+   "road": "Mount Mary Road",
+   "neighbourhood": "Mount Mary",
+   "suburb": "H/W Ward",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400050"
+  },
+  "wikidata": "Q3635765",
+  "commons": "File:Mountmary.jpg"
+ },
+ "Afghan Church": {
+  "ref": "way/353423374",
+  "name": "Afghan Church",
+  "lat": 18.90645,
+  "lng": 72.8162,
+  "via": "dataset",
+  "address": {
+   "road": "Nanabhai Moos Marg (Upper Colaba Road)",
+   "neighbourhood": "Dhobi Ghat",
+   "suburb": "Colaba",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400005"
+  },
+  "wikidata": "Q3918419",
+  "commons": "File:Afghan-Church, Bombay-FV.jpg"
+ },
+ "Knesset Eliyahoo Synagogue": {
+  "ref": "way/42348712",
+  "name": "Keneseth Eliyahoo Synagogue",
+  "lat": 18.92811,
+  "lng": 72.83261,
+  "via": "dataset",
+  "address": {
+   "road": "Sai Baba Road",
+   "neighbourhood": "Kala Ghoda",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400039"
+  },
+  "wikidata": "Q6421993",
+  "commons": "File:Keneseth Eliyahoo Synagogue 1.jpg"
+ },
+ "Asiatic Society Town Hall": {
+  "ref": "way/207353030",
+  "name": "The Asiatic Society of Mumbai",
+  "lat": 18.93183,
+  "lng": 72.83614,
+  "via": "nominatim",
+  "address": {
+   "road": "Shahid Bhagat Singh Marg",
+   "neighbourhood": "Bora Bazaar",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400038"
+  },
+  "wikidata": "Q4058307",
+  "commons": "File:Mumbai 03-2016 70 Asiatic Society Library.jpg"
+ },
+ "David Sassoon Library": {
+  "ref": "node/5874674526",
+  "via": "pinned",
+  "address": {
+   "road": "David Sassoon Library Marg",
+   "neighbourhood": "Kala Ghoda",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400032"
+  },
+  "name": "Sir David Sassoon Library",
+  "lat": 18.92769,
+  "lng": 72.83116,
+  "wikidata": "Q4120540",
+  "commons": "File:David Sassoon Library.jpg"
+ },
+ "Flora Fountain": {
+  "ref": "way/54224946",
+  "name": "Flora Fountain",
+  "lat": 18.93249,
+  "lng": 72.8315,
+  "via": "dataset",
+  "address": {
+   "road": "Dr Dadabhai Naoroji Road",
+   "neighbourhood": "Churchgate",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400020"
+  },
+  "wikidata": "Q5460296",
+  "commons": "File:Mumbai 03-2016 72 Flora Fountain.jpg"
+ },
+ "Global Vipassana Pagoda": {
+  "ref": "way/44444571",
+  "name": "Global Pagoda",
+  "lat": 19.22819,
+  "lng": 72.80595,
+  "via": "pinned",
+  "address": {
+   "road": "RSC Road Number 37",
+   "quarter": "Gorai",
+   "suburb": "R/C Ward",
+   "city_district": "Mumbai Zone 4",
+   "city": "Mumbai",
+   "postcode": "900092"
+  },
+  "wikidata": "Q768339",
+  "commons": "File:Global Vipassana Pagoda 1.jpg"
+ },
+ "Sewri Fort": {
+  "ref": "way/626249301",
+  "name": "Sewri Fort",
+  "lat": 19.00051,
+  "lng": 72.86013,
+  "via": "dataset",
+  "address": {
+   "road": "Sewri Fort Road",
+   "neighbourhood": "Rajiv Gandhi Nagar",
+   "suburb": "Sewri",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400015"
+  },
+  "wikidata": "Q7458299",
+  "commons": "File:Sewri fort courtyard.jpg"
+ },
+ "Worli Fort": {
+  "ref": "way/53361712",
+  "name": "Worli Fort",
+  "lat": 19.02374,
+  "lng": 72.81684,
+  "via": "dataset",
+  "address": {
+   "road": "V B Worlikar Marg",
+   "neighbourhood": "Worli Koliwada",
+   "suburb": "Worli",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400018"
+  }
+ },
+ "Dr. Bhau Daji Lad Museum": {
+  "ref": "way/53369531",
+  "name": "Dr. Bhau Daji Lad Museum",
+  "lat": 18.97917,
+  "lng": 72.83481,
+  "via": "dataset",
+  "address": {
+   "road": "Dr Baba Saheb Ambedkar Marg (Victoria Garden Road)",
+   "suburb": "Byculla East",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400027"
+  },
+  "wikidata": "Q5303985",
+  "commons": "File:Dr. Bhau Daji Lad Museum, esterno 01.jpg"
+ },
+ "Mani Bhavan Gandhi Sangrahalaya": {
+  "ref": "way/39835569",
+  "name": "Mani Bhavan",
+  "lat": 18.95989,
+  "lng": 72.8115,
+  "via": "dataset",
+  "address": {
+   "road": "P Ramabai Marg",
+   "suburb": "Gamdevi",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400036"
+  },
+  "wikidata": "Q3634413",
+  "commons": "File:Mani Bhavan - Gandhi's house in Mumbai.jpg"
+ },
+ "Nehru Science Centre": {
+  "ref": "way/979386029",
+  "name": "Nehru Science Centre",
+  "lat": 18.99065,
+  "lng": 72.8188,
+  "via": "dataset",
+  "address": {
+   "road": "M Sanghi Marg",
+   "neighbourhood": "Mariammar Nagar",
+   "suburb": "Mahalakshmi",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400018"
+  },
+  "wikidata": "Q6987907",
+  "commons": "File:Entrance of Nehru Science Center.JPG"
+ },
+ "National Gallery of Modern Art, Mumbai": {
+  "ref": "node/1973436453",
+  "name": "National Gallery of Modern Art",
+  "lat": 18.92584,
+  "lng": 72.83139,
+  "via": "dataset",
+  "address": {
+   "road": "Madame Cama Road",
+   "neighbourhood": "Kala Ghoda",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400039"
+  },
+  "wikidata": "Q15261119",
+  "commons": "File:National Gallery of modern art.jpg"
+ },
+ "Jehangir Art Gallery": {
+  "ref": "way/206808197",
+  "name": "Jehangir Art Gallery",
+  "lat": 18.92728,
+  "lng": 72.83172,
+  "via": "dataset",
+  "address": {
+   "road": "Mahatma Gandhi Road",
+   "neighbourhood": "Kala Ghoda",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400001"
+  },
+  "wikidata": "Q6176452",
+  "commons": "File:Jahangir art gallery ent.jpg"
+ },
+ "National Centre for the Performing Arts (NCPA)": {
+  "ref": "way/207413391",
+  "name": "National Centre for the Performing Arts",
+  "lat": 18.92538,
+  "lng": 72.81983,
+  "via": "dataset",
+  "address": {
+   "road": "Marine Drive Promenade",
+   "neighbourhood": "Nariman Point",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400021"
+  },
+  "wikidata": "Q17057162",
+  "commons": "File:Campus of National Centre for the Performing Arts in Mumbai.jpg"
+ },
+ "Prithvi Theatre": {
+  "ref": "way/230782676",
+  "name": "Prithvi Theatre",
+  "lat": 19.10619,
+  "lng": 72.82564,
+  "via": "dataset",
+  "address": {
+   "road": "Janki Kutir",
+   "neighbourhood": "Juhu Market",
+   "suburb": "Juhu",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400049"
+  }
+ },
+ "Royal Opera House": {
+  "ref": "node/5085177522",
+  "name": "Royal Opera House",
+  "lat": 18.95605,
+  "lng": 72.81557,
+  "via": "nominatim",
+  "address": {
+   "road": "Mama Paramanand Marg",
+   "suburb": "Girgaon",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400004"
+  },
+  "wikidata": "Q3210038",
+  "commons": "File:Opera House Churni Road4.JPG"
+ },
+ "Regal Cinema": {
+  "ref": "node/669259757",
+  "name": "Regal Cinema",
+  "lat": 18.92459,
+  "lng": 72.83252,
+  "via": "dataset",
+  "address": {
+   "road": "Chhatrapati Shivaji Maharaj Marg",
+   "neighbourhood": "Apollo Bandar",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400021"
+  }
+ },
+ "Eros Cinema": {
+  "ref": "node/1332570741",
+  "name": "Eros Cinema",
+  "lat": 18.93224,
+  "lng": 72.82794,
+  "via": "dataset",
+  "address": {
+   "road": "Maharshi Karve Road",
+   "neighbourhood": "Churchgate",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400020"
+  }
+ },
+ "Maratha Mandir": {
+  "ref": "way/1289063014",
+  "name": "Maratha Mandir Theatre",
+  "lat": 18.97119,
+  "lng": 72.82212,
+  "via": "dataset",
+  "address": {
+   "road": "Maratha Mandir Marg",
+   "neighbourhood": "Agripada",
+   "suburb": "Tardeo",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400011"
+  },
+  "wikidata": "Q5320999"
+ },
+ "Hanging Gardens": {
+  "ref": "way/38883141",
+  "name": "Pherozeshah Mehta Gardens (Hanging Gardens)",
+  "lat": 18.95661,
+  "lng": 72.80482,
+  "via": "dataset",
+  "address": {
+   "suburb": "Malabar Hill",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400006"
+  },
+  "wikidata": "Q5647995",
+  "commons": "File:Mumbai 03-2016 22 Hanging Garden.jpg"
+ },
+ "Kamala Nehru Park": {
+  "ref": "way/39181022",
+  "name": "Kamala Nehru Park",
+  "lat": 18.95502,
+  "lng": 72.80488,
+  "via": "dataset",
+  "address": {
+   "suburb": "Malabar Hill",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400006"
+  },
+  "wikidata": "Q6355601",
+  "commons": "File:Boot in kamala Nehru Park.jpg"
+ },
+ "Shivaji Park": {
+  "ref": "way/113711205",
+  "name": "Shivaji Park",
+  "lat": 19.02728,
+  "lng": 72.83819,
+  "via": "dataset",
+  "address": {
+   "suburb": "Dadar West",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400028"
+  },
+  "wikidata": "Q7499285",
+  "commons": "File:Shivaji Park Dadar.jpg"
+ },
+ "Joggers' Park": {
+  "ref": "way/31144254",
+  "name": "Joggers' Park",
+  "lat": 19.05946,
+  "lng": 72.82136,
+  "via": "dataset",
+  "address": {
+   "suburb": "Khar",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400050"
+  }
+ },
+ "Maharashtra Nature Park": {
+  "ref": "way/49682798",
+  "name": "Maharashtra Nature Park",
+  "lat": 19.05253,
+  "lng": 72.86146,
+  "via": "dataset",
+  "address": {
+   "suburb": "Dharavi",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai"
+  }
+ },
+ "Powai Lake": {
+  "ref": "relation/8546709",
+  "name": "Powai Lake",
+  "lat": 19.12772,
+  "lng": 72.9047,
+  "via": "dataset",
+  "address": {
+   "suburb": "S Ward",
+   "city_district": "Mumbai Zone 6",
+   "city": "Mumbai",
+   "postcode": "400076"
+  },
+  "wikidata": "Q3348756",
+  "commons": "File:Powai Lake Summer.JPG"
+ },
+ "Upvan Lake": {
+  "ref": "way/37813439",
+  "name": "Upvan Lake",
+  "lat": 19.22143,
+  "lng": 72.95608,
+  "via": "dataset",
+  "address": {
+   "suburb": "Shivai Nagar",
+   "city": "Thane",
+   "county": "Thane Subdistrict"
+  },
+  "wikidata": "Q7363375",
+  "commons": "File:Upvan Lake - Night View.JPG"
+ },
+ "Talao Pali (Masunda Lake)": {
+  "ref": "relation/8728646",
+  "name": "Talao Pali",
+  "lat": 19.19304,
+  "lng": 72.97527,
+  "via": "dataset",
+  "address": {
+   "suburb": "Jambli Naka",
+   "city": "Thane",
+   "county": "Thane Subdistrict"
+  },
+  "wikidata": "Q60754378",
+  "commons": "File:Talao Pali (425538069).jpg"
+ },
+ "Yeoor Hills": {
+  "ref": "node/4200619402",
+  "via": "pinned",
+  "address": {
+   "suburb": "Yeoor",
+   "city": "Thane",
+   "county": "Thane Subdistrict",
+   "postcode": "400610"
+  },
+  "name": "Yeoor",
+  "lat": 19.23414,
+  "lng": 72.94557,
+  "wikidata": "Q8052481"
+ },
+ "Aarey Milk Colony": {
+  "ref": "node/630302986",
+  "name": "Aarey Milk Colony",
+  "lat": 19.15613,
+  "lng": 72.87072,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Aarey Milk Colony",
+   "city_district": "Mumbai Zone 4",
+   "city": "Mumbai",
+   "postcode": "400065"
+  },
+  "wikidata": "Q4661699",
+  "commons": "File:Aarey Milk Colony, Mumbai.jpg"
+ },
+ "Versova Beach": {
+  "ref": "way/203054460",
+  "name": "Versova Beach",
+  "lat": 19.12998,
+  "lng": 72.81331,
+  "via": "dataset",
+  "address": {
+   "suburb": "Versova",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai"
+  }
+ },
+ "Aksa Beach": {
+  "ref": "way/202661508",
+  "name": "Aksa Beach",
+  "lat": 19.18545,
+  "lng": 72.79568,
+  "via": "dataset",
+  "address": {
+   "suburb": "P/N Ward",
+   "city_district": "Mumbai Zone 4",
+   "city": "Mumbai"
+  }
+ },
+ "Alibaug Beach": {
+  "ref": "node/11443368014",
+  "name": "Alibag Beach",
+  "lat": 18.63911,
+  "lng": 72.8718,
+  "via": "nominatim",
+  "address": {
+   "town": "Alibag",
+   "county": "Alibag Taluka",
+   "postcode": "402200"
+  },
+  "wikidata": null
+ },
+ "Crawford Market": {
+  "ref": "way/49001325",
+  "name": "Crawford Market",
+  "lat": 18.94733,
+  "lng": 72.83455,
+  "via": "dataset",
+  "address": {
+   "road": "Lokmanya Tilak Road",
+   "neighbourhood": "Narayanpada",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400002"
+  },
+  "wikidata": "Q5182895",
+  "commons": "File:Crawford Market.png"
+ },
+ "Colaba Causeway": {
+  "ref": "way/207416562",
+  "via": "pinned",
+  "address": {
+   "road": "Nanabhai Moos Marg (Upper Colaba Road)",
+   "neighbourhood": "Machimar Nagar",
+   "suburb": "Colaba",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400005"
+  },
+  "name": "Nanabhai Moos Marg (Upper Colaba Road)",
+  "lat": 18.91765,
+  "lng": 72.82772,
+  "wikidata": null
+ },
+ "Chor Bazaar": {
+  "ref": "node/559608210",
+  "name": "Chor Bazaar",
+  "lat": 18.95935,
+  "lng": 72.82991,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Bhuleshwar",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400003"
+  },
+  "wikidata": "Q4596883",
+  "commons": "File:Barbells chor bazaar.jpg"
+ },
+ "Linking Road Market": {
+  "ref": "way/1226336530",
+  "name": "Linking Road",
+  "lat": 19.08888,
+  "lng": 72.83436,
+  "via": "nominatim",
+  "address": {
+   "road": "Linking Road",
+   "neighbourhood": "Rizvi Nagar",
+   "suburb": "Vile Parle West",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400056"
+  },
+  "wikidata": null
+ },
+ "Sassoon Dock": {
+  "ref": "way/207415956",
+  "via": "pinned",
+  "address": {
+   "suburb": "Colaba",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400005"
+  },
+  "name": "Sassoon Docks",
+  "lat": 18.91183,
+  "lng": 72.82661,
+  "wikidata": null
+ },
+ "Palladium Mall": {
+  "ref": "way/594407882",
+  "name": "Palladium",
+  "lat": 18.99419,
+  "lng": 72.82414,
+  "via": "dataset",
+  "address": {
+   "road": "Senapati Bapat Marg",
+   "suburb": "Mahalakshmi",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400013"
+  }
+ },
+ "R City Mall": {
+  "ref": "way/1039904192",
+  "name": "R City Mall",
+  "lat": 19.09977,
+  "lng": 72.91631,
+  "via": "dataset",
+  "address": {
+   "road": "Lal Bahadur Shastri Marg",
+   "neighbourhood": "Park Site Colony",
+   "suburb": "Pirojsha Godrej Nagar",
+   "city_district": "Mumbai Zone 6",
+   "city": "Mumbai",
+   "postcode": "400086"
+  }
+ },
+ "Inorbit Mall, Malad": {
+  "ref": "way/151848226",
+  "name": "InOrbit Mall",
+  "lat": 19.17294,
+  "lng": 72.83545,
+  "via": "dataset",
+  "address": {
+   "road": "Goregaon Link Road",
+   "neighbourhood": "Ram Nagar",
+   "suburb": "Bangur Nagar",
+   "city_district": "Mumbai Zone 4",
+   "city": "Mumbai",
+   "postcode": "400092"
+  }
+ },
+ "Seawoods Grand Central": {
+  "ref": "way/510511580",
+  "name": "Seawoods Grand Central Mall",
+  "lat": 19.02169,
+  "lng": 73.01854,
+  "via": "dataset",
+  "address": {
+   "road": "Seawoods Station Road",
+   "suburb": "Seawoods East",
+   "city": "Navi Mumbai",
+   "county": "Thane Subdistrict",
+   "postcode": "400706"
+  },
+  "wikidata": "Q3632540",
+  "commons": "File:Seewoods station.jpg"
+ },
+ "Leopold Cafe": {
+  "ref": "way/40387597",
+  "name": "Leopold Cafe",
+  "lat": 18.92271,
+  "lng": 72.83176,
+  "via": "dataset",
+  "address": {
+   "road": "Nanabhai Moos Marg (Upper Colaba Road)",
+   "neighbourhood": "Apollo Bandar",
+   "suburb": "A Ward",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400021"
+  },
+  "wikidata": "Q153072",
+  "commons": "File:LeopoldCafe gobeirne.jpg"
+ },
+ "Cafe Mondegar": {
+  "ref": "node/669259659",
+  "name": "Cafe Mondegar",
+  "lat": 18.92404,
+  "lng": 72.83218,
+  "via": "dataset",
+  "address": {
+   "road": "Nanabhai Moos Marg (Upper Colaba Road)",
+   "neighbourhood": "Apollo Bandar",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400021"
+  }
+ },
+ "Britannia & Co.": {
+  "ref": "node/4294810192",
+  "name": "Britannia & Co. Restaurant",
+  "lat": 18.93447,
+  "lng": 72.84036,
+  "via": "dataset",
+  "address": {
+   "road": "Shiv Sagar Ram Gulam Marg",
+   "neighbourhood": "Ballard Estate",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400038"
+  }
+ },
+ "Kala Ghoda Cafe": {
+  "ref": "node/3366405791",
+  "name": "Kala Ghoda Cafe",
+  "lat": 18.92848,
+  "lng": 72.83231,
+  "via": "pinned",
+  "address": {
+   "road": "Rope Walk Street",
+   "neighbourhood": "Kala Ghoda",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400001"
+  }
+ },
+ "WeWork BKC": {
+  "ref": "node/10779257105",
+  "name": "WeWork",
+  "lat": 19.05812,
+  "lng": 72.86512,
+  "via": "pinned",
+  "address": {
+   "road": "BKC Connector",
+   "suburb": "Bandra Kurla Complex",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400098"
+  }
+ },
+ "Kyani & Co.": {
+  "ref": "node/9574663630",
+  "name": "Kyani & Co.",
+  "lat": 18.94411,
+  "lng": 72.82879,
+  "via": "dataset",
+  "address": {
+   "road": "Jagannath Shankarsheth Marg",
+   "neighbourhood": "Navjeevan Wadi",
+   "suburb": "Kalbadevi",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400002"
+  }
+ },
+ "Yazdani Bakery": {
+  "ref": "node/14100628923",
+  "name": "Yazdani Bakery",
+  "lat": 18.93318,
+  "lng": 72.8336,
+  "via": "dataset",
+  "address": {
+   "road": "Cawasji Patel Street",
+   "neighbourhood": "Bora Bazaar",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400001"
+  }
+ },
+ "K. Rustom & Co.": {
+  "ref": "node/6369848085",
+  "name": "K. Rustom & Co. Ice Cream Parlour",
+  "lat": 18.93318,
+  "lng": 72.82499,
+  "via": "pinned",
+  "address": {
+   "road": "Veer Nariman Road",
+   "neighbourhood": "Churchgate",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400020"
+  }
+ },
+ "Bademiya": {
+  "ref": "node/3408261570",
+  "name": "Bademiya Restaurant",
+  "lat": 18.92216,
+  "lng": 72.83198,
+  "via": "dataset",
+  "address": {
+   "road": "Nowroji Ferdonji Street",
+   "neighbourhood": "Apollo Bandar",
+   "suburb": "Colaba",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400001"
+  },
+  "wikidata": "Q24895746",
+  "commons": "File:Bademiya restaurant, Mumbai.jpg"
+ },
+ "Sardar Pav Bhaji": {
+  "ref": "node/6816067581",
+  "name": "Sardar Pav Phaji",
+  "lat": 18.96985,
+  "lng": 72.81487,
+  "via": "pinned",
+  "address": {
+   "road": "Pandit Madan Mohan Malviya Marg",
+   "neighbourhood": "Cowasji Jehangir Colony",
+   "suburb": "Tulsi Wadi",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400034"
+  }
+ },
+ "Elco Pani Puri Centre": {
+  "ref": "node/5221726505",
+  "name": "Elco Restaurant",
+  "lat": 19.05585,
+  "lng": 72.83313,
+  "via": "dataset",
+  "address": {
+   "road": "Hill Road",
+   "neighbourhood": "Chimbai Village",
+   "suburb": "Khar",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400150"
+  }
+ },
+ "Swati Snacks": {
+  "ref": "node/4657376591",
+  "name": "Swati snacks",
+  "lat": 18.96649,
+  "lng": 72.81342,
+  "via": "nominatim",
+  "address": {
+   "road": "Javji Dadaji Marg",
+   "suburb": "Gamdevi",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400007"
+  },
+  "wikidata": null
+ },
+ "Cafe Madras": {
+  "ref": "node/1977933168",
+  "name": "Cafe Madras",
+  "lat": 19.02767,
+  "lng": 72.85505,
+  "via": "dataset",
+  "address": {
+   "road": "Bhau Daji Road",
+   "suburb": "Matunga East",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400019"
+  }
+ },
+ "Trishna": {
+  "ref": "node/858938542",
+  "name": "Trishna",
+  "lat": 18.92866,
+  "lng": 72.83239,
+  "via": "dataset",
+  "address": {
+   "road": "Rope Walk Street",
+   "neighbourhood": "Kala Ghoda",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400032"
+  }
+ },
+ "Mahesh Lunch Home": {
+  "ref": "node/662459670",
+  "name": "Mahesh Lunch Home",
+  "lat": 18.93403,
+  "lng": 72.83361,
+  "via": "dataset",
+  "address": {
+   "road": "Cawasji Patel Street",
+   "neighbourhood": "Bora Bazaar",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400001"
+  }
+ },
+ "Theobroma": {
+  "ref": "node/1544430251",
+  "name": "Theobroma",
+  "lat": 18.91922,
+  "lng": 72.82923,
+  "via": "dataset",
+  "address": {
+   "road": "Justice Devshankar V Vyas Marg",
+   "neighbourhood": "Machimar Nagar",
+   "suburb": "A Ward",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400005"
+  }
+ },
+ "Haji Ali Juice Centre": {
+  "ref": "node/11298645303",
+  "name": "Haji Ali Juice Centre",
+  "lat": 19.06565,
+  "lng": 72.83106,
+  "via": "dataset",
+  "address": {
+   "road": "Padmashree Mohammed Rafi Marg (16th Road)",
+   "neighbourhood": "Pali Village",
+   "suburb": "Khar",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400052"
+  }
+ },
+ "Toto's Garage": {
+  "ref": "node/2173095193",
+  "name": "Toto's Garage",
+  "lat": 19.06249,
+  "lng": 72.8298,
+  "via": "dataset",
+  "address": {
+   "road": "Dr KS Hedgewar Road (30th Road)",
+   "neighbourhood": "Adarsh Nagar",
+   "suburb": "Khar",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400050"
+  }
+ },
+ "Gokul": {
+  "ref": "way/40388243",
+  "name": "Gokul Bar & Wine shop",
+  "lat": 18.92311,
+  "lng": 72.83224,
+  "via": "pinned",
+  "address": {
+   "road": "Nanabhai Moos Marg (Upper Colaba Road)",
+   "neighbourhood": "Apollo Bandar",
+   "suburb": "A Ward",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400021"
+  }
+ },
+ "The Bombay Canteen": {
+  "ref": "node/5664893622",
+  "name": "The Bombay Canteen",
+  "lat": 19.00323,
+  "lng": 72.82758,
+  "via": "dataset",
+  "address": {
+   "road": "Senapati Bapat Marg",
+   "suburb": "Lower Parel",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400012"
+  }
+ },
+ "Aer": {
+  "ref": "node/7062900183",
+  "name": "Aer",
+  "lat": 18.99409,
+  "lng": 72.82031,
+  "via": "dataset",
+  "address": {
+   "road": "Gandhi Nagar",
+   "neighbourhood": "Mariammar Nagar",
+   "suburb": "Mahalakshmi",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400018"
+  }
+ },
+ "Dome": {
+  "ref": "node/669577844",
+  "name": "The Dome",
+  "lat": 18.93507,
+  "lng": 72.82428,
+  "via": "dataset",
+  "address": {
+   "road": "Marine Drive",
+   "neighbourhood": "Churchgate",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400020"
+  }
+ },
+ "Doolally Taproom": {
+  "ref": "node/6215441085",
+  "name": "Doolally Taproom",
+  "lat": 18.9641,
+  "lng": 72.80778,
+  "via": "nominatim",
+  "address": {
+   "road": "August Kranti Marg",
+   "suburb": "Cumballa Hill",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400036"
+  },
+  "wikidata": null
+ },
+ "Gateway Taproom": {
+  "ref": "node/10779234900",
+  "name": "Gateway Taproom",
+  "lat": 19.05927,
+  "lng": 72.86517,
+  "via": "dataset",
+  "address": {
+   "road": "Avenue 3",
+   "neighbourhood": "G Block",
+   "suburb": "Bandra Kurla Complex",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400098"
+  }
+ },
+ "Independence Brewing Company": {
+  "ref": "node/2370232807",
+  "name": "Independence Brewing Company",
+  "lat": 19.12894,
+  "lng": 72.81907,
+  "via": "dataset",
+  "address": {
+   "road": "Gautam Lane",
+   "neighbourhood": "Seven Bungalows",
+   "suburb": "Versova",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400061"
+  }
+ },
+ "Kitab Khana": {
+  "ref": "node/4133880897",
+  "name": "Kitab Khana",
+  "lat": 18.93206,
+  "lng": 72.83184,
+  "via": "dataset",
+  "address": {
+   "road": "Nagindas Master Road",
+   "neighbourhood": "Kala Ghoda",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400032"
+  }
+ },
+ "Wankhede Stadium": {
+  "ref": "way/402022935",
+  "name": "Wankhede Stadium",
+  "lat": 18.93855,
+  "lng": 72.82573,
+  "via": "dataset",
+  "address": {
+   "road": "Scarsdale Street",
+   "neighbourhood": "Churchgate",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400020"
+  },
+  "wikidata": "Q177067",
+  "commons": "File:Wankhede ICC WCF.jpg"
+ },
+ "Brabourne Stadium": {
+  "ref": "way/207353006",
+  "name": "Brabourne Stadium",
+  "lat": 18.93206,
+  "lng": 72.82514,
+  "via": "dataset",
+  "address": {
+   "road": "Veer Nariman Road",
+   "neighbourhood": "Churchgate",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400020"
+  },
+  "wikidata": "Q4786546",
+  "commons": "File:Brabourne.jpg"
+ },
+ "Mahalaxmi Racecourse": {
+  "ref": "way/1289073486",
+  "name": "Mahalaxmi Racecourse",
+  "lat": 18.98518,
+  "lng": 72.81976,
+  "via": "dataset",
+  "address": {
+   "road": "Shakti Mills Lane",
+   "neighbourhood": "Shantinagar",
+   "suburb": "Mahalakshmi",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400018"
+  },
+  "wikidata": "Q5455373",
+  "commons": "File:Bombay18.jpg"
+ },
+ "Veermata Jijabai Bhosale Udyan (Byculla Zoo)": {
+  "ref": "way/112796885",
+  "name": "Veermata Jijabai Bhosale Zoo & Botanical Garden",
+  "lat": 18.97815,
+  "lng": 72.83678,
+  "via": "pinned",
+  "address": {
+   "road": "PS Mandlik Bridge",
+   "suburb": "Byculla East",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400027"
+  },
+  "wikidata": "Q647766",
+  "commons": "File:1 041 one of the gates of Rani baugh.JPG"
+ },
+ "Imagicaa": {
+  "ref": "way/332878716",
+  "via": "pinned",
+  "address": {
+   "road": "NH548A",
+   "village": "Vadwal",
+   "county": "Khalapur Taluka"
+  },
+  "name": "Imagica",
+  "lat": 18.76682,
+  "lng": 73.28049,
+  "wikidata": "Q4683250",
+  "commons": "File:Adlabs Imagica 2013 (10364145606).jpg"
+ },
+ "St. Andrew's Auditorium": {
+  "ref": "node/4309819457",
+  "name": "St. Andrew's Auditorium",
+  "lat": 19.05674,
+  "lng": 72.8287,
+  "via": "pinned",
+  "address": {
+   "road": "St. Dominic Road",
+   "neighbourhood": "Chimbai Village",
+   "suburb": "Khar",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400050"
+  }
+ },
+ "NSCI Dome": {
+  "ref": "way/219425595",
+  "name": "Sardar Vallabhbhai Patel Indoor Stadium",
+  "lat": 18.98647,
+  "lng": 72.81554,
+  "via": "pinned",
+  "address": {
+   "road": "Lala Lajpatrai Marg",
+   "suburb": "Mahalakshmi",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400034"
+  }
+ },
+ "Rang Sharda Auditorium": {
+  "ref": "way/1410368282",
+  "via": "pinned",
+  "address": {
+   "road": "K C Road",
+   "neighbourhood": "Vaidya Nagar",
+   "suburb": "H/W Ward",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400050"
+  },
+  "wikidata": null,
+  "name": "Hotel Rangsharda",
+  "lat": 19.0512,
+  "lng": 72.83226
+ },
+ "Nita Mukesh Ambani Cultural Centre": {
+  "ref": "way/1159113175",
+  "name": "Nita Mukesh Ambani Cultural Centre",
+  "lat": 19.06528,
+  "lng": 72.86709,
+  "via": "pinned",
+  "address": {
+   "road": "Street 7",
+   "neighbourhood": "G Block",
+   "suburb": "Bandra Kurla Complex",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400098"
+  }
+ },
+ "Mehboob Studio": {
+  "ref": "way/1382543527",
+  "via": "pinned",
+  "address": {
+   "road": "Dr. Peter Dias Road",
+   "neighbourhood": "Mount Mary",
+   "suburb": "H/W Ward",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400050"
+  },
+  "wikidata": "Q15252736",
+  "name": "Mehboob Studio",
+  "lat": 19.05252,
+  "lng": 72.82527
+ },
+ "G5A": {
+  "ref": "node/12184157096",
+  "via": "pinned",
+  "address": {
+   "road": "Shakti Mills Lane",
+   "suburb": "Mahalakshmi",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400018"
+  },
+  "wikidata": null,
+  "name": "G5A",
+  "lat": 18.99003,
+  "lng": 72.82573
+ },
+ "Bonobo": {
+  "ref": "node/4286109595",
+  "name": "Bonobo",
+  "lat": 19.06549,
+  "lng": 72.83368,
+  "via": "pinned",
+  "address": {
+   "road": "33rd Road",
+   "neighbourhood": "Linking Road Shopping area",
+   "suburb": "Khar",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400052"
+  }
+ },
+ "Ravindra Natya Mandir": {
+  "ref": "way/220425070",
+  "name": "Ravindra Natya Mandir",
+  "lat": 19.01526,
+  "lng": 72.83028,
+  "via": "pinned",
+  "address": {
+   "road": "Sayani Marg",
+   "suburb": "Dadar West",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400014"
+  }
+ },
+ "Akhil Bharatiya Gandharva Mahavidyalaya": {
+  "ref": "way/357470007",
+  "name": "Akhil Bharatiya Gandharva Mahavidyalaya Mandal",
+  "lat": 19.0751,
+  "lng": 72.9962,
+  "via": "pinned",
+  "address": {
+   "road": "Shiv Vishnu Mandir Marg",
+   "suburb": "Vashi",
+   "city": "Navi Mumbai",
+   "county": "Thane Subdistrict",
+   "postcode": "400703"
+  }
+ },
+ "Prabodhankar Thackeray Natyagruha": {
+  "ref": "way/249661522",
+  "name": "Probodhankar Thakrey Auditorium",
+  "lat": 19.23295,
+  "lng": 72.85458,
+  "via": "pinned",
+  "address": {
+   "road": "Sodawala Lane",
+   "neighbourhood": "Govind Nagar",
+   "suburb": "Borivali East",
+   "city_district": "Mumbai Zone 4",
+   "city": "Mumbai",
+   "postcode": "400066"
+  }
+ },
+ "Dinanath Mangeshkar Natyagruha": {
+  "ref": "node/6110577585",
+  "via": "pinned",
+  "address": {
+   "road": "V.S. Khandekar Road",
+   "suburb": "Andheri East",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400069"
+  },
+  "wikidata": null,
+  "name": "Dinanath Mangeshkar Natyagruha",
+  "lat": 19.10073,
+  "lng": 72.84491
+ },
+ "Mahakavi Kalidas Natya Mandir": {
+  "ref": "way/1126732423",
+  "name": "Mahakavi Kalidas Natya Mandir",
+  "lat": 19.17375,
+  "lng": 72.94901,
+  "via": "pinned",
+  "address": {
+   "road": "Purushottam Kheraj Road",
+   "neighbourhood": "Narayan Nagar",
+   "suburb": "Mulund West",
+   "city_district": "Mumbai Zone 6",
+   "city": "Mumbai",
+   "postcode": "400081"
+  }
+ },
+ "Dadar-Matunga Cultural Centre": {
+  "ref": "way/120170866",
+  "via": "pinned",
+  "address": {
+   "road": "J K Sawant Marg",
+   "neighbourhood": "Kasarwadi",
+   "suburb": "Matunga West",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400014"
+  },
+  "wikidata": null,
+  "name": "Dadar-Matunga Cultural Centre",
+  "lat": 19.02694,
+  "lng": 72.84306
+ },
+ "Harkat Studio": {
+  "ref": "node/12620686132",
+  "via": "pinned",
+  "address": {
+   "road": "Aram Nagar 2 Internal Road",
+   "neighbourhood": "Aram Nagar 2",
+   "suburb": "K/W Ward",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400061"
+  },
+  "wikidata": null,
+  "name": "Harkat Studio",
+  "lat": 19.13371,
+  "lng": 72.81246
+ },
+ "Bombay Art Society": {
+  "ref": "way/356425974",
+  "name": "The Bombay Art Society",
+  "lat": 19.05166,
+  "lng": 72.83278,
+  "via": "pinned",
+  "address": {
+   "road": "K C Road",
+   "neighbourhood": "Vaidya Nagar",
+   "suburb": "H/W Ward",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400050"
+  }
+ },
+ "Rangshila Theatre and Acting School": {
+  "ref": "way/1378883785",
+  "name": "Rangshila Theatre and Acting School",
+  "lat": 19.1317,
+  "lng": 72.8151,
+  "via": "pinned",
+  "address": {
+   "road": "Harminder Singh Marg",
+   "neighbourhood": "Aramnagar Part 1",
+   "suburb": "Versova",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400061"
+  }
+ },
+ "Asmita Theatre Studio": {
+  "ref": "node/7160305638",
+  "via": "pinned",
+  "address": {
+   "neighbourhood": "Aram Nagar 2",
+   "suburb": "K/W Ward",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400061"
+  },
+  "wikidata": null,
+  "name": "Asmita Theatre Studio",
+  "lat": 19.13288,
+  "lng": 72.81349
+ },
+ "Fine Arts Society, Chembur": {
+  "ref": "way/315451804",
+  "name": "Fine Arts Society and Cultural Center",
+  "lat": 19.06104,
+  "lng": 72.89701,
+  "via": "pinned",
+  "address": {
+   "road": "Ghatkopar Mahul Road",
+   "neighbourhood": "Jyoti Nagar",
+   "suburb": "Chheda Nagar",
+   "city_district": "Mumbai Zone 5",
+   "city": "Mumbai",
+   "postcode": "400071"
+  }
+ },
+ "Nehru Centre": {
+  "ref": "way/42441497",
+  "via": "pinned",
+  "address": {
+   "road": "Seth Motilal G Sanghi Road",
+   "neighbourhood": "Mariammar Nagar",
+   "suburb": "Mahalakshmi",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400018"
+  },
+  "wikidata": null,
+  "name": "Nehru Centre",
+  "lat": 18.98834,
+  "lng": 72.81545
+ },
+ "WeWork Lower Parel": {
+  "ref": "node/11246007621",
+  "name": "WeWork",
+  "lat": 19.01195,
+  "lng": 72.82136,
+  "via": "pinned",
+  "address": {
+   "road": "Dr Annie Besant Road",
+   "neighbourhood": "Hanuman Nagar",
+   "suburb": "Worli",
+   "city_district": "Mumbai Zone 2",
+   "city": "Mumbai",
+   "postcode": "400018"
+  }
+ },
+ "Awfis, Jogeshwari": {
+  "ref": "node/6457725162",
+  "name": "Awfis",
+  "lat": 19.13742,
+  "lng": 72.82604,
+  "via": "pinned",
+  "address": {
+   "road": "Kamgar Nete Madhukar Rao Sarpotdar Marg",
+   "neighbourhood": "Shastri Nagar",
+   "suburb": "Jogeshwari West",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400053"
+  }
+ },
+ "The Boardroom": {
+  "ref": "node/12395684202",
+  "name": "The Boardroom",
+  "lat": 19.13633,
+  "lng": 72.83371,
+  "via": "pinned",
+  "address": {
+   "road": "Pandit Askaran Sharma Marg",
+   "neighbourhood": "Shastri Nagar",
+   "suburb": "Jogeshwari West",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400102"
+  }
+ },
+ "Innov8 Andheri": {
+  "ref": "node/11527378772",
+  "via": "pinned",
+  "address": {
+   "road": "Andheri Flyover",
+   "neighbourhood": "Malpa Dongri",
+   "suburb": "Andheri East",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400093"
+  },
+  "wikidata": null,
+  "name": "Innov8 Andheri",
+  "lat": 19.11372,
+  "lng": 72.85539
+ },
+ "IndiQube Jogeshwari": {
+  "ref": "way/358291161",
+  "via": "pinned",
+  "address": {
+   "road": "MHB Colony Rd",
+   "neighbourhood": "Model Town",
+   "suburb": "MIDC",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400060"
+  },
+  "wikidata": null,
+  "name": "Indiqube Jogeshwari",
+  "lat": 19.13649,
+  "lng": 72.86278
+ },
+ "Society for Innovation and Entrepreneurship, IIT Bombay": {
+  "ref": "relation/8546708",
+  "via": "pinned",
+  "address": {
+   "postcode": "400076"
+  },
+  "wikidata": "Q1661242",
+  "name": "Indian Institute of Technology Bombay",
+  "lat": 19.13262,
+  "lng": 72.91497,
+  "commons": "File:IITBMainBuildingCROP.jpg"
+ },
+ "Trilogy Curated Bookshop and Library": {
+  "ref": "node/9608002889",
+  "name": "Trilogy Curated Bookshop and Library",
+  "lat": 19.05806,
+  "lng": 72.82231,
+  "via": "pinned",
+  "address": {
+   "road": "Naushad Ali Road",
+   "neighbourhood": "Chimbai Village",
+   "suburb": "Khar",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400150"
+  }
+ },
+ "Title Waves": {
+  "ref": "node/4407686295",
+  "name": "Title Waves",
+  "lat": 19.06096,
+  "lng": 72.83243,
+  "via": "pinned",
+  "address": {
+   "road": "24th Road",
+   "neighbourhood": "Linking Road Shopping area",
+   "suburb": "Khar",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400052"
+  }
+ },
+ "Paperback at Prithvi": {
+  "ref": "node/12848913137",
+  "name": "Paperback@Prithvi Bookshop",
+  "lat": 19.10609,
+  "lng": 72.82563,
+  "via": "pinned",
+  "address": {
+   "road": "Janki Kutir",
+   "neighbourhood": "Juhu Market",
+   "suburb": "Juhu",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400049"
+  }
+ },
+ "Granth Bookstore": {
+  "ref": "node/12849292005",
+  "name": "Granth Bookstore",
+  "lat": 19.10213,
+  "lng": 72.82641,
+  "via": "pinned",
+  "address": {
+   "road": "Juhu Tara Road",
+   "neighbourhood": "Ashok Nagar",
+   "suburb": "Juhu",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400049"
+  }
+ },
+ "Crossword, Santacruz": {
+  "ref": "node/12843082707",
+  "name": "Crossword Bookstores",
+  "lat": 19.08466,
+  "lng": 72.83493,
+  "via": "pinned",
+  "address": {
+   "road": "Juhu Tara Road",
+   "neighbourhood": "Bajaj Wadi",
+   "suburb": "Santacruz West",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400054"
+  }
+ },
+ "Mumbai Football Arena": {
+  "ref": "way/27055029",
+  "name": "Mumbai Football Arena",
+  "lat": 19.12911,
+  "lng": 72.83546,
+  "via": "pinned",
+  "address": {
+   "road": "Jai Prakash Road",
+   "neighbourhood": "DN Nagar",
+   "suburb": "Jogeshwari West",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400053"
+  },
+  "wikidata": "Q28154049",
+  "commons": "File:Wug0reym7cv91.jpg"
+ },
+ "Mahindra Hockey Stadium": {
+  "ref": "way/31782984",
+  "name": "Mahindra Hockey Stadium",
+  "lat": 18.93744,
+  "lng": 72.8263,
+  "via": "pinned",
+  "address": {
+   "road": "Scarsdale Street",
+   "neighbourhood": "Churchgate",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400020"
+  },
+  "wikidata": "Q6734042"
+ },
+ "Andheri Sports Complex": {
+  "ref": "way/1170368722",
+  "name": "Andheri Sports Complex",
+  "lat": 19.12826,
+  "lng": 72.83684,
+  "via": "pinned",
+  "address": {
+   "road": "Veera Desai Road",
+   "neighbourhood": "Azad Nagar",
+   "suburb": "Jogeshwari West",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400102"
+  }
+ },
+ "MCA Recreation Centre, BKC": {
+  "ref": "way/430413543",
+  "name": "Maharashtra Cricket Association",
+  "lat": 19.06105,
+  "lng": 72.86644,
+  "via": "pinned",
+  "address": {
+   "road": "Avenue 3",
+   "neighbourhood": "G Block",
+   "suburb": "Bandra Kurla Complex",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400098"
+  }
+ },
+ "Priyadarshini Park": {
+  "ref": "way/38757942",
+  "name": "Priyadarshini Park",
+  "lat": 18.95788,
+  "lng": 72.79906,
+  "via": "pinned",
+  "address": {
+   "suburb": "Malabar Hill",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400006"
+  }
+ },
+ "IIT Bombay": {
+  "ref": "relation/8546708",
+  "via": "pinned",
+  "address": {
+   "postcode": "400076"
+  },
+  "wikidata": "Q1661242",
+  "name": "Indian Institute of Technology Bombay",
+  "lat": 19.13262,
+  "lng": 72.91497,
+  "commons": "File:IITBMainBuildingCROP.jpg"
+ },
+ "St. Xavier's College": {
+  "ref": "way/207376655",
+  "via": "pinned",
+  "address": {
+   "road": "Badaruddin Tayyabji Marg",
+   "neighbourhood": "Narayanpada",
+   "suburb": "Fort",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400001"
+  },
+  "wikidata": null,
+  "name": "St.Xavier's College",
+  "lat": 18.94296,
+  "lng": 72.83148
+ },
+ "Mithibai College": {
+  "ref": "way/1170351967",
+  "via": "pinned",
+  "address": {
+   "road": "Vaikunthlal Mehta Road",
+   "neighbourhood": "Kamala Nagar",
+   "suburb": "Vile Parle West",
+   "city_district": "Mumbai Zone 3",
+   "city": "Mumbai",
+   "postcode": "400056"
+  },
+  "wikidata": "Q6881613",
+  "name": "Mithibai College of Arts and Jitendra Chauhan College of Science",
+  "lat": 19.10288,
+  "lng": 72.83742
+ },
+ "Sophia College": {
+  "ref": "way/1132674016",
+  "via": "pinned",
+  "address": {
+   "road": "Sophia College Lane",
+   "neighbourhood": "Breach Candy",
+   "suburb": "Cumballa Hill",
+   "city_district": "Mumbai Zone 1",
+   "city": "Mumbai",
+   "postcode": "400026"
+  },
+  "wikidata": "Q7562862",
+  "name": "Sophia college",
+  "lat": 18.96956,
+  "lng": 72.80725
+ }
+}

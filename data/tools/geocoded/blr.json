@@ -1,0 +1,2056 @@
+{
+ "Cubbon Park": {
+  "ref": "way/22895320",
+  "name": "Cubbon Park",
+  "lat": 12.97417,
+  "lng": 77.59341,
+  "via": "dataset",
+  "address": {
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North"
+  },
+  "wikidata": "Q3633776",
+  "commons": "File:Cubbon Park flower show 2026, Bengaluru (104).jpg"
+ },
+ "Lalbagh Botanical Garden": {
+  "ref": "way/15802464",
+  "name": "Lalbagh Botanical Gardens",
+  "lat": 12.94889,
+  "lng": 77.58668,
+  "via": "dataset",
+  "address": {
+   "suburb": "Ashoka Pillar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North"
+  },
+  "wikidata": "Q200711",
+  "commons": "File:Entry gate of Lalbagh.jpg"
+ },
+ "Bangalore Palace": {
+  "ref": "way/143384387",
+  "name": "Bangalore Palace",
+  "lat": 12.99861,
+  "lng": 77.59199,
+  "via": "dataset",
+  "address": {
+   "road": "Jayamahal Road",
+   "suburb": "Rajamahal",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560006"
+  },
+  "wikidata": "Q3520057",
+  "commons": "File:BLR palace main entrance.jpg"
+ },
+ "Ulsoor Lake (Halasuru Lake)": {
+  "ref": "relation/1857615",
+  "name": "Ulsoor Lake",
+  "lat": 12.98247,
+  "lng": 77.6193,
+  "via": "dataset",
+  "address": {
+   "suburb": "K Kamaraj Ward",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560042"
+  },
+  "wikidata": "Q30587793",
+  "commons": "File:Ulsoor Lake from a distance.JPG"
+ },
+ "Vidhana Soudha": {
+  "ref": "relation/5284317",
+  "name": "Vidhana Soudha",
+  "lat": 12.97972,
+  "lng": 77.59064,
+  "via": "dataset",
+  "address": {
+   "road": "Doctor B R Ambedkar Veedhi",
+   "quarter": "High Grounds",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": "Q283257",
+  "commons": "File:Vidhana Soudha 2012.jpg"
+ },
+ "Sankey Tank": {
+  "ref": "relation/6030715",
+  "name": "Sankey Tank",
+  "lat": 13.00999,
+  "lng": 77.57486,
+  "via": "dataset",
+  "address": {
+   "suburb": "Sadashiva Nagara",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North"
+  },
+  "wikidata": "Q7331115",
+  "commons": "File:Sankey Tank.jpg"
+ },
+ "Tipu Sultan's Summer Palace": {
+  "ref": "way/38751028",
+  "name": "Tippu's Summer Palace",
+  "lat": 12.95948,
+  "lng": 77.5738,
+  "via": "pinned",
+  "address": {
+   "road": "Aluri Venkata Rao Road",
+   "suburb": "K.R Market",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560002"
+  },
+  "wikidata": "Q7809034",
+  "commons": "File:N-KA-B2 - TS Palace - Snap1.jpg"
+ },
+ "Dodda Basavana Gudi (Bull Temple)": {
+  "ref": "node/7281512285",
+  "name": "Bull Temple",
+  "lat": 12.94176,
+  "lng": 77.56873,
+  "via": "nominatim",
+  "address": {
+   "road": "Patalamma Road",
+   "neighbourhood": "NR Colony",
+   "suburb": "N.R Colony",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560004"
+  },
+  "wikidata": null
+ },
+ "St. Mary's Basilica": {
+  "ref": "way/400483216",
+  "name": "St Mary's Basilica",
+  "lat": 12.9844,
+  "lng": 77.60427,
+  "via": "dataset",
+  "address": {
+   "road": "Meenakshi Kovil Street",
+   "neighbourhood": "Commercial Street Market",
+   "suburb": "Shivajinagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560051"
+  },
+  "wikidata": "Q7590089",
+  "commons": "File:St. Marys Basilica Bangalore2.jpg"
+ },
+ "Church Street": {
+  "ref": "way/48166762",
+  "name": "Church Street",
+  "lat": 12.97491,
+  "lng": 77.60526,
+  "via": "nominatim",
+  "address": {
+   "road": "Church Street",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": null
+ },
+ "Visvesvaraya Industrial and Technological Museum": {
+  "ref": "way/327551780",
+  "name": "Visvesvaraya Industrial and Technological Museum",
+  "lat": 12.97522,
+  "lng": 77.59643,
+  "via": "dataset",
+  "address": {
+   "road": "Kasturba Road",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": "Q3537014",
+  "commons": "File:Visvesvaraya Industrial and Technological Museum, Bangalore (2025) 02.jpg"
+ },
+ "Nandi Hills": {
+  "ref": "way/306788563",
+  "name": "Yoga Nandeeshwara Temple",
+  "lat": 13.36848,
+  "lng": 77.68389,
+  "via": "nominatim",
+  "address": {
+   "road": "Nandi Hill Road",
+   "village": "Sultanapete",
+   "county": "Chikkaballapura taluk",
+   "postcode": "562103"
+  },
+  "wikidata": null
+ },
+ "Savandurga": {
+  "ref": "node/658457698",
+  "name": "Savandurga",
+  "lat": 12.91596,
+  "lng": 77.29777,
+  "via": "nominatim",
+  "address": {
+   "village": "Savandurga",
+   "county": "Magadi taluku",
+   "postcode": "561201"
+  },
+  "wikidata": null
+ },
+ "Bannerghatta National Park": {
+  "ref": "way/154481140",
+  "name": "Bannerghatta Zoo",
+  "lat": 12.80093,
+  "lng": 77.57464,
+  "via": "pinned",
+  "address": {
+   "road": "Swayam Krishi Farm",
+   "city_district": "Bannerughatta",
+   "village": "Bannerughatta",
+   "county": "Anekal",
+   "postcode": "560083"
+  }
+ },
+ "ISKCON Temple Bengaluru": {
+  "ref": "way/29459362",
+  "name": "ISKCON Sri Radha Krishna-Chandra Temple",
+  "lat": 13.01008,
+  "lng": 77.55113,
+  "via": "pinned",
+  "address": {
+   "road": "Chord Road",
+   "neighbourhood": "Rajajinagara 1st R Block",
+   "suburb": "Basaveshwaranagar",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560010"
+  },
+  "wikidata": "Q4500903",
+  "commons": "File:ISKCON Bangalore Temple.jpg"
+ },
+ "Gavi Gangadhareshwara Temple": {
+  "ref": "way/1307949932",
+  "name": "Sri Gavigangadhareshwara Swamy Temple",
+  "lat": 12.94823,
+  "lng": 77.563,
+  "via": "pinned",
+  "address": {
+   "road": "5th Main Road",
+   "neighbourhood": "Gavipuram",
+   "suburb": "Kempambudhi Ward",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560019"
+  },
+  "wikidata": "Q5528052",
+  "commons": "File:A trident outside Gavigangadareswara temple in Bangalore.jpg"
+ },
+ "Halasuru Someshwara Temple": {
+  "ref": "way/169709282",
+  "name": "Someshwara Temple",
+  "lat": 12.9756,
+  "lng": 77.62391,
+  "via": "nominatim",
+  "address": {
+   "road": "Sunndara Mudaliar Street",
+   "neighbourhood": "Someshwarpura",
+   "suburb": "Halasuru",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560042"
+  },
+  "wikidata": null
+ },
+ "St. Mark's Cathedral": {
+  "ref": "way/38773816",
+  "name": "Saint Mark's Cathedral",
+  "lat": 12.97604,
+  "lng": 77.60039,
+  "via": "pinned",
+  "address": {
+   "road": "Saint Mark's Road",
+   "quarter": "Shanthala Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": "Q19898479",
+  "commons": "File:St. Marks Cathedral, Bangalore. (Old Postcard Re-print), India Post (2014).jpg"
+ },
+ "Attara Kacheri (Karnataka High Court)": {
+  "ref": "relation/446900",
+  "name": "Karnataka High Court",
+  "lat": 12.97789,
+  "lng": 77.59267,
+  "via": "nominatim",
+  "address": {
+   "road": "Doctor B R Ambedkar Veedhi",
+   "quarter": "High Grounds",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": "Q2443381",
+  "commons": "File:High Court of Karnataka, Bangalore MMK.jpg"
+ },
+ "State Central Library": {
+  "ref": "way/52032473",
+  "name": "State Central Library",
+  "lat": 12.97435,
+  "lng": 77.59059,
+  "via": "nominatim",
+  "address": {
+   "road": "Cubbon Park Nature Trail",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": null
+ },
+ "Bangalore Fort": {
+  "ref": "way/38751029",
+  "name": "Bangalore Fort",
+  "lat": 12.9629,
+  "lng": 77.57578,
+  "via": "dataset",
+  "address": {
+   "road": "Krishna Rajendra Road",
+   "suburb": "K.R Market",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560002"
+  },
+  "wikidata": "Q4855049",
+  "commons": "File:Old Bangalore Fort, Inside View.JPG"
+ },
+ "Museum of Art & Photography": {
+  "ref": "way/1124083558",
+  "name": "Museum of Art and Photography",
+  "lat": 12.97453,
+  "lng": 77.59685,
+  "via": "dataset",
+  "address": {
+   "road": "Kasturba Cross Road",
+   "neighbourhood": "D'Souza Layout",
+   "quarter": "Shanthala Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": "Q85787143",
+  "commons": "File:Museum of Art and Photography, Bangalore (2025) 109.jpg"
+ },
+ "National Gallery of Modern Art, Bengaluru": {
+  "ref": "way/121883110",
+  "name": "National Gallery of Modern Art",
+  "lat": 12.98945,
+  "lng": 77.58812,
+  "via": "dataset",
+  "address": {
+   "road": "Palace Road",
+   "neighbourhood": "Abshot Layout",
+   "suburb": "Vasanth Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560052"
+  },
+  "wikidata": "Q17077814",
+  "commons": "File:National Gallery of Modern Art, Bangalore (2025) 104.jpg"
+ },
+ "Karnataka Chitrakala Parishath": {
+  "ref": "node/11086634348",
+  "name": "Karnataka Chitrakala Parishath",
+  "lat": 12.98904,
+  "lng": 77.58068,
+  "via": "dataset",
+  "address": {
+   "road": "Kumara Krupa Road",
+   "neighbourhood": "Srikantan Layout",
+   "quarter": "High Grounds",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "HAL Aerospace Museum": {
+  "ref": "way/144989738",
+  "name": "HAL Aerospace Museum",
+  "lat": 12.95538,
+  "lng": 77.68133,
+  "via": "dataset",
+  "address": {
+   "road": "HAL Central Road",
+   "suburb": "Sangama Ward",
+   "city_district": "Bengaluru East City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore East",
+   "postcode": "560037"
+  }
+ },
+ "Indian Music Experience Museum": {
+  "ref": "node/10238264062",
+  "name": "Indian Music Experience",
+  "lat": 12.8918,
+  "lng": 77.58358,
+  "via": "dataset",
+  "address": {
+   "road": "Brigade Millenium Road",
+   "neighbourhood": "Bank of Baroda Colony",
+   "quarter": "Puttenahalli",
+   "suburb": "JP Nagar",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560078"
+  }
+ },
+ "Jawaharlal Nehru Planetarium": {
+  "ref": "way/38871248",
+  "name": "Jawaharlal Nehru Planetarium",
+  "lat": 12.98457,
+  "lng": 77.5901,
+  "via": "dataset",
+  "address": {
+   "road": "Raj Bhavan Road Cycle Lane",
+   "neighbourhood": "Fair Field Layout",
+   "quarter": "High Grounds",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Rezwan Razack Museum of Indian Paper Money": {
+  "ref": "node/7293721311",
+  "name": "Rezwan Razack Museum of Indian Paper Money",
+  "lat": 12.97134,
+  "lng": 77.61411,
+  "via": "dataset",
+  "address": {
+   "road": "Brunton Road",
+   "neighbourhood": "Craig Park Layout",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560025"
+  }
+ },
+ "Ranga Shankara": {
+  "ref": "node/1732931230",
+  "name": "Ranga Shankara",
+  "lat": 12.91161,
+  "lng": 77.58708,
+  "via": "dataset",
+  "address": {
+   "road": "23rd Main Road",
+   "quarter": "JP Nagar 2nd Phase",
+   "suburb": "Marenahalli South",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560078"
+  },
+  "wikidata": "Q7292595",
+  "commons": "File:Ranga Shankara, Bangalore (2024) 22.jpg"
+ },
+ "Jagriti Theatre": {
+  "ref": "node/1483713528",
+  "name": "Jagriti Theatre",
+  "lat": 12.95758,
+  "lng": 77.74085,
+  "via": "dataset",
+  "address": {
+   "road": "Adarsh Palm Meadows Road",
+   "quarter": "Ramagondanahalli",
+   "suburb": "Whitefield",
+   "city_district": "Bengaluru East City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore East",
+   "postcode": "560066"
+  }
+ },
+ "Ravindra Kalakshetra": {
+  "ref": "way/148016869",
+  "name": "Ravindra Kalakshetra",
+  "lat": 12.96225,
+  "lng": 77.58511,
+  "via": "dataset",
+  "address": {
+   "road": "JC Road",
+   "neighbourhood": "Ganigarpet",
+   "suburb": "Dharmaraya Swamy Temple Ward",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560002"
+  }
+ },
+ "Chowdiah Memorial Hall": {
+  "ref": "way/335169246",
+  "name": "Chowdiah Memorial Hall",
+  "lat": 13.00671,
+  "lng": 77.57561,
+  "via": "dataset",
+  "address": {
+   "road": "16th Cross Road",
+   "neighbourhood": "Vyalikaval",
+   "suburb": "Kodandarampura",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560003"
+  },
+  "wikidata": "Q5105548",
+  "commons": "File:Chowdiah Memorial Hall.jpg"
+ },
+ "Urvashi Theatre": {
+  "ref": "way/323852398",
+  "name": "Urvashi",
+  "lat": 12.95609,
+  "lng": 77.58544,
+  "via": "dataset",
+  "address": {
+   "road": "Lalbagh Road",
+   "suburb": "Shanti Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560027"
+  }
+ },
+ "M. N. Krishna Rao Park": {
+  "ref": "way/15802611",
+  "name": "MN Krishna Rao Park",
+  "lat": 12.94214,
+  "lng": 77.57534,
+  "via": "dataset",
+  "address": {
+   "suburb": "Basavanagudi",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560004"
+  }
+ },
+ "Bugle Rock Park": {
+  "ref": "way/299877333",
+  "name": "Bugle Rock Park",
+  "lat": 12.94214,
+  "lng": 77.56925,
+  "via": "dataset",
+  "address": {
+   "suburb": "N.R Colony",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North"
+  },
+  "wikidata": "Q4986214",
+  "commons": "File:Bugle Rock Kahale.jpg"
+ },
+ "Freedom Park": {
+  "ref": "way/36884560",
+  "name": "Freedom Park",
+  "lat": 12.97741,
+  "lng": 77.5819,
+  "via": "dataset",
+  "address": {
+   "suburb": "Gandhinagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North"
+  },
+  "wikidata": "Q5500576",
+  "commons": "File:Freedom Park Entrance.jpeg"
+ },
+ "Coles Park": {
+  "ref": "way/133182891",
+  "name": "Coles Park",
+  "lat": 12.99416,
+  "lng": 77.60902,
+  "via": "dataset",
+  "address": {
+   "quarter": "Cleveland Town",
+   "suburb": "Pulakeshi Nagar",
+   "city_district": "Bengaluru North City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North"
+  }
+ },
+ "Agara Lake": {
+  "ref": "relation/8469370",
+  "name": "Agara Lake",
+  "lat": 12.92023,
+  "lng": 77.64194,
+  "via": "dataset",
+  "address": {
+   "suburb": "HSR Layout",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South"
+  }
+ },
+ "Hebbal Lake": {
+  "ref": "relation/8754543",
+  "name": "Hebbal Lake",
+  "lat": 13.04719,
+  "lng": 77.58636,
+  "via": "dataset",
+  "address": {
+   "suburb": "Rajiv Gandhi Nagar",
+   "city_district": "Bengaluru North City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North"
+  }
+ },
+ "Madiwala Lake": {
+  "ref": "relation/2310417",
+  "name": "Madiwala Lake",
+  "lat": 12.90644,
+  "lng": 77.61617,
+  "via": "dataset",
+  "address": {
+   "suburb": "Bilekahalli",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South"
+  }
+ },
+ "Kaikondrahalli Lake": {
+  "ref": "relation/6820030",
+  "name": "Kaikondrahalli Lake",
+  "lat": 12.9132,
+  "lng": 77.67276,
+  "via": "dataset",
+  "address": {
+   "suburb": "Kasavanahalli",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore East"
+  }
+ },
+ "Turahalli Forest": {
+  "ref": "way/96549874",
+  "name": "Turahalli Forest",
+  "lat": 12.88275,
+  "lng": 77.52567,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Talagattapura",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South"
+  },
+  "wikidata": "Q19899050",
+  "commons": "File:Turahalli Forest, Bangalore (2024) 64.jpg"
+ },
+ "Skandagiri": {
+  "ref": "node/447878377",
+  "via": "pinned",
+  "address": {
+   "village": "Suddahalli",
+   "county": "Chikkaballapura taluk",
+   "postcode": "562103"
+  },
+  "name": "Kalawara Betta",
+  "lat": 13.41726,
+  "lng": 77.68267,
+  "wikidata": null
+ },
+ "Makalidurga": {
+  "ref": "node/3988127393",
+  "name": "Makalidurga",
+  "lat": 13.43287,
+  "lng": 77.5015,
+  "via": "nominatim",
+  "address": {
+   "village": "Gunjuru",
+   "county": "Doddaballapura taluk",
+   "postcode": "561203"
+  },
+  "wikidata": "Q6738639"
+ },
+ "Devarayanadurga": {
+  "ref": "node/1134502257",
+  "name": "Devarayanadurga",
+  "lat": 13.37267,
+  "lng": 77.20759,
+  "via": "nominatim",
+  "address": {
+   "village": "Devarayanadurga",
+   "county": "Tumkur taluk",
+   "postcode": "572140"
+  },
+  "wikidata": "Q3883755",
+  "commons": "File:Yoga Narasimha Temple Devarayanadurga.JPG"
+ },
+ "Anthargange": {
+  "ref": "wikidata/Q4770973",
+  "name": "Antara Gange",
+  "lat": 13.14243,
+  "lng": 78.10056,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q4770973",
+  "commons": "File:Antharagange.JPG"
+ },
+ "Ramadevara Betta": {
+  "ref": "node/1134502255",
+  "name": "Ramadevara Betta",
+  "lat": 13.32343,
+  "lng": 77.16425,
+  "via": "nominatim",
+  "address": {
+   "village": "Ayyanapalya",
+   "county": "Tumkur taluk",
+   "postcode": "572104"
+  },
+  "wikidata": null
+ },
+ "Shivagange": {
+  "ref": "relation/16323584",
+  "name": "Shivagange",
+  "lat": 13.17179,
+  "lng": 77.22313,
+  "via": "nominatim",
+  "address": {
+   "city_district": "Shivagange",
+   "county": "Nelamangala taluk"
+  },
+  "wikidata": null
+ },
+ "Muthyala Maduvu (Pearl Valley)": {
+  "ref": "node/1877813091",
+  "name": "Muthyala Maduvu",
+  "lat": 12.68623,
+  "lng": 77.66511,
+  "via": "dataset",
+  "address": {
+   "road": "SH35",
+   "city_district": "Chudenahalli",
+   "town": "Anekal",
+   "county": "Anekal",
+   "postcode": "562106"
+  }
+ },
+ "Sangama and Mekedatu": {
+  "ref": "node/1727489612",
+  "name": "Mekedatu",
+  "lat": 12.2585,
+  "lng": 77.44752,
+  "via": "nominatim",
+  "address": {
+   "road": "SH92",
+   "village": "Hegganuru",
+   "county": "Kanakapura taluk",
+   "postcode": "562119"
+  },
+  "wikidata": null
+ },
+ "Manchanabele Dam": {
+  "ref": "node/2593510697",
+  "name": "Manchanabele",
+  "lat": 12.86689,
+  "lng": 77.33442,
+  "via": "nominatim",
+  "address": {
+   "village": "Manchanabele",
+   "county": "Magadi taluku",
+   "postcode": "562128"
+  },
+  "wikidata": null
+ },
+ "Wonderla Bengaluru": {
+  "ref": "way/124801357",
+  "name": "Wonderla Amusement Park",
+  "lat": 12.83475,
+  "lng": 77.39997,
+  "via": "pinned",
+  "address": {
+   "road": "Wonder La Road",
+   "village": "Manchanayakanahalli",
+   "county": "Ramanagara taluk",
+   "postcode": "562109"
+  }
+ },
+ "UB City": {
+  "ref": "way/38773290",
+  "name": "UB City",
+  "lat": 12.97231,
+  "lng": 77.59594,
+  "via": "dataset",
+  "address": {
+   "road": "Vittal Mallya Road",
+   "neighbourhood": "D'Souza Layout",
+   "quarter": "Shanthala Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": "Q3595524",
+  "commons": "File:UB City Bangalore.JPG"
+ },
+ "Phoenix Marketcity": {
+  "ref": "relation/18606375",
+  "name": "Phoenix Market City",
+  "lat": 12.99697,
+  "lng": 77.69647,
+  "via": "dataset",
+  "address": {
+   "road": "West End Road",
+   "neighbourhood": "ITI Industrial Estate",
+   "suburb": "Chikka Devasandra",
+   "city_district": "Bengaluru East City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore East",
+   "postcode": "560048"
+  }
+ },
+ "Orion Mall": {
+  "ref": "way/180837206",
+  "name": "Orion Mall",
+  "lat": 13.01096,
+  "lng": 77.55522,
+  "via": "dataset",
+  "address": {
+   "road": "Dr. Rajkumar Road",
+   "neighbourhood": "Subramanya Nagar 2nd Stage",
+   "quarter": "Subrahmanya Nagar",
+   "suburb": "Subramanyanagara",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560055"
+  }
+ },
+ "KR Market (City Market)": {
+  "ref": "way/23494413",
+  "name": "City Market",
+  "lat": 12.96571,
+  "lng": 77.57627,
+  "via": "dataset",
+  "address": {
+   "road": "ಸೇತುರಾವ ರಸ್ತೆ",
+   "suburb": "K.R Market",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560002"
+  },
+  "wikidata": "Q18386400"
+ },
+ "Russell Market": {
+  "ref": "way/36913441",
+  "name": "Russel Market",
+  "lat": 12.98505,
+  "lng": 77.60587,
+  "via": "pinned",
+  "address": {
+   "road": "Sultan Gunta Road",
+   "suburb": "Shivajinagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560051"
+  },
+  "wikidata": "Q7381672",
+  "commons": "File:Russell Market.jpg"
+ },
+ "Commercial Street": {
+  "ref": "way/143240402",
+  "name": "Commercial Street",
+  "lat": 12.98222,
+  "lng": 77.60825,
+  "via": "nominatim",
+  "address": {
+   "road": "Commercial Street",
+   "suburb": "Shivajinagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": null
+ },
+ "Gandhi Bazaar": {
+  "ref": "node/10293686956",
+  "name": "Gandhi Bazaar",
+  "lat": 12.94579,
+  "lng": 77.57067,
+  "via": "nominatim",
+  "address": {
+   "neighbourhood": "Gandhi Bazaar",
+   "suburb": "Basavanagudi",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560004"
+  },
+  "wikidata": null
+ },
+ "Malleshwaram Market": {
+  "ref": "way/113800231",
+  "name": "Malleshwaram 8th Cross Market",
+  "lat": 12.99903,
+  "lng": 77.57054,
+  "via": "dataset",
+  "address": {
+   "road": "6th Cross Road",
+   "neighbourhood": "Valluvarpuram",
+   "suburb": "Dattatreya Ward",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560003"
+  }
+ },
+ "VV Puram Food Street": {
+  "ref": "node/11708776949",
+  "name": "V. V. Puram Food Street",
+  "lat": 12.95134,
+  "lng": 77.57742,
+  "via": "dataset",
+  "address": {
+   "road": "Old Market Street",
+   "quarter": "VV Puram",
+   "suburb": "V.V Puram",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560004"
+  }
+ },
+ "Vidyarthi Bhavan": {
+  "ref": "node/4447135317",
+  "name": "Vidyarthi Bhavan",
+  "lat": 12.94501,
+  "lng": 77.57147,
+  "via": "dataset",
+  "address": {
+   "road": "Gandhi Bazaar Main Road",
+   "neighbourhood": "Gandhi Bazaar",
+   "suburb": "Basavanagudi",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560004"
+  },
+  "wikidata": "Q7928217"
+ },
+ "Mavalli Tiffin Rooms (MTR)": {
+  "ref": "node/429833271",
+  "name": "Mavalli Tiffin Rooms",
+  "lat": 12.95517,
+  "lng": 77.58552,
+  "via": "dataset",
+  "address": {
+   "road": "Lalbagh Road",
+   "suburb": "Shanti Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560027"
+  },
+  "wikidata": "Q6794121",
+  "commons": "File:Mavalli Tiffin Room (6), Lalbagh Road, Bengaluru.jpg"
+ },
+ "CTR (Shri Sagar)": {
+  "ref": "way/851768210",
+  "name": "Shri Sagar",
+  "lat": 13.00345,
+  "lng": 77.62058,
+  "via": "nominatim",
+  "address": {
+   "road": "Davis Road",
+   "neighbourhood": "Balaji Layout",
+   "quarter": "Cooke Town",
+   "suburb": "Maruthi Seva Nagara",
+   "city_district": "Bengaluru North City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560005"
+  },
+  "wikidata": null
+ },
+ "Brahmin's Coffee Bar": {
+  "ref": "node/1617398428",
+  "name": "Brahmin's Coffee Bar",
+  "lat": 12.95394,
+  "lng": 77.56881,
+  "via": "dataset",
+  "address": {
+   "road": "Ranga Rao Road",
+   "neighbourhood": "Shankarapuram",
+   "suburb": "Basavanagudi",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560004"
+  }
+ },
+ "Veena Stores": {
+  "ref": "node/5008973980",
+  "name": "Veena Stores",
+  "lat": 13.00567,
+  "lng": 77.56929,
+  "via": "dataset",
+  "address": {
+   "road": "Margosa Road",
+   "suburb": "Malleswaram",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560003"
+  }
+ },
+ "Koshy's": {
+  "ref": "node/349291886",
+  "name": "Koshy's",
+  "lat": 12.97563,
+  "lng": 77.60148,
+  "via": "dataset",
+  "address": {
+   "road": "Saint Mark's Road",
+   "quarter": "Shanthala Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": "Q6433165",
+  "commons": "File:Koshys.jpg"
+ },
+ "Indian Coffee House": {
+  "ref": "node/596453631",
+  "name": "Indian Coffee House",
+  "lat": 12.97454,
+  "lng": 77.60525,
+  "via": "dataset",
+  "address": {
+   "road": "Church Street",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Matteo Coffea": {
+  "ref": "node/2181449422",
+  "name": "Matteo's Coffee",
+  "lat": 12.97435,
+  "lng": 77.60707,
+  "via": "dataset",
+  "address": {
+   "road": "Church Street",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Nagarjuna": {
+  "ref": "way/347447341",
+  "name": "Nagarjuna",
+  "lat": 12.93383,
+  "lng": 77.62115,
+  "via": "dataset",
+  "address": {
+   "road": "1st Cross Road",
+   "suburb": "Kormangala West",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560095"
+  }
+ },
+ "Corner House Ice Cream": {
+  "ref": "way/347079551",
+  "name": "Corner House",
+  "lat": 12.92292,
+  "lng": 77.57318,
+  "via": "dataset",
+  "address": {
+   "road": "24th Cross Road",
+   "suburb": "Dharmagiri Ward",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560070"
+  }
+ },
+ "Toit": {
+  "ref": "node/1923665125",
+  "name": "Toit",
+  "lat": 12.97941,
+  "lng": 77.64063,
+  "via": "dataset",
+  "address": {
+   "road": "100 Feet Road",
+   "neighbourhood": "Old Binnamangala",
+   "suburb": "Hoysala Nagara Central",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560038"
+  }
+ },
+ "Arbor Brewing Company": {
+  "ref": "node/2641818345",
+  "name": "Arbor Brewing Company",
+  "lat": 12.97031,
+  "lng": 77.61098,
+  "via": "dataset",
+  "address": {
+   "road": "Magrath Road",
+   "neighbourhood": "Corporation Quarters",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560025"
+  }
+ },
+ "Windmills Craftworks": {
+  "ref": "node/2189204878",
+  "name": "Windmills Craftworks",
+  "lat": 12.98253,
+  "lng": 77.72177,
+  "via": "dataset",
+  "address": {
+   "road": "5B Road",
+   "quarter": "Sitaramapalya",
+   "suburb": "Kaveri Nagara",
+   "city_district": "Bengaluru East City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore East",
+   "postcode": "560066"
+  }
+ },
+ "Byg Brewski Brewing Company": {
+  "ref": "node/10216203915",
+  "name": "Byg Brewski",
+  "lat": 13.0247,
+  "lng": 77.54879,
+  "via": "dataset",
+  "address": {
+   "road": "Tumkur Road",
+   "suburb": "Goraguntepalya",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560022"
+  }
+ },
+ "Communiti": {
+  "ref": "node/9540035553",
+  "name": "Communiti",
+  "lat": 12.97243,
+  "lng": 77.60829,
+  "via": "dataset",
+  "address": {
+   "road": "Residency Road",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560025"
+  }
+ },
+ "The 13th Floor": {
+  "ref": "node/638167114",
+  "name": "Thirteenth Floor",
+  "lat": 12.97526,
+  "lng": 77.6049,
+  "via": "dataset",
+  "address": {
+   "road": "Mahatma Gandhi Road",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Bluo": {
+  "ref": "node/4447111230",
+  "name": "Bluo",
+  "lat": 12.99789,
+  "lng": 77.69668,
+  "via": "pinned",
+  "address": {
+   "road": "West End Road",
+   "neighbourhood": "ITI Industrial Estate",
+   "suburb": "Chikka Devasandra",
+   "city_district": "Bengaluru East City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore East",
+   "postcode": "560048"
+  }
+ },
+ "91springboard, JP Nagar": {
+  "ref": "node/5374238410",
+  "name": "91springboard",
+  "lat": 12.90358,
+  "lng": 77.60117,
+  "via": "pinned",
+  "address": {
+   "road": "Bannerghatta Road",
+   "quarter": "JP Nagar 4th Phase",
+   "suburb": "JP Nagar",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560076"
+  }
+ },
+ "IKP EDEN": {
+  "ref": "node/3931929663",
+  "name": "IKP EDEN",
+  "lat": 12.93411,
+  "lng": 77.60992,
+  "via": "pinned",
+  "address": {
+   "road": "Tavarekere Main Road",
+   "neighbourhood": "Sadgunte Palya",
+   "suburb": "Chikka Adugodi",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560029"
+  }
+ },
+ "Mystery Rooms, Indiranagar": {
+  "ref": "node/10591420583",
+  "name": "Mystery Rooms",
+  "lat": 12.96967,
+  "lng": 77.64168,
+  "via": "pinned",
+  "address": {
+   "road": "100 Feet Road",
+   "neighbourhood": "Babasaheb Colony",
+   "quarter": "Kodihalli",
+   "suburb": "Kodihalli",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560008"
+  }
+ },
+ "League of Extraordinary Gamers": {
+  "ref": "node/11051702616",
+  "name": "League of Extraordinary Gamers",
+  "lat": 12.96725,
+  "lng": 77.63699,
+  "via": "pinned",
+  "address": {
+   "road": "12th Cross Road",
+   "suburb": "Indiranagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560008"
+  }
+ },
+ "Blossom Book House": {
+  "ref": "node/1928474895",
+  "name": "Blossom Book House",
+  "lat": 12.97482,
+  "lng": 77.60522,
+  "via": "dataset",
+  "address": {
+   "road": "Church Street",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "The Bookworm": {
+  "ref": "node/9536777473",
+  "name": "The Bookworm",
+  "lat": 12.97422,
+  "lng": 77.6056,
+  "via": "dataset",
+  "address": {
+   "road": "Church Street",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Champaca Bookstore": {
+  "ref": "node/6594341985",
+  "name": "Champaca Bookstore, Library & Cafe",
+  "lat": 12.98735,
+  "lng": 77.59599,
+  "via": "nominatim",
+  "address": {
+   "road": "Edward Road",
+   "neighbourhood": "Kaverappa Layout",
+   "suburb": "Vasanth Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560052"
+  }
+ },
+ "Sapna Book House": {
+  "ref": "node/1328610696",
+  "name": "Sapna Book House",
+  "lat": 12.97909,
+  "lng": 77.64675,
+  "via": "dataset",
+  "address": {
+   "road": "80 Feet Road",
+   "neighbourhood": "Michaelpalya",
+   "quarter": "Thippasandra",
+   "suburb": "Indiranagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore East",
+   "postcode": "560038"
+  }
+ },
+ "Goobe's Book Republic": {
+  "ref": "node/9536777469",
+  "name": "Goobe's Book Republic",
+  "lat": 12.97581,
+  "lng": 77.60224,
+  "via": "dataset",
+  "address": {
+   "road": "Church Street",
+   "quarter": "Shanthala Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "M. Chinnaswamy Stadium": {
+  "ref": "way/28126916",
+  "name": "M Chinnaswamy Stadium",
+  "lat": 12.97883,
+  "lng": 77.59953,
+  "via": "dataset",
+  "address": {
+   "road": "Queen's Road",
+   "quarter": "Shanthala Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Sree Kanteerava Stadium": {
+  "ref": "way/23029712",
+  "name": "Sree Kanteerava Stadium",
+  "lat": 12.96945,
+  "lng": 77.5927,
+  "via": "dataset",
+  "address": {
+   "road": "Rajaram Mohan Roy Road",
+   "neighbourhood": "Sampangirama Nagar",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560027"
+  },
+  "wikidata": "Q7585638",
+  "commons": "File:Kanteerava Outdoor 11.JPG"
+ },
+ "KSLTA Tennis Stadium": {
+  "ref": "relation/446440",
+  "name": "Karnataka State Lawn Tennis Association",
+  "lat": 12.97524,
+  "lng": 77.59407,
+  "via": "nominatim",
+  "address": {
+   "road": "Kasturba Road",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": null
+ },
+ "Equilibrium Climbing Station": {
+  "ref": "node/10633402099",
+  "name": "Equilibrium Climbing Station",
+  "lat": 12.97813,
+  "lng": 77.6379,
+  "via": "dataset",
+  "address": {
+   "road": "Chinmaya Mission Hospital Road",
+   "neighbourhood": "Indiranagar 1st Stage",
+   "suburb": "Hoysala Nagara Central",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560038"
+  }
+ },
+ "Jawahar Bal Bhavan": {
+  "ref": "way/52059217",
+  "name": "Jawahar Bal Bhavan",
+  "lat": 12.97641,
+  "lng": 77.59699,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North"
+  }
+ },
+ "Ministry of Comedy": {
+  "ref": "node/13155168301",
+  "via": "pinned",
+  "address": {
+   "road": "80 Feet Road",
+   "neighbourhood": "Green Leaf Layout",
+   "suburb": "Kormangala East",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560095"
+  },
+  "wikidata": null,
+  "name": "Ministry of Comedy",
+  "lat": 12.93039,
+  "lng": 77.63322
+ },
+ "Medai - The Stage": {
+  "ref": "node/11398011951",
+  "name": "Medai - Bengaluru",
+  "lat": 12.93842,
+  "lng": 77.61783,
+  "via": "pinned",
+  "address": {
+   "road": "1st B Main Road",
+   "neighbourhood": "Koramangala 8th Block",
+   "quarter": "Adugodi",
+   "suburb": "A Adugodi",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560095"
+  }
+ },
+ "TAG Comedy Club": {
+  "ref": "node/13155168301",
+  "via": "pinned",
+  "address": {
+   "road": "80 Feet Road",
+   "neighbourhood": "Green Leaf Layout",
+   "suburb": "Kormangala East",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560095"
+  },
+  "wikidata": null,
+  "name": "Ministry of Comedy",
+  "lat": 12.93039,
+  "lng": 77.63322
+ },
+ "MLR Convention Centre": {
+  "ref": "way/439843209",
+  "via": "pinned",
+  "address": {
+   "road": "Brigade Millenium Road",
+   "neighbourhood": "Bank of Baroda Colony",
+   "quarter": "Puttenahalli",
+   "suburb": "Puttenahalli",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560078"
+  },
+  "wikidata": null,
+  "name": "MLR Convention Centre",
+  "lat": 12.89155,
+  "lng": 77.58517
+ },
+ "Just BLR": {
+  "ref": "node/9775599250",
+  "name": "Just BLR",
+  "lat": 12.97328,
+  "lng": 77.60726,
+  "via": "pinned",
+  "address": {
+   "road": "Brigade Road",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Good Shepherd Auditorium": {
+  "ref": "way/124316744",
+  "name": "Good Shepherd Auditorium",
+  "lat": 12.97043,
+  "lng": 77.60466,
+  "via": "pinned",
+  "address": {
+   "road": "Field Marshall Cariappa Cycle Path",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560025"
+  }
+ },
+ "The Comedy Theatre, Church Street": {
+  "ref": "node/4847294835",
+  "name": "Brigade Garden",
+  "lat": 12.97314,
+  "lng": 77.60746,
+  "via": "pinned",
+  "address": {
+   "road": "Brigade Road",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Bangalore Gayana Samaja": {
+  "ref": "node/1791587673",
+  "name": "Gayana Samaja",
+  "lat": 12.95548,
+  "lng": 77.57336,
+  "via": "pinned",
+  "address": {
+   "road": "Krishna Rajendra Road",
+   "quarter": "VV Puram",
+   "suburb": "V.V Puram",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560004"
+  }
+ },
+ "Prestige Srihari Khoday Centre for Performing Arts": {
+  "ref": "way/1119196151",
+  "name": "Prestige Srihari Khoday Centre for Performing Arts",
+  "lat": 12.88791,
+  "lng": 77.56381,
+  "via": "pinned",
+  "address": {
+   "road": "Amruth Nagar Main Road",
+   "suburb": "Anjanapura",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560062"
+  }
+ },
+ "Indiranagar Sangeetha Sabha": {
+  "ref": "way/1282693121",
+  "name": "Indiranagar Sangeetha Sabha",
+  "lat": 12.97244,
+  "lng": 77.64461,
+  "via": "pinned",
+  "address": {
+   "road": "8th Main Road",
+   "neighbourhood": "Old Thippasandra",
+   "suburb": "Indiranagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore East",
+   "postcode": "560008"
+  }
+ },
+ "Sabha, Shivajinagar": {
+  "ref": "way/1376987303",
+  "name": "Sabha",
+  "lat": 12.98342,
+  "lng": 77.61115,
+  "via": "pinned",
+  "address": {
+   "road": "Kamaraj Road",
+   "neighbourhood": "Commercial Street Market",
+   "suburb": "Shivajinagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560042"
+  }
+ },
+ "Bharatiya Vidya Bhavan, Bengaluru": {
+  "ref": "way/782014116",
+  "via": "pinned",
+  "address": {
+   "quarter": "High Grounds",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  },
+  "wikidata": null,
+  "name": "Bharatiya Vidya Bhavan",
+  "lat": 12.98424,
+  "lng": 77.58651
+ },
+ "Alliance Française de Bangalore": {
+  "ref": "way/35277205",
+  "name": "Alliance Francaise",
+  "lat": 12.99138,
+  "lng": 77.59688,
+  "via": "pinned",
+  "address": {
+   "road": "Thimmaiah Road",
+   "neighbourhood": "Kaverappa Layout",
+   "suburb": "Vasanth Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560052"
+  }
+ },
+ "Clay Station": {
+  "ref": "node/4565735791",
+  "via": "pinned",
+  "address": {
+   "road": "1st D Main Road",
+   "neighbourhood": "MCHS Colony",
+   "quarter": "Sector 6",
+   "suburb": "HSR Layout",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560102"
+  },
+  "wikidata": null,
+  "name": "Clay Station",
+  "lat": 12.91607,
+  "lng": 77.6272
+ },
+ "Maati Sona Pottery": {
+  "ref": "node/11250773386",
+  "via": "pinned",
+  "address": {
+   "road": "5th Main Road",
+   "quarter": "Sector 6",
+   "suburb": "HSR Layout",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560102"
+  },
+  "wikidata": null,
+  "name": "Maati Sona Pottery",
+  "lat": 12.91448,
+  "lng": 77.63265
+ },
+ "Rangoli Metro Art Center": {
+  "ref": "way/327534040",
+  "name": "Rangoli Metro Art Center",
+  "lat": 12.97627,
+  "lng": 77.60406,
+  "via": "pinned",
+  "address": {
+   "road": "Rest House Crescent Road",
+   "quarter": "Shanthala Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Bangalore Creative Circus": {
+  "ref": "way/1119221389",
+  "via": "pinned",
+  "address": {
+   "suburb": "Nalwadi Krishnaraja Wadiyar Ward",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560086"
+  },
+  "wikidata": null,
+  "name": "Bangalore Creative Circus",
+  "lat": 13.01382,
+  "lng": 77.54835
+ },
+ "Shoonya Centre for Art and Somatic Practices": {
+  "ref": "way/345924045",
+  "name": "Shoonya - Centre for Art and Somatic Practices",
+  "lat": 12.95956,
+  "lng": 77.58777,
+  "via": "pinned",
+  "address": {
+   "road": "Lalbagh Road",
+   "neighbourhood": "Sudhama Nagara",
+   "suburb": "Dharmaraya Swamy Temple Ward",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560027"
+  }
+ },
+ "NSRCEL, IIM Bangalore": {
+  "ref": "way/587080011",
+  "via": "pinned",
+  "address": {
+   "road": "M Viswesvaraya Road",
+   "neighbourhood": "Vijaya Bank Layout",
+   "suburb": "Vijaya Bank Layout",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560076"
+  },
+  "wikidata": null,
+  "name": "NSRCEL",
+  "lat": 12.89324,
+  "lng": 77.60063
+ },
+ "WeWork Galaxy": {
+  "ref": "node/6569023747",
+  "name": "WeWork Galaxy",
+  "lat": 12.97357,
+  "lng": 77.60876,
+  "via": "pinned",
+  "address": {
+   "road": "Residency Road",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560025"
+  }
+ },
+ "BHIVE Workspace": {
+  "ref": "node/7294283058",
+  "name": "BHIVE Workspace",
+  "lat": 12.91803,
+  "lng": 77.62458,
+  "via": "pinned",
+  "address": {
+   "road": "Outer Ring Road",
+   "quarter": "Sector 6",
+   "suburb": "HSR Layout",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560102"
+  }
+ },
+ "Indiqube Opal": {
+  "ref": "way/331883052",
+  "name": "Indiqube Opal",
+  "lat": 12.97712,
+  "lng": 77.63628,
+  "via": "pinned",
+  "address": {
+   "road": "Indiranagar Double Road",
+   "neighbourhood": "Indiranagar 1st Stage",
+   "suburb": "Indiranagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560038"
+  }
+ },
+ "315 Work Avenue": {
+  "ref": "node/7293804877",
+  "name": "315 Work Avenue",
+  "lat": 12.93338,
+  "lng": 77.61253,
+  "via": "pinned",
+  "address": {
+   "road": "Hosur Road",
+   "suburb": "Lakkasandra",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560095"
+  }
+ },
+ "WeWork Manyata": {
+  "ref": "node/9811266167",
+  "name": "WeWork Manyata",
+  "lat": 13.04266,
+  "lng": 77.61954,
+  "via": "pinned",
+  "address": {
+   "road": "Outer Ring Road",
+   "suburb": "Nagavara",
+   "city_district": "Bengaluru North City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560045"
+  }
+ },
+ "Dragonfly Reads": {
+  "ref": "node/12215951059",
+  "name": "Dragonfly Reads",
+  "lat": 13.12669,
+  "lng": 77.56637,
+  "via": "pinned",
+  "address": {
+   "road": "IVRI Road",
+   "suburb": "Raja Kempegowda Ward",
+   "city_district": "Avalahalli",
+   "village": "Avalahalli",
+   "county": "Yelahanka taluku",
+   "postcode": "560064"
+  }
+ },
+ "Lightroom Bookstore": {
+  "ref": "way/351810509",
+  "name": "Lightroom Bookstore",
+  "lat": 13.00061,
+  "lng": 77.6225,
+  "via": "pinned",
+  "address": {
+   "road": "Lewis Road",
+   "neighbourhood": "Balaji Layout",
+   "quarter": "Cooke Town",
+   "suburb": "Maruthi Seva Nagara",
+   "city_district": "Bengaluru North City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560005"
+  }
+ },
+ "Bangalore International Centre": {
+  "ref": "way/696980296",
+  "via": "pinned",
+  "address": {
+   "road": "3 B Cross Road",
+   "neighbourhood": "ISRO Colony",
+   "suburb": "Agaram",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560007"
+  },
+  "wikidata": null,
+  "name": "Bangalore International Centre - BIC",
+  "lat": 12.96677,
+  "lng": 77.63529
+ },
+ "The Biere Club": {
+  "ref": "node/1835304318",
+  "name": "The Biere Club",
+  "lat": 12.97096,
+  "lng": 77.59756,
+  "via": "pinned",
+  "address": {
+   "road": "Vittal Mallya Road",
+   "neighbourhood": "D'Souza Layout",
+   "quarter": "Shanthala Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Skyye": {
+  "ref": "node/3361712098",
+  "name": "Skyye",
+  "lat": 12.97153,
+  "lng": 77.59639,
+  "via": "pinned",
+  "address": {
+   "road": "Vittal Mallya Road",
+   "neighbourhood": "D'Souza Layout",
+   "quarter": "Shanthala Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Fenny's Lounge & Kitchen": {
+  "ref": "node/5915195085",
+  "name": "Fenny's Lounge & Kitchen",
+  "lat": 12.93519,
+  "lng": 77.61355,
+  "via": "pinned",
+  "address": {
+   "road": "80 Feet Road",
+   "suburb": "Kormangala West",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560095"
+  }
+ },
+ "Padukone-Dravid Centre for Sports Excellence": {
+  "ref": "relation/17982967",
+  "name": "Padukone - Dravid Centre for Sports Excellence",
+  "lat": 13.16802,
+  "lng": 77.59588,
+  "via": "pinned",
+  "address": {
+   "road": "Sonnapanahalli Road",
+   "city_district": "Bettahalasuru",
+   "village": "Betta Halasuru",
+   "county": "Yelahanka taluku",
+   "postcode": "562157"
+  }
+ },
+ "Koramangala Indoor Stadium": {
+  "ref": "way/393815407",
+  "name": "Koramangala Indoor Stadium",
+  "lat": 12.94351,
+  "lng": 77.6228,
+  "via": "pinned",
+  "address": {
+   "road": "National Games Village Road",
+   "neighbourhood": "Rajendranagar",
+   "suburb": "National Games Village",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560095"
+  }
+ },
+ "Bangalore Turf Club": {
+  "ref": "way/37869985",
+  "name": "Bangalore Race Course",
+  "lat": 12.98238,
+  "lng": 77.58094,
+  "via": "pinned",
+  "address": {
+   "road": "Race Course Road",
+   "neighbourhood": "Madhav Nagar",
+   "quarter": "High Grounds",
+   "suburb": "Sampangirama Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560001"
+  }
+ },
+ "Bangalore Football Stadium": {
+  "ref": "way/28448286",
+  "name": "Karnataka State Football Association Stadium",
+  "lat": 12.96888,
+  "lng": 77.61159,
+  "via": "pinned",
+  "address": {
+   "road": "Commissariat Road",
+   "neighbourhood": "Loyola Layout",
+   "quarter": "Ashok Nagar",
+   "suburb": "Ashokanagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560025"
+  },
+  "wikidata": "Q3545234"
+ },
+ "Indian Institute of Science": {
+  "ref": "relation/9676004",
+  "via": "pinned",
+  "address": {
+   "road": "CV Raman Road",
+   "suburb": "Subedarpalya",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560012"
+  },
+  "wikidata": "Q948720",
+  "name": "Indian Institute of Science",
+  "lat": 13.02223,
+  "lng": 77.56718,
+  "commons": "File:Sheeju iisc.jpg"
+ },
+ "IIM Bangalore": {
+  "ref": "way/23003438",
+  "via": "pinned",
+  "address": {
+   "road": "Bannerghatta Road",
+   "suburb": "Vijaya Bank Layout",
+   "city_district": "Bengaluru South City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560076"
+  },
+  "wikidata": "Q46021",
+  "name": "Indian Institute of Management Bangalore",
+  "lat": 12.89558,
+  "lng": 77.60262,
+  "commons": "File:IIM Bangalore Bennarghatta road Main gate.JPG"
+ },
+ "RV College of Engineering": {
+  "ref": "way/55685638",
+  "via": "pinned",
+  "address": {
+   "road": "Global Village Road",
+   "quarter": "Pattanagere",
+   "suburb": "Mylasandra",
+   "city_district": "Bengaluru West City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore South",
+   "postcode": "560059"
+  },
+  "wikidata": "Q7273419",
+  "name": "R. V. College of Engineering",
+  "lat": 12.92322,
+  "lng": 77.50066,
+  "commons": "File:RV College Admin block.JPG"
+ }
+}

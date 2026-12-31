@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Downloads hangout places for a city from OpenStreetMap (Overpass API) into data/places/<city>.jsonl.gz.
+// Cities (centre and radius) come from data/places/cities.json: onboarding a city is one entry there, no code.
 // Polite by design: sequential queries, [timeout:180], retry with backoff, a descriptive User-Agent and a raw response cache
 // under .irl-local/overpass-cache (never committed). Only a whitelist of tags is written, so phone numbers and email addresses
 // never leave this script. The Java importer (app.irlaround.api.places.osm) cleans, scores, caps and upserts the result.
 //
-//   node scripts/import-places-fetch.mjs --city=blr          one launch metro
-//   node scripts/import-places-fetch.mjs --city=all          all eight launch metros, one after another
-//   node scripts/import-places-fetch.mjs --city=goa --lat=15.4909 --lng=73.8278 --radius-km=30     any other city
+//   node scripts/import-places-fetch.mjs --city=blr          one city of cities.json
+//   node scripts/import-places-fetch.mjs --city=all          every city of cities.json, one after another
+//   node scripts/import-places-fetch.mjs --city=goi --lat=15.4909 --lng=73.8278 --radius-km=30     a city not listed yet
 //   options: --out=data/places  --cache=.irl-local/overpass-cache  --refresh  --endpoint=<url>  --pause=3  --allow-partial
 //
 // Data: (c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). See docs/irl/PLACES.md.
@@ -21,33 +22,32 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const USER_AGENT = 'IRLAround-places/1.0 (RichardHenryJames repo)';
 const ATTRIBUTION = '© OpenStreetMap contributors';
 
-// Mirrors irl.cities (V1003, V1005): centre and radius. Other cities are passed with --lat, --lng and --radius-km.
-export const METROS = {
-  blr: { name: 'Bengaluru', lat: 12.9716, lng: 77.5946, radiusKm: 40 },
-  bom: { name: 'Mumbai', lat: 19.076, lng: 72.8777, radiusKm: 45 },
-  del: { name: 'Delhi NCR', lat: 28.6139, lng: 77.209, radiusKm: 60 },
-  hyd: { name: 'Hyderabad', lat: 17.385, lng: 78.4867, radiusKm: 40 },
-  pnq: { name: 'Pune', lat: 18.5204, lng: 73.8567, radiusKm: 35 },
-  maa: { name: 'Chennai', lat: 13.0827, lng: 80.2707, radiusKm: 40 },
-  ccu: { name: 'Kolkata', lat: 22.5726, lng: 88.3639, radiusKm: 40 },
-  amd: { name: 'Ahmedabad', lat: 23.0225, lng: 72.5714, radiusKm: 35 },
-};
+export const CITIES = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'places', 'cities.json'), 'utf8')).cities.map((c) => [c.slug, c]));
 
 // One query per group, so a failure or a timeout only repeats a small part of the work. Every selector requires a name.
 export const GROUPS = {
   restaurants: ['nwr["amenity"="restaurant"]["name"]'],
   cafes: ['nwr["amenity"="cafe"]["name"]'],
-  quick_bites: ['nwr["amenity"~"^(fast_food|food_court|ice_cream)$"]["name"]', 'nwr["shop"~"^(ice_cream|bakery)$"]["name"]'],
+  quick_bites: ['nwr["amenity"~"^(fast_food|food_court|ice_cream)$"]["name"]', 'nwr["shop"~"^(ice_cream|bakery|pastry|confectionery)$"]["name"]'],
   nightlife: ['nwr["amenity"~"^(bar|pub|biergarten|nightclub)$"]["name"]', 'nwr["craft"="brewery"]["name"]'],
   parks: ['nwr["leisure"~"^(park|garden|nature_reserve)$"]["name"]'],
-  outdoors: ['nwr["natural"="beach"]["name"]', 'nwr["tourism"="viewpoint"]["name"]', 'nwr["natural"="water"]["water"~"^(lake|reservoir)$"]["name"]'],
-  culture: ['nwr["tourism"~"^(museum|gallery)$"]["name"]', 'nwr["amenity"~"^(theatre|cinema|arts_centre)$"]["name"]'],
-  heritage: ['nwr["historic"~"^(fort|monument|castle|archaeological_site|memorial)$"]["name"]'],
+  outdoors: ['nwr["natural"~"^(beach|water|waterfall)$"]["name"]', 'nwr["waterway"="waterfall"]["name"]', 'nwr["tourism"="viewpoint"]["name"]',
+    'nwr["boundary"~"^(national_park|protected_area)$"]["name"]'],
+  culture: ['nwr["tourism"~"^(museum|gallery)$"]["name"]', 'nwr["amenity"~"^(theatre|cinema|arts_centre|music_venue)$"]["name"]'],
+  heritage: ['nwr["historic"~"^(fort|monument|castle|archaeological_site|memorial|temple|tomb|ruins|city_gate|stepwell|palace|church|mosque|monastery)$"]["name"]',
+    'nwr["historic"]["name"]["wikidata"]'],
+  // Places of worship only when they are known beyond the neighbourhood (the importer files them as heritage sites).
+  worship: ['nwr["amenity"="place_of_worship"]["name"]["wikidata"]', 'nwr["amenity"="place_of_worship"]["name"]["wikipedia"]',
+    'nwr["amenity"="place_of_worship"]["name"]["historic"]', 'nwr["amenity"="place_of_worship"]["name"]["tourism"="attraction"]'],
   shopping: ['nwr["amenity"="marketplace"]["name"]', 'nwr["shop"="mall"]["name"]'],
-  activities: ['nwr["leisure"~"^(bowling_alley|amusement_arcade|sports_centre|stadium|water_park|miniature_golf|trampoline_park)$"]["name"]'],
+  activities: ['nwr["leisure"~"^(bowling_alley|amusement_arcade|sports_centre|stadium|water_park|miniature_golf|trampoline_park|escape_game|hackerspace)$"]["name"]',
+    'nwr["sport"~"karting|paintball"]["name"]'],
   attractions: ['nwr["tourism"~"^(attraction|zoo|theme_park|aquarium)$"]["name"]'],
   books_cowork: ['nwr["shop"="books"]["name"]', 'nwr["amenity"="coworking_space"]["name"]'],
 };
+
+// Neighbourhood names, so that places without an address can still say where they are.
+export const AREAS = ['node["place"~"^(suburb|quarter|neighbourhood|locality|town|village|hamlet)$"]["name"]'];
 
 // Everything else (phone, mobile, fax, email, contact:*, operator, payment ...) is dropped on purpose.
 const KEEP_TAGS = new Set([
@@ -56,6 +56,7 @@ const KEEP_TAGS = new Set([
   'outdoor_seating', 'wheelchair', 'internet_access', 'reservation', 'microbrewery', 'garden:type', 'description', 'description:en',
   'addr:housenumber', 'addr:housename', 'addr:street', 'addr:suburb', 'addr:neighbourhood', 'addr:locality', 'addr:city',
   'addr:postcode', 'addr:district', 'addr:place', 'disused', 'abandoned', 'demolished', 'razed', 'access',
+  'heritage', 'memorial', 'waterway', 'boundary', 'sport', 'religion', 'theatre:genre',
 ]);
 
 const options = parseArgs(process.argv.slice(2));
@@ -87,7 +88,7 @@ export function buildQuery(selectors, area) {
   const filter = area.bbox
     ? `(${area.bbox.south},${area.bbox.west},${area.bbox.north},${area.bbox.east})`
     : `(around:${area.radiusKm * 1000},${area.lat},${area.lng})`;
-  return `[out:json][timeout:180];\n(\n${selectors.map((s) => `  ${s}${filter};`).join('\n')}\n);\nout center tags;`;
+  return `[out:json][timeout:180];\n(\n${selectors.map((s) => `  ${s}${filter};`).join('\n')}\n);\nout tags bb;`;
 }
 
 function bboxOf(area) {
@@ -168,27 +169,45 @@ async function runGroup(city, group, selectors, area) {
   }
 }
 
-function slim(element) {
+/** A node keeps its point; a way or relation keeps its bounding box and the box centre (Overpass' own definition of "center"). */
+export function slim(element) {
   const tags = {};
   for (const [key, value] of Object.entries(element.tags || {})) if (KEEP_TAGS.has(key)) tags[key] = String(value).slice(0, 300);
   const out = { type: element.type, id: element.id };
   if (element.type === 'node') { out.lat = element.lat; out.lon = element.lon; }
-  else out.center = { lat: element.center.lat, lon: element.center.lon };
+  else {
+    const b = element.bounds;
+    out.center = element.center ?? { lat: round7((b.minlat + b.maxlat) / 2), lon: round7((b.minlon + b.maxlon) / 2) };
+    if (b) out.box = [b.minlat, b.minlon, b.maxlat, b.maxlon];
+  }
   out.n = Object.keys(element.tags || {}).length;
   out.tags = tags;
   return out;
 }
 
+const round7 = (n) => Math.round(n * 1e7) / 1e7;
+const hasPosition = (e) => (e.type === 'node' ? e.lat != null : !!(e.center || e.bounds));
+
+// Only Latin names: the locality is shown in every language.
+function areaLine(element) {
+  const name = element.tags?.['name:en'] ?? element.tags?.name;
+  if (!name || element.lat == null || !/^[\p{Script=Latin}\p{N}\p{P}\s]+$/u.test(name)) return null;
+  return { area: { name: name.slice(0, 80), kind: element.tags.place, lat: element.lat, lon: element.lon } };
+}
+
 async function fetchCity(slug, area) {
   const before = { ...stats };
   const byRef = new Map();
+  let areas = [];
   let groupsDone = 0;
   const failures = [];
-  for (const [group, selectors] of Object.entries(GROUPS)) {
+  for (const [group, selectors] of Object.entries({ ...GROUPS, areas: AREAS })) {
     try {
-      for (const element of await runGroup(slug, group, selectors, area)) {
-        if (element.type === 'node' ? element.lat == null : !element.center) continue;
-        byRef.set(`${element.type}/${element.id}`, slim(element));
+      const found = await runGroup(slug, group, selectors, area);
+      if (group === 'areas') {
+        areas = found.map(areaLine).filter(Boolean).sort((a, b) => a.area.name.localeCompare(b.area.name) || a.area.lat - b.area.lat);
+      } else {
+        for (const element of found) if (hasPosition(element)) byRef.set(`${element.type}/${element.id}`, slim(element));
       }
       groupsDone++;
     } catch (error) {
@@ -203,27 +222,27 @@ async function fetchCity(slug, area) {
   const meta = {
     city: slug, center: { lat: area.lat, lng: area.lng }, radiusKm: area.radiusKm, source: 'OpenStreetMap via the Overpass API',
     attribution: ATTRIBUTION, license: 'ODbL 1.0', endpoint: options.endpoint, fetchedAt: new Date().toISOString(),
-    groups: Object.keys(GROUPS).length, groupsDone, elements: elements.length,
+    groups: Object.keys(GROUPS).length + 1, groupsDone, elements: elements.length, areas: areas.length,
     httpCalls: stats.httpCalls - before.httpCalls, cacheHits: stats.cacheHits - before.cacheHits, retries: stats.retries - before.retries,
     tileSplits: stats.splits - before.splits,
   };
   fs.mkdirSync(options.out, { recursive: true });
-  const lines = [JSON.stringify({ meta }), ...elements.map((e) => JSON.stringify(e))].join('\n') + '\n';
+  const lines = [JSON.stringify({ meta }), ...elements.map((e) => JSON.stringify(e)), ...areas.map((a) => JSON.stringify(a))].join('\n') + '\n';
   const target = path.join(options.out, `${slug}.jsonl.gz`);
   fs.writeFileSync(target, zlib.gzipSync(lines, { level: 9 }));
-  log(`${slug}: wrote ${elements.length} elements to ${path.relative(ROOT, target)} (${(fs.statSync(target).size / 1024).toFixed(0)} KiB), ${meta.httpCalls} HTTP calls, ${meta.cacheHits} cache hits`);
+  log(`${slug}: wrote ${elements.length} elements and ${areas.length} areas to ${path.relative(ROOT, target)} (${(fs.statSync(target).size / 1024).toFixed(0)} KiB), ${meta.httpCalls} HTTP calls, ${meta.cacheHits} cache hits`);
   return meta;
 }
 
 async function main() {
   if (!options.city) throw new Error('Pass --city=<slug|all>');
-  const cities = options.city === 'all' ? Object.keys(METROS) : [options.city];
+  const cities = options.city === 'all' ? Object.keys(CITIES) : [options.city];
   const summary = [];
   for (const slug of cities) {
-    const known = METROS[slug];
+    const known = CITIES[slug];
     const area = { lat: options.lat ?? known?.lat, lng: options.lng ?? known?.lng, radiusKm: options.radiusKm ?? known?.radiusKm };
     if ([area.lat, area.lng, area.radiusKm].some((v) => typeof v !== 'number' || Number.isNaN(v))) {
-      throw new Error(`Unknown city "${slug}": pass --lat, --lng and --radius-km`);
+      throw new Error(`Unknown city "${slug}": add it to data/places/cities.json or pass --lat, --lng and --radius-km`);
     }
     try {
       summary.push(await fetchCity(slug, area));

@@ -1,0 +1,28 @@
+{
+  "countries": {
+    "IN": {
+      "names": { "en": "India", "hi": "भारत" },
+      "currency": "INR",
+      "timezone": "Asia/Kolkata",
+      "languages": ["en", "hi"],
+      "nominatimCode": "in"
+    }
+  },
+  "cities": [
+    { "slug": "blr", "name": "Bengaluru", "nameLocal": "ಬೆಂಗಳೂರು", "country": "IN", "lat": 12.9716, "lng": 77.5946, "radiusKm": 40, "sortOrder": 1, "status": "live", "postcodePrefixes": ["56"] },
+    { "slug": "bom", "name": "Mumbai", "nameLocal": "मुंबई", "country": "IN", "lat": 19.076, "lng": 72.8777, "radiusKm": 45, "sortOrder": 2, "status": "live", "postcodePrefixes": ["40", "41"] },
+    { "slug": "del", "name": "Delhi NCR", "nameLocal": "दिल्ली", "country": "IN", "lat": 28.6139, "lng": 77.209, "radiusKm": 60, "sortOrder": 3, "status": "live", "postcodePrefixes": ["11", "12", "20"] },
+    { "slug": "hyd", "name": "Hyderabad", "nameLocal": "హైదరాబాద్", "country": "IN", "lat": 17.385, "lng": 78.4867, "radiusKm": 40, "sortOrder": 4, "status": "live", "postcodePrefixes": ["50"] },
+    { "slug": "pnq", "name": "Pune", "nameLocal": "पुणे", "country": "IN", "lat": 18.5204, "lng": 73.8567, "radiusKm": 35, "sortOrder": 5, "status": "live", "postcodePrefixes": ["41"] },
+    { "slug": "maa", "name": "Chennai", "nameLocal": "சென்னை", "country": "IN", "lat": 13.0827, "lng": 80.2707, "radiusKm": 40, "sortOrder": 6, "status": "live", "postcodePrefixes": ["60"] },
+    { "slug": "ccu", "name": "Kolkata", "nameLocal": "কলকাতা", "country": "IN", "lat": 22.5726, "lng": 88.3639, "radiusKm": 40, "sortOrder": 7, "status": "live", "postcodePrefixes": ["70"] },
+    { "slug": "amd", "name": "Ahmedabad", "nameLocal": "અમદાવાદ", "country": "IN", "lat": 23.0225, "lng": 72.5714, "radiusKm": 35, "sortOrder": 8, "status": "live", "postcodePrefixes": ["38"] },
+    {
+      "slug": "ixr", "name": "Ranchi", "nameLocal": "राँची", "country": "IN", "lat": 23.3441, "lng": 85.3096, "radiusKm": 40, "sortOrder": 9, "status": "live", "postcodePrefixes": ["83"],
+      "intro": {
+        "en": "Ranchi is a city of waterfalls, lakes and hills: an evening by Kanke Dam, a climb up Pahari Mandir, a weekend at Hundru or Dassam. Pick a place and bring your people.",
+        "hi": "झरनों, झीलों और पहाड़ियों का शहर राँची: काँके डैम की शाम, पहाड़ी मंदिर की चढ़ाई, हुंडरू या दशम फ़ॉल्स का वीकेंड। जगह चुनिए और अपने लोगों को साथ ले चलिए।"
+      }
+    }
+  ]
+}

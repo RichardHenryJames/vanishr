@@ -1,20 +1,20 @@
 # Curated suggestions
 
-These files hold **curated suggestions**: real, public, well-known places and always-accessible spots that are worth a visit in each launch metro
-(Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata, Ahmedabad). They are **not events**:
+These files hold **curated suggestions**: real, public places worth a visit in each city of
+[../places/cities.json](../places/cities.json) that has a curated list. They are **not events**:
 
-* no dates, no prices, no opening hours, no tickets, no promotion, no claims about any business;
+* no dates, no prices, no opening hours, no tickets, no promotion;
 * every row is loaded as `confidence = 'suggestion'` (clients label it "Curated suggestion") and never as a confirmed or demo event;
 * they exist so that a city is never empty on day one, and so that the "I'm going" and hangout flows have a real place to point at.
 
 | File | Content |
 |---|---|
-| `<city>-suggestions.csv` | One file per metro (`blr`, `bom`, `del`, `hyd`, `pnq`, `maa`, `ccu`, `amd`), about 14 rows each |
-| `all-suggestions.csv` | The eight files concatenated (same header, the `city` column tells them apart) |
+| `<city>-suggestions.csv` | One file per city |
+| `all-suggestions.csv` | The city files concatenated (same header, the `city` column tells them apart) |
 | `suggestions.hi.csv` | Hindi descriptions for every row (`city,title,description_hi`), written natively, not translated word for word |
 
 Columns of the English files, in this order:
-`city,title,description,category,venue,address,locality,lat,lng,kind,image_file,attribution,source_note`.
+`city,title,description,category,venue,address,locality,lat,lng,kind,type,image_file,attribution,source_note`.
 The exact rules for every column are in [../../docs/irl/CONTENT.md](../../docs/irl/CONTENT.md) (section "CSV schema").
 
 ## How they are imported
@@ -40,5 +40,7 @@ node verify-curated.mjs   # header, UTF-8, quoting, categories, coordinates and 
 node verify-photos.mjs
 ```
 
-The CSVs are generated from `data/tools/places/<city>.json` (the editable source, English + Hindi text) by `node build-curated.mjs`;
-edit the JSON, then rebuild, never hand-edit the CSVs. Coordinates come from OpenStreetMap Nominatim: **Coordinates © OpenStreetMap contributors (ODbL)**.
+The CSVs are generated from `data/tools/places/<city>.json` (the editable source, English + Hindi text) and the resolved
+coordinates in `data/tools/geocoded/<city>.json` by `node geocode.mjs` then `node build-curated.mjs`;
+edit the JSON, then rebuild, never hand-edit the CSVs. Coordinates come from OpenStreetMap: **Coordinates © OpenStreetMap
+contributors (ODbL)** (a few places OpenStreetMap does not map yet use Wikidata, CC0).

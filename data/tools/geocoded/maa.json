@@ -1,0 +1,1555 @@
+{
+ "Marina Beach": {
+  "ref": "way/22902280",
+  "name": "Marina Beach",
+  "lat": 13.05258,
+  "lng": 80.28484,
+  "via": "dataset",
+  "address": {
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore"
+  },
+  "wikidata": "Q673659",
+  "commons": "File:Kamarajar Salai and Marina Beach.jpg"
+ },
+ "Kapaleeshwarar Temple": {
+  "ref": "relation/21203725",
+  "name": "Kapaleeshwarar Temple",
+  "lat": 13.03344,
+  "lng": 80.26914,
+  "via": "dataset",
+  "address": {
+   "road": "Ponnambalam Vathiyar Street",
+   "suburb": "Mylapore",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600004"
+  },
+  "wikidata": "Q1587164",
+  "commons": "File:MylaporeKapaleeshwararTemple.jpg"
+ },
+ "Fort St. George": {
+  "ref": "way/1178009706",
+  "name": "Fort St. George",
+  "lat": 13.07968,
+  "lng": 80.28494,
+  "via": "dataset",
+  "address": {
+   "road": "Rajaji Salai",
+   "neighbourhood": "Ward 60",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "600009"
+  },
+  "wikidata": "Q1438739",
+  "commons": "File:Fort St. George, Chennai 2.jpg"
+ },
+ "San Thome Basilica": {
+  "ref": "way/1115403900",
+  "name": "St. Thomas Cathedral Basilica",
+  "lat": 13.03359,
+  "lng": 80.27778,
+  "via": "pinned",
+  "address": {
+   "road": "Rosary Church Road",
+   "neighbourhood": "Santhome",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600004"
+  },
+  "wikidata": "Q733577",
+  "commons": "File:Santhome Basilica.jpg"
+ },
+ "Government Museum, Chennai": {
+  "ref": "way/1126975457",
+  "name": "Chennai Government Museum",
+  "lat": 13.07128,
+  "lng": 80.25675,
+  "via": "dataset",
+  "address": {
+   "road": "Pantheon Road",
+   "neighbourhood": "Ward 61",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "600008"
+  },
+  "wikidata": "Q3536763",
+  "commons": "File:Madras museum theatre in October 2007.jpg"
+ },
+ "Elliot's Beach": {
+  "ref": "relation/14304132",
+  "name": "Elliots Beach",
+  "lat": 12.99789,
+  "lng": 80.27303,
+  "via": "dataset",
+  "address": {
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery"
+  },
+  "wikidata": "Q4455449",
+  "commons": "File:Elliots Beach at Besant Nagar, Chennai.JPG"
+ },
+ "Valluvar Kottam": {
+  "ref": "way/209535268",
+  "name": "Valluvar Kottam",
+  "lat": 13.05411,
+  "lng": 80.24177,
+  "via": "dataset",
+  "address": {
+   "road": "Valluvar Kottam High Road",
+   "neighbourhood": "Tirumurthy Nagar",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600034"
+  },
+  "wikidata": "Q2509435",
+  "commons": "File:Valluvar Kottam Edit1.JPG"
+ },
+ "Chennai Central Railway Station": {
+  "ref": "node/2481969291",
+  "via": "pinned",
+  "address": {
+   "road": "pathway",
+   "neighbourhood": "Evening Bazaar",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "524344"
+  },
+  "name": "Puratchi Thalaivar Dr. M. G. Ramachandran Central",
+  "lat": 13.08242,
+  "lng": 80.27596,
+  "wikidata": "Q257382",
+  "commons": "File:Chennai Central D.jpg"
+ },
+ "Madras High Court": {
+  "ref": "way/1104067952",
+  "name": "Madras High Court Museum",
+  "lat": 13.08611,
+  "lng": 80.28659,
+  "via": "dataset",
+  "address": {
+   "road": "North Fort Road",
+   "neighbourhood": "Parrys Corner",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "524344"
+  }
+ },
+ "Guindy National Park": {
+  "ref": "way/25006292",
+  "name": "Guindy National Park",
+  "lat": 12.99922,
+  "lng": 80.22803,
+  "via": "dataset",
+  "address": {
+   "city": "Chennai",
+   "county": "Guindy"
+  },
+  "wikidata": "Q648548",
+  "commons": "File:Guindy national park.jpg"
+ },
+ "Semmozhi Poonga": {
+  "ref": "way/25808365",
+  "name": "Semmozhi Poonga",
+  "lat": 13.05064,
+  "lng": 80.25154,
+  "via": "dataset",
+  "address": {
+   "neighbourhood": "Ward 118",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600086"
+  },
+  "wikidata": "Q12068695",
+  "commons": "File:Semmozhi poonga.jpg"
+ },
+ "Shore Temple, Mahabalipuram": {
+  "ref": "way/390473765",
+  "name": "Shore Temple Complex, Mahabalipuram",
+  "lat": 12.61662,
+  "lng": 80.19916,
+  "via": "nominatim",
+  "address": {
+   "road": "Othavadai Cross Street",
+   "city": "Chennai Metropolitan Area",
+   "town": "Mahabalipuram",
+   "county": "Tirukalukundram",
+   "postcode": "603104"
+  },
+  "wikidata": "Q1144279",
+  "commons": "File:Mamallapuram.jpg"
+ },
+ "Pulicat Lake Bird Sanctuary": {
+  "ref": "node/322481124",
+  "name": "Pulicat",
+  "lat": 13.41766,
+  "lng": 80.31667,
+  "via": "nominatim",
+  "address": {
+   "city": "Chennai Metropolitan Area",
+   "town": "Pulicat",
+   "county": "Ponneri",
+   "postcode": "601205"
+  },
+  "wikidata": "Q2117793",
+  "commons": "File:Pulicat Name Board.jpg"
+ },
+ "Vedanthangal Bird Sanctuary": {
+  "ref": "way/279532243",
+  "name": "Vedanthangal WLS",
+  "lat": 12.54586,
+  "lng": 79.85584,
+  "via": "nominatim",
+  "address": {
+   "village": "Vedanthangal",
+   "county": "Maduranthakam"
+  },
+  "wikidata": "Q2253205",
+  "commons": "File:Vedanthangal Lake.JPG"
+ },
+ "Parthasarathy Temple": {
+  "ref": "way/1080608337",
+  "name": "Sri Parthasarathy Koil",
+  "lat": 13.05398,
+  "lng": 80.27645,
+  "via": "pinned",
+  "address": {
+   "road": "North Mada Street",
+   "neighbourhood": "Mattankuppam",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600005"
+  },
+  "wikidata": "Q3522649",
+  "commons": "File:Parthasarathy Temple 1851, Madras 2.jpg"
+ },
+ "Ashtalakshmi Temple": {
+  "ref": "way/29047216",
+  "name": "Ashtalakshmi Temple",
+  "lat": 12.99253,
+  "lng": 80.27036,
+  "via": "dataset",
+  "address": {
+   "road": "Beach Road",
+   "neighbourhood": "Kalakshetra Colony",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery",
+   "postcode": "600090"
+  },
+  "wikidata": "Q4805940",
+  "commons": "File:Ashtalakshmi temple 2.jpg"
+ },
+ "Vadapalani Andavar Temple": {
+  "ref": "relation/21203750",
+  "name": "Vadapalani Murugan Temple",
+  "lat": 13.05297,
+  "lng": 80.21391,
+  "via": "dataset",
+  "address": {
+   "road": "West Mada Street",
+   "neighbourhood": "Ward 130",
+   "suburb": "Zone 10 Kodambakkam",
+   "city": "Chennai",
+   "postcode": "600026"
+  },
+  "wikidata": "Q16902435",
+  "commons": "File:Vadapalani Temple 2.JPG"
+ },
+ "Thousand Lights Mosque": {
+  "ref": "way/217662069",
+  "name": "Thousand Lights Mosque",
+  "lat": 13.05509,
+  "lng": 80.2551,
+  "via": "dataset",
+  "address": {
+   "road": "Anna Salai (Mount Road)",
+   "neighbourhood": "Ward 111",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "postcode": "600086"
+  },
+  "wikidata": "Q3535254",
+  "commons": "File:Thousand Lights Mosque (6708375421).jpg"
+ },
+ "St. Thomas Mount": {
+  "ref": "way/353687583",
+  "name": "St. Thomas Mount",
+  "lat": 13.00511,
+  "lng": 80.19354,
+  "via": "dataset",
+  "address": {
+   "road": "3rd Street",
+   "suburb": "St. Thomas Mount Cantonment",
+   "city_district": "St. Thomas Mount Cantonment",
+   "city": "Chennai Metropolitan Area",
+   "county": "Alandur",
+   "postcode": "600016"
+  },
+  "wikidata": "Q217341",
+  "commons": "File:Aerial SE St Thomas Mount Chennai Jul25 R16 07931.jpg"
+ },
+ "Little Mount": {
+  "ref": "way/214598744",
+  "name": "Little Mount Church",
+  "lat": 13.01625,
+  "lng": 80.22711,
+  "via": "nominatim",
+  "address": {
+   "road": "LDG Road",
+   "neighbourhood": "Jothiammal Nagar",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600015"
+  },
+  "wikidata": null
+ },
+ "Madras War Cemetery": {
+  "ref": "way/32426899",
+  "name": "Madras War Cemetery",
+  "lat": 13.0143,
+  "lng": 80.1944,
+  "via": "nominatim",
+  "address": {
+   "neighbourhood": "Ward 158",
+   "suburb": "St. Thomas Mount Cantonment",
+   "city_district": "St.Thomas Mount-Pallavaram Cantonment Board",
+   "city": "Chennai Metropolitan Area",
+   "county": "Alandur",
+   "postcode": "600016"
+  },
+  "wikidata": "Q6728534",
+  "commons": "File:War Memorial Madras.jpg"
+ },
+ "Vivekananda House": {
+  "ref": "way/211772507",
+  "name": "Vivekanandar Illam",
+  "lat": 13.04957,
+  "lng": 80.28027,
+  "via": "dataset",
+  "address": {
+   "road": "Kamarajar Promenade",
+   "neighbourhood": "Mattankuppam",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600005"
+  },
+  "wikidata": "Q3350092",
+  "commons": "File:Vivekanandar Illam.jpg"
+ },
+ "Birla Planetarium, Chennai": {
+  "ref": "way/35015788",
+  "name": "Periyar Science and Technology Centre",
+  "lat": 13.01274,
+  "lng": 80.24278,
+  "via": "dataset",
+  "address": {
+   "road": "Perumal Koil Street",
+   "neighbourhood": "Varadapuram",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600085"
+  }
+ },
+ "DakshinaChitra": {
+  "ref": "relation/19819994",
+  "name": "Dakshin Chitra",
+  "lat": 12.82301,
+  "lng": 80.24205,
+  "via": "pinned",
+  "address": {
+   "road": "Kalaignar Convention Centre road",
+   "suburb": "Kazhipattur",
+   "city": "Chennai Metropolitan Area",
+   "town": "Kelambakkam",
+   "county": "Thiruporur",
+   "postcode": "603112"
+  },
+  "wikidata": "Q5210095"
+ },
+ "Cholamandal Artists' Village": {
+  "ref": "node/3936307622",
+  "name": "Cholamandal Artists' Village",
+  "lat": 12.92291,
+  "lng": 80.25173,
+  "via": "dataset",
+  "address": {
+   "road": "East Coast Road",
+   "neighbourhood": "Ward 196",
+   "suburb": "Zone 15 Sholinganallur",
+   "city": "Chennai",
+   "county": "Sholinganallur",
+   "postcode": "600115"
+  },
+  "wikidata": "Q5104278"
+ },
+ "Kalakshetra Foundation": {
+  "ref": "node/4305466961",
+  "name": "Kalakshetra Foundation",
+  "lat": 12.98857,
+  "lng": 80.26243,
+  "via": "dataset",
+  "address": {
+   "road": "Anna Street",
+   "neighbourhood": "Sriram Nagar",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery",
+   "postcode": "600041"
+  }
+ },
+ "The Music Academy": {
+  "ref": "way/156248599",
+  "name": "Music Academy",
+  "lat": 13.0459,
+  "lng": 80.25974,
+  "via": "dataset",
+  "address": {
+   "road": "TTK Road",
+   "neighbourhood": "CIT Colony",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600086"
+  },
+  "wikidata": "Q10981461",
+  "commons": "File:Madras Music Academy.jpg"
+ },
+ "Narada Gana Sabha": {
+  "ref": "way/156241245",
+  "name": "Narada Gana Sabha",
+  "lat": 13.04154,
+  "lng": 80.25826,
+  "via": "dataset",
+  "address": {
+   "road": "TTK Road",
+   "neighbourhood": "CIT Colony",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600086"
+  }
+ },
+ "Anna Centenary Library": {
+  "ref": "way/1128434720",
+  "name": "Anna Centenary Library",
+  "lat": 13.01703,
+  "lng": 80.23978,
+  "via": "nominatim",
+  "address": {
+   "road": "Gandhi Mandapam Road",
+   "neighbourhood": "Ward 171",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600085"
+  },
+  "wikidata": null
+ },
+ "Higginbothams": {
+  "ref": "way/931353321",
+  "name": "Higginbotham's",
+  "lat": 13.06526,
+  "lng": 80.26642,
+  "via": "dataset",
+  "address": {
+   "road": "Anna Salai (Mount Road)",
+   "neighbourhood": "Ward 63",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "600002"
+  }
+ },
+ "Theosophical Society Gardens": {
+  "ref": "way/28281733",
+  "name": "Theosophical Society",
+  "lat": 13.00758,
+  "lng": 80.27088,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery"
+  },
+  "wikidata": "Q17070077"
+ },
+ "Tholkappia Poonga (Adyar Eco Park)": {
+  "ref": "way/32256323",
+  "name": "Tholkappiar Ecological Park",
+  "lat": 13.02194,
+  "lng": 80.26828,
+  "via": "pinned",
+  "address": {
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Mylapore"
+  },
+  "wikidata": "Q7786692",
+  "commons": "File:Adyar Poonga front.jpg"
+ },
+ "Anna Nagar Tower Park": {
+  "ref": "way/24240071",
+  "name": "Anna Nagar Tower Park",
+  "lat": 13.08661,
+  "lng": 80.21426,
+  "via": "dataset",
+  "address": {
+   "neighbourhood": "Ward 100",
+   "suburb": "Zone 8 Anna Nagar",
+   "city": "Chennai"
+  },
+  "wikidata": "Q4767371",
+  "commons": "File:Annanagar Tower.jpg"
+ },
+ "Nageswara Rao Park": {
+  "ref": "way/23929748",
+  "name": "Nageswara Rao Park",
+  "lat": 13.03659,
+  "lng": 80.26339,
+  "via": "dataset",
+  "address": {
+   "neighbourhood": "Ward 123",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore"
+  },
+  "wikidata": "Q6958785"
+ },
+ "Chetpet Eco Park": {
+  "ref": "way/657856747",
+  "name": "Chetpat Eco Park",
+  "lat": 13.07562,
+  "lng": 80.24247,
+  "via": "pinned",
+  "address": {
+   "neighbourhood": "Ward 104",
+   "suburb": "Zone 8 Anna Nagar",
+   "city": "Chennai",
+   "postcode": "600010"
+  }
+ },
+ "Vandalur Zoo": {
+  "ref": "node/1709866479",
+  "name": "Vandalur Zoo",
+  "lat": 12.88007,
+  "lng": 80.08235,
+  "via": "dataset",
+  "address": {
+   "road": "Enter",
+   "suburb": "Kilambakkam",
+   "city": "Chennai Metropolitan Area",
+   "town": "Guduvancheri",
+   "county": "Vandalur",
+   "postcode": "603210"
+  },
+  "wikidata": "Q647587",
+  "commons": "File:VandalurZoo 18Aug2012 Aviary Walkway5.JPG"
+ },
+ "Madras Crocodile Bank": {
+  "ref": "way/224684383",
+  "name": "Crocodile Bank",
+  "lat": 12.74291,
+  "lng": 80.23988,
+  "via": "pinned",
+  "address": {
+   "road": "East Coast Road (Thiruvanmiyur - Mahabalipuram - Marakkanam - Pondicherry Road)",
+   "city": "Chennai Metropolitan Area",
+   "village": "Vadanemmeli",
+   "county": "Thiruporur",
+   "postcode": "603104"
+  },
+  "wikidata": "Q3043083",
+  "commons": "File:Madras crocologo.png"
+ },
+ "Muttukadu Boat House": {
+  "ref": "way/1486899960",
+  "name": "Muttukadu Boat House",
+  "lat": 12.80632,
+  "lng": 80.24222,
+  "via": "dataset",
+  "address": {
+   "road": "East Coast Road",
+   "neighbourhood": "Ward 199",
+   "suburb": "Zone 15 Sholinganallur",
+   "city": "Chennai Metropolitan Area",
+   "village": "Kovalam",
+   "county": "Thiruporur",
+   "postcode": "603112"
+  }
+ },
+ "Kovalam Beach": {
+  "ref": "relation/1819656",
+  "name": "Covelong Beach",
+  "lat": 12.79043,
+  "lng": 80.25162,
+  "via": "dataset",
+  "address": {
+   "suburb": "Kazhipattur",
+   "city": "Chennai Metropolitan Area",
+   "village": "Kovalam",
+   "county": "Thiruporur"
+  }
+ },
+ "Thiruvanmiyur Beach": {
+  "ref": "way/55570319",
+  "name": "Valmiki Nagar Beach",
+  "lat": 12.97898,
+  "lng": 80.26765,
+  "via": "pinned",
+  "address": {
+   "neighbourhood": "Ward 182",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery"
+  }
+ },
+ "Pancha Rathas, Mahabalipuram": {
+  "ref": "way/103082949",
+  "name": "Five Rathas",
+  "lat": 12.60895,
+  "lng": 80.18959,
+  "via": "nominatim",
+  "address": {
+   "road": "Five Rathas Road",
+   "city": "Chennai Metropolitan Area",
+   "village": "Venpurushanattam",
+   "county": "Tirukalukundram",
+   "postcode": "603104"
+  },
+  "wikidata": "Q2445615",
+  "commons": "File:CinqRathaGeneral (7).jpg"
+ },
+ "Arjuna's Penance": {
+  "ref": "node/353978523",
+  "name": "Arjuna's Penance",
+  "lat": 12.61791,
+  "lng": 80.1927,
+  "via": "nominatim",
+  "address": {
+   "road": "West Raja Street",
+   "city": "Chennai Metropolitan Area",
+   "town": "Mahabalipuram",
+   "county": "Tirukalukundram",
+   "postcode": "603104"
+  },
+  "wikidata": "Q1753664",
+  "commons": "File:Descent of the Ganges 01.jpg"
+ },
+ "Tiger Cave": {
+  "ref": "way/123059911",
+  "name": "Tiger Cave",
+  "lat": 12.65708,
+  "lng": 80.20936,
+  "via": "nominatim",
+  "address": {
+   "road": "East Coast Road (Thiruvanmiyur - Mahabalipuram - Marakkanam - Pondicherry Road)",
+   "city": "Chennai Metropolitan Area",
+   "village": "Pattipulam",
+   "county": "Thiruporur",
+   "postcode": "603104"
+  },
+  "wikidata": "Q4991977",
+  "commons": "File:Tiger-Headed Rock Cut Temple (2).jpg"
+ },
+ "Kailasanathar Temple, Kanchipuram": {
+  "ref": "wikidata/Q2728976",
+  "name": "Kailasanathar Temple, Kanchipuram",
+  "lat": 12.84231,
+  "lng": 79.68968,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q2728976",
+  "commons": "File:7th century Sri Kailashnathar Temple Kanchipuram Tamil Nadu India 01 (13).jpg"
+ },
+ "Pondy Bazaar": {
+  "ref": "node/14509161894",
+  "name": "Pondy Bazaar",
+  "lat": 13.04085,
+  "lng": 80.23892,
+  "via": "nominatim",
+  "address": {
+   "neighbourhood": "Pondy Bazaar",
+   "suburb": "Zone 10 Kodambakkam",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600017"
+  },
+  "wikidata": "Q7227753",
+  "commons": "File:Soundarapandian Nadar.jpg"
+ },
+ "Ranganathan Street": {
+  "ref": "way/209535291",
+  "name": "Ranganathan Street",
+  "lat": 13.03753,
+  "lng": 80.22971,
+  "via": "nominatim",
+  "address": {
+   "neighbourhood": "Ward 136",
+   "suburb": "Zone 10 Kodambakkam",
+   "city": "Chennai",
+   "county": "Guindy"
+  },
+  "wikidata": "Q11461692",
+  "commons": "File:TNagar Ranganathan Street.JPG"
+ },
+ "Sowcarpet": {
+  "ref": "way/1535797104",
+  "name": "Mint Street",
+  "lat": 13.09553,
+  "lng": 80.27986,
+  "via": "nominatim",
+  "address": {
+   "road": "Mint Street",
+   "neighbourhood": "Ward 55",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "600079"
+  },
+  "wikidata": null
+ },
+ "Koyambedu Flower Market": {
+  "ref": "way/30835037",
+  "name": "Koyambedu Flower Market",
+  "lat": 13.06774,
+  "lng": 80.1989,
+  "via": "dataset",
+  "address": {
+   "road": "Kaliamman Koil Street",
+   "neighbourhood": "Ward 127",
+   "suburb": "Zone 10 Kodambakkam",
+   "city": "Chennai",
+   "postcode": "600107"
+  }
+ },
+ "Express Avenue": {
+  "ref": "way/154030370",
+  "name": "Express Avenue Mall",
+  "lat": 13.05865,
+  "lng": 80.26419,
+  "via": "dataset",
+  "address": {
+   "road": "Whites Road",
+   "suburb": "Royapettah",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600014"
+  },
+  "wikidata": "Q5421659",
+  "commons": "File:Express Avenue, Chennai 1.JPG"
+ },
+ "Phoenix Marketcity, Chennai": {
+  "ref": "relation/15321422",
+  "name": "Phoenix Marketcity Chennai",
+  "lat": 12.99153,
+  "lng": 80.21668,
+  "via": "dataset",
+  "address": {
+   "road": "Velachery Main Road",
+   "neighbourhood": "Ward 174",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery",
+   "postcode": "600042"
+  }
+ },
+ "VR Chennai": {
+  "ref": "way/634144271",
+  "name": "VR Mall Chennai",
+  "lat": 13.08108,
+  "lng": 80.19659,
+  "via": "dataset",
+  "address": {
+   "road": "Metrozone Driveway",
+   "neighbourhood": "Ward 90",
+   "city": "Chennai",
+   "town": "Zone 7 Ambattur",
+   "postcode": "600040"
+  },
+  "wikidata": "Q56064045",
+  "commons": "File:Climate Awareness Exhibition, VR Chennai.jpg"
+ },
+ "Nexus Vijaya Mall": {
+  "ref": "way/355637768",
+  "name": "Nexus Vijaya Mall",
+  "lat": 13.05084,
+  "lng": 80.20958,
+  "via": "pinned",
+  "address": {
+   "road": "Arcot Road",
+   "neighbourhood": "Velayudam Colony",
+   "suburb": "Zone 10 Kodambakkam",
+   "city": "Chennai",
+   "county": "Mambalam",
+   "postcode": "600026"
+  }
+ },
+ "Sathyam Cinemas": {
+  "ref": "way/154030371",
+  "name": "Sathyam Cinemas",
+  "lat": 13.0554,
+  "lng": 80.25819,
+  "via": "dataset",
+  "address": {
+   "road": "Sathyam Cinemas pathway",
+   "neighbourhood": "Ward 115",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600014"
+  }
+ },
+ "Rohini Silver Screens": {
+  "ref": "way/219516141",
+  "name": "Rohini Silver Screens",
+  "lat": 13.07579,
+  "lng": 80.19586,
+  "via": "dataset",
+  "address": {
+   "road": "EVR Periyar Salai",
+   "neighbourhood": "Ward 93",
+   "city": "Chennai",
+   "town": "Zone 7 Ambattur",
+   "postcode": "600105"
+  }
+ },
+ "MA Chidambaram Stadium": {
+  "ref": "relation/60961",
+  "name": "MA Chidambaram Stadium",
+  "lat": 13.06279,
+  "lng": 80.27925,
+  "via": "dataset",
+  "address": {
+   "road": "Victoria Hostel Road",
+   "neighbourhood": "Navalar Nagar",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600005"
+  },
+  "wikidata": "Q1188061",
+  "commons": "File:MA Chidambaram Stadium In the Night during a CSK Game.jpg"
+ },
+ "Jawaharlal Nehru Stadium, Chennai": {
+  "ref": "way/1241304916",
+  "name": "Jawaharlal Nehru Stadium",
+  "lat": 13.08554,
+  "lng": 80.27167,
+  "via": "dataset",
+  "address": {
+   "road": "Peoples Park Road",
+   "neighbourhood": "Periamet",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "600012"
+  }
+ },
+ "VGP Universal Kingdom": {
+  "ref": "way/35458852",
+  "name": "VGP Universal Kingdom",
+  "lat": 12.91388,
+  "lng": 80.25323,
+  "via": "dataset",
+  "address": {
+   "road": "Rajaratnam Avenue",
+   "neighbourhood": "Ward 196",
+   "suburb": "Zone 15 Sholinganallur",
+   "city": "Chennai",
+   "county": "Sholinganallur",
+   "postcode": "600115"
+  },
+  "wikidata": "Q7906908"
+ },
+ "MGM Dizzee World": {
+  "ref": "way/35459480",
+  "name": "MGM Dizzee World",
+  "lat": 12.82562,
+  "lng": 80.24401,
+  "via": "dataset",
+  "address": {
+   "road": "East Coast Road",
+   "suburb": "Kazhipattur",
+   "city": "Chennai Metropolitan Area",
+   "town": "Kelambakkam",
+   "county": "Thiruporur",
+   "postcode": "600112"
+  },
+  "wikidata": "Q6715732",
+  "commons": "File:MGM Dizzee World.jpg"
+ },
+ "Wonderla Chennai": {
+  "ref": "way/1498226027",
+  "name": "Wonderla Amusement Park, Chennai",
+  "lat": 12.74254,
+  "lng": 80.17384,
+  "via": "pinned",
+  "address": {
+   "road": "Mambakkam - Thiruporur Road",
+   "city": "Chennai Metropolitan Area",
+   "village": "Illalūr",
+   "county": "Thiruporur",
+   "postcode": "603110"
+  }
+ },
+ "Ratna Cafe": {
+  "ref": "node/11229984135",
+  "name": "Ratna cafe",
+  "lat": 13.00795,
+  "lng": 80.2594,
+  "via": "dataset",
+  "address": {
+   "road": "Sardar Patel Road",
+   "neighbourhood": "Arunachalapuram",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery",
+   "postcode": "600020"
+  }
+ },
+ "Murugan Idli Shop": {
+  "ref": "way/256543555",
+  "name": "Murugan Idli Shop",
+  "lat": 12.98252,
+  "lng": 80.18821,
+  "via": "dataset",
+  "address": {
+   "road": "Nanganallur 4th Main Road",
+   "neighbourhood": "Ward 167",
+   "city": "Chennai",
+   "town": "Zone 12 Alandur",
+   "county": "Alandur",
+   "postcode": "600061"
+  }
+ },
+ "Rayar's Mess": {
+  "ref": "node/14014915912",
+  "name": "Rayar Mess",
+  "lat": 12.93776,
+  "lng": 80.13433,
+  "via": "dataset",
+  "address": {
+   "road": "Chitlapakkam 2nd Main Road",
+   "suburb": "Chitlapakkam",
+   "city": "Tambaram",
+   "county": "Tambaram",
+   "postcode": "600064"
+  }
+ },
+ "Buhari Hotel": {
+  "ref": "node/6297565846",
+  "name": "Buhari Hotel",
+  "lat": 13.04735,
+  "lng": 80.24476,
+  "via": "pinned",
+  "address": {
+   "road": "Gopathi Narayanaswami Road",
+   "neighbourhood": "Lakshmi Colony",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600017"
+  }
+ },
+ "Nair Mess": {
+  "ref": "node/6313597985",
+  "name": "Nair Mess",
+  "lat": 13.06454,
+  "lng": 80.27754,
+  "via": "nominatim",
+  "address": {
+   "road": "KMS Street",
+   "neighbourhood": "Navalar Nagar",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600005"
+  },
+  "wikidata": null
+ },
+ "Writer's Cafe": {
+  "ref": "node/11617872869",
+  "name": "Writer's Cafe",
+  "lat": 13.05429,
+  "lng": 80.25739,
+  "via": "dataset",
+  "address": {
+   "road": "Peters Road",
+   "neighbourhood": "Ganapathy Colony",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600086"
+  }
+ },
+ "Amethyst": {
+  "ref": "node/1875969687",
+  "name": "Amethyst",
+  "lat": 13.05733,
+  "lng": 80.25975,
+  "via": "dataset",
+  "address": {
+   "road": "Whites Road",
+   "neighbourhood": "Ward 115",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600014"
+  }
+ },
+ "Grand Sweets and Snacks": {
+  "ref": "node/14501257939",
+  "name": "The Grand sweets",
+  "lat": 13.02708,
+  "lng": 80.26107,
+  "via": "dataset",
+  "address": {
+   "road": "Venkatakrishna Road",
+   "neighbourhood": "Jeth Nagar",
+   "suburb": "Mandaveli",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600028"
+  }
+ },
+ "Jannal Kadai": {
+  "ref": "node/13839750877",
+  "name": "Jannal Kadai",
+  "lat": 13.03288,
+  "lng": 80.27007,
+  "via": "dataset",
+  "address": {
+   "road": "Ponnambalam Vathiyar Street",
+   "suburb": "Mylapore",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600004"
+  }
+ },
+ "Bike and Barrel": {
+  "ref": "node/334111434",
+  "name": "Bike & Barrels",
+  "lat": 13.0403,
+  "lng": 80.24378,
+  "via": "dataset",
+  "address": {
+   "road": "Sir Thyagaraya Road",
+   "neighbourhood": "Pondy Bazaar",
+   "suburb": "Zone 10 Kodambakkam",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600017"
+  }
+ },
+ "Pasha": {
+  "ref": "node/378688598",
+  "name": "Pasha",
+  "lat": 13.05292,
+  "lng": 80.24995,
+  "via": "dataset",
+  "address": {
+   "road": "Uttamar Gandhi Salai (Nungambakkam High Road)",
+   "neighbourhood": "Ward 113",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600086"
+  }
+ },
+ "Kamaraj Arangam": {
+  "ref": "node/308301823",
+  "name": "Kamaraj Arangam",
+  "lat": 13.04905,
+  "lng": 80.24833,
+  "via": "pinned",
+  "address": {
+   "road": "Mayor Sundar Rao Street",
+   "neighbourhood": "Ward 117",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600086"
+  }
+ },
+ "Vani Mahal": {
+  "ref": "way/218144536",
+  "name": "Vani Mahal",
+  "lat": 13.04456,
+  "lng": 80.24019,
+  "via": "pinned",
+  "address": {
+   "road": "Dr Nair Road",
+   "neighbourhood": "Pondy Bazaar",
+   "suburb": "Zone 10 Kodambakkam",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600017"
+  }
+ },
+ "Sri Krishna Gana Sabha": {
+  "ref": "node/339327873",
+  "name": "Sri Krishna Gana Sabha - Auditorium",
+  "lat": 13.04322,
+  "lng": 80.23042,
+  "via": "pinned",
+  "address": {
+   "road": "Maharajapuram Santhanam Salai",
+   "neighbourhood": "Ward 136",
+   "suburb": "Zone 10 Kodambakkam",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600017"
+  }
+ },
+ "Mylapore Fine Arts Club": {
+  "ref": "way/209413521",
+  "name": "Mylapore Fine Arts",
+  "lat": 13.03929,
+  "lng": 80.26258,
+  "via": "pinned",
+  "address": {
+   "road": "Musiri Subramanium Road",
+   "neighbourhood": "CIT Colony",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600018"
+  }
+ },
+ "Raja Annamalai Hall": {
+  "ref": "way/217637689",
+  "name": "Raja Annamalai Hall",
+  "lat": 13.08588,
+  "lng": 80.28409,
+  "via": "pinned",
+  "address": {
+   "road": "Esplanade",
+   "neighbourhood": "Ward 59",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "600104"
+  }
+ },
+ "Alliance Française of Madras": {
+  "ref": "node/370317596",
+  "name": "Alliance Française",
+  "lat": 13.06693,
+  "lng": 80.24573,
+  "via": "pinned",
+  "address": {
+   "road": "College Road",
+   "neighbourhood": "Ward 111",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "postcode": "600034"
+  }
+ },
+ "Rasika Ranjani Sabha": {
+  "ref": "way/217668977",
+  "name": "Rasika Ranjani Sabha",
+  "lat": 13.03259,
+  "lng": 80.27158,
+  "via": "pinned",
+  "address": {
+   "road": "Sundareswarar Street",
+   "neighbourhood": "Santhome",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600028"
+  }
+ },
+ "SPACES": {
+  "ref": "way/1424951155",
+  "via": "pinned",
+  "address": {
+   "road": "Elliot's Beach Promenade",
+   "neighbourhood": "Urur Kuppam",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery",
+   "postcode": "600090"
+  },
+  "wikidata": null,
+  "name": "SPACES",
+  "lat": 13.00245,
+  "lng": 80.2717
+ },
+ "Goethe-Institut Chennai": {
+  "ref": "node/5656023944",
+  "via": "pinned",
+  "address": {
+   "road": "Rutland Gate 5th Street",
+   "neighbourhood": "Ward 111",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "postcode": "600006"
+  },
+  "wikidata": null,
+  "name": "Goethe-Institut Indien",
+  "lat": 13.06013,
+  "lng": 80.25148
+ },
+ "CP Arts Centre": {
+  "ref": "node/248643771",
+  "name": "CP Arts Centre",
+  "lat": 13.03793,
+  "lng": 80.25588,
+  "via": "pinned",
+  "address": {
+   "road": "Eldams Road",
+   "neighbourhood": "Venus Colony",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600018"
+  }
+ },
+ "Kala Kendra Temple of Arts": {
+  "ref": "node/14045621299",
+  "name": "Kala Kendra Temple of Arts",
+  "lat": 12.98944,
+  "lng": 80.21438,
+  "via": "pinned",
+  "address": {
+   "road": "TNHB Colony 7th Street",
+   "neighbourhood": "TNHB Colony",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery",
+   "postcode": "600042"
+  }
+ },
+ "Mc Phils Art Center": {
+  "ref": "way/1019657137",
+  "name": "Mc Phils Art Center",
+  "lat": 12.9193,
+  "lng": 80.12179,
+  "via": "pinned",
+  "address": {
+   "road": "Major Mukund Varadharajan Salai",
+   "neighbourhood": "IOB Colony",
+   "suburb": "East Tambaram",
+   "city": "Tambaram",
+   "county": "Tambaram",
+   "postcode": "600073"
+  }
+ },
+ "IIT Madras Research Park": {
+  "ref": "way/626273795",
+  "via": "pinned",
+  "address": {
+   "road": "IITM RP Kanagam Gate",
+   "neighbourhood": "Ward 180",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery",
+   "postcode": "600013"
+  },
+  "wikidata": null,
+  "name": "YesPanchi Tech Services Pvt Ltd.",
+  "lat": 12.99082,
+  "lng": 80.24348
+ },
+ "Workafella Teynampet": {
+  "ref": "way/211889963",
+  "via": "pinned",
+  "address": {
+   "road": "Anna Salai (Mount Road)",
+   "neighbourhood": "Vaniya Teynampet",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600018"
+  },
+  "wikidata": null,
+  "name": "Workafella Teynampet",
+  "lat": 13.03885,
+  "lng": 80.24728
+ },
+ "Awfis Guindy": {
+  "ref": "node/11195442362",
+  "via": "pinned",
+  "address": {
+   "road": "SIDCO Industrial Estate South Phase Road",
+   "neighbourhood": "Ward 170",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Alandur",
+   "postcode": "600016"
+  },
+  "wikidata": null,
+  "name": "Awfis",
+  "lat": 13.01463,
+  "lng": 80.20173
+ },
+ "TICEL Bio Park": {
+  "ref": "way/132510302",
+  "via": "pinned",
+  "address": {
+   "neighbourhood": "Ward 180",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery"
+  },
+  "wikidata": null,
+  "name": "TICEL",
+  "lat": 12.98519,
+  "lng": 80.24909
+ },
+ "Pure Cinema Book Shop": {
+  "ref": "node/6153155685",
+  "name": "Pure cinema",
+  "lat": 13.04905,
+  "lng": 80.21,
+  "via": "pinned",
+  "address": {
+   "road": "Azhagar Perumal Koli Street",
+   "neighbourhood": "Ottagapalayam",
+   "suburb": "Zone 10 Kodambakkam",
+   "city": "Chennai",
+   "county": "Mambalam",
+   "postcode": "600093"
+  }
+ },
+ "Alliance Company": {
+  "ref": "node/13839385752",
+  "name": "Alliance Company",
+  "lat": 13.03417,
+  "lng": 80.26785,
+  "via": "pinned",
+  "address": {
+   "road": "RK Mutt Road",
+   "neighbourhood": "Jeth Nagar",
+   "suburb": "Mylapore",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600028"
+  }
+ },
+ "Words & Worth Books": {
+  "ref": "node/13375180001",
+  "name": "Words & Worth Books Private Limited",
+  "lat": 12.99614,
+  "lng": 80.26795,
+  "via": "pinned",
+  "address": {
+   "road": "Besant Nagar 2nd Avenue",
+   "neighbourhood": "GOCHS Colony",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Velachery",
+   "postcode": "600090"
+  }
+ },
+ "The Leather Bar": {
+  "ref": "node/378688601",
+  "name": "Leather Bar",
+  "lat": 13.05284,
+  "lng": 80.24974,
+  "via": "pinned",
+  "address": {
+   "road": "Doctor M.G.R. Salai",
+   "neighbourhood": "Tirumurthy Nagar",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600034"
+  }
+ },
+ "Bay 146": {
+  "ref": "node/339129823",
+  "via": "pinned",
+  "address": {
+   "road": "Music Academy Flyover",
+   "neighbourhood": "CIT Colony",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600086"
+  },
+  "wikidata": "Q7428173",
+  "name": "Hotel Savera",
+  "lat": 13.046,
+  "lng": 80.26126
+ },
+ "The Flying Elephant": {
+  "ref": "way/214599077",
+  "via": "pinned",
+  "address": {
+   "road": "Velachery Road",
+   "neighbourhood": "Ward 171",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600032"
+  },
+  "wikidata": "Q7137800",
+  "name": "Park Hyatt Chennai",
+  "lat": 13.01059,
+  "lng": 80.22329
+ },
+ "Library Blu": {
+  "ref": "node/10038809128",
+  "name": "Library Blu at The Leela Palace",
+  "lat": 13.01727,
+  "lng": 80.27436,
+  "via": "pinned",
+  "address": {
+   "road": "Satyadev Avenue",
+   "neighbourhood": "Ward 173",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Mylapore",
+   "postcode": "600028"
+  }
+ },
+ "Mayor Radhakrishnan Stadium": {
+  "ref": "way/29116024",
+  "name": "Mayor Radhakrishnan Stadium",
+  "lat": 13.07518,
+  "lng": 80.26071,
+  "via": "pinned",
+  "address": {
+   "road": "Gandhi Irwin Road",
+   "neighbourhood": "Ward 61",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "600008"
+  },
+  "wikidata": "Q6797639"
+ },
+ "Nehru Indoor Stadium": {
+  "ref": "way/23892259",
+  "name": "Nehru Indoor Stadium",
+  "lat": 13.08896,
+  "lng": 80.27077,
+  "via": "pinned",
+  "address": {
+   "road": "Raja Muthiah Road",
+   "neighbourhood": "Periamet",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "600012"
+  }
+ },
+ "SDAT Tennis Stadium": {
+  "ref": "way/23186312",
+  "name": "Nungambakkam SDAT Stadium",
+  "lat": 13.05579,
+  "lng": 80.23869,
+  "via": "pinned",
+  "address": {
+   "road": "Corporation School Road",
+   "neighbourhood": "Mahalinga Puram",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "postcode": "600034"
+  },
+  "wikidata": "Q3533459",
+  "commons": "File:Chennai tennis open.jpg"
+ },
+ "Rajarathinam Stadium": {
+  "ref": "way/29115920",
+  "name": "Rajarathinam Stadium",
+  "lat": 13.06748,
+  "lng": 80.26157,
+  "via": "pinned",
+  "address": {
+   "road": "South Cooum River Road",
+   "neighbourhood": "Ward 61",
+   "suburb": "Zone 5 Royapuram",
+   "city": "Chennai",
+   "postcode": "600008"
+  },
+  "wikidata": "Q15271417"
+ },
+ "Madras Race Club": {
+  "ref": "way/1131689100",
+  "via": "pinned",
+  "address": {
+   "road": "Racecourse Road",
+   "neighbourhood": "Ward 174",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600032"
+  },
+  "wikidata": null,
+  "name": "Madras Race Club",
+  "lat": 13.00956,
+  "lng": 80.21521
+ },
+ "IIT Madras": {
+  "ref": "way/24730814",
+  "via": "pinned",
+  "address": {
+   "neighbourhood": "Ward 174",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600036"
+  },
+  "wikidata": "Q858662",
+  "name": "Indian Institute of Technology - Madras",
+  "lat": 12.99416,
+  "lng": 80.23668,
+  "commons": "File:IITMmensa.jpg"
+ },
+ "College of Engineering, Guindy": {
+  "ref": "way/24831558",
+  "via": "pinned",
+  "address": {
+   "road": "Ranjith Road",
+   "neighbourhood": "Ward 171",
+   "suburb": "Zone 13 Adyar",
+   "city": "Chennai",
+   "county": "Guindy",
+   "postcode": "600085"
+  },
+  "wikidata": "Q5146693",
+  "name": "College of Engineering, Guindy",
+  "lat": 13.01366,
+  "lng": 80.2365,
+  "commons": "File:College of Engineering, Guindy 1994 stamp of India.jpg"
+ },
+ "Loyola College": {
+  "ref": "way/24375417",
+  "via": "pinned",
+  "address": {
+   "road": "Sterling Avenue",
+   "neighbourhood": "Ward 110",
+   "suburb": "Zone 9 Teynampet",
+   "city": "Chennai",
+   "postcode": "600034"
+  },
+  "wikidata": "Q6694542",
+  "name": "Loyola College",
+  "lat": 13.0617,
+  "lng": 80.23461,
+  "commons": "File:Loyola college entrance.jpg"
+ },
+ "Madras Christian College": {
+  "ref": "way/28260605",
+  "via": "pinned",
+  "address": {
+   "road": "Airforce Station road",
+   "suburb": "East Tambaram",
+   "city": "Tambaram",
+   "county": "Tambaram",
+   "postcode": "600059"
+  },
+  "wikidata": "Q3524031",
+  "name": "Madras Christian College",
+  "lat": 12.91757,
+  "lng": 80.1222,
+  "commons": "File:Madras Christian college Chennai - gate1.jpg"
+ }
+}

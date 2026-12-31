@@ -1,0 +1,1403 @@
+{
+ "Victoria Memorial": {
+  "ref": "way/36165294",
+  "name": "Victoria Memorial",
+  "lat": 22.54496,
+  "lng": 88.34255,
+  "via": "dataset",
+  "address": {
+   "road": "Hospital Road",
+   "suburb": "Maidan",
+   "city": "Kolkata",
+   "postcode": "700071"
+  },
+  "wikidata": "Q1356352",
+  "commons": "File:Victoria Memorial situated in Kolkata.jpg"
+ },
+ "Howrah Bridge": {
+  "ref": "way/204283631",
+  "name": "Howrah Bridge",
+  "lat": 22.58505,
+  "lng": 88.34698,
+  "via": "dataset",
+  "address": {
+   "road": "Howrah Bridge",
+   "suburb": "Howrah Maidan",
+   "city": "Howrah",
+   "postcode": "711101"
+  },
+  "wikidata": "Q739641",
+  "commons": "File:Howrah Bridge12.jpg"
+ },
+ "Indian Museum": {
+  "ref": "relation/2900062",
+  "name": "Indian Museum",
+  "lat": 22.55762,
+  "lng": 88.35096,
+  "via": "dataset",
+  "address": {
+   "road": "Chowringhee Road",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700016"
+  },
+  "wikidata": "Q1364900",
+  "commons": "File:Indian Museum Building with Quadrangle - Inside North View - Indian Museum - Kolkata 2014-02-14 9248.JPG"
+ },
+ "St. Paul's Cathedral": {
+  "ref": "way/112025097",
+  "via": "pinned",
+  "address": {
+   "road": "Cathedral Road",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700071"
+  },
+  "name": "Saint Paul's Anglican Cathedral",
+  "lat": 22.54423,
+  "lng": 88.34661,
+  "wikidata": null
+ },
+ "Dakshineswar Kali Temple": {
+  "ref": "way/291865633",
+  "name": "Dakshineswar Kali Hindu Temple",
+  "lat": 22.65485,
+  "lng": 88.35754,
+  "via": "pinned",
+  "address": {
+   "road": "Vivekananda Setu",
+   "suburb": "Dakshineswar",
+   "city": "Kolkata",
+   "county": "Barrackpur - II",
+   "postcode": "700076"
+  },
+  "wikidata": "Q1157765",
+  "commons": "File:Dakshineshwar Kolkata.jpg"
+ },
+ "Belur Math": {
+  "ref": "relation/20034291",
+  "name": "Belur Math",
+  "lat": 22.63261,
+  "lng": 88.35599,
+  "via": "nominatim",
+  "address": {
+   "road": "Grand Trunk Road",
+   "city": "Howrah",
+   "county": "Bally Jagachha",
+   "postcode": "711201"
+  },
+  "wikidata": null
+ },
+ "Prinsep Ghat": {
+  "ref": "wikidata/Q7245233",
+  "name": "Prinsep Ghat",
+  "lat": 22.55678,
+  "lng": 88.3316,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q7245233",
+  "commons": "File:Prinsep Memorial at the Prinsep Ghat, with the Vidyasagar Setu in the backdrop.jpg"
+ },
+ "Eden Gardens": {
+  "ref": "way/102784449",
+  "name": "Eden Gardens",
+  "lat": 22.56456,
+  "lng": 88.34334,
+  "via": "dataset",
+  "address": {
+   "road": "Eden Garden Road",
+   "suburb": "Esplanade",
+   "city": "Kolkata",
+   "postcode": "700021"
+  },
+  "wikidata": "Q2035004",
+  "commons": "File:Eden Garden Stadium Kolkata MB01.jpg"
+ },
+ "Marble Palace": {
+  "ref": "way/573336195",
+  "name": "Marble Palace",
+  "lat": 22.58213,
+  "lng": 88.36021,
+  "via": "dataset",
+  "address": {
+   "road": "Muktaram Babu Street",
+   "suburb": "Machua Bazar",
+   "city": "Kolkata",
+   "postcode": "700007"
+  }
+ },
+ "College Street": {
+  "ref": "way/1087118361",
+  "name": "College Street",
+  "lat": 22.56722,
+  "lng": 88.36013,
+  "via": "nominatim",
+  "address": {
+   "road": "College Street",
+   "suburb": "Bowbazar",
+   "city": "Kolkata",
+   "postcode": "700013"
+  },
+  "wikidata": null
+ },
+ "Kolkata Maidan": {
+  "ref": "relation/9102486",
+  "name": "Maidan",
+  "lat": 22.55035,
+  "lng": 88.34571,
+  "via": "dataset",
+  "address": {
+   "suburb": "Esplanade",
+   "city": "Kolkata",
+   "postcode": "700069"
+  },
+  "wikidata": "Q987578",
+  "commons": "File:Brigade Parade Ground - Kolkata 2013-01-05 2403.JPG"
+ },
+ "Science City": {
+  "ref": "way/187721429",
+  "name": "Science City",
+  "lat": 22.54004,
+  "lng": 88.39601,
+  "via": "dataset",
+  "address": {
+   "road": "J.B.S. Haldane Avenue",
+   "suburb": "Park Circus",
+   "city": "Kolkata",
+   "postcode": "700046"
+  },
+  "wikidata": "Q7433497",
+  "commons": "File:Science City Kolkata 4643.JPG"
+ },
+ "Park Street": {
+  "ref": "node/5421528503",
+  "via": "pinned",
+  "address": {
+   "road": "Park Street Flyover",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700087"
+  },
+  "name": "Park Street",
+  "lat": 22.55516,
+  "lng": 88.35012,
+  "wikidata": "Q7138060",
+  "commons": "File:Park street metro1.jpg"
+ },
+ "Sundarbans (Sajnekhali)": {
+  "ref": "node/4986011425",
+  "name": "Sajnekhali",
+  "lat": 22.12417,
+  "lng": 88.83032,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Dulki",
+   "county": "Gosaba",
+   "postcode": "743370"
+  },
+  "wikidata": null
+ },
+ "Jorasanko Thakur Bari": {
+  "ref": "node/7029094686",
+  "name": "Jorasanko Thakur Bari",
+  "lat": 22.585,
+  "lng": 88.35905,
+  "via": "dataset",
+  "address": {
+   "road": "Madan Chatterjee Lane",
+   "suburb": "Machua Bazar North",
+   "city": "Kolkata",
+   "postcode": "700007"
+  },
+  "wikidata": "Q3347163",
+  "commons": "File:Jorasanko Thakur Bari Complex - Kolkata 2015-08-11 2085-2091.tif"
+ },
+ "Netaji Bhawan": {
+  "ref": "way/358782035",
+  "name": "Netaji Bhavan",
+  "lat": 22.53753,
+  "lng": 88.35101,
+  "via": "pinned",
+  "address": {
+   "road": "Elgin Lane",
+   "suburb": "Bhowanipore",
+   "city": "Kolkata",
+   "postcode": "700020"
+  },
+  "wikidata": "Q11325387",
+  "commons": "File:Building and statue infront of Netaji Bhawan 14.jpg"
+ },
+ "Birla Industrial and Technological Museum": {
+  "ref": "way/137958777",
+  "name": "Birla Industrial & Technological Museum",
+  "lat": 22.53471,
+  "lng": 88.36376,
+  "via": "dataset",
+  "address": {
+   "road": "Gurusaday Datta Road",
+   "suburb": "Park Circus",
+   "city": "Kolkata",
+   "postcode": "700019"
+  },
+  "wikidata": "Q3532605",
+  "commons": "File:Birla Industrial & Technological Museum - Kolkata 2015-02-28 3367.JPG"
+ },
+ "M.P. Birla Planetarium": {
+  "ref": "way/112025100",
+  "name": "Birla Planetarium",
+  "lat": 22.54551,
+  "lng": 88.34732,
+  "via": "nominatim",
+  "address": {
+   "road": "Jawaharlal Nehru Road",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700071"
+  },
+  "wikidata": "Q4916536",
+  "commons": "File:Birla Planetarium, Kolkata.jpg"
+ },
+ "Alipore Museum": {
+  "ref": "wikidata/Q4726823",
+  "name": "Alipore Central Jail",
+  "lat": 22.52528,
+  "lng": 88.33987,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q4726823",
+  "commons": "File:Alipore Jail musium.jpg"
+ },
+ "Academy of Fine Arts": {
+  "ref": "way/362945043",
+  "name": "Academy of Fine Arts",
+  "lat": 22.54293,
+  "lng": 88.3455,
+  "via": "dataset",
+  "address": {
+   "road": "Cathedral Road",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700071"
+  }
+ },
+ "Nandan": {
+  "ref": "way/362945051",
+  "name": "Nandan (West Bengal Film Centre)",
+  "lat": 22.54228,
+  "lng": 88.34567,
+  "via": "dataset",
+  "address": {
+   "road": "Acharya Jagadish Chandra Bose Road",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700020"
+  }
+ },
+ "Rabindra Sadan": {
+  "ref": "way/176059393",
+  "name": "Rabindra Sadan",
+  "lat": 22.54191,
+  "lng": 88.34472,
+  "via": "dataset",
+  "address": {
+   "road": "Acharya Jagadish Chandra Bose Road",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700038"
+  },
+  "wikidata": "Q7278763",
+  "commons": "File:Rabindra Sadan - Kolkata 2011-10-16 160515.JPG"
+ },
+ "Kalamandir": {
+  "ref": "way/187718110",
+  "name": "Kala Mandir",
+  "lat": 22.54385,
+  "lng": 88.35903,
+  "via": "dataset",
+  "address": {
+   "road": "Shakespeare Sarani",
+   "neighbourhood": "Mallick Bazaar",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700017"
+  }
+ },
+ "Star Theatre": {
+  "ref": "node/3406728167",
+  "name": "Star Theatre",
+  "lat": 22.59406,
+  "lng": 88.37098,
+  "via": "dataset",
+  "address": {
+   "road": "Star Lane",
+   "suburb": "Shyam Bazar",
+   "city": "Kolkata",
+   "postcode": "700006"
+  },
+  "wikidata": "Q7600935",
+  "commons": "File:Star Theatre Arnab Dutta.jpg"
+ },
+ "Kalighat Kali Temple": {
+  "ref": "way/146081534",
+  "name": "Kalighat Kali Temple",
+  "lat": 22.52028,
+  "lng": 88.34203,
+  "via": "dataset",
+  "address": {
+   "road": "Kali Temple Road",
+   "suburb": "Manoharpukur",
+   "city": "Kolkata",
+   "postcode": "700026"
+  },
+  "wikidata": "Q535970",
+  "commons": "File:Kalighat Temple Kolkata India - panoramio.jpg"
+ },
+ "Nakhoda Masjid": {
+  "ref": "way/325837615",
+  "name": "Nakhoda Mosque",
+  "lat": 22.57761,
+  "lng": 88.3561,
+  "via": "pinned",
+  "address": {
+   "road": "Rabindra Sarani",
+   "neighbourhood": "Tiretta Bazaar",
+   "suburb": "Tiretta",
+   "city": "Kolkata",
+   "postcode": "700073"
+  },
+  "wikidata": "Q12062296",
+  "commons": "File:Nakhoda Masjid Wide Angle.jpg"
+ },
+ "South Park Street Cemetery": {
+  "ref": "way/111547636",
+  "name": "South Park Street Cemetery",
+  "lat": 22.5462,
+  "lng": 88.36022,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Ripon Street",
+   "city": "Kolkata"
+  },
+  "wikidata": "Q2972549",
+  "commons": "File:South Park Street Cemetery Kolkata (24455038378).jpg"
+ },
+ "Mother House": {
+  "ref": "node/3324534721",
+  "via": "pinned",
+  "address": {
+   "road": "AJC Bose Road",
+   "neighbourhood": "Mallick Bazaar",
+   "suburb": "Ripon Street",
+   "city": "Kolkata",
+   "postcode": "700016"
+  },
+  "name": "Mother House (Missionaries of Charity)",
+  "lat": 22.5531,
+  "lng": 88.36366,
+  "wikidata": null
+ },
+ "Armenian Church of Nazareth": {
+  "ref": "way/363681620",
+  "via": "pinned",
+  "address": {
+   "road": "Old China Bazar Street",
+   "suburb": "Bara Bazar",
+   "city": "Kolkata",
+   "postcode": "700007"
+  },
+  "name": "Armenian Orthodox Holy Church of Nazareth",
+  "lat": 22.57957,
+  "lng": 88.35137,
+  "wikidata": null
+ },
+ "Town Hall, Kolkata": {
+  "ref": "way/359469611",
+  "name": "Calcutta Town Hall",
+  "lat": 22.56805,
+  "lng": 88.34502,
+  "via": "pinned",
+  "address": {
+   "road": "Justice Radhabinod Pal Avenue",
+   "suburb": "B. B. D. Bagh",
+   "city": "Kolkata",
+   "postcode": "700062"
+  }
+ },
+ "General Post Office": {
+  "ref": "node/4209577083",
+  "name": "General Post Office",
+  "lat": 22.57296,
+  "lng": 88.34775,
+  "via": "nominatim",
+  "address": {
+   "road": "Kolbagh Street",
+   "suburb": "B. B. D. Bagh",
+   "city": "Kolkata",
+   "postcode": "700062"
+  },
+  "wikidata": "Q3350712",
+  "commons": "File:General Post Office - Dalhousie Square - Kolkata 2012-09-22 0299.JPG"
+ },
+ "Kumartuli": {
+  "ref": "wikidata/Q3200363",
+  "name": "Kumortuli",
+  "lat": 22.6,
+  "lng": 88.3614,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q3200363",
+  "commons": "File:Kumortuli1.jpg"
+ },
+ "Eco Park": {
+  "ref": "relation/9365696",
+  "name": "Eco Park",
+  "lat": 22.60221,
+  "lng": 88.46639,
+  "via": "dataset",
+  "address": {
+   "suburb": "Action Area II",
+   "city": "Kolkata",
+   "county": "Rajarhat",
+   "postcode": "700156"
+  },
+  "wikidata": "Q7012129",
+  "commons": "File:Lush green grass along the lake.jpg"
+ },
+ "Central Park, Salt Lake": {
+  "ref": "way/35873165",
+  "name": "Central Park",
+  "lat": 22.49346,
+  "lng": 88.36254,
+  "via": "dataset",
+  "address": {
+   "suburb": "Golf Green",
+   "city": "Kolkata"
+  }
+ },
+ "Millennium Park": {
+  "ref": "way/101966466",
+  "name": "Millennium Park",
+  "lat": 22.57396,
+  "lng": 88.34462,
+  "via": "dataset",
+  "address": {
+   "suburb": "B. B. D. Bagh",
+   "city": "Kolkata",
+   "postcode": "700001"
+  },
+  "wikidata": "Q6858910",
+  "commons": "File:Millennium Park - Riverbank Hooghly - Kolkata 2017-09-02 2479.JPG"
+ },
+ "Indian Botanic Garden": {
+  "ref": "way/52097541",
+  "name": "Acharya Jagadish Chandra Bose Indian Botanic Garden",
+  "lat": 22.55845,
+  "lng": 88.29193,
+  "via": "dataset",
+  "address": {
+   "suburb": "Shibpur",
+   "city": "Howrah"
+  },
+  "wikidata": "Q3346386",
+  "commons": "File:Kolkata botanical garden pathway.jpg"
+ },
+ "Agri Horticultural Society Gardens": {
+  "ref": "way/190905006",
+  "name": "Agri Horticultural Society of India",
+  "lat": 22.52804,
+  "lng": 88.3332,
+  "via": "dataset",
+  "address": {
+   "suburb": "Alipore",
+   "city": "Kolkata"
+  }
+ },
+ "Rabindra Sarobar": {
+  "ref": "relation/8257894",
+  "name": "Rabindra Sarobar",
+  "lat": 22.51226,
+  "lng": 88.36393,
+  "via": "dataset",
+  "address": {
+   "suburb": "Dhakuria",
+   "city": "Kolkata"
+  }
+ },
+ "Santragachi Jheel": {
+  "ref": "way/648388070",
+  "name": "Santragachi Lake",
+  "lat": 22.58126,
+  "lng": 88.27789,
+  "via": "dataset",
+  "address": {
+   "suburb": "Shibpur",
+   "city": "Howrah",
+   "postcode": "711110"
+  }
+ },
+ "Alipore Zoo": {
+  "ref": "way/52098113",
+  "name": "Alipore Zoo",
+  "lat": 22.53684,
+  "lng": 88.33183,
+  "via": "dataset",
+  "address": {
+   "suburb": "Alipore",
+   "city": "Kolkata",
+   "postcode": "700027"
+  },
+  "wikidata": "Q3346440",
+  "commons": "File:Alipore Zoological Garden - Kolkata 2011-05-03 2548.JPG"
+ },
+ "Nicco Park": {
+  "ref": "way/134101437",
+  "name": "Nicco Park",
+  "lat": 22.57087,
+  "lng": 88.42187,
+  "via": "dataset",
+  "address": {
+   "road": "Salt Lake Bypass",
+   "neighbourhood": "KC Block",
+   "suburb": "Sector IV",
+   "city": "Bidhannagar",
+   "county": "Rajarhat",
+   "postcode": "700098"
+  }
+ },
+ "Aquatica": {
+  "ref": "way/514284957",
+  "name": "Aquatica",
+  "lat": 22.56246,
+  "lng": 88.46491,
+  "via": "dataset",
+  "address": {
+   "road": "Thakdari Road",
+   "neighbourhood": "Dhapa Manpur",
+   "county": "Bhangar - II",
+   "postcode": "700160"
+  }
+ },
+ "Bandel Church": {
+  "ref": "way/1364258739",
+  "name": "Basilica of the Holy Rosary",
+  "lat": 22.91896,
+  "lng": 88.3962,
+  "via": "dataset",
+  "address": {
+   "road": "Asha Pharmacy",
+   "suburb": "Bandel",
+   "city": "Hugli-Chuchura",
+   "county": "Chinsurah - Magra",
+   "postcode": "712101"
+  },
+  "wikidata": "Q2887171",
+  "commons": "File:Bandel Basilica, Hooghly (West-Bengal).jpg"
+ },
+ "Hooghly Imambara": {
+  "ref": "wikidata/Q5897737",
+  "name": "Hooghly Imambara",
+  "lat": 22.90845,
+  "lng": 88.39988,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q5897737",
+  "commons": "File:Courtyard - Imambara - Chinsurah - Hooghly - 2013-05-19 7838.JPG"
+ },
+ "New Market": {
+  "ref": "way/213852696",
+  "name": "Kolkata New market",
+  "lat": 22.56024,
+  "lng": 88.35297,
+  "via": "dataset",
+  "address": {
+   "road": "Market St",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700087"
+  },
+  "wikidata": "Q7010004",
+  "commons": "File:Calcutta New Market (14652777729).jpg"
+ },
+ "Mullick Ghat Flower Market": {
+  "ref": "way/455979083",
+  "name": "Flower Market",
+  "lat": 22.58346,
+  "lng": 88.34904,
+  "via": "pinned",
+  "address": {
+   "road": "Brabourne Road Flyover",
+   "suburb": "Bara Bazar",
+   "city": "Kolkata",
+   "postcode": "700007"
+  }
+ },
+ "Gariahat Market": {
+  "ref": "relation/5403555",
+  "name": "Gariahat Market",
+  "lat": 22.51951,
+  "lng": 88.3661,
+  "via": "dataset",
+  "address": {
+   "road": "Rash Behari Avenue",
+   "suburb": "Ballygunge",
+   "city": "Kolkata",
+   "postcode": "700029"
+  }
+ },
+ "Dakshinapan": {
+  "ref": "way/118521855",
+  "name": "Dakshinapan Shopping Complex",
+  "lat": 22.50879,
+  "lng": 88.3667,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Dhakuria",
+   "city": "Kolkata"
+  },
+  "wikidata": null
+ },
+ "South City Mall": {
+  "ref": "way/120180056",
+  "name": "South City Mall",
+  "lat": 22.5014,
+  "lng": 88.36175,
+  "via": "dataset",
+  "address": {
+   "road": "Prince Anwar Shah Road",
+   "suburb": "Katju Nagar",
+   "city": "Kolkata",
+   "postcode": "700068"
+  },
+  "wikidata": "Q7566832",
+  "commons": "File:SC Mall (2).JPG"
+ },
+ "Quest Mall": {
+  "ref": "way/637085324",
+  "name": "Quest Mall",
+  "lat": 22.53905,
+  "lng": 88.36573,
+  "via": "dataset",
+  "address": {
+   "road": "Beckbagan Row",
+   "suburb": "Park Circus",
+   "city": "Kolkata",
+   "postcode": "700017"
+  }
+ },
+ "City Centre Salt Lake": {
+  "ref": "node/2148922355",
+  "name": "City Centre 1, Salt Lake",
+  "lat": 22.58821,
+  "lng": 88.40843,
+  "via": "pinned",
+  "address": {
+   "road": "2nd Cross Road",
+   "neighbourhood": "DC Block",
+   "suburb": "Sector I",
+   "city": "Bidhannagar",
+   "county": "Rajarhat",
+   "postcode": "700064"
+  }
+ },
+ "Oxford Bookstore": {
+  "ref": "node/1833272756",
+  "name": "Oxford Bookstore",
+  "lat": 22.55388,
+  "lng": 88.35182,
+  "via": "dataset",
+  "address": {
+   "road": "Park Street",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "Salt Lake Stadium": {
+  "ref": "way/28223030",
+  "name": "Vivekananda Yuba Bharati Krirangan",
+  "lat": 22.56904,
+  "lng": 88.40902,
+  "via": "dataset",
+  "address": {
+   "road": "Broadway Road",
+   "neighbourhood": "JC Block",
+   "suburb": "Sector IV",
+   "city": "Bidhannagar",
+   "county": "Rajarhat",
+   "postcode": "700098"
+  },
+  "wikidata": "Q787124",
+  "commons": "File:Salt Lake Stadium, Vivekananda Yuba Bharati Krirangan (VYBK)- Kolkata - IRCTC 2017 (29).jpg"
+ },
+ "Royal Calcutta Turf Club": {
+  "ref": "way/112044472",
+  "name": "Kolkata Race Course",
+  "lat": 22.54434,
+  "lng": 88.33629,
+  "via": "pinned",
+  "address": {
+   "road": "Acharya Jagadish Chandra Bose Road",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700038"
+  },
+  "wikidata": "Q5455830",
+  "commons": "File:Kolkata, Race course.JPG"
+ },
+ "Flurys": {
+  "ref": "node/3565448997",
+  "name": "Flury's",
+  "lat": 22.55273,
+  "lng": 88.35259,
+  "via": "dataset",
+  "address": {
+   "road": "Park Street",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "Peter Cat": {
+  "ref": "node/3565448998",
+  "name": "Peter Cat",
+  "lat": 22.55245,
+  "lng": 88.35262,
+  "via": "dataset",
+  "address": {
+   "road": "Sir William Jones Sarani",
+   "suburb": "Ripon Street",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "Mocambo": {
+  "ref": "node/7059574504",
+  "name": "Mocambo",
+  "lat": 22.55325,
+  "lng": 88.35318,
+  "via": "dataset",
+  "address": {
+   "road": "Mirza Ghalib Street",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700087"
+  }
+ },
+ "Arsalan": {
+  "ref": "node/4937969021",
+  "name": "Arsalan",
+  "lat": 22.54387,
+  "lng": 88.36595,
+  "via": "dataset",
+  "address": {
+   "road": "Monaranjan Roychoudhury Rd",
+   "neighbourhood": "Mallick Bazaar",
+   "suburb": "Beniapukur",
+   "city": "Kolkata",
+   "postcode": "700017"
+  }
+ },
+ "Aminia": {
+  "ref": "node/9992983419",
+  "name": "Aminia",
+  "lat": 22.61509,
+  "lng": 88.41197,
+  "via": "dataset",
+  "address": {
+   "road": "Jessore Road",
+   "suburb": "Bangur",
+   "city": "Kolkata",
+   "county": "Barrackpur - II",
+   "postcode": "700055"
+  },
+  "wikidata": "Q19460599"
+ },
+ "Shiraz Golden Restaurant": {
+  "ref": "node/5576449365",
+  "name": "Shiraz",
+  "lat": 22.57715,
+  "lng": 88.41086,
+  "via": "dataset",
+  "address": {
+   "road": "1st Cross Road",
+   "neighbourhood": "HA Block",
+   "suburb": "Sector III",
+   "city": "Bidhannagar",
+   "county": "Rajarhat",
+   "postcode": "700097"
+  }
+ },
+ "6 Ballygunge Place": {
+  "ref": "node/5151718328",
+  "name": "6 Ballygunge Place",
+  "lat": 22.5278,
+  "lng": 88.36864,
+  "via": "dataset",
+  "address": {
+   "road": "Hazra Road",
+   "suburb": "Ballygunge",
+   "city": "Kolkata",
+   "postcode": "700019"
+  }
+ },
+ "Nizam's": {
+  "ref": "node/5150935621",
+  "name": "Nizam's",
+  "lat": 22.56214,
+  "lng": 88.35354,
+  "via": "dataset",
+  "address": {
+   "road": "Hogg St",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700087"
+  }
+ },
+ "Kusum Rolls": {
+  "ref": "node/4825578821",
+  "name": "Kusum Rolls",
+  "lat": 22.55354,
+  "lng": 88.35227,
+  "via": "dataset",
+  "address": {
+   "road": "Park Street",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "Indian Coffee House, College Street": {
+  "ref": "node/4571180589",
+  "name": "Indian Coffee House",
+  "lat": 22.5761,
+  "lng": 88.36389,
+  "via": "dataset",
+  "address": {
+   "road": "Bankim Chatterjee Street",
+   "suburb": "Bow Bazar North",
+   "city": "Kolkata",
+   "postcode": "700073"
+  },
+  "wikidata": "Q4711938",
+  "commons": "File:Coffee House in Kolkata - Interior 01.jpg"
+ },
+ "Paramount Sherbet": {
+  "ref": "node/7029177785",
+  "name": "Paramount Juices & Shakes",
+  "lat": 22.57403,
+  "lng": 88.36455,
+  "via": "pinned",
+  "address": {
+   "road": "Bankim Chatterjee Street",
+   "suburb": "Bow Bazar North",
+   "city": "Kolkata",
+   "postcode": "700073"
+  }
+ },
+ "Balaram Mullick and Radharaman Mullick": {
+  "ref": "node/6144992694",
+  "name": "Balaram Mullick and Radharaman Mullick",
+  "lat": 22.55224,
+  "lng": 88.35301,
+  "via": "dataset",
+  "address": {
+   "road": "Park Street",
+   "suburb": "Ripon Street",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "K.C. Das": {
+  "ref": "node/4825578822",
+  "name": "KC Das Sweet Shop",
+  "lat": 22.56547,
+  "lng": 88.35151,
+  "via": "pinned",
+  "address": {
+   "road": "Lenin Sarani",
+   "suburb": "Chandni Chowk",
+   "city": "Kolkata",
+   "postcode": "700013"
+  }
+ },
+ "Nahoum and Sons": {
+  "ref": "node/5151716321",
+  "name": "Nahoum and Sons",
+  "lat": 22.56016,
+  "lng": 88.35298,
+  "via": "dataset",
+  "address": {
+   "road": "Fenwick Bazar Street",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700087"
+  }
+ },
+ "Mitra Cafe": {
+  "ref": "node/13023099259",
+  "name": "Mitra Cafe",
+  "lat": 22.61948,
+  "lng": 88.39182,
+  "via": "dataset",
+  "address": {
+   "road": "Dum Dum Road",
+   "suburb": "Lake Town",
+   "city": "Kolkata",
+   "county": "Barrackpur - II",
+   "postcode": "700089"
+  }
+ },
+ "Balwant Singh's Eating House": {
+  "ref": "node/5303024722",
+  "name": "Balwant Singh's Eating House",
+  "lat": 22.53778,
+  "lng": 88.34413,
+  "via": "dataset",
+  "address": {
+   "road": "Harish Mukherjee Road",
+   "suburb": "Bhowanipore",
+   "city": "Kolkata",
+   "postcode": "700025"
+  }
+ },
+ "Trincas": {
+  "ref": "node/12567355137",
+  "name": "Trincas",
+  "lat": 22.55414,
+  "lng": 88.35159,
+  "via": "dataset",
+  "address": {
+   "road": "Park Street",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "Kala Kunj": {
+  "ref": "way/187718110",
+  "name": "Kala Mandir",
+  "lat": 22.54385,
+  "lng": 88.35903,
+  "via": "pinned",
+  "address": {
+   "road": "Shakespeare Sarani",
+   "neighbourhood": "Mallick Bazaar",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700017"
+  }
+ },
+ "Nazrul Mancha": {
+  "ref": "way/118352156",
+  "name": "Nazrul Mancha",
+  "lat": 22.51315,
+  "lng": 88.36261,
+  "via": "pinned",
+  "address": {
+   "road": "Dr. Meghnad Saha Road",
+   "suburb": "Kalighat",
+   "city": "Kolkata",
+   "postcode": "700029"
+  }
+ },
+ "Mahanayak Uttam Mancha": {
+  "ref": "node/10093215417",
+  "name": "Mahanayak Uttam Manch",
+  "lat": 22.52233,
+  "lng": 88.3488,
+  "via": "pinned",
+  "address": {
+   "road": "Manohar Pukur Road",
+   "suburb": "Hazra",
+   "city": "Kolkata",
+   "postcode": "700026"
+  }
+ },
+ "Indian Council for Cultural Relations": {
+  "ref": "way/655503089",
+  "name": "Indian Council for Cultural Relations",
+  "lat": 22.54754,
+  "lng": 88.35174,
+  "via": "pinned",
+  "address": {
+   "road": "Ho Chi Minh Sarani",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700071"
+  }
+ },
+ "Rabindra Tirtha": {
+  "ref": "node/10960407340",
+  "name": "rabindra tirtha",
+  "lat": 22.57942,
+  "lng": 88.47288,
+  "via": "pinned",
+  "address": {
+   "suburb": "Action Area I",
+   "city": "New Town",
+   "county": "Rajarhat",
+   "postcode": "700163"
+  }
+ },
+ "Someplace Else": {
+  "ref": "way/637079906",
+  "via": "pinned",
+  "address": {
+   "postcode": "700016"
+  },
+  "wikidata": null,
+  "name": "The Park",
+  "lat": 22.55405,
+  "lng": 88.35187
+ },
+ "Kolkata Centre for Creativity": {
+  "ref": "node/12549685732",
+  "name": "Kolkata Centre for Creativity",
+  "lat": 22.52186,
+  "lng": 88.40087,
+  "via": "pinned",
+  "address": {
+   "road": "Eastern Metropolitan Bypass",
+   "suburb": "Kasbah North",
+   "city": "Kolkata",
+   "postcode": "700107"
+  }
+ },
+ "Weavers Studio Centre for the Arts": {
+  "ref": "node/4894003823",
+  "via": "pinned",
+  "address": {
+   "road": "Ballygunge Place",
+   "suburb": "Ballygunge",
+   "city": "Kolkata",
+   "postcode": "700019"
+  },
+  "wikidata": null,
+  "name": "Weavers Studio",
+  "lat": 22.52464,
+  "lng": 88.36848
+ },
+ "Alliance Française du Bengale": {
+  "ref": "node/6143224818",
+  "via": "pinned",
+  "address": {
+   "road": "Mirza Ghalib Street",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700087"
+  },
+  "wikidata": null,
+  "name": "Alliance Française du Bengale",
+  "lat": 22.55275,
+  "lng": 88.35331
+ },
+ "Goethe-Institut Kolkata": {
+  "ref": "way/358854738",
+  "via": "pinned",
+  "address": {
+   "road": "Rowland Row",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700019"
+  },
+  "wikidata": null,
+  "name": "Goethe Institute, Max Mueller Bhavan",
+  "lat": 22.53767,
+  "lng": 88.35812
+ },
+ "Arts Acre": {
+  "ref": "way/671070032",
+  "via": "pinned",
+  "address": {
+   "suburb": "Hatisala",
+   "county": "Bhangar - II",
+   "postcode": "700135"
+  },
+  "wikidata": null,
+  "name": "arts acre",
+  "lat": 22.55011,
+  "lng": 88.5219
+ },
+ "My Cube": {
+  "ref": "node/13290845360",
+  "name": "My Cube",
+  "lat": 22.55121,
+  "lng": 88.35362,
+  "via": "pinned",
+  "address": {
+   "road": "Park Street",
+   "suburb": "Ripon Street",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "Awfis Park Street": {
+  "ref": "node/6141500380",
+  "via": "pinned",
+  "address": {
+   "road": "Sir William Jones Sarani",
+   "suburb": "Ripon Street",
+   "city": "Kolkata",
+   "postcode": "700016"
+  },
+  "wikidata": null,
+  "name": "Awfis",
+  "lat": 22.55012,
+  "lng": 88.35377
+ },
+ "Webel BCC&I Tech Incubation Centre": {
+  "ref": "node/2461341616",
+  "via": "pinned",
+  "address": {
+   "road": "Ring Road",
+   "neighbourhood": "GP Block",
+   "suburb": "Sector V",
+   "city": "Bidhannagar",
+   "county": "Rajarhat",
+   "postcode": "700091"
+  },
+  "wikidata": null,
+  "name": "WEBEL Bhavan",
+  "lat": 22.57,
+  "lng": 88.43647
+ },
+ "Starmark": {
+  "ref": "node/4679622350",
+  "name": "Starmark",
+  "lat": 22.58734,
+  "lng": 88.40773,
+  "via": "pinned",
+  "address": {
+   "road": "2nd Avenue",
+   "neighbourhood": "DC Block",
+   "suburb": "Sector I",
+   "city": "Bidhannagar",
+   "county": "Rajarhat",
+   "postcode": "700064"
+  }
+ },
+ "Seagull Bookstore": {
+  "ref": "node/4974851122",
+  "name": "Seagull",
+  "lat": 22.52712,
+  "lng": 88.34629,
+  "via": "pinned",
+  "address": {
+   "road": "Shyama Prasad Mukherjee Road",
+   "suburb": "Bhowanipore",
+   "city": "Kolkata",
+   "postcode": "700025"
+  }
+ },
+ "Earthcare Books": {
+  "ref": "node/4974855521",
+  "name": "Earthcare Bookstore",
+  "lat": 22.54942,
+  "lng": 88.35058,
+  "via": "pinned",
+  "address": {
+   "road": "Prafulla Chandra Sen Sarani",
+   "suburb": "Ho Chi Minh Sarani",
+   "city": "Kolkata",
+   "postcode": "700071"
+  }
+ },
+ "Bahrisons Booksellers, Kolkata": {
+  "ref": "node/13290435169",
+  "name": "Bahrisons Booksellers Kolkata",
+  "lat": 22.55469,
+  "lng": 88.35062,
+  "via": "pinned",
+  "address": {
+   "road": "Chowringhee Road",
+   "suburb": "Dharmatala",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "Oxbridge Book Shop": {
+  "ref": "node/1783140548",
+  "name": "Oxbridge",
+  "lat": 22.55627,
+  "lng": 88.36497,
+  "via": "pinned",
+  "address": {
+   "road": "Acharya Jagadish Chandra Bose Road",
+   "suburb": "Tal Tala",
+   "city": "Kolkata",
+   "postcode": "700014"
+  }
+ },
+ "Ølterra": {
+  "ref": "node/14443159501",
+  "name": "ØLTERRA",
+  "lat": 22.55233,
+  "lng": 88.3526,
+  "via": "pinned",
+  "address": {
+   "road": "Sir William Jones Sarani",
+   "suburb": "Ripon Street",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "The Irish House, Kolkata": {
+  "ref": "node/4646548489",
+  "name": "The Irish House",
+  "lat": 22.53893,
+  "lng": 88.36563,
+  "via": "pinned",
+  "address": {
+   "road": "Syed Amir Ali Avenue",
+   "suburb": "Park Circus",
+   "city": "Kolkata",
+   "postcode": "700017"
+  }
+ },
+ "The Myx": {
+  "ref": "node/4974899822",
+  "name": "The Myx",
+  "lat": 22.55205,
+  "lng": 88.35285,
+  "via": "pinned",
+  "address": {
+   "road": "Park Street",
+   "suburb": "Ripon Street",
+   "city": "Kolkata",
+   "postcode": "700016"
+  }
+ },
+ "Roxy": {
+  "ref": "way/637079906",
+  "via": "pinned",
+  "address": {
+   "postcode": "700016"
+  },
+  "wikidata": null,
+  "name": "The Park",
+  "lat": 22.55405,
+  "lng": 88.35187
+ },
+ "Netaji Indoor Stadium": {
+  "ref": "way/1579988680",
+  "name": "Netaji Indoor Stadium",
+  "lat": 22.56605,
+  "lng": 88.3414,
+  "via": "pinned",
+  "address": {
+   "road": "Strand Road",
+   "suburb": "B. B. D. Bagh",
+   "city": "Kolkata",
+   "postcode": "700021"
+  },
+  "wikidata": "Q6998605",
+  "commons": "File:Netaji Indoor Stadium - Kolkata 2014-08-25 7446-7450 Compress.jpg"
+ },
+ "Kishore Bharati Stadium": {
+  "ref": "way/224927211",
+  "name": "Kishore Bharati Krirangan",
+  "lat": 22.4942,
+  "lng": 88.39457,
+  "via": "pinned",
+  "address": {
+   "road": "Santoshpur Avenue",
+   "neighbourhood": "Ajoynagar",
+   "suburb": "Mukundapur",
+   "city": "Kolkata",
+   "postcode": "700075"
+  },
+  "wikidata": "Q15238600"
+ },
+ "Rabindra Sarobar Stadium": {
+  "ref": "way/175564239",
+  "name": "Rabindra Sarobar Stadium",
+  "lat": 22.51165,
+  "lng": 88.35225,
+  "via": "pinned",
+  "address": {
+   "road": "Dr. Meghnad Saha Road",
+   "suburb": "Kalighat",
+   "city": "Kolkata",
+   "postcode": "700033"
+  },
+  "wikidata": "Q7278758",
+  "commons": "File:Rabindra Sarobar Stadium.jpg"
+ },
+ "Mohun Bagan Ground": {
+  "ref": "way/657521034",
+  "name": "Mohun Bagan Ground",
+  "lat": 22.56191,
+  "lng": 88.34224,
+  "via": "pinned",
+  "address": {
+   "road": "Eden Garden Road",
+   "suburb": "Esplanade",
+   "city": "Kolkata",
+   "postcode": "700021"
+  },
+  "wikidata": "Q15254588",
+  "commons": "File:Mohun Bagan Ground and gallery 09.jpg"
+ },
+ "East Bengal Ground": {
+  "ref": "way/623549475",
+  "name": "East Bengal Ground",
+  "lat": 22.55946,
+  "lng": 88.34375,
+  "via": "pinned",
+  "address": {
+   "road": "Indira Gandhi Sarani",
+   "suburb": "Esplanade",
+   "city": "Kolkata",
+   "postcode": "700021"
+  },
+  "wikidata": "Q2408126",
+  "commons": "File:East Bengal ground.jpg"
+ },
+ "Jadavpur University": {
+  "ref": "way/119068217",
+  "via": "pinned",
+  "address": {
+   "road": "Jadavpur Central Road",
+   "suburb": "Jadavpur",
+   "city": "Kolkata",
+   "postcode": "700032"
+  },
+  "wikidata": "Q2579702",
+  "name": "Jadavpur University",
+  "lat": 22.49953,
+  "lng": 88.3716,
+  "commons": "File:Jadavpur University Gate No. 4.jpg"
+ },
+ "IIM Calcutta": {
+  "ref": "way/287418429",
+  "via": "pinned",
+  "address": {
+   "road": "Diamond Harbour Road",
+   "suburb": "Sarmaster Chak",
+   "city": "Kolkata",
+   "county": "Thakurpukur Maheshtala",
+   "postcode": "700104"
+  },
+  "wikidata": "Q3150084",
+  "name": "IIM Calcutta",
+  "lat": 22.4441,
+  "lng": 88.30171,
+  "commons": "File:Indian Institute of Management Kolkata, Auditorium.jpg"
+ },
+ "St. Xavier's College, Kolkata": {
+  "ref": "way/177708288",
+  "via": "pinned",
+  "address": {
+   "road": "Park Street",
+   "neighbourhood": "Mallick Bazaar",
+   "suburb": "Ripon Street",
+   "city": "Kolkata",
+   "postcode": "700016"
+  },
+  "wikidata": "Q7592175",
+  "name": "Saint Xavier's College (Autonomous)",
+  "lat": 22.54863,
+  "lng": 88.35617,
+  "commons": "File:Collegesxc.jpg"
+ }
+}

@@ -8,5 +8,5 @@ for (const q of queries) {
   const url = `https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: 'jsonv2', limit: '5', countrycodes: 'in', 'accept-language': 'en' })}`;
   const hits = await getJson(url, 'nominatim');
   console.log(`\n"${q}" -> ${hits.length}`);
-  for (const h of hits) console.log(`  ${haversineKm(city.lat, city.lng, Number(h.lat), Number(h.lon)).toFixed(1)} km ${h.category}/${h.type} | ${h.display_name.slice(0, 100)}`);
+  for (const h of hits) console.log(`  ${haversineKm(city.lat, city.lng, Number(h.lat), Number(h.lon)).toFixed(1)} km ${h.osm_type}/${h.osm_id} ${h.category}/${h.type} | ${h.display_name.slice(0, 100)}`);
 }

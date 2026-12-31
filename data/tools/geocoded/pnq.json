@@ -1,0 +1,1449 @@
+{
+ "Shaniwar Wada": {
+  "ref": "way/1145089204",
+  "name": "Shaniwarwada",
+  "lat": 18.51939,
+  "lng": 73.85535,
+  "via": "dataset",
+  "address": {
+   "road": "Shivaji Road",
+   "suburb": "Kasba Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q1351060",
+  "commons": "File:The entrance of Shaniwar Wada..JPG"
+ },
+ "Aga Khan Palace": {
+  "ref": "way/215998839",
+  "name": "Aga Khan Palace",
+  "lat": 18.55236,
+  "lng": 73.90145,
+  "via": "dataset",
+  "address": {
+   "road": "Nagar Road",
+   "neighbourhood": "Kalyani Nagar",
+   "city": "Kalyani Nagar",
+   "county": "Pune City Subdistrict",
+   "postcode": "411011"
+  },
+  "wikidata": "Q2344976",
+  "commons": "File:The front view of Aga Khan Palace..JPG"
+ },
+ "Dagdusheth Halwai Ganpati Temple": {
+  "ref": "way/264276391",
+  "via": "pinned",
+  "address": {
+   "road": "Shivaji Road",
+   "suburb": "Shaniwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "name": "Shreemant Dagdusheth Halwai Ganpati Mandir",
+  "lat": 18.51643,
+  "lng": 73.85611,
+  "wikidata": null
+ },
+ "Pataleshwar Cave Temple": {
+  "ref": "node/4363674444",
+  "name": "Pataleshwar cave temple",
+  "lat": 18.52695,
+  "lng": 73.84985,
+  "via": "nominatim",
+  "address": {
+   "road": "Kushabhau Jejurikar Road",
+   "suburb": "Shivajinagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null
+ },
+ "Parvati Hill": {
+  "ref": "way/197954182",
+  "name": "Parvati",
+  "lat": 18.49727,
+  "lng": 73.84679,
+  "via": "dataset",
+  "address": {
+   "road": "Janata Vasahat Road",
+   "suburb": "Dattawadi",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Lal Mahal": {
+  "ref": "way/217271037",
+  "name": "Lal Mahal",
+  "lat": 18.51873,
+  "lng": 73.85666,
+  "via": "dataset",
+  "address": {
+   "road": "Ganesh Path",
+   "suburb": "Kasba Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Savitribai Phule Pune University Main Building": {
+  "ref": "way/995138926",
+  "name": "Savitribai Phule Pune University",
+  "lat": 18.55284,
+  "lng": 73.82664,
+  "via": "nominatim",
+  "address": {
+   "road": "University Road",
+   "suburb": "Model Colony",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411007"
+  },
+  "wikidata": "Q3135913",
+  "commons": "File:University of Pune, Pune.jpg"
+ },
+ "Raja Dinkar Kelkar Museum": {
+  "ref": "way/264281528",
+  "name": "Raja Dinkar Kelkar Museum",
+  "lat": 18.51076,
+  "lng": 73.85451,
+  "via": "dataset",
+  "address": {
+   "road": "Raja Dinkar Kelkar Sangrahalay Path",
+   "suburb": "Shukrawar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q1134736",
+  "commons": "File:Building of Raja Dinkar Kelkar Museum, Pune.jpg"
+ },
+ "Vetal Tekdi": {
+  "ref": "node/1065052584",
+  "name": "Vetal Tekdi",
+  "lat": 18.52556,
+  "lng": 73.81534,
+  "via": "nominatim",
+  "address": {
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q4117772",
+  "commons": "File:Vetal tekdi.jpg"
+ },
+ "Empress Garden": {
+  "ref": "way/53154871",
+  "name": "Empress Botanical Garden",
+  "lat": 18.51318,
+  "lng": 73.89747,
+  "via": "dataset",
+  "address": {
+   "suburb": "Fatima Nagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q97487028",
+  "commons": "File:Empress GArden (67).JPG"
+ },
+ "Khadakwasla Dam": {
+  "ref": "way/214776276",
+  "name": "Khadakwasla Dam",
+  "lat": 18.44184,
+  "lng": 73.76805,
+  "via": "nominatim",
+  "address": {
+   "village": "Khadakwasla",
+   "county": "Haveli Subdistrict",
+   "postcode": "411024"
+  },
+  "wikidata": "Q2049815",
+  "commons": "File:Khadakwasla Dam image.JPG"
+ },
+ "Sinhagad Fort": {
+  "ref": "way/126392859",
+  "name": "Sinhagad Fort",
+  "lat": 18.36466,
+  "lng": 73.7567,
+  "via": "dataset",
+  "address": {
+   "road": "Sinhagad Ghat Road",
+   "village": "Kalyan Gaon",
+   "county": "Haveli Subdistrict",
+   "postcode": "415115"
+  }
+ },
+ "Lohagad Fort": {
+  "ref": "node/9197072319",
+  "name": "Lohagad Fort",
+  "lat": 18.70987,
+  "lng": 73.476,
+  "via": "nominatim",
+  "address": {
+   "road": "Lohagadwadi road",
+   "village": "Aundholi",
+   "county": "Mawal Subdistrict",
+   "postcode": "410401"
+  },
+  "wikidata": "Q6667935",
+  "commons": "File:View of Lohgad.jpg"
+ },
+ "Bhaja Caves": {
+  "ref": "way/41393392",
+  "via": "pinned",
+  "address": {
+   "road": "Malavali-Patan Caves Road",
+   "village": "Patan",
+   "county": "Mawal Subdistrict",
+   "postcode": "410405"
+  },
+  "name": "Bhaje Caves",
+  "lat": 18.72891,
+  "lng": 73.48131,
+  "wikidata": "Q854709",
+  "commons": "File:Bhaja Caves Entrance Side View.jpg"
+ },
+ "Chaturshringi Temple": {
+  "ref": "wikidata/Q9396551",
+  "name": "Chaturshringi Temple",
+  "lat": 18.53899,
+  "lng": 73.82822,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q9396551",
+  "commons": "File:Chaturshringi-TempleGates.jpg"
+ },
+ "Ohel David Synagogue": {
+  "ref": "way/67168944",
+  "name": "Ohel David Synagogue",
+  "lat": 18.51936,
+  "lng": 73.8746,
+  "via": "dataset",
+  "address": {
+   "road": "Synagogue Street",
+   "suburb": "Somwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q7080652",
+  "commons": "File:Ohel David Synagogue.jpg"
+ },
+ "Shinde Chhatri": {
+  "ref": "way/53350109",
+  "name": "Shinde Chhatri",
+  "lat": 18.49163,
+  "lng": 73.89727,
+  "via": "dataset",
+  "address": {
+   "road": "Mahadji Shinde Path",
+   "suburb": "Wanawadi",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q7497295",
+  "commons": "File:Shinde Chhatri 2a.jpg"
+ },
+ "Vishrambaug Wada": {
+  "ref": "relation/15577751",
+  "name": "Vishrambaug Wada",
+  "lat": 18.51385,
+  "lng": 73.85343,
+  "via": "nominatim",
+  "address": {
+   "road": "R. B. Kumthekar Marg",
+   "suburb": "Narayan Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null
+ },
+ "Alandi (Dnyaneshwar Samadhi)": {
+  "ref": "node/3237435456",
+  "name": "Alandi",
+  "lat": 18.67724,
+  "lng": 73.89811,
+  "via": "nominatim",
+  "address": {
+   "village": "Alandi",
+   "county": "Khed",
+   "postcode": "412105"
+  },
+  "wikidata": "Q589653",
+  "commons": "File:Aalandi river.JPG"
+ },
+ "Jejuri Khandoba Temple": {
+  "ref": "node/14093789642",
+  "name": "Khandoba Temple Jejuri",
+  "lat": 18.27236,
+  "lng": 74.16056,
+  "via": "nominatim",
+  "address": {
+   "road": "Mahadwar Road",
+   "town": "Jejuri",
+   "county": "Purandhar",
+   "postcode": "412303"
+  },
+  "wikidata": null
+ },
+ "Karla Caves": {
+  "ref": "node/1065807980",
+  "name": "Karla Caves",
+  "lat": 18.78374,
+  "lng": 73.47032,
+  "via": "nominatim",
+  "address": {
+   "road": "NH48",
+   "village": "Karla",
+   "county": "Mawal Subdistrict",
+   "postcode": "410405"
+  },
+  "wikidata": "Q6372431",
+  "commons": "File:KARLA'S CAVES.JPG"
+ },
+ "Tribal Museum": {
+  "ref": "wikidata/Q55630776",
+  "name": "Pune Tribal Museum",
+  "lat": 18.52978,
+  "lng": 73.886,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q55630776",
+  "commons": "File:Tribal museum (Sadhu waswani path) (43).JPG"
+ },
+ "Joshi's Museum of Miniature Railways": {
+  "ref": "node/2455119457",
+  "name": "Joshi's Museum of Miniature Railways",
+  "lat": 18.50141,
+  "lng": 73.82236,
+  "via": "dataset",
+  "address": {
+   "road": "Balkrushna Shankar Joshi Path",
+   "suburb": "Erandwane",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411051"
+  },
+  "wikidata": "Q15229762"
+ },
+ "National War Memorial Southern Command": {
+  "ref": "node/675628669",
+  "name": "National War Memorial Southern Command",
+  "lat": 18.52307,
+  "lng": 73.88966,
+  "via": "dataset",
+  "address": {
+   "road": "Prince Of Wales Drive",
+   "suburb": "Pune Cantonment",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q6979343",
+  "commons": "File:National War Memorial, Pune.JPG"
+ },
+ "Bal Gandharva Ranga Mandir": {
+  "ref": "way/121898482",
+  "name": "Balgandharva Rangmandir",
+  "lat": 18.52199,
+  "lng": 73.84869,
+  "via": "dataset",
+  "address": {
+   "road": "Maharshi Vitthal Ramji Shinde Bridge",
+   "suburb": "Shaniwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q4849632",
+  "commons": "File:Balgandharv.jpg"
+ },
+ "Yashwantrao Chavan Natyagruha": {
+  "ref": "way/198733121",
+  "name": "Yashwantrao Chavan Natyagruha",
+  "lat": 18.50272,
+  "lng": 73.81234,
+  "via": "dataset",
+  "address": {
+   "road": "Balbhim Mokate Path",
+   "suburb": "Karve Nagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411051"
+  }
+ },
+ "The Box": {
+  "ref": "node/12127600501",
+  "name": "The Box",
+  "lat": 18.5059,
+  "lng": 73.82825,
+  "via": "nominatim",
+  "address": {
+   "road": "Prakash Lagu (Motiwale) Path",
+   "suburb": "Erandwane",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null
+ },
+ "Pu La Deshpande Udyan (Okayama Friendship Garden)": {
+  "ref": "node/12039064769",
+  "name": "Okayama Friendship Garden",
+  "lat": 18.49108,
+  "lng": 73.83815,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Sahakar Nagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null
+ },
+ "Sambhaji Park": {
+  "ref": "way/199261924",
+  "name": "Sambhaji Udyan",
+  "lat": 18.52056,
+  "lng": 73.84713,
+  "via": "dataset",
+  "address": {
+   "suburb": "Shaniwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Taljai Tekdi": {
+  "ref": "node/12039066569",
+  "name": "Taljai Watch Tower",
+  "lat": 18.48428,
+  "lng": 73.84709,
+  "via": "pinned",
+  "address": {
+   "road": "Taljai Road",
+   "suburb": "Sahakar Nagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411009"
+  }
+ },
+ "Pashan Lake": {
+  "ref": "relation/2794610",
+  "name": "Pashan Lake",
+  "lat": 18.53211,
+  "lng": 73.78425,
+  "via": "dataset",
+  "address": {
+   "suburb": "Bavdhan",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q7141964",
+  "commons": "File:Pashan Lake.jpg"
+ },
+ "Katraj Zoo": {
+  "ref": "wikidata/Q2723997",
+  "name": "Rajiv Gandhi Zoological Park",
+  "lat": 18.45291,
+  "lng": 73.86118,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q2723997"
+ },
+ "Mulshi Dam": {
+  "ref": "way/211118604",
+  "name": "Mulshi Dam",
+  "lat": 18.5265,
+  "lng": 73.51112,
+  "via": "nominatim",
+  "address": {
+   "village": "Sambhave",
+   "county": "Mulshi Subdistrict",
+   "postcode": "412108"
+  },
+  "wikidata": null
+ },
+ "Pawna Lake": {
+  "ref": "wikidata/Q65091247",
+  "name": "Pavana Lake",
+  "lat": 18.675,
+  "lng": 73.48611,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q65091247",
+  "commons": "File:Lohgad fort lonavala.jpg"
+ },
+ "Rajgad Fort": {
+  "ref": "node/1065083092",
+  "name": "Rajgad",
+  "lat": 18.24524,
+  "lng": 73.68289,
+  "via": "nominatim",
+  "address": {
+   "county": "Velhe"
+  },
+  "wikidata": null
+ },
+ "Torna Fort": {
+  "ref": "node/12744072701",
+  "via": "pinned",
+  "address": {
+   "county": "Velhe",
+   "postcode": "412212"
+  },
+  "name": "Torna Fort - Trek Start Point",
+  "lat": 18.2686,
+  "lng": 73.62807,
+  "wikidata": null
+ },
+ "Visapur Fort": {
+  "ref": "node/9197072318",
+  "name": "Visapur Fort",
+  "lat": 18.72085,
+  "lng": 73.48898,
+  "via": "nominatim",
+  "address": {
+   "road": "Bhatrishi peak",
+   "village": "Patan",
+   "county": "Mawal Subdistrict",
+   "postcode": "410405"
+  },
+  "wikidata": null
+ },
+ "Tiger's Point, Lonavala": {
+  "ref": "node/7251607939",
+  "name": "Tiger Point",
+  "lat": 18.69588,
+  "lng": 73.3852,
+  "via": "nominatim",
+  "address": {
+   "road": "Ambi Valley Road",
+   "county": "Mawal Subdistrict"
+  },
+  "wikidata": null
+ },
+ "Tamhini Ghat": {
+  "ref": "wikidata/Q16901102",
+  "name": "Tamhini Ghat",
+  "lat": 18.7667,
+  "lng": 73.3667,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q16901102"
+ },
+ "Tulshibaug": {
+  "ref": "node/10172994194",
+  "name": "Tulshibaug Mandir",
+  "lat": 18.51372,
+  "lng": 73.8555,
+  "via": "nominatim",
+  "address": {
+   "road": "Tulshibaug Path",
+   "suburb": "Shukrawar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null
+ },
+ "Mahatma Phule Mandai": {
+  "ref": "way/65486228",
+  "name": "Mahatma Phule Mandai",
+  "lat": 18.51291,
+  "lng": 73.8563,
+  "via": "dataset",
+  "address": {
+   "road": "Amrale Road",
+   "suburb": "Guruwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411002"
+  },
+  "wikidata": "Q6747716",
+  "commons": "File:Mahatma Phule Mandai - 1882.jpg"
+ },
+ "Fashion Street, Pune": {
+  "ref": "way/80237950",
+  "name": "Fashion Street",
+  "lat": 18.50963,
+  "lng": 73.87934,
+  "via": "nominatim",
+  "address": {
+   "road": "Fashion Street",
+   "suburb": "Pune Cantonment",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null
+ },
+ "Phoenix Marketcity, Pune": {
+  "ref": "way/169256025",
+  "name": "Phoenix Avenue of Stars",
+  "lat": 18.5621,
+  "lng": 73.91673,
+  "via": "pinned",
+  "address": {
+   "road": "Viman Nagar Road",
+   "suburb": "Ward 12",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411014"
+  },
+  "wikidata": "Q24091457",
+  "commons": "File:Closeup of Phoenix Marketcity Complex in Pune.jpg"
+ },
+ "Seasons Mall": {
+  "ref": "node/14017754255",
+  "name": "Seasons Mall",
+  "lat": 18.51895,
+  "lng": 73.93168,
+  "via": "dataset",
+  "address": {
+   "road": "Season Mall Road",
+   "suburb": "Keshav Nagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411013"
+  }
+ },
+ "Amanora Mall": {
+  "ref": "way/224711846",
+  "name": "Amanora Mall",
+  "lat": 18.51864,
+  "lng": 73.93523,
+  "via": "dataset",
+  "address": {
+   "road": "Amanora Town Centre",
+   "city": "Pimpri-Chinchwad",
+   "county": "Haveli Subdistrict",
+   "postcode": "411028"
+  }
+ },
+ "City Pride Kothrud": {
+  "ref": "way/218229431",
+  "name": "City Pride Kothrud",
+  "lat": 18.49953,
+  "lng": 73.82096,
+  "via": "dataset",
+  "address": {
+   "road": "Uttamchand Mukunddas Gandhi Path",
+   "suburb": "Karve Nagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411038"
+  }
+ },
+ "Vaishali": {
+  "ref": "node/2273735910",
+  "name": "Vaishali",
+  "lat": 18.52085,
+  "lng": 73.84122,
+  "via": "dataset",
+  "address": {
+   "road": "Wrangler Parajape Path",
+   "suburb": "Deccan Gymkhana",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411004"
+  }
+ },
+ "Cafe Goodluck": {
+  "ref": "node/1534457948",
+  "name": "Cafe Good Luck",
+  "lat": 18.5173,
+  "lng": 73.84146,
+  "via": "dataset",
+  "address": {
+   "road": "Cafe Goodluck Road",
+   "suburb": "Deccan Gymkhana",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411004"
+  }
+ },
+ "Kayani Bakery": {
+  "ref": "node/789695547",
+  "name": "Kayani Bakery",
+  "lat": 18.51486,
+  "lng": 73.88001,
+  "via": "dataset",
+  "address": {
+   "road": "East Street",
+   "suburb": "Pune Cantonment",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Chitale Bandhu Mithaiwale": {
+  "ref": "node/1534219011",
+  "name": "Chitale Bandhu Mithaiwale",
+  "lat": 18.51553,
+  "lng": 73.84184,
+  "via": "dataset",
+  "address": {
+   "road": "Deccan Gymkhana Road",
+   "suburb": "Deccan Gymkhana",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411004"
+  }
+ },
+ "Sujata Mastani": {
+  "ref": "node/2858176025",
+  "name": "Sujata Mastani",
+  "lat": 18.51174,
+  "lng": 73.85205,
+  "via": "dataset",
+  "address": {
+   "road": "Ravjimama Kondhakar Path",
+   "suburb": "Shukrawar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Bedekar Misal": {
+  "ref": "node/11111071005",
+  "name": "Bedekar Misal",
+  "lat": 18.51481,
+  "lng": 73.84994,
+  "via": "dataset",
+  "address": {
+   "road": "Munjabacha Bol",
+   "suburb": "Narayan Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Vohuman Cafe": {
+  "ref": "node/9967066414",
+  "name": "Vohuman Cafe",
+  "lat": 18.53244,
+  "lng": 73.87685,
+  "via": "dataset",
+  "address": {
+   "road": "Rajarshi Shahu Maharaj Path",
+   "suburb": "Somwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Marz-o-Rin": {
+  "ref": "node/671455417",
+  "name": "Marz-O-Rin",
+  "lat": 18.51651,
+  "lng": 73.87909,
+  "via": "dataset",
+  "address": {
+   "road": "Mahatma Gandhi Marg",
+   "suburb": "Pune Cantonment",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Dorabjee and Sons": {
+  "ref": "node/13955720855",
+  "name": "Dorabjee's",
+  "lat": 18.53726,
+  "lng": 73.89989,
+  "via": "nominatim",
+  "address": {
+   "road": "Lane No 7",
+   "suburb": "Ghorpuri",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null
+ },
+ "Shreyas": {
+  "ref": "way/704938713",
+  "via": "pinned",
+  "address": {
+   "road": "Apte Path",
+   "suburb": "Deccan Gymkhana",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411004"
+  },
+  "name": "Hotel Shreyas",
+  "lat": 18.52047,
+  "lng": 73.84341,
+  "wikidata": null
+ },
+ "George Restaurant": {
+  "ref": "node/789630715",
+  "name": "George",
+  "lat": 18.51732,
+  "lng": 73.87941,
+  "via": "dataset",
+  "address": {
+   "road": "East Street",
+   "suburb": "Pune Cantonment",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "German Bakery": {
+  "ref": "node/313785040",
+  "name": "German Bakery",
+  "lat": 18.53962,
+  "lng": 73.88737,
+  "via": "dataset",
+  "address": {
+   "road": "North Main Road",
+   "suburb": "Ghorpuri",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Toit Pune": {
+  "ref": "node/831251526",
+  "name": "Toit brewery and Resturant",
+  "lat": 18.55401,
+  "lng": 73.90514,
+  "via": "pinned",
+  "address": {
+   "road": "East Avenue",
+   "neighbourhood": "Kalyani Nagar",
+   "city": "Kalyani Nagar",
+   "county": "Pune City Subdistrict",
+   "postcode": "411006"
+  }
+ },
+ "Independence Brewing Company": {
+  "ref": "node/9348358178",
+  "name": "Independence Brewing Co.",
+  "lat": 18.57113,
+  "lng": 73.775,
+  "via": "pinned",
+  "address": {
+   "road": "Balewadi High Street",
+   "neighbourhood": "Balewadi High Street",
+   "suburb": "Balewadi",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411045"
+  }
+ },
+ "Effingut Koregaon Park": {
+  "ref": "node/11744761288",
+  "name": "Effingut Koregaon Park",
+  "lat": 18.53403,
+  "lng": 73.8985,
+  "via": "dataset",
+  "address": {
+   "road": "Lane Number 9",
+   "suburb": "Ghorpuri",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Maharashtra Cricket Association Stadium": {
+  "ref": "way/169215783",
+  "name": "Maharashtra Cricket Association Stadium",
+  "lat": 18.67397,
+  "lng": 73.70647,
+  "via": "dataset",
+  "address": {
+   "village": "Gahunje",
+   "county": "Mawal Subdistrict",
+   "postcode": "412101"
+  },
+  "wikidata": "Q7631918",
+  "commons": "File:Sahara Stadium Pune 4.jpg"
+ },
+ "Shree Shiv Chhatrapati Sports Complex": {
+  "ref": "way/51163756",
+  "name": "Shree Shivchhatrapati Sports Complex",
+  "lat": 18.57564,
+  "lng": 73.76092,
+  "via": "dataset",
+  "address": {
+   "road": "Katraj - Dehu Road Bypass",
+   "suburb": "Wakad Chowk",
+   "county": "Mulshi Subdistrict",
+   "postcode": "411045"
+  },
+  "wikidata": "Q11774589",
+  "commons": "File:Balewadi Athletics Stadiums Interior.jpg"
+ },
+ "Royal Western India Turf Club, Pune": {
+  "ref": "node/10172966002",
+  "name": "Pune Race Course",
+  "lat": 18.51168,
+  "lng": 73.89304,
+  "via": "dataset",
+  "address": {
+   "road": "Prince Of Wales Drive",
+   "suburb": "Fatima Nagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q5455467",
+  "commons": "File:Pune Race Course By Neha Shrivastava 01.JPG"
+ },
+ "KartX Arena": {
+  "ref": "way/1531045895",
+  "name": "KartX Arena",
+  "lat": 18.61037,
+  "lng": 73.81745,
+  "via": "nominatim",
+  "address": {
+   "road": "Kasarwadi - Pimple Gurav Road",
+   "suburb": "Kasarwadi",
+   "city": "Pimpri-Chinchwad",
+   "county": "Haveli Subdistrict",
+   "postcode": "411034"
+  }
+ },
+ "Elephant and Co.": {
+  "ref": "node/9480253247",
+  "name": "Elephant and Co.",
+  "lat": 18.56439,
+  "lng": 73.78039,
+  "via": "pinned",
+  "address": {
+   "road": "Gopal Hari Deshmukh Marg",
+   "neighbourhood": "Rutuja Park",
+   "suburb": "Baner",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411045"
+  }
+ },
+ "Timezone, Hadapsar": {
+  "ref": "node/13994593397",
+  "name": "Timezone",
+  "lat": 18.51879,
+  "lng": 73.93191,
+  "via": "pinned",
+  "address": {
+   "road": "Season Mall Road",
+   "suburb": "Keshav Nagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411013"
+  }
+ },
+ "The Game Palacio": {
+  "ref": "node/11680931729",
+  "name": "The Game Palacio",
+  "lat": 18.53365,
+  "lng": 73.87095,
+  "via": "dataset",
+  "address": {
+   "road": "Sai Radhe Road",
+   "suburb": "Somwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "International Book Service": {
+  "ref": "node/1534218276",
+  "name": "International Book Service",
+  "lat": 18.51496,
+  "lng": 73.84212,
+  "via": "dataset",
+  "address": {
+   "road": "Gopal Krushna Gokhale Path",
+   "suburb": "Deccan Gymkhana",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411004"
+  }
+ },
+ "Appa Balwant Chowk": {
+  "ref": "way/283124012",
+  "name": "Appa Balwant Chowk",
+  "lat": 18.51647,
+  "lng": 73.85311,
+  "via": "nominatim",
+  "address": {
+   "road": "Narsimha Chintaman Kelkar Marg",
+   "suburb": "Narayan Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null
+ },
+ "Flow Comedy Club": {
+  "ref": "relation/5351394",
+  "name": "Westend Mall",
+  "lat": 18.56171,
+  "lng": 73.80694,
+  "via": "pinned",
+  "address": {
+   "road": "Mahadji Shinde Marg",
+   "neighbourhood": "Marutrao Gaikwad nagar",
+   "suburb": "Aundh",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411007"
+  },
+  "wikidata": "Q120145769"
+ },
+ "Jawaharlal Nehru Memorial Hall": {
+  "ref": "way/108228401",
+  "name": "Nehru Memorial Hall",
+  "lat": 18.51985,
+  "lng": 73.87582,
+  "via": "pinned",
+  "address": {
+   "road": "Moledina Road",
+   "suburb": "Pune Cantonment",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Pandit Bhimsen Joshi Kalamandir": {
+  "ref": "node/2973472779",
+  "name": "Pandit Bhimsen Joshi Kalamandir",
+  "lat": 18.56335,
+  "lng": 73.81289,
+  "via": "pinned",
+  "address": {
+   "road": "University Road",
+   "suburb": "Aundh",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411027"
+  }
+ },
+ "Rasik Sahitya": {
+  "ref": "node/10609324954",
+  "name": "Rasik Sahitya",
+  "lat": 18.5167,
+  "lng": 73.85428,
+  "via": "pinned",
+  "address": {
+   "road": "Nakalakar Bhonde Path",
+   "suburb": "Narayan Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "High Spirits Cafe": {
+  "ref": "node/521318983",
+  "name": "High Spirits",
+  "lat": 18.53939,
+  "lng": 73.9053,
+  "via": "pinned",
+  "address": {
+   "road": "GDP Road",
+   "suburb": "Ghorpuri",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Mahalaxmi Lawns": {
+  "ref": "node/11816399228",
+  "via": "pinned",
+  "address": {
+   "road": "Omkar Socity Road",
+   "suburb": "Karve Nagar",
+   "town": "Anandnagar",
+   "county": "Pune City Subdistrict",
+   "postcode": "411051"
+  },
+  "wikidata": null,
+  "name": "Mahalaxmi Lawns",
+  "lat": 18.48595,
+  "lng": 73.82533
+ },
+ "Pandit Farms": {
+  "ref": "way/1167878580",
+  "via": "pinned",
+  "address": {
+   "road": "Raja Mantri Path",
+   "neighbourhood": "Moraya Krupa Society",
+   "suburb": "Karve Nagar",
+   "town": "Anandnagar",
+   "county": "Pune City Subdistrict",
+   "postcode": "411051"
+  },
+  "wikidata": null,
+  "name": "Pandit Farms",
+  "lat": 18.49258,
+  "lng": 73.82959
+ },
+ "Tilak Smarak Mandir": {
+  "ref": "way/217773622",
+  "name": "Tilak Smarak Mandir",
+  "lat": 18.50823,
+  "lng": 73.84889,
+  "via": "pinned",
+  "address": {
+   "road": "Gopal Gayan Samaj Road",
+   "suburb": "Sadashiv Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411030"
+  }
+ },
+ "Ganesh Kala Krida Rangamanch": {
+  "ref": "way/53273142",
+  "name": "Ganesh Kala Krida Rangamanch",
+  "lat": 18.5016,
+  "lng": 73.85669,
+  "via": "pinned",
+  "address": {
+   "road": "Shankarshet Road Underpass",
+   "suburb": "Swargate",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Poona Music Society": {
+  "ref": "node/10052958985",
+  "name": "Poona Music Society",
+  "lat": 18.52052,
+  "lng": 73.87872,
+  "via": "pinned",
+  "address": {
+   "road": "Colonel Tarapore Marg",
+   "suburb": "Pune Cantonment",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "The Mills Social": {
+  "ref": "node/11680868854",
+  "name": "The Mills Social",
+  "lat": 18.53229,
+  "lng": 73.87091,
+  "via": "pinned",
+  "address": {
+   "road": "Raja Bahadur Mill Marg",
+   "suburb": "Mangalwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Indradhanushya Environment Centre": {
+  "ref": "way/852697721",
+  "via": "pinned",
+  "address": {
+   "road": "Anant Kanhere Path",
+   "suburb": "Dattawadi",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411030"
+  },
+  "wikidata": null,
+  "name": "Indradhanushya Environment Centre",
+  "lat": 18.50457,
+  "lng": 73.83947
+ },
+ "Yashwantrao Chavan Art Gallery": {
+  "ref": "node/2455119465",
+  "name": "Yashwantrao Chavan Art Gallery",
+  "lat": 18.50298,
+  "lng": 73.81233,
+  "via": "pinned",
+  "address": {
+   "road": "Balbhim Mokate Path",
+   "suburb": "Karve Nagar",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411051"
+  }
+ },
+ "Kalapini Natya Sankul": {
+  "ref": "way/1458938734",
+  "name": "Kalapini Natya Sankul",
+  "lat": 18.72374,
+  "lng": 73.682,
+  "via": "pinned",
+  "address": {
+   "road": "Bajarpeth",
+   "town": "Talegaon Dabhade",
+   "county": "Mawal Subdistrict",
+   "postcode": "410506"
+  }
+ },
+ "PotteryDen": {
+  "ref": "node/13585393741",
+  "via": "pinned",
+  "address": {
+   "postcode": "411001"
+  },
+  "wikidata": null,
+  "name": "Cowrks",
+  "lat": 18.55445,
+  "lng": 73.7965
+ },
+ "Science and Technology Park": {
+  "ref": "node/11375788737",
+  "via": "pinned",
+  "address": {
+   "road": "University Road",
+   "neighbourhood": "Sindh Colony",
+   "suburb": "Aundh",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411007"
+  },
+  "wikidata": null,
+  "name": "Science and Technology Park",
+  "lat": 18.55273,
+  "lng": 73.8231
+ },
+ "WeWork Baner": {
+  "ref": "node/11394044368",
+  "via": "pinned",
+  "address": {
+   "road": "Alpine Ridge Road",
+   "neighbourhood": "Baner Gaon",
+   "suburb": "Baner",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null,
+  "name": "WeWork",
+  "lat": 18.55654,
+  "lng": 73.78313
+ },
+ "Awfis Tathawade": {
+  "ref": "node/13968372125",
+  "via": "pinned",
+  "address": {
+   "road": "Hinjawadi - Chinchwad Road",
+   "neighbourhood": "Shankar Kalat Nagar",
+   "suburb": "Bhujbal Chowk",
+   "village": "Tathawade",
+   "county": "Mulshi Subdistrict",
+   "postcode": "410005"
+  },
+  "wikidata": null,
+  "name": "Awfis",
+  "lat": 18.6065,
+  "lng": 73.75299
+ },
+ "Cowrks Baner": {
+  "ref": "node/13585393741",
+  "via": "pinned",
+  "address": {
+   "postcode": "411001"
+  },
+  "wikidata": null,
+  "name": "Cowrks",
+  "lat": 18.55445,
+  "lng": 73.7965
+ },
+ "Smartworks Ghorpuri": {
+  "ref": "node/13955862588",
+  "via": "pinned",
+  "address": {
+   "road": "GDP Road",
+   "suburb": "Ghorpuri",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": null,
+  "name": "Smartworks",
+  "lat": 18.53566,
+  "lng": 73.9133
+ },
+ "Pagdandi Books Chai Cafe": {
+  "ref": "node/11832252036",
+  "via": "pinned",
+  "address": {
+   "road": "Baner-Pashan Link Road",
+   "suburb": "Pashan",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411045"
+  },
+  "wikidata": null,
+  "name": "Pagdandi Books Chai Cafe",
+  "lat": 18.55219,
+  "lng": 73.79312
+ },
+ "Abhijat": {
+  "ref": "node/5832548490",
+  "name": "Abhijat",
+  "lat": 18.50807,
+  "lng": 73.85023,
+  "via": "pinned",
+  "address": {
+   "road": "Lokmanya Tilak Marg",
+   "suburb": "Sadashiv Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411030"
+  }
+ },
+ "Crossword, Pune": {
+  "ref": "node/518640997",
+  "name": "Crossword",
+  "lat": 18.53086,
+  "lng": 73.87531,
+  "via": "pinned",
+  "address": {
+   "road": "Ladkatwadi Road",
+   "suburb": "Somwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Graffiti Bookstore": {
+  "ref": "node/2036483238",
+  "name": "Graffiti Bookstore",
+  "lat": 18.48169,
+  "lng": 73.90079,
+  "via": "pinned",
+  "address": {
+   "road": "Vitthalrao Shivarkar Marg",
+   "suburb": "Wanawadi",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411048"
+  }
+ },
+ "Swig, Koregaon Park": {
+  "ref": "node/11726884485",
+  "name": "SWIG - Bar & Eatery - Koregaon Park",
+  "lat": 18.53976,
+  "lng": 73.89382,
+  "via": "pinned",
+  "address": {
+   "road": "North Main Road",
+   "suburb": "Ghorpuri",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "The Daily All Day": {
+  "ref": "way/281308017",
+  "name": "The Daily All Day",
+  "lat": 18.53394,
+  "lng": 73.89968,
+  "via": "pinned",
+  "address": {
+   "road": "Lane Number 9",
+   "suburb": "Ghorpuri",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Koregaon Park Social": {
+  "ref": "node/14023945100",
+  "name": "Koregaon Park Social",
+  "lat": 18.5386,
+  "lng": 73.90764,
+  "via": "pinned",
+  "address": {
+   "road": "GDP Road",
+   "suburb": "Ghorpuri",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  }
+ },
+ "Lord of the Drinks, Pune": {
+  "ref": "node/6186406679",
+  "name": "Lord of the Drinks",
+  "lat": 18.54499,
+  "lng": 73.90577,
+  "via": "pinned",
+  "address": {
+   "road": "East Avenue",
+   "neighbourhood": "Harinagar",
+   "city": "Kalyani Nagar",
+   "county": "Pune City Subdistrict",
+   "postcode": "411011"
+  }
+ },
+ "Jawaharlal Nehru Cricket Stadium": {
+  "ref": "way/215535659",
+  "name": "Jawaharlal Nehru Cricket Stadium",
+  "lat": 18.50216,
+  "lng": 73.85561,
+  "via": "pinned",
+  "address": {
+   "road": "Balaji Vishwanath Path",
+   "suburb": "Swargate",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q6987910"
+ },
+ "Deccan Gymkhana": {
+  "ref": "way/217271035",
+  "name": "Deccan Gymkhana",
+  "lat": 18.51515,
+  "lng": 73.84048,
+  "via": "pinned",
+  "address": {
+   "road": "Manohar Mahadev More Path",
+   "suburb": "Deccan Gymkhana",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411004"
+  }
+ },
+ "College of Engineering Pune": {
+  "ref": "relation/3718263",
+  "via": "pinned",
+  "address": {
+   "road": "COEP Road",
+   "suburb": "Mangalwar Peth",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411005"
+  },
+  "wikidata": "Q3632682",
+  "name": "College of Engineering, Pune",
+  "lat": 18.53062,
+  "lng": 73.85683,
+  "commons": "File:COEP Main building.JPG"
+ },
+ "Fergusson College": {
+  "ref": "way/208180365",
+  "name": "Fergusson College",
+  "lat": 18.52415,
+  "lng": 73.83859,
+  "via": "nominatim",
+  "address": {
+   "road": "Gopal Krushna Gokhale Path",
+   "suburb": "Model Colony",
+   "city": "Pune",
+   "county": "Pune City Subdistrict",
+   "postcode": "411001"
+  },
+  "wikidata": "Q5444268",
+  "commons": "File:FergussonCollegeMainBuilding.jpg"
+ }
+}

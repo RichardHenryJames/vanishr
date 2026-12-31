@@ -1,0 +1,806 @@
+{
+ "Pahari Mandir": {
+  "ref": "way/1006833982",
+  "via": "pinned",
+  "address": {
+   "road": "pahari mandir road",
+   "suburb": "Mahuatoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834005"
+  },
+  "name": "Devadhi Dev Shri Pahadi Baba Mandir",
+  "lat": 23.37654,
+  "lng": 85.31137,
+  "wikidata": null
+ },
+ "Jagannath Temple, Dhurwa": {
+  "ref": "way/287495400",
+  "name": "Jagannath Temple",
+  "lat": 23.3169,
+  "lng": 85.28182,
+  "via": "dataset",
+  "address": {
+   "road": "MDR013",
+   "suburb": "Jagarnathpur",
+   "county": "Nagri",
+   "postcode": "834004"
+  },
+  "wikidata": "Q4500786",
+  "commons": "File:IMGJagannathpur Temple.jpg"
+ },
+ "St. Mary's Cathedral": {
+  "ref": "way/516965585",
+  "name": "Saint Mary's Cathedral",
+  "lat": 23.36781,
+  "lng": 85.33022,
+  "via": "dataset",
+  "address": {
+   "road": "RATAN TAKIES",
+   "suburb": "Chadri",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  },
+  "wikidata": "Q19595613",
+  "commons": "File:Ranchi - Cathédrale Sainte-Marie - 1.jpg"
+ },
+ "G.E.L. Church (Christ Church)": {
+  "ref": "way/422647713",
+  "name": "GEL Church",
+  "lat": 23.35661,
+  "lng": 85.32505,
+  "via": "nominatim",
+  "address": {
+   "road": "Mahatma Gandhi Road",
+   "suburb": "Konka",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  },
+  "wikidata": null
+ },
+ "Ratu Palace": {
+  "ref": "way/424494193",
+  "name": "Ratu fort",
+  "lat": 23.41909,
+  "lng": 85.21787,
+  "via": "dataset",
+  "address": {
+   "road": "NH39",
+   "suburb": "Dandai Phutaltoli",
+   "town": "Ratu",
+   "county": "Ratu",
+   "postcode": "835222"
+  }
+ },
+ "Tagore Hill": {
+  "ref": "node/4613994091",
+  "name": "Tagore hill",
+  "lat": 23.40143,
+  "lng": 85.33803,
+  "via": "dataset",
+  "address": {
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834008"
+  },
+  "wikidata": "Q7675310",
+  "commons": "File:Main-qimg-bbf62a5b56c55e4551b0a6d2fba4d0db.png"
+ },
+ "Jharkhand State Museum": {
+  "ref": "way/425646574",
+  "name": "State Museum",
+  "lat": 23.38357,
+  "lng": 85.38574,
+  "via": "dataset",
+  "address": {
+   "road": "NH33",
+   "suburb": "Garhi",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834117"
+  }
+ },
+ "Tribal Research Institute Museum": {
+  "ref": "node/2906737148",
+  "name": "Morabadi Museum",
+  "lat": 23.39402,
+  "lng": 85.33347,
+  "via": "dataset",
+  "address": {
+   "road": "Morabadi road",
+   "suburb": "Barkatoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834008"
+  }
+ },
+ "Audrey House": {
+  "ref": "way/1006814012",
+  "name": "Audrey house",
+  "lat": 23.38291,
+  "lng": 85.31738,
+  "via": "dataset",
+  "address": {
+   "road": "SH2",
+   "suburb": "Hatma",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834008"
+  }
+ },
+ "Hundru Falls": {
+  "ref": "node/2827211755",
+  "name": "Hundrughagh Falls",
+  "lat": 23.45058,
+  "lng": 85.66611,
+  "via": "dataset",
+  "address": {
+   "county": "Angara"
+  },
+  "wikidata": "Q3694612",
+  "commons": "File:Hundru.jpg"
+ },
+ "Dassam Falls": {
+  "ref": "node/6189619382",
+  "name": "Dassam Falls",
+  "lat": 23.14676,
+  "lng": 85.46709,
+  "via": "dataset",
+  "address": {
+   "county": "Bundu"
+  },
+  "wikidata": "Q37918",
+  "commons": "File:Dassam falls.jpg"
+ },
+ "Jonha Falls (Gautamdhara)": {
+  "ref": "node/9307341300",
+  "name": "Jonha Falls",
+  "lat": 23.34203,
+  "lng": 85.60841,
+  "via": "dataset",
+  "address": {
+   "county": "Angara"
+  },
+  "wikidata": "Q38094",
+  "commons": "File:Jonha falls.jpg"
+ },
+ "Sita Falls": {
+  "ref": "node/6160618000",
+  "name": "Sita Falls",
+  "lat": 23.34196,
+  "lng": 85.6439,
+  "via": "dataset",
+  "address": {
+   "county": "Angara"
+  },
+  "wikidata": "Q85801386"
+ },
+ "Hirni Falls": {
+  "ref": "node/9261962909",
+  "name": "Hirni falls",
+  "lat": 22.80766,
+  "lng": 85.36451,
+  "via": "nominatim",
+  "address": {
+   "county": "Bandgaon"
+  },
+  "wikidata": "Q6430437",
+  "commons": "File:Hirni Falls.JPG"
+ },
+ "Panchghagh Falls": {
+  "ref": "wikidata/Q38017",
+  "name": "Panchghagh Falls",
+  "lat": 22.95556,
+  "lng": 85.26287,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q38017"
+ },
+ "Patratu Valley": {
+  "ref": "node/13148765123",
+  "name": "Patratu Valley",
+  "lat": 23.57461,
+  "lng": 85.27387,
+  "via": "dataset",
+  "address": {
+   "road": "Ramgarh Road",
+   "county": "Kanke",
+   "postcode": "829119"
+  }
+ },
+ "Patratu Lake": {
+  "ref": "relation/9320333",
+  "name": "Patratu Dam",
+  "lat": 23.60125,
+  "lng": 85.31128,
+  "via": "dataset",
+  "address": {
+   "county": "Patratu"
+  }
+ },
+ "McCluskieganj": {
+  "ref": "node/9928651948",
+  "name": "McCluskieganj",
+  "lat": 23.64287,
+  "lng": 84.95085,
+  "via": "nominatim",
+  "address": {
+   "village": "McCluskieganj",
+   "county": "Khelari",
+   "postcode": "829208"
+  },
+  "wikidata": "Q6800415"
+ },
+ "Ranchi Lake (Bada Talab)": {
+  "ref": "way/44556894",
+  "name": "Ranchi Lake (Bada Talab)",
+  "lat": 23.36799,
+  "lng": 85.31787,
+  "via": "pinned",
+  "address": {
+   "suburb": "Harmu",
+   "city": "Ranchi",
+   "county": "Kanke"
+  }
+ },
+ "Kanke Dam": {
+  "ref": "way/44561410",
+  "name": "Kanke Dam",
+  "lat": 23.39747,
+  "lng": 85.30393,
+  "via": "dataset",
+  "address": {
+   "suburb": "Patra Gondatoli",
+   "city": "Ranchi",
+   "county": "Kanke"
+  }
+ },
+ "Dhurwa Dam (Hatia Dam)": {
+  "ref": "way/44522434",
+  "name": "Hatia Dam",
+  "lat": 23.28828,
+  "lng": 85.24936,
+  "via": "dataset",
+  "address": {
+   "county": "Nagri"
+  }
+ },
+ "Getalsud Dam": {
+  "ref": "relation/330719",
+  "name": "Getalsud Dam",
+  "lat": 23.44754,
+  "lng": 85.49991,
+  "via": "dataset",
+  "address": {
+   "village": "Ormanjhi",
+   "county": "Ormanjhi",
+   "postcode": "835219"
+  }
+ },
+ "Rock Garden": {
+  "ref": "way/515967464",
+  "name": "Rock Garden",
+  "lat": 23.40361,
+  "lng": 85.31316,
+  "via": "dataset",
+  "address": {
+   "suburb": "Pahar Gonda",
+   "city": "Ranchi",
+   "county": "Kanke"
+  }
+ },
+ "Nakshatra Van": {
+  "ref": "way/287433614",
+  "name": "Nakshatra van",
+  "lat": 23.3815,
+  "lng": 85.32095,
+  "via": "dataset",
+  "address": {
+   "suburb": "Karamtoli",
+   "city": "Ranchi",
+   "county": "Kanke"
+  }
+ },
+ "Oxygen Park": {
+  "ref": "node/13172544608",
+  "name": "Oxygen Park",
+  "lat": 23.39036,
+  "lng": 85.3262,
+  "via": "dataset",
+  "address": {
+   "suburb": "Morhabadi",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834008"
+  }
+ },
+ "Sidhu Kanhu Park": {
+  "ref": "way/280470952",
+  "name": "Sidhu Kanhu Park",
+  "lat": 23.38807,
+  "lng": 85.31779,
+  "via": "dataset",
+  "address": {
+   "suburb": "Hatma",
+   "city": "Ranchi",
+   "county": "Kanke"
+  }
+ },
+ "Morabadi Ground": {
+  "ref": "node/2906737147",
+  "name": "Morabadi maidan",
+  "lat": 23.39088,
+  "lng": 85.32782,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Morhabadi",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834008"
+  },
+  "wikidata": null
+ },
+ "Bhagwan Birsa Zoological Park": {
+  "ref": "way/516685983",
+  "name": "Bhagawan Birsa Biological Park Zoo",
+  "lat": 23.45832,
+  "lng": 85.45729,
+  "via": "dataset",
+  "address": {
+   "county": "Ormanjhi"
+  },
+  "wikidata": "Q81036087"
+ },
+ "Bhagwan Birsa Deer Park": {
+  "ref": "node/2426801155",
+  "name": "Bhagwan Birsa Mrig Vihar",
+  "lat": 23.18671,
+  "lng": 85.2816,
+  "via": "dataset",
+  "address": {
+   "county": "Khunti"
+  }
+ },
+ "Fun Castle": {
+  "ref": "way/517015530",
+  "name": "Fun Castle",
+  "lat": 23.41508,
+  "lng": 85.21897,
+  "via": "dataset",
+  "address": {
+   "road": "NH39",
+   "suburb": "Dandai Phutaltoli",
+   "town": "Ratu",
+   "county": "Ratu",
+   "postcode": "835222"
+  }
+ },
+ "JSCA International Stadium Complex": {
+  "ref": "way/517618327",
+  "name": "JSCA International Cricket Stadium",
+  "lat": 23.31026,
+  "lng": 85.27489,
+  "via": "dataset",
+  "address": {
+   "road": "Approach Road",
+   "suburb": "Tangratoli",
+   "county": "Nagri",
+   "postcode": "834004"
+  },
+  "wikidata": "Q15229080",
+  "commons": "File:JSCA cricket stadium Entrance.jpg"
+ },
+ "Birsa Munda Athletics Stadium": {
+  "ref": "way/425639586",
+  "name": "Birsa Munda Athletics Stadium",
+  "lat": 23.3777,
+  "lng": 85.3877,
+  "via": "dataset",
+  "address": {
+   "road": "NH33",
+   "suburb": "Garhi",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834117"
+  },
+  "wikidata": "Q4916967"
+ },
+ "Astro Turf Hockey Stadium": {
+  "ref": "way/364135180",
+  "name": "Astro Turf Hockey Stadium",
+  "lat": 23.38921,
+  "lng": 85.32936,
+  "via": "dataset",
+  "address": {
+   "road": "MDR004",
+   "suburb": "Morhabadi",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834008"
+  },
+  "wikidata": "Q4811740"
+ },
+ "Firayalal Chowk (Albert Ekka Chowk)": {
+  "ref": "way/1006933524",
+  "name": "Albert Ekka Chowk",
+  "lat": 23.3702,
+  "lng": 85.3249,
+  "via": "nominatim",
+  "address": {
+   "road": "Hazaribagh Road",
+   "suburb": "Chadri",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  },
+  "wikidata": null
+ },
+ "Upper Bazar": {
+  "ref": "way/287430321",
+  "via": "pinned",
+  "address": {
+   "road": "Upper Bazar Road",
+   "suburb": "Mahuatoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  },
+  "name": "Upper Bazar Road",
+  "lat": 23.37254,
+  "lng": 85.31726,
+  "wikidata": null
+ },
+ "Daily Market": {
+  "ref": "way/287429821",
+  "name": "Daily Market",
+  "lat": 23.36667,
+  "lng": 85.32423,
+  "via": "dataset",
+  "address": {
+   "road": "Mahatma Gandhi Road",
+   "suburb": "Konka",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "Nucleus Mall": {
+  "ref": "way/297198863",
+  "name": "Nucleus Mall",
+  "lat": 23.37739,
+  "lng": 85.33159,
+  "via": "dataset",
+  "address": {
+   "road": "circular road",
+   "suburb": "Chadri",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "Mall of Ranchi": {
+  "ref": "way/1370049529",
+  "name": "Mall of Ranchi",
+  "lat": 23.37836,
+  "lng": 85.3147,
+  "via": "dataset",
+  "address": {
+   "road": "Ratu Road",
+   "suburb": "Mahuatoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "JD Hi Street Mall": {
+  "ref": "way/287432887",
+  "name": "JD Hi Street Mall",
+  "lat": 23.35813,
+  "lng": 85.32471,
+  "via": "dataset",
+  "address": {
+   "road": "Mahatma Gandhi Road",
+   "suburb": "Konka",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "Sujata Picture Palace": {
+  "ref": "node/13172620880",
+  "name": "Sujata Picture Palace",
+  "lat": 23.35329,
+  "lng": 85.32356,
+  "via": "dataset",
+  "address": {
+   "road": "Sujata Chowk",
+   "suburb": "Chutia",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "Popkorn Cinema": {
+  "ref": "node/13172620879",
+  "name": "Popkorn Cinema",
+  "lat": 23.3811,
+  "lng": 85.30009,
+  "via": "dataset",
+  "address": {
+   "road": "Ratu Road",
+   "suburb": "Nawatoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834005"
+  }
+ },
+ "Kaveri Restaurant": {
+  "ref": "node/4245891832",
+  "name": "Kaveri",
+  "lat": 23.35778,
+  "lng": 85.32528,
+  "via": "dataset",
+  "address": {
+   "road": "Mahatma Gandhi Road",
+   "suburb": "Konka",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "Punjab Sweet House": {
+  "ref": "way/516960089",
+  "name": "Punjab Sweet House",
+  "lat": 23.3593,
+  "lng": 85.32541,
+  "via": "dataset",
+  "address": {
+   "road": "Mahatma Gandhi Road",
+   "suburb": "Konka",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "Uday Misthan Bhandar": {
+  "ref": "way/516994586",
+  "name": "Uday Misthan Bhandar",
+  "lat": 23.37202,
+  "lng": 85.33857,
+  "via": "dataset",
+  "address": {
+   "road": "circular road",
+   "suburb": "Lalpur",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "TEN 11 Restaurant and Bar": {
+  "ref": "node/13147710734",
+  "name": "TEN 11",
+  "lat": 23.32493,
+  "lng": 85.30964,
+  "via": "dataset",
+  "address": {
+   "road": "MDR011",
+   "suburb": "Bhusur",
+   "county": "Namkum",
+   "postcode": "834002"
+  }
+ },
+ "Heroes (Radisson Blu)": {
+  "ref": "way/287431321",
+  "name": "Radisson Blu",
+  "lat": 23.35156,
+  "lng": 85.32428,
+  "via": "nominatim",
+  "address": {
+   "road": "Kadru Road way to Argora Chowk",
+   "suburb": "Chutia",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834002"
+  },
+  "wikidata": null
+ },
+ "Dhwani Music Club": {
+  "ref": "way/1235588984",
+  "name": "Music Room, Dhwani- Music Club",
+  "lat": 23.41133,
+  "lng": 85.4422,
+  "via": "pinned",
+  "address": {
+   "road": "PMC",
+   "suburb": "Kaditoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "835215"
+  }
+ },
+ "GP Birla Auditorium": {
+  "ref": "way/317325970",
+  "name": "GP Birla Auditorium",
+  "lat": 23.42267,
+  "lng": 85.43896,
+  "via": "pinned",
+  "address": {
+   "road": "BIT Mesra",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "835215"
+  }
+ },
+ "BIT-STEP": {
+  "ref": "way/425598192",
+  "via": "pinned",
+  "address": {
+   "road": "PMC",
+   "suburb": "Kaditoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "835215"
+  },
+  "wikidata": "Q179781",
+  "name": "BIT Mesra",
+  "lat": 23.41757,
+  "lng": 85.43941
+ },
+ "Fine Arts Society, BIT Mesra": {
+  "ref": "way/1235588983",
+  "name": "Fine Arts Society",
+  "lat": 23.41107,
+  "lng": 85.44094,
+  "via": "pinned",
+  "address": {
+   "road": "PMC",
+   "suburb": "Kaditoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "835215"
+  }
+ },
+ "Jayshree Book House": {
+  "ref": "node/10273464309",
+  "name": "Jayshree Book House PVT. LTD.",
+  "lat": 23.3614,
+  "lng": 85.30925,
+  "via": "pinned",
+  "address": {
+   "road": "Harmu Road",
+   "suburb": "Harmu",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834005"
+  }
+ },
+ "Crown Book Depot": {
+  "ref": "node/13148723607",
+  "name": "Crown Book Depot",
+  "lat": 23.37117,
+  "lng": 85.32305,
+  "via": "pinned",
+  "address": {
+   "road": "upper bazar road",
+   "suburb": "Chadri",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "Dhunki": {
+  "ref": "way/902973431",
+  "name": "Dhunki",
+  "lat": 23.37044,
+  "lng": 85.33883,
+  "via": "pinned",
+  "address": {
+   "road": "circular road",
+   "suburb": "Lalpur",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "Mocha Cafe & Bar": {
+  "ref": "way/902970563",
+  "name": "Mocha Cafe & Bar",
+  "lat": 23.37054,
+  "lng": 85.33956,
+  "via": "pinned",
+  "address": {
+   "road": "circular road",
+   "suburb": "Lalpur",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834001"
+  }
+ },
+ "Palash Bar": {
+  "ref": "node/2419776834",
+  "name": "Palash Bar",
+  "lat": 23.35029,
+  "lng": 85.32624,
+  "via": "pinned",
+  "address": {
+   "road": "Old Hazaribagh Road",
+   "suburb": "Chutia",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834002"
+  }
+ },
+ "Birsa Munda Football Stadium": {
+  "ref": "way/364135184",
+  "name": "Birsa Munda Football Stadium",
+  "lat": 23.39299,
+  "lng": 85.32911,
+  "via": "pinned",
+  "address": {
+   "road": "Lane number 2",
+   "suburb": "Babutoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834008"
+  }
+ },
+ "Ganpat Rai Indoor Stadium": {
+  "ref": "way/425646569",
+  "name": "Ganpat Rai Indoor Stadium",
+  "lat": 23.38135,
+  "lng": 85.38945,
+  "via": "pinned",
+  "address": {
+   "road": "NH33",
+   "suburb": "Garhi",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834117"
+  }
+ },
+ "Harivansh Tana Bhagat Indoor Stadium": {
+  "ref": "way/425646571",
+  "name": "Hariwansh Tana Bhaghat Indoor Stadium",
+  "lat": 23.38148,
+  "lng": 85.38634,
+  "via": "pinned",
+  "address": {
+   "road": "NH33",
+   "suburb": "Garhi",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834117"
+  }
+ },
+ "Thakur Vishwanath Sahdeo Indoor Stadium": {
+  "ref": "way/425646570",
+  "name": "Thakur Vishwanth Sahdeo Indoor Stadium",
+  "lat": 23.38206,
+  "lng": 85.38739,
+  "via": "pinned",
+  "address": {
+   "road": "NH33",
+   "suburb": "Garhi",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "834117"
+  }
+ },
+ "BIT Mesra": {
+  "ref": "way/425598192",
+  "via": "pinned",
+  "address": {
+   "road": "PMC",
+   "suburb": "Kaditoli",
+   "city": "Ranchi",
+   "county": "Kanke",
+   "postcode": "835215"
+  },
+  "wikidata": "Q179781",
+  "name": "BIT Mesra",
+  "lat": 23.41757,
+  "lng": 85.43941
+ }
+}

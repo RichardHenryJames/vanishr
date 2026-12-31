@@ -18,8 +18,8 @@
 .EXAMPLE
     .\scripts\import-places.ps1 -City all -Fetch -Refresh    # refresh: download again, then load
 .EXAMPLE
-    .\scripts\import-places.ps1 -City goi -Fetch -Latitude 15.4909 -Longitude 73.8278 -RadiusKm 30
-    # A new city. It must already exist in irl.cities with the same slug.
+    .\scripts\import-places.ps1 -City goi -Fetch
+    # A new city: add it to data\places\cities.json first; the import creates it (and its country).
 
 .NOTES
     Works in Windows PowerShell 5.1 and PowerShell 7. Place data: (c) OpenStreetMap contributors, ODbL 1.0.

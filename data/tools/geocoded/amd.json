@@ -1,0 +1,1001 @@
+{
+ "Sabarmati Riverfront": {
+  "ref": "way/173009526",
+  "name": "Sabarmati Riverfront Promenade",
+  "lat": 23.03603,
+  "lng": 72.57213,
+  "via": "nominatim",
+  "address": {
+   "road": "Sabarmati Riverfront Promenade",
+   "suburb": "Usmanpura",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380009"
+  },
+  "wikidata": null
+ },
+ "Sabarmati Ashram": {
+  "ref": "way/776683602",
+  "name": "Sabarmati Ashram",
+  "lat": 23.06014,
+  "lng": 72.58072,
+  "via": "dataset",
+  "address": {
+   "road": "Ashram Road",
+   "suburb": "Ranip",
+   "county": "SabarmatiTaluka",
+   "postcode": "380027"
+  },
+  "wikidata": "Q1410702",
+  "commons": "File:GANDHI ASHRAM 03.jpg"
+ },
+ "Adalaj Stepwell": {
+  "ref": "way/85207833",
+  "name": "Adalaj Stepwell",
+  "lat": 23.16705,
+  "lng": 72.58016,
+  "via": "dataset",
+  "address": {
+   "road": "SH41",
+   "town": "Adalaj",
+   "county": "Gandhinagar Taluka",
+   "postcode": "382421"
+  },
+  "wikidata": "Q2722087",
+  "commons": "File:Adalaj step well.jpg"
+ },
+ "Sarkhej Roza": {
+  "ref": "way/499625055",
+  "name": "Sarkhej Roza",
+  "lat": 22.99342,
+  "lng": 72.50539,
+  "via": "dataset",
+  "address": {
+   "road": "Prahlad Nagar",
+   "quarter": "Quresh Nagar Society",
+   "suburb": "Makarba",
+   "town": "Sarkhej",
+   "county": "Vejalpur Taluka",
+   "postcode": "380051"
+  },
+  "wikidata": "Q87789625",
+  "commons": "File:Roza of Baba Ishaq and Bawa Ganj Bhaksh.jpg"
+ },
+ "Jama Masjid, Ahmedabad": {
+  "ref": "relation/6807853",
+  "name": "Jama Masjid",
+  "lat": 23.02383,
+  "lng": 72.58695,
+  "via": "dataset",
+  "address": {
+   "road": "Gandhi Road",
+   "quarter": "Manel Chowk",
+   "suburb": "Khadia",
+   "city": "Ahmedabad",
+   "postcode": "380001"
+  },
+  "wikidata": "Q2758009",
+  "commons": "File:Jama Masjid, Ahmedabad 01.jpg"
+ },
+ "Kankaria Lake": {
+  "ref": "way/29340465",
+  "name": "Kankaria Lake",
+  "lat": 23.00627,
+  "lng": 72.6012,
+  "via": "dataset",
+  "address": {
+   "suburb": "Sherkotda",
+   "county": "Maninagar Taluka"
+  },
+  "wikidata": "Q16384",
+  "commons": "File:Kankaria Carnival 2 Ahmedabad.JPG"
+ },
+ "Teen Darwaza": {
+  "ref": "node/2377178507",
+  "name": "Teen Darwaza",
+  "lat": 23.02435,
+  "lng": 72.58456,
+  "via": "dataset",
+  "address": {
+   "road": "Gandhi Road",
+   "quarter": "Manel Chowk",
+   "suburb": "Khadia",
+   "city": "Ahmedabad",
+   "postcode": "380001"
+  },
+  "wikidata": "Q18752661",
+  "commons": "File:Teen Darwaza 1880s.jpg"
+ },
+ "Bhadra Fort": {
+  "ref": "way/843168356",
+  "name": "Bhadra Fort",
+  "lat": 23.02397,
+  "lng": 72.5812,
+  "via": "dataset",
+  "address": {
+   "road": "Swami Vivekananda Road",
+   "neighbourhood": "Gita Mandir",
+   "quarter": "Manel Chowk",
+   "suburb": "Khadia",
+   "city": "Ahmedabad",
+   "postcode": "380001"
+  },
+  "wikidata": "Q3544561",
+  "commons": "File:Bhadra Fort in Ahmedabad, Gujarat, India - 1872.jpg"
+ },
+ "Hutheesing Jain Temple": {
+  "ref": "way/322229926",
+  "name": "Hutheesing Jain Temple",
+  "lat": 23.04083,
+  "lng": 72.58966,
+  "via": "dataset",
+  "address": {
+   "road": "Dr. Ambedkar Road",
+   "suburb": "Madhupura",
+   "county": "Asarva Taluka",
+   "postcode": "380004"
+  },
+  "wikidata": "Q2776493",
+  "commons": "File:Sheth Hutheesinh Temple.jpg"
+ },
+ "Gujarat Science City": {
+  "ref": "way/530525406",
+  "name": "Science City",
+  "lat": 23.07768,
+  "lng": 72.49437,
+  "via": "pinned",
+  "address": {
+   "suburb": "Sola",
+   "village": "Bhadaj",
+   "county": "Ghatlodiya Taluka"
+  },
+  "wikidata": "Q5617014",
+  "commons": "File:Gujarat science city5.jpg"
+ },
+ "Atal Bridge": {
+  "ref": "way/1054164725",
+  "via": "pinned",
+  "address": {
+   "road": "Atal Pedestrian Bridge",
+   "suburb": "Kochrab",
+   "county": "SabarmatiTaluka",
+   "postcode": "380043"
+  },
+  "name": "Atal Pedestrian Bridge",
+  "lat": 23.0164,
+  "lng": 72.57556,
+  "wikidata": "Q113334583",
+  "commons": "File:Atal Pedestrian Bridge at Night.jpg"
+ },
+ "Manek Chowk": {
+  "ref": "node/4486513046",
+  "name": "Manel Chowk",
+  "lat": 23.02318,
+  "lng": 72.58895,
+  "via": "nominatim",
+  "address": {
+   "quarter": "Manel Chowk",
+   "suburb": "Khadia",
+   "city": "Ahmedabad",
+   "postcode": "380001"
+  },
+  "wikidata": "Q21682578",
+  "commons": "File:Manekchok.jpg"
+ },
+ "Modhera Sun Temple": {
+  "ref": "node/3902218899",
+  "name": "Modhera Sun Temple",
+  "lat": 23.58342,
+  "lng": 72.13308,
+  "via": "nominatim",
+  "address": {
+   "road": "SH7",
+   "town": "Modhera",
+   "county": "Becharaji Taluka"
+  },
+  "wikidata": "Q2570737",
+  "commons": "File:Modhera.jpg"
+ },
+ "Nal Sarovar Bird Sanctuary": {
+  "ref": "node/618546505",
+  "name": "Nal Sarovar Bird Sanctuary",
+  "lat": 22.82059,
+  "lng": 72.04554,
+  "via": "nominatim",
+  "address": {
+   "village": "Vekariya",
+   "county": "Viramgam Taluka",
+   "postcode": "382170"
+  },
+  "wikidata": "Q2723560",
+  "commons": "File:Nal sarovar.jpg"
+ },
+ "Calico Museum of Textiles": {
+  "ref": "way/322218324",
+  "name": "Calico Textile Museum",
+  "lat": 23.05423,
+  "lng": 72.59248,
+  "via": "dataset",
+  "address": {
+   "road": "Airport Road",
+   "suburb": "Shahibaug",
+   "county": "Asarva Taluka",
+   "postcode": "380016"
+  },
+  "wikidata": "Q5019871",
+  "commons": "File:Calico Museum of Textiles, Ahmedabad, 1952.jpg"
+ },
+ "Lalbhai Dalpatbhai Museum": {
+  "ref": "node/4738144322",
+  "name": "Lalbhai Dalpatbhai Museum",
+  "lat": 23.03317,
+  "lng": 72.5499,
+  "via": "dataset",
+  "address": {
+   "road": "St. Xavier's College Road",
+   "suburb": "Gulbai tekra",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380009"
+  },
+  "wikidata": "Q6480225"
+ },
+ "Vechaar Utensil Museum": {
+  "ref": "node/631780433",
+  "name": "Vechaar: Utensils Museum",
+  "lat": 22.99444,
+  "lng": 72.53573,
+  "via": "dataset",
+  "address": {
+   "road": "Narol-Sarkhej Road",
+   "county": "Vatva Taluka",
+   "postcode": "380055"
+  }
+ },
+ "Dandi Kutir": {
+  "ref": "way/338769679",
+  "name": "Dandi Kutir (Salt Mount) Museum",
+  "lat": 23.23281,
+  "lng": 72.6312,
+  "via": "dataset",
+  "address": {
+   "road": "Dandi Bridge",
+   "neighbourhood": "Sector 13",
+   "city": "Gandhinagar",
+   "county": "Gandhinagar Taluka",
+   "postcode": "382014"
+  }
+ },
+ "Amdavad ni Gufa": {
+  "ref": "node/3239361168",
+  "name": "Ahmedabad ni Gufa",
+  "lat": 23.03623,
+  "lng": 72.54969,
+  "via": "pinned",
+  "address": {
+   "road": "120 Feet Ring Road",
+   "suburb": "Gulbai tekra",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380009"
+  },
+  "wikidata": "Q1744232",
+  "commons": "File:Amdavad ni gufa.jpg"
+ },
+ "Hutheesing Visual Art Centre": {
+  "ref": "way/317650226",
+  "name": "LP Hutheesing Visual Art Center",
+  "lat": 23.03723,
+  "lng": 72.54964,
+  "via": "pinned",
+  "address": {
+   "road": "120 Feet Ring Road",
+   "suburb": "Gulbai tekra",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380009"
+  }
+ },
+ "Natarani": {
+  "ref": "wikidata/Q5224205",
+  "name": "Darpana Academy of Performing Arts",
+  "lat": 23.0475,
+  "lng": 72.57278,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q5224205"
+ },
+ "Tagore Hall": {
+  "ref": "way/310672930",
+  "name": "Tagore Hall",
+  "lat": 23.01289,
+  "lng": 72.57106,
+  "via": "nominatim",
+  "address": {
+   "road": "Netaji Subhash Chandra Road",
+   "suburb": "Kochrab",
+   "county": "SabarmatiTaluka",
+   "postcode": "380006"
+  },
+  "wikidata": "Q106695972",
+  "commons": "File:Tagore Hall Ahmedabad 3.jpg"
+ },
+ "Akshardham, Gandhinagar": {
+  "ref": "way/325159778",
+  "name": "Akshardham Temple Complex",
+  "lat": 23.2308,
+  "lng": 72.67364,
+  "via": "dataset",
+  "address": {
+   "road": "NH147",
+   "neighbourhood": "Sector 20",
+   "city": "Gandhinagar",
+   "county": "Gandhinagar Taluka",
+   "postcode": "382020"
+  },
+  "wikidata": "Q1852046",
+  "commons": "File:Akshardham Gandhinagar Gujarat.jpg"
+ },
+ "Sidi Saiyyed Mosque": {
+  "ref": "way/323895535",
+  "name": "Sidi Saiyad Mosque",
+  "lat": 23.02685,
+  "lng": 72.58102,
+  "via": "pinned",
+  "address": {
+   "road": "Rustom Cama Marg",
+   "quarter": "Historic City of Ahmadabad",
+   "suburb": "Khadia",
+   "city": "Ahmedabad",
+   "postcode": "380001"
+  },
+  "wikidata": "Q2032778",
+  "commons": "File:Front view Sidi saiyad mosque ahmedabad.jpg"
+ },
+ "Swaminarayan Mandir, Kalupur": {
+  "ref": "relation/6807855",
+  "via": "pinned",
+  "address": {
+   "road": "Saminarayan Mandir Road",
+   "quarter": "Historic City of Ahmadabad",
+   "suburb": "Dariyapur",
+   "city": "Ahmedabad",
+   "postcode": "380001"
+  },
+  "name": "Shree Swaminarayan Mandir Kalupur",
+  "lat": 23.03,
+  "lng": 72.59104,
+  "wikidata": null
+ },
+ "ISKCON Temple, Ahmedabad": {
+  "ref": "way/366616701",
+  "name": "Iskcon Temple",
+  "lat": 23.02837,
+  "lng": 72.50686,
+  "via": "nominatim",
+  "address": {
+   "road": "ISKCON Flyover",
+   "suburb": "Ramdev nagar",
+   "county": "Vejalpur Taluka",
+   "postcode": "380015"
+  },
+  "wikidata": null
+ },
+ "Jhulta Minar": {
+  "ref": "wikidata/Q2669049",
+  "name": "Sidi Bashir Mosque",
+  "lat": 23.0277,
+  "lng": 72.6012,
+  "via": "pinned",
+  "address": {},
+  "wikidata": "Q2669049",
+  "commons": "File:Shaking Minarets.jpg"
+ },
+ "Dada Harir Stepwell": {
+  "ref": "node/3195844534",
+  "name": "Dada Harir Stepwell",
+  "lat": 23.0407,
+  "lng": 72.60547,
+  "via": "dataset",
+  "address": {
+   "road": "Hanuman sing road",
+   "suburb": "Asarwa",
+   "county": "Asarva Taluka",
+   "postcode": "380025"
+  },
+  "wikidata": "Q16251479",
+  "commons": "File:Dada Harir Stepwell - 6.jpg"
+ },
+ "Lothal": {
+  "ref": "node/4472824868",
+  "name": "Lothal",
+  "lat": 22.52268,
+  "lng": 72.24931,
+  "via": "nominatim",
+  "address": {
+   "road": "Ahmedabad–Dholera Expressway",
+   "county": "Dholka Taluka"
+  },
+  "wikidata": "Q9443",
+  "commons": "File:Archeological Remains at the Lower Town of Lothal.jpg"
+ },
+ "Parimal Garden": {
+  "ref": "way/312551684",
+  "name": "Parimal Garden",
+  "lat": 23.02043,
+  "lng": 72.55613,
+  "via": "dataset",
+  "address": {
+   "suburb": "Ambawadi",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380006"
+  },
+  "wikidata": "Q120949302",
+  "commons": "File:Renovated Entrance of Parimal Garden.jpg"
+ },
+ "Law Garden": {
+  "ref": "way/172153337",
+  "name": "Law Garden",
+  "lat": 23.02645,
+  "lng": 72.56096,
+  "via": "dataset",
+  "address": {
+   "suburb": "Gulbai tekra",
+   "city": "Ahmedabad",
+   "county": "SabarmatiTaluka",
+   "postcode": "380006"
+  },
+  "wikidata": "Q6503350",
+  "commons": "File:Law Garden, Ahmedabad - India (4050720558).jpg"
+ },
+ "Vastrapur Lake": {
+  "ref": "way/135070029",
+  "name": "Vastrapur Lake",
+  "lat": 23.03844,
+  "lng": 72.52889,
+  "via": "dataset",
+  "address": {
+   "suburb": "Vastrapur",
+   "county": "Vejalpur Taluka"
+  }
+ },
+ "Kamla Nehru Zoo": {
+  "ref": "way/326681684",
+  "name": "Kankaria Zoo",
+  "lat": 23.00854,
+  "lng": 72.60242,
+  "via": "dataset",
+  "address": {
+   "road": "Kankaria Lake Front Walkway",
+   "suburb": "Sherkotda",
+   "county": "Maninagar Taluka",
+   "postcode": "380002"
+  }
+ },
+ "Indroda Nature Park": {
+  "ref": "way/325162795",
+  "name": "Indroda",
+  "lat": 23.19743,
+  "lng": 72.65605,
+  "via": "nominatim",
+  "address": {
+   "suburb": "Indroda",
+   "city": "Gandhinagar",
+   "county": "Gandhinagar Taluka"
+  },
+  "wikidata": null
+ },
+ "Thol Bird Sanctuary": {
+  "ref": "node/429436742",
+  "name": "Thol Bird Sanctuary",
+  "lat": 23.13172,
+  "lng": 72.38069,
+  "via": "dataset",
+  "address": {
+   "road": "SH135",
+   "county": "Kadi Taluka",
+   "postcode": "382728"
+  }
+ },
+ "Narendra Modi Stadium": {
+  "ref": "way/776718456",
+  "name": "Narendra Modi Stadium",
+  "lat": 23.09179,
+  "lng": 72.59733,
+  "via": "dataset",
+  "address": {
+   "road": "Motera Stadium Exit Road",
+   "suburb": "Sabarmati",
+   "county": "Asarva Taluka",
+   "postcode": "380005"
+  },
+  "wikidata": "Q3531421",
+  "commons": "File:Narendra Modi Stadium view from the gallery.jpg"
+ },
+ "EKA Arena": {
+  "ref": "way/548348671",
+  "name": "EKA Arena (The Arena/TransStadia Arena)",
+  "lat": 23.01079,
+  "lng": 72.59922,
+  "via": "dataset",
+  "address": {
+   "road": "Kankaria Road",
+   "neighbourhood": "Gita Mandir",
+   "suburb": "Sherkotda",
+   "county": "Maninagar Taluka",
+   "postcode": "380002"
+  }
+ },
+ "SHOTT": {
+  "ref": "way/972664078",
+  "name": "SHOTT",
+  "lat": 23.04387,
+  "lng": 72.48265,
+  "via": "dataset",
+  "address": {
+   "road": "Sindhu Bhavan Road",
+   "suburb": "Thaltej",
+   "county": "Ghatlodiya Taluka",
+   "postcode": "380059"
+  }
+ },
+ "Nexus Ahmedabad One": {
+  "ref": "way/257623633",
+  "name": "Nexus Ahmedabad One",
+  "lat": 23.03977,
+  "lng": 72.53119,
+  "via": "pinned",
+  "address": {
+   "road": "Vastrapur Vasahat Road",
+   "suburb": "Vastrapur",
+   "county": "Vejalpur Taluka",
+   "postcode": "380054"
+  }
+ },
+ "Palladium Ahmedabad": {
+  "ref": "node/11300307469",
+  "name": "Palladium Mall",
+  "lat": 23.05812,
+  "lng": 72.52088,
+  "via": "dataset",
+  "address": {
+   "road": "Service road - Sarkhej Gandhinagar Highway",
+   "suburb": "Bodakdev",
+   "county": "Ghatlodiya Taluka",
+   "postcode": "380054"
+  }
+ },
+ "Himalaya Mall": {
+  "ref": "way/334470476",
+  "name": "Himalaya Mall",
+  "lat": 23.04681,
+  "lng": 72.53095,
+  "via": "dataset",
+  "address": {
+   "road": "Drive-in Road",
+   "suburb": "Bodakdev",
+   "county": "Ghatlodiya Taluka",
+   "postcode": "380054"
+  }
+ },
+ "Sunset Drive-in Cinema": {
+  "ref": "way/174761737",
+  "name": "Sunset Drive-in Cinema",
+  "lat": 23.04849,
+  "lng": 72.52832,
+  "via": "dataset",
+  "address": {
+   "road": "Drive-in Road",
+   "suburb": "Bodakdev",
+   "county": "Ghatlodiya Taluka",
+   "postcode": "380054"
+  }
+ },
+ "Gujari Bazaar (Ravivari)": {
+  "ref": "node/1429922824",
+  "name": "Ahmedabad Historic Gujari Bazaar (Sunday Market)",
+  "lat": 23.02441,
+  "lng": 72.57685,
+  "via": "pinned",
+  "address": {
+   "road": "Sabarmati Riverfront Promenade",
+   "suburb": "Dudheshwar",
+   "county": "Asarva Taluka",
+   "postcode": "380014"
+  }
+ },
+ "Agashiye": {
+  "ref": "node/1973442552",
+  "name": "Agashiye Restaurant",
+  "lat": 23.02704,
+  "lng": 72.58162,
+  "via": "dataset",
+  "address": {
+   "road": "Rustom Cama Marg",
+   "quarter": "Historic City of Ahmadabad",
+   "suburb": "Khadia",
+   "city": "Ahmedabad",
+   "postcode": "380001"
+  }
+ },
+ "Atithi Dining Hall": {
+  "ref": "node/4445025289",
+  "name": "Atithi Dining Hall",
+  "lat": 23.03811,
+  "lng": 72.51381,
+  "via": "dataset",
+  "address": {
+   "road": "Judges Bunglow Road",
+   "suburb": "Bodakdev",
+   "county": "Ghatlodiya Taluka",
+   "postcode": "380054"
+  }
+ },
+ "Gordhan Thal": {
+  "ref": "node/9123477265",
+  "name": "Gordhan Thal",
+  "lat": 23.03596,
+  "lng": 72.51112,
+  "via": "dataset",
+  "address": {
+   "road": "Service road - Sarkhej Gandhinagar Highway",
+   "suburb": "Bodakdev",
+   "county": "Ghatlodiya Taluka",
+   "postcode": "380054"
+  }
+ },
+ "Swati Snacks": {
+  "ref": "node/8548483880",
+  "name": "Swati Snacks",
+  "lat": 23.02445,
+  "lng": 72.55898,
+  "via": "dataset",
+  "address": {
+   "road": "Law Garden Circle",
+   "suburb": "Ambawadi",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380006"
+  }
+ },
+ "Lucky Restaurant": {
+  "ref": "node/3306683251",
+  "name": "Lucky Tea Shop",
+  "lat": 23.02756,
+  "lng": 72.58112,
+  "via": "pinned",
+  "address": {
+   "road": "Rustom Cama Marg",
+   "quarter": "Historic City of Ahmadabad",
+   "suburb": "Khadia",
+   "city": "Ahmedabad",
+   "postcode": "380001"
+  }
+ },
+ "Chandravilas": {
+  "ref": "node/14067660558",
+  "name": "Chandravilas Restaurant",
+  "lat": 23.02443,
+  "lng": 72.58937,
+  "via": "dataset",
+  "address": {
+   "road": "Gandhi Road",
+   "quarter": "Manel Chowk",
+   "suburb": "Khadia",
+   "city": "Ahmedabad",
+   "postcode": "380001"
+  }
+ },
+ "Asharfi Kulfi": {
+  "ref": "node/3294081761",
+  "name": "Asharfilal Kulfi",
+  "lat": 23.04268,
+  "lng": 72.54924,
+  "via": "pinned",
+  "address": {
+   "road": "120 Feet Ring Road",
+   "suburb": "Gulbai tekra",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380014"
+  }
+ },
+ "Zen Cafe": {
+  "ref": "node/3239361169",
+  "name": "Zen Cafe",
+  "lat": 23.03622,
+  "lng": 72.54943,
+  "via": "dataset",
+  "address": {
+   "road": "120 Feet Ring Road",
+   "suburb": "Gulbai tekra",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380009"
+  }
+ },
+ "Thakorbhai Desai Hall": {
+  "ref": "way/317373088",
+  "via": "pinned",
+  "address": {
+   "road": "Netaji Subhash Chandra Road",
+   "suburb": "Ambawadi",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380006"
+  },
+  "wikidata": null,
+  "name": "Thakorbhai Desai Hall",
+  "lat": 23.02447,
+  "lng": 72.56002
+ },
+ "J. B. Auditorium, Ahmedabad Management Association": {
+  "ref": "way/335567839",
+  "via": "pinned",
+  "address": {
+   "road": "Dr. Vikram Sarabhai Road",
+   "suburb": "Panjrapole",
+   "county": "Vejalpur Taluka",
+   "postcode": "380015"
+  },
+  "wikidata": "Q4696116",
+  "name": "Ahmedabad Management Association",
+  "lat": 23.02999,
+  "lng": 72.5415
+ },
+ "Mahatma Mandir": {
+  "ref": "way/326048766",
+  "via": "pinned",
+  "address": {
+   "road": "KH Road",
+   "neighbourhood": "Sector 14",
+   "city": "Gandhinagar",
+   "county": "Gandhinagar Taluka",
+   "postcode": "382014"
+  },
+  "wikidata": "Q6733541",
+  "name": "Mahatma Mandir Convention and Exhibition Centre",
+  "lat": 23.23143,
+  "lng": 72.63487
+ },
+ "Club O7": {
+  "ref": "way/367377002",
+  "via": "pinned",
+  "address": {
+   "road": "Club O7 Road",
+   "county": "Sanand Taluka",
+   "postcode": "380058"
+  },
+  "wikidata": null,
+  "name": "Club O7",
+  "lat": 23.00556,
+  "lng": 72.45274
+ },
+ "Gujarat University Convention Centre": {
+  "ref": "way/328553270",
+  "via": "pinned",
+  "address": {
+   "suburb": "Vastrapur",
+   "county": "Vejalpur Taluka"
+  },
+  "wikidata": null,
+  "name": "Gujarat University Convention Centre",
+  "lat": 23.04391,
+  "lng": 72.53987
+ },
+ "Vikram A. Sarabhai Community Science Centre": {
+  "ref": "node/3243806444",
+  "via": "pinned",
+  "address": {
+   "road": "120 Feet Ring Road",
+   "suburb": "Gulbai tekra",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380009"
+  },
+  "wikidata": "Q7929549",
+  "name": "Vikram A. Sarabhai Community Science Centre",
+  "lat": 23.03667,
+  "lng": 72.54922,
+  "commons": "File:Vikram A. Sarabhai Community Science Centre Ahmedabad.jpg"
+ },
+ "Sanskar Kendra City Museum": {
+  "ref": "node/440019102",
+  "name": "Sanskar Kendra - City Museum",
+  "lat": 23.01309,
+  "lng": 72.5694,
+  "via": "pinned",
+  "address": {
+   "road": "Netaji Subhash Chandra Road",
+   "suburb": "Paldi",
+   "county": "SabarmatiTaluka",
+   "postcode": "380007"
+  },
+  "wikidata": "Q16374",
+  "commons": "File:Sanskar Kendra Museum.JPG"
+ },
+ "Centre for Heritage Management": {
+  "ref": "way/1473289807",
+  "via": "pinned",
+  "address": {
+   "road": "University Road",
+   "suburb": "Gulbai tekra",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380009"
+  },
+  "wikidata": null,
+  "name": "Centre for Heritage Management",
+  "lat": 23.03696,
+  "lng": 72.55431
+ },
+ "CIIE, IIM Ahmedabad": {
+  "ref": "way/366773832",
+  "via": "pinned",
+  "address": {
+   "road": "Sargam Marg",
+   "suburb": "Vastrapur",
+   "county": "Vejalpur Taluka",
+   "postcode": "380054"
+  },
+  "wikidata": null,
+  "name": "Center for Innovation Incubation & Entrepreneurship",
+  "lat": 23.03464,
+  "lng": 72.53269
+ },
+ "GUSEC": {
+  "ref": "way/328552718",
+  "via": "pinned",
+  "address": {
+   "road": "Gujarat University Internal Road",
+   "suburb": "Panjrapole",
+   "county": "Vejalpur Taluka",
+   "postcode": "380052"
+  },
+  "wikidata": "Q507349",
+  "name": "Gujarat University",
+  "lat": 23.03731,
+  "lng": 72.54475,
+  "commons": "File:Gujarat University Tower Building.jpg"
+ },
+ "Crossword, Navrangpura": {
+  "ref": "node/1973440773",
+  "name": "Crossword Book Store",
+  "lat": 23.03275,
+  "lng": 72.56539,
+  "via": "pinned",
+  "address": {
+   "road": "Law Garden Road",
+   "suburb": "Usmanpura",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380009"
+  }
+ },
+ "Art Book Center": {
+  "ref": "node/4692191289",
+  "name": "Art book center specialist in books on indian culture",
+  "lat": 23.02162,
+  "lng": 72.56867,
+  "via": "pinned",
+  "address": {
+   "road": "Surendra Mangaldas Road",
+   "suburb": "Ambawadi",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380006"
+  }
+ },
+ "Navajivan Trust": {
+  "ref": "way/451862038",
+  "via": "pinned",
+  "address": {
+   "road": "Gujrat vidhyapeeth road",
+   "suburb": "Usmanpura",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380014"
+  },
+  "wikidata": null,
+  "name": "Navajivan Trust",
+  "lat": 23.04346,
+  "lng": 72.56602
+ },
+ "Sardar Patel Stadium": {
+  "ref": "relation/17472285",
+  "via": "pinned",
+  "address": {
+   "road": "Navrangpura Internal Road",
+   "suburb": "Usmanpura",
+   "village": "Navrangpura",
+   "county": "SabarmatiTaluka",
+   "postcode": "380014"
+  },
+  "wikidata": "Q7423742",
+  "name": "Sardar Patel Stadium",
+  "lat": 23.04215,
+  "lng": 72.56345,
+  "commons": "File:Navrangpura Stadium 2.jpg"
+ },
+ "Sardar Patel Sports Complex": {
+  "ref": "way/118695846",
+  "name": "Sardar Patel Sports Complex",
+  "lat": 23.09262,
+  "lng": 72.59787,
+  "via": "pinned",
+  "address": {
+   "road": "Motera Stadium Exit Road",
+   "suburb": "Sabarmati",
+   "county": "Asarva Taluka",
+   "postcode": "380005"
+  }
+ },
+ "AUDA Sports Complex": {
+  "ref": "way/1281364290",
+  "name": "AUDA Sports Complex",
+  "lat": 23.01899,
+  "lng": 72.43584,
+  "via": "pinned",
+  "address": {
+   "road": "Telav-Guma Road",
+   "suburb": "Ghuma",
+   "county": "Sanand Taluka",
+   "postcode": "380058"
+  }
+ },
+ "Eklavya Sports Academy": {
+  "ref": "way/323431953",
+  "name": "Eklavya Sports Academy",
+  "lat": 23.05703,
+  "lng": 72.52231,
+  "via": "pinned",
+  "address": {
+   "road": "Service road - Sarkhej Gandhinagar Highway",
+   "suburb": "Bodakdev",
+   "county": "Ghatlodiya Taluka",
+   "postcode": "380054"
+  }
+ },
+ "IIM Ahmedabad": {
+  "ref": "relation/16135047",
+  "via": "pinned",
+  "address": {
+   "road": "Judges Bunglow Road",
+   "suburb": "Vastrapur",
+   "county": "Vejalpur Taluka",
+   "postcode": "380015"
+  },
+  "wikidata": "Q46027",
+  "name": "Indian Institute of Management Ahmedabad",
+  "lat": 23.03086,
+  "lng": 72.53627
+ },
+ "IIT Gandhinagar": {
+  "ref": "node/5216737197",
+  "via": "pinned",
+  "address": {
+   "road": "New Acad Bloak Road",
+   "county": "Gandhinagar Taluka",
+   "postcode": "382355"
+  },
+  "wikidata": "Q3440920",
+  "name": "IIT Gandhinagar",
+  "lat": 23.21482,
+  "lng": 72.68657
+ },
+ "DA-IICT": {
+  "ref": "way/398144592",
+  "via": "pinned",
+  "address": {
+   "road": "Gandhinagar Bypass Road",
+   "city": "Gandhinagar",
+   "county": "Gandhinagar Taluka",
+   "postcode": "382007"
+  },
+  "wikidata": "Q5269618",
+  "name": "Dhirubhai Ambani Institute of Information and Communication Technology",
+  "lat": 23.18841,
+  "lng": 72.62797
+ }
+}

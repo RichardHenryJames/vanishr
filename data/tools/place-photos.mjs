@@ -1,17 +1,30 @@
-// Photos of exact places: OpenStreetMap places in data/places that link to Wikidata get that item's main image (P18) from Wikimedia
-// Commons, licence-checked like every other photo, as manifest entries of kind "place-osm" (the API attaches them by OSM id).
-// Usage: node place-photos.mjs [--only=<file with one osm ref per line>]   (e.g. the imported places, so no unused files are added)
+// Photos of exact places, as manifest entries of kind "place-osm" (the API attaches them by OSM id). OpenStreetMap places in
+// data/places that link to Wikidata get that item's main image (P18) from Wikimedia Commons; osm-picks.json adds hand-reviewed
+// Commons photos for other places (and overrides the Wikidata image). Everything is licence-checked like every other photo.
+// Usage: node place-photos.mjs [--current] [--only=<file with one osm ref per line>]
+//   --current  Wikidata photos only for places already in the manifest   --only  for the listed places (e.g. the imported ones)
+//   Without either, every place in data/places with a Wikidata image is added. Picks are always included.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import crypto from 'node:crypto';
-import sharp from 'sharp';
-import { DATA_DIR, getBinary, getJson, imageInfoForTitles, describePage, licenceAllowed } from './lib.mjs';
+import { TOOLS_DIR, DATA_DIR, getBinary, getJson, imageInfoForTitles, describePage, licenceAllowed } from './lib.mjs';
+import { MAX_BYTES, MIN_QUALITY, SOURCE_WIDTH, cropped, encodePhoto, describeFile } from './encode.mjs';
 
 const OUT = path.join(DATA_DIR, 'photos');
-const MAX_BYTES = 200 * 1024;
+const MIN_SOURCE = 1200; // long edge of the original, in pixels
+const manifestFile = path.join(OUT, 'manifest.json');
+const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
-const wanted = only ? new Set(fs.readFileSync(only, 'utf8').split(/\r?\n/).filter(Boolean)) : null;
+const current = process.argv.includes('--current');
+const wanted = only || current
+  ? new Set([...(only ? fs.readFileSync(only, 'utf8').split(/\r?\n/).filter(Boolean) : []), ...(current ? manifest.filter((m) => m.kind === 'place-osm').map((m) => m.osmRef) : [])])
+  : null;
+// { "node/123": { "title": "File:....jpg", "name": "Place", "why": "what proves it is this place", "crop": [left, top, width, height] (optional) } }
+const PICKS = JSON.parse(fs.readFileSync(path.join(TOOLS_DIR, 'osm-picks.json'), 'utf8'));
+// Elements whose Wikidata image cannot be verified to show the mapped place (their Wikidata item is otherwise fine).
+const REJECTED_REFS = new Set([
+  'node/2127352566', // Elephanta "Cave 3": the image is the cave complex, not verifiably this cave
+]);
 const BAD = /\b(logo|map|plan|diagram|painting|drawing|sketch|coat of arms|seal|flag|poster|stamp|portrait|bust|statue of)\b|\.(svg|png|gif|tiff?)$/i;
 // Items whose Wikidata image was rejected on visual review: not a current photo of that place, or unsuitable as a cover.
 const REJECTED = new Set([
@@ -30,6 +43,13 @@ const REJECTED = new Set([
   'Q6972778', // Fossil wood park: in Tamil Nadu, not at the mapped Bengaluru place
   'Q3544561', // Bhadra Fort: sepia archive photo
   'Q3634889', // Badkhal Lake: hazy view of the dried bed, unrecognisable as a lake
+  'Q16931856', // Lahori Gate: the image is the Red Fort's Lahore Gate, not the old-city gate mapped 2 km away
+  'Q4858263', // Barakhamba: a different monument of the same name, 6 km from the mapped tomb
+  'Q8048119', // Yamuna Sports Complex: the image is Jawaharlal Nehru Stadium
+  'Q17081761', // Siri Fort Auditorium: behind a fence, with a passer-by's head in the corner
+  'Q5250803', // Deer Park: overexposed path; no usable photo of the park on Commons
+  'Q7338999', // Riwa Fort: an unrecognisable walled yard
+  'Q60754378', // Talao Pali: the lake is hidden behind leaves
 ]);
 // Items whose Wikidata image shows the place poorly: this Commons photo of exactly the same place is used instead.
 const PREFERRED = {
@@ -44,14 +64,17 @@ for (const file of fs.readdirSync(path.join(DATA_DIR, 'places')).filter((f) => f
   for (const line of zlib.gunzipSync(fs.readFileSync(path.join(DATA_DIR, 'places', file))).toString('utf8').split('\n')) {
     if (!line.trim()) continue;
     const e = JSON.parse(line);
-    const qid = e.tags?.wikidata?.split(';')[0]?.trim();
     const osmRef = `${e.type}/${e.id}`;
-    if (qid && /^Q\d+$/.test(qid) && (!wanted || wanted.has(osmRef))) places.push({ city, osmRef, qid, name: e.tags['name:en'] ?? e.tags.name });
+    const tag = e.tags?.wikidata?.split(';')[0]?.trim();
+    const qid = tag && /^Q\d+$/.test(tag) && (!wanted || wanted.has(osmRef)) ? tag : null;
+    if (qid || PICKS[osmRef]) places.push({ city, osmRef, qid, name: e.tags['name:en'] ?? e.tags.name });
   }
 }
+const unknown = Object.keys(PICKS).filter((ref) => !places.some((p) => p.osmRef === ref));
+if (unknown.length) console.warn(`osm-picks.json: not in data/places, skipped: ${unknown.join(', ')}`);
 
 const images = new Map(); // qid -> Commons file title
-const qids = [...new Set(places.map((p) => p.qid))];
+const qids = [...new Set(places.flatMap((p) => (p.qid ? [p.qid] : [])))];
 for (let i = 0; i < qids.length; i += 50) {
   const url = `https://www.wikidata.org/w/api.php?${new URLSearchParams({ action: 'wbgetentities', ids: qids.slice(i, i + 50).join('|'), props: 'claims', format: 'json' })}`;
   const json = await getJson(url);
@@ -62,53 +85,61 @@ for (let i = 0; i < qids.length; i += 50) {
 }
 
 const infos = new Map();
-for (const page of await imageInfoForTitles([...new Set(images.values())], 1280)) {
+for (const page of await imageInfoForTitles([...new Set([...images.values(), ...Object.values(PICKS).map((p) => p.title)])], SOURCE_WIDTH)) {
   const d = describePage(page);
   if (d) infos.set(page.title.replace(/_/g, ' '), d);
 }
 
-const hex = ({ r, g, b }) => '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
 const cleanAuthor = (s) => s.replace(/\s*\(\s*talk\s*\)/gi, '').replace(/\s*\d{1,2}:\d{2}, \d{1,2} \w+ \d{4} \(UTC\)/, '').replace(/^User:/i, '').replace(/\s+/g, ' ').trim();
-const manifestFile = path.join(OUT, 'manifest.json');
-const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+// Check every pick before touching data/photos, so a file that was deleted or re-licensed on Commons cannot leave a half-built folder.
+const broken = places.flatMap(({ osmRef }) => {
+  const pick = PICKS[osmRef];
+  if (!pick) return [];
+  const d = infos.get(pick.title.replace(/_/g, ' '));
+  if (!d?.thumbUrl) return [`${osmRef} ${pick.title}: no Commons record`];
+  if (d.mime !== 'image/jpeg' || !licenceAllowed(d.license) || d.nonFree === 'true') return [`${osmRef} ${pick.title}: ${d.mime}, licence "${d.license}" not allowed`];
+  if (Math.max(d.width, d.height) < MIN_SOURCE) return [`${osmRef} ${pick.title}: only ${d.width}x${d.height}`];
+  return pick.author || cleanAuthor(d.artist) || cleanAuthor(d.credit) ? [] : [`${osmRef} ${pick.title}: no author`];
+});
+if (broken.length) throw new Error(`Fix osm-picks.json first:\n${broken.join('\n')}`);
+
 const previous = new Map(manifest.filter((m) => m.kind === 'place-osm').map((m) => [m.file, m]));
 const entries = [];
 const used = new Set();
 const retrievedAt = new Date().toISOString().slice(0, 10);
 
 for (const p of places.sort((a, b) => a.osmRef.localeCompare(b.osmRef))) {
-  const title = images.get(p.qid)?.replace(/_/g, ' ');
+  const pick = PICKS[p.osmRef];
+  const title = (pick ? pick.title : REJECTED_REFS.has(p.osmRef) ? null : images.get(p.qid))?.replace(/_/g, ' ');
   const d = title && infos.get(title);
-  if (!d || used.has(title) || !d.thumbUrl) continue;
-  if (d.mime !== 'image/jpeg' || !licenceAllowed(d.license) || d.nonFree === 'true' || d.width < 1000 || d.width < d.height * 1.1 || d.width > d.height * 2.4) continue;
-  const author = cleanAuthor(d.artist) || cleanAuthor(d.credit);
-  if (!author || author.length < 2 || author.length > 80 || /^(unknown|anonymous)$/i.test(author)) continue;
+  if (!d?.thumbUrl) continue;
+  // Picks were reviewed by eye; Wikidata images must also be large, landscape and not already used for another place.
+  if (!pick && (used.has(title) || d.mime !== 'image/jpeg' || !licenceAllowed(d.license) || d.nonFree === 'true' || d.width < MIN_SOURCE || d.width < d.height * 1.1 || d.width > d.height * 2.4)) continue;
+  const author = pick?.author || cleanAuthor(d.artist) || cleanAuthor(d.credit);
+  if (!pick && (!author || author.length < 2 || author.length > 80 || /^(unknown|anonymous)$/i.test(author))) continue;
   used.add(title);
-  const file = `osm-${p.qid.toLowerCase()}-01.jpg`;
+  const file = pick ? `osm-${p.osmRef[0]}${p.osmRef.split('/')[1]}-01.jpg` : `osm-${p.qid.toLowerCase()}-01.jpg`;
   const kept = previous.get(file);
-  if (kept && kept.sourceUrl === d.pageUrl && fs.existsSync(path.join(OUT, file))) {
+  if (kept && kept.sourceUrl === d.pageUrl && String(kept.crop ?? '') === String(pick?.crop ?? '') && kept.quality >= MIN_QUALITY && fs.existsSync(path.join(OUT, file)) && fs.statSync(path.join(OUT, file)).size <= MAX_BYTES) {
     entries.push({ ...kept, osmRef: p.osmRef });
     continue;
   }
-  let out;
+  let encoded;
   try {
-    const raw = await getBinary(d.thumbUrl, 'bin');
-    for (let quality = 82; quality >= 46; quality -= 6) {
-      out = await sharp(raw).rotate().resize({ width: 1280, withoutEnlargement: true }).jpeg({ quality, mozjpeg: true }).toBuffer();
-      if (out.length <= MAX_BYTES) break;
-    }
+    encoded = await encodePhoto(await cropped(await getBinary(d.thumbUrl, 'bin'), pick?.crop));
   } catch (e) {
+    if (pick) throw e;
     console.warn(`${p.name}: ${e.message}`);
     continue;
   }
-  fs.writeFileSync(path.join(OUT, file), out);
-  const meta = await sharp(out).metadata();
-  const stats = await sharp(out).stats();
+  fs.writeFileSync(path.join(OUT, file), encoded.data);
+  const { width, height, dominantColor, sha256 } = await describeFile(encoded.data);
   entries.push({
     file, kind: 'place-osm', category: null, place: null, osmRef: p.osmRef, city: p.city, subject: p.name, alt: `${p.name}, photo of this place`,
-    width: meta.width, height: meta.height, dominantColor: hex(stats.dominant), sourceUrl: d.pageUrl, author, license: d.license,
+    width, height, dominantColor, sourceUrl: d.pageUrl, author, license: d.license,
     licenseUrl: d.licenseUrl || (d.license === 'Public domain' ? d.pageUrl : ''),
-    attributionText: `Photo: ${author} / ${d.license} / Wikimedia Commons`, retrievedAt, sha256: crypto.createHash('sha256').update(out).digest('hex'),
+    attributionText: `Photo: ${author} / ${d.license} / Wikimedia Commons`, retrievedAt, sha256, quality: encoded.quality,
+    ...(pick?.crop ? { crop: pick.crop } : {}),
   });
 }
 
@@ -117,9 +148,8 @@ for (const [file] of previous) if (!entries.some((e) => e.file === file)) fs.rmS
 fs.writeFileSync(manifestFile, JSON.stringify([...rest, ...entries], null, 2) + '\n');
 
 const attributionFile = path.join(OUT, 'ATTRIBUTION.md');
-const marker = '\n## Exact places from Wikidata\n';
-const base = fs.readFileSync(attributionFile, 'utf8').split(marker)[0];
+const base = fs.readFileSync(attributionFile, 'utf8').split(/\n## Exact places[^\n]*\n/)[0];
 const rows = entries.map((m) => `| \`${m.file}\` | ${m.subject.replace(/\|/g, '/')} | ${m.author.replace(/\|/g, '/')} | [${m.license}](${m.licenseUrl}) | [Wikimedia Commons](${m.sourceUrl.replace(/ /g, '%20')}) |`);
-fs.writeFileSync(attributionFile, `${base}${marker}\n| File | Subject | Photographer | Licence | Source |\n|---|---|---|---|---|\n${rows.join('\n')}\n`);
+fs.writeFileSync(attributionFile, `${base}\n## Exact places (OpenStreetMap)\n\n| File | Subject | Photographer | Licence | Source |\n|---|---|---|---|---|\n${rows.join('\n')}\n`);
 const bytes = entries.reduce((s, m) => s + fs.statSync(path.join(OUT, m.file)).size, 0);
-console.log(`${places.length} places with Wikidata, ${images.size} with an image, ${entries.length} photos (${(bytes / 1024 / 1024).toFixed(1)} MB)`);
+console.log(`${qids.length} Wikidata items, ${images.size} with an image, ${Object.keys(PICKS).length} picks, ${entries.length} photos (${(bytes / 1024 / 1024).toFixed(1)} MB)`);
