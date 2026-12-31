@@ -94,7 +94,8 @@ services:
       redis: {condition: service_healthy}
       postgres: {condition: service_healthy}
     healthcheck:
-      test: ["CMD", "java", "-Xmx48m", "-Dloader.main=app.vanishr.relay.TlsHealthProbe", "-cp", "/app/relay.jar", "org.springframework.boot.loader.launch.PropertiesLauncher"]
+      # busybox wget, not a second JVM: a Java probe competed with the relay for the container's memory.
+      test: ["CMD", "wget", "-q", "-T", "10", "-O", "/dev/null", "--no-check-certificate", "https://127.0.0.1:8443/health"]
       interval: 10s
       timeout: 8s
       retries: 15

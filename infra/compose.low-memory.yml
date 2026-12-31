@@ -21,7 +21,9 @@ services:
     mem_limit: 384m
     memswap_limit: 384m
     environment:
-      JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xms32m -Xmx128m -XX:MaxMetaspaceSize=96m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=64m -Xss512k
+      # Running out of memory can kill one server thread and leave the process hung (likely what stopped the API on
+      # 31 Dec 2026), so exit instead and let Docker restart it.
+      JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=64m -Xss512k -XX:+ExitOnOutOfMemoryError
       SERVER_TOMCAT_THREADS_MAX: 12
       SERVER_TOMCAT_THREADS_MIN_SPARE: 2
       SERVER_TOMCAT_MAX_CONNECTIONS: 32
@@ -30,4 +32,6 @@ services:
     healthcheck:
       interval: 60s
       timeout: 15s
-      start_period: 90s
+      # Long enough for the first load of every city's places; after that, five misses mark it unhealthy.
+      start_period: 30m
+      retries: 5

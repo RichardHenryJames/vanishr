@@ -80,25 +80,69 @@ if [ -f .secrets/irl-enabled ]; then
     wait_seconds=900
 fi
 docker compose "$@" config --quiet
+
+# Installed before the containers start, so a slow or failed start cannot skip them. The host has systemd timers, not cron.
+# Nightly database dump kept for a week, so a bad change can be undone.
+mkdir -p backups
+chmod 700 backups
+cat > /usr/local/sbin/vanishr-db-backup <<'EOF'
+#!/bin/sh
+set -eu
+umask 077
+database=$(docker ps -q --filter label=com.docker.compose.service=postgres | head -n 1)
+[ -n "$database" ] || { printf '%s\n' 'No running database to back up.' >&2; exit 1; }
+dump=/opt/vanishr/backups/db-$(date +%F-%H%M%S).dump
+docker exec "$database" pg_dump -U vanishr -d vanishr --format=custom > "$dump.part"
+test -s "$dump.part"
+mv "$dump.part" "$dump"
+find /opt/vanishr/backups -name 'db-*.dump*' -mtime +6 -delete
+EOF
+chmod 755 /usr/local/sbin/vanishr-db-backup
+cat > /etc/systemd/system/vanishr-db-backup.service <<'EOF'
+[Unit]
+Description=Database dump
+Requires=docker.service
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vanishr-db-backup
+EOF
+cat > /etc/systemd/system/vanishr-db-backup.timer <<'EOF'
+[Unit]
+Description=Nightly database dump
+[Timer]
+OnCalendar=*-*-* 21:30:00 UTC
+RandomizedDelaySec=15min
+Persistent=true
+[Install]
+WantedBy=timers.target
+EOF
+# Docker restarts a crashed relay but not a hung one that stops answering; restart it when its health check keeps failing.
+cat > /etc/systemd/system/vanishr-relay-watchdog.service <<'EOF'
+[Unit]
+Description=Restart the relay if it stops answering
+Requires=docker.service
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'docker ps -q --filter label=com.docker.compose.service=relay --filter health=unhealthy | xargs -r docker restart'
+EOF
+cat > /etc/systemd/system/vanishr-relay-watchdog.timer <<'EOF'
+[Unit]
+Description=Check the relay every five minutes
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+[Install]
+WantedBy=timers.target
+EOF
+chmod 644 /etc/systemd/system/vanishr-*.service /etc/systemd/system/vanishr-*.timer
+systemctl daemon-reload
+systemctl enable --now vanishr-db-backup.timer vanishr-relay-watchdog.timer
+
 # The unprivileged relay reads the shipped public data (places, suggestions, photos); unpacking under umask 077 hides its folders.
 [ ! -d data ] || chmod -R a+rX data
 # Running containers only read new certificates when recreated.
 docker compose "$@" up --build --wait --wait-timeout "$wait_seconds" ${renew_certificates:+--force-recreate}
 docker compose "$@" ps --format '{{.Service}} {{.State}} {{.Health}}'
-
-# Nightly database dump kept for a week, so a bad change can be undone.
-mkdir -p backups
-chmod 700 backups
-cat > /etc/cron.daily/vanishr-db-backup <<'EOF'
-#!/bin/sh
-set -eu
-umask 077
-database=$(docker ps -q --filter label=com.docker.compose.service=postgres | head -n 1)
-[ -n "$database" ] || exit 0
-dump=/opt/vanishr/backups/db-$(date +%F).dump
-docker exec "$database" pg_dump -U vanishr -d vanishr --format=custom > "$dump.part"
-mv "$dump.part" "$dump"
-ls -1t /opt/vanishr/backups/db-*.dump | tail -n +8 | xargs -r rm -f
-EOF
-chmod 755 /etc/cron.daily/vanishr-db-backup
 printf 'Public relay configured: https://%s\n' "$hostname"
