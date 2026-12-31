@@ -51,6 +51,61 @@ class StockPhotoTest extends IrlIntegrationTest {
     }
 
     @Test
+    void licencesAreKeptAndListedAsPhotoCredits() throws Exception {
+        String sha = photo("credit.jpg", 220);
+        String source = "https://commons.wikimedia.org/wiki/File:Credit_" + System.nanoTime() + ".jpg";
+        Path manifest = folder.resolve("manifest.json");
+        Files.writeString(manifest, """
+                [{"file": "credit.jpg", "kind": "type", "type": "cinema", "sha256": "%s", "alt": "A screen", "attributionText": "Photo: C / CC BY 4.0",
+                  "author": "C", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "sourceUrl": "%s"}]
+                """.formatted(sha, source));
+        loader.load(manifest);
+        JsonNode cover = get("/v1/venues/" + venue("cinema", null), null).json().get("cover");
+        assertEquals("CC BY 4.0", cover.get("license").asText(), cover.toString());
+        assertEquals(source, cover.get("sourceUrl").asText());
+
+        JsonNode credit = null;
+        for (String cursor = ""; credit == null && cursor != null; ) {
+            Result page = get("/v1/credits/photos?limit=50" + (cursor.isEmpty() ? "" : "&cursor=" + cursor), null);
+            assertEquals(200, page.status(), page.body());
+            for (JsonNode item : page.json().get("items")) if (item.get("sourceUrl").asText().equals(source)) credit = item;
+            JsonNode next = page.json().get("nextCursor");
+            cursor = next.isNull() ? null : next.asText();
+        }
+        assertNotNull(credit, "listed in the credits");
+        assertEquals("C", credit.get("author").asText());
+        assertEquals("https://creativecommons.org/licenses/by/4.0/", credit.get("licenseUrl").asText());
+        assertTrue(credit.get("thumbnailUrl").asText().endsWith("-sm.jpg"), credit.toString());
+    }
+
+    @Test
+    void placesDropLibraryPhotosThatAreNoLongerListed() throws Exception {
+        String oldSha = photo("old.jpg", 60), newSha = photo("new.jpg", 120), otherSha = photo("other.jpg", 180);
+        String osmRef = "node/" + System.nanoTime();
+        UUID place = venue("cafe", osmRef), uploaded = venue("cafe", null);
+        Path manifest = folder.resolve("manifest.json");
+        String item = "[{\"file\": \"%s\", \"kind\": \"place-osm\", \"osmRef\": \"%s\", \"sha256\": \"%s\", \"attributionText\": \"Photo: B / CC0\"}]";
+        Files.writeString(manifest, item.formatted("old.jpg", osmRef, oldSha));
+        loader.load(manifest);
+        TestUser owner = newUser("uploader");
+        UUID own = UUID.randomUUID();
+        db.update("INSERT INTO irl.media_assets (id, owner_id, width, height, bytes, sha256, object_keys, attribution, status) "
+                        + "VALUES (:id, :o, 64, 48, 100, :sha, CAST('{}' AS jsonb), 'Photo: me', 'ready')",
+                Db.p("id", own, "o", owner.id(), "sha", "upload-" + own));
+        db.update("UPDATE irl.venues SET cover_media_id = :m WHERE id = :v", Db.p("m", own, "v", uploaded));
+
+        Files.writeString(manifest, item.formatted("new.jpg", osmRef, newSha));
+        loader.load(manifest);
+        assertEquals(newSha, db.value("SELECT m.sha256 FROM irl.venues v JOIN irl.media_assets m ON m.id = v.cover_media_id WHERE v.id = :v",
+                Db.p("v", place), String.class), "a better file replaces the old one");
+
+        Files.writeString(manifest, item.formatted("other.jpg", "node/0", otherSha));
+        loader.load(manifest);
+        assertEquals(1, db.count("SELECT count(*) FROM irl.venues WHERE id = :v AND cover_media_id IS NULL", Db.p("v", place)), "a removed photo leaves the place");
+        assertEquals(1, db.count("SELECT count(*) FROM irl.venues WHERE id = :v AND cover_media_id = :m", Db.p("v", uploaded, "m", own)), "uploads stay");
+    }
+
+    @Test
     void placesShowARepresentativePhotoUnlessTheyHaveTheirOwn() throws Exception {
         String cafeSha = photo("cafe.jpg", 40), ownSha = photo("own.jpg", 90);
         String osmRef = "node/" + System.nanoTime();

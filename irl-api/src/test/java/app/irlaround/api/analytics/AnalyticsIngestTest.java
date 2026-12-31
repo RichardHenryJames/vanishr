@@ -151,7 +151,22 @@ class AnalyticsIngestTest extends AdminTestSupport {
         String stored = db.value("SELECT row_to_json(e)::text FROM irl.analytics_events e WHERE anon_id = :a", Db.p("a", anon), String.class);
         assertThat(stored).doesNotContain("203.0.113.77").doesNotContain("198.51.100.23").doesNotContain("SecretBrowser").doesNotContain("secret.example");
         List<String> columns = db.column("SELECT column_name FROM information_schema.columns WHERE table_schema = 'irl' AND table_name = 'analytics_events'", Db.p(), String.class);
-        assertThat(columns).containsExactlyInAnyOrder("id", "occurred_at", "name", "anon_id", "user_id", "city_id", "entity_type", "entity_id", "surface", "platform", "props");
+        assertThat(columns).containsExactlyInAnyOrder("id", "occurred_at", "name", "anon_id", "user_id", "city_id", "entity_type", "entity_id", "surface", "platform", "props",
+                "utm_source", "utm_medium", "utm_campaign", "referrer_host");
+    }
+
+    @Test
+    void campaignFieldsAndTheReferringHostAreKeptButNeverAnAddressOrALink() throws Exception {
+        UUID anon = UUID.randomUUID(), other = UUID.randomUUID();
+        Map<String, Object> visit = new java.util.HashMap<>(batch(anon, event("app_open")));
+        visit.putAll(Map.of("utmSource", "whatsapp", "utmMedium", "social share", "utmCampaign", "someone@example.com", "referrerHost", "WWW.Google.com"));
+        assertThat(post("/v1/analytics/events", null, visit).status()).isEqualTo(202);
+        assertThat(db.count("SELECT count(*) FROM irl.analytics_events WHERE anon_id = :a AND utm_source = 'whatsapp' AND utm_medium = 'social share' "
+                + "AND utm_campaign IS NULL AND referrer_host = 'www.google.com'", Db.p("a", anon))).isEqualTo(1);
+        Map<String, Object> linked = new java.util.HashMap<>(batch(other, event("app_open")));
+        linked.put("referrerHost", "https://www.google.com/search?q=secret");
+        post("/v1/analytics/events", null, linked);
+        assertThat(db.count("SELECT count(*) FROM irl.analytics_events WHERE anon_id = :a AND referrer_host IS NULL", Db.p("a", other))).isEqualTo(1);
     }
 
     @Test

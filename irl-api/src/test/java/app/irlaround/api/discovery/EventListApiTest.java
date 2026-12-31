@@ -12,13 +12,19 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import app.irlaround.api.catalog.CatalogService;
 import app.irlaround.api.common.Db;
+import app.irlaround.api.events.Cities;
+import app.irlaround.api.model.Dtos.LatLng;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 
 /** GET /v1/events and GET /v1/events/map: filters, sorting, pagination, time-zone boundaries and visibility. */
 class EventListApiTest extends DiscoveryTestSupport {
     private static final ZoneId IST = ZoneId.of("Asia/Kolkata");
+    @Autowired CatalogService catalog;
+    @Autowired Cities cities;
 
     private List<String> ids(String query, TestUser user) throws Exception {
         var response = get("/v1/events?" + query, user);
@@ -325,6 +331,39 @@ class EventListApiTest extends DiscoveryTestSupport {
         for (String bad : List.of("", "1,2,3", "a,b,c,d", "10,10,5,20", "0,-100,1,1", "NaN,0,1,1"))
             assertEquals(400, get("/v1/events/map?bbox=" + bad, null).status(), bad);
         assertEquals(400, get("/v1/events/map", null).status());
+    }
+
+    @Test
+    void standInPhotosAreSentAsBareLinksOnlyWhileSwitchedOn() throws Exception {
+        City city = newCity("lstand");
+        UUID standIn = UUID.randomUUID();
+        db.update("INSERT INTO irl.media_assets (id, width, height, bytes, sha256, object_keys, stock) VALUES (:id, 4, 3, 1, 'stand-in', "
+                + "CAST('{\"sm\":\"a-sm.jpg\",\"md\":\"a-md.jpg\",\"lg\":\"a-lg.jpg\"}' AS jsonb), true)", Db.p("id", standIn));
+        UUID event = event(city).save();
+        db.update("UPDATE irl.events SET cover_media_id = :m WHERE id = :e", Db.p("m", standIn, "e", event));
+        TestUser host = newUser("host");
+        String plan = post("/v1/plans", host, map("title", "Stand-in plan", "options", List.of(map("title", "Go", "eventId", event.toString())))).json().get("id").asText();
+        String shared = "/v1/plans/shared/" + db.value("SELECT share_token FROM irl.squad_plans WHERE id = :id", Db.p("id", UUID.fromString(plan)), String.class);
+        String map = "/v1/events/map?city=" + city.slug() + "&bbox=" + box(city, 0.02);
+        assertTrue(get(map, null).json().at("/pins/0/coverUrl").isNull());
+        assertTrue(get(shared, null).json().at("/options/0/coverUrl").isNull());
+        try {
+            db.update("UPDATE irl.app_settings SET value = 'true' WHERE key = 'standInPhotos'", Db.p());
+            catalog.invalidate();
+            assertTrue(get(map, null).json().at("/pins/0/coverUrl").asText().endsWith("a-sm.jpg"));
+            assertTrue(get(shared, null).json().at("/options/0/coverUrl").asText().endsWith("a-md.jpg"));
+        } finally {
+            db.update("UPDATE irl.app_settings SET value = 'false' WHERE key = 'standInPhotos'", Db.p());
+            catalog.invalidate();
+        }
+    }
+
+    @Test
+    void withoutACityTheTimeZoneComesFromTheVenueOrTheNearestCity() {
+        City angeles = newCity("ltz", "America/Los_Angeles", 34.0522, -118.2437);
+        UUID hall = venue(angeles, "Zone Hall", angeles.lat(), angeles.lng(), "theatre", 0.5);
+        assertEquals(ZoneId.of("America/Los_Angeles"), cities.zoneFor(hall, null));
+        assertEquals(ZoneId.of("America/Los_Angeles"), cities.zoneFor(null, new LatLng(34.1, -118.3)));
     }
 
     @Test

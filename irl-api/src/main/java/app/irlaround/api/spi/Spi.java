@@ -4,6 +4,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.UnaryOperator;
 import app.irlaround.api.model.Dtos.CommunitySummary;
 import app.irlaround.api.model.Dtos.EventCard;
 import app.irlaround.api.model.Dtos.LatLng;
@@ -45,6 +46,11 @@ public final class Spi {
         void seed();
     }
 
+    /** A home section item that shows a venue. The feed shows each venue only once across its sections. */
+    public interface VenueItem {
+        UUID shownVenueId();
+    }
+
     /**
      * Lets another module add sections to the home feed (for example "Where people are going this weekend" from the places module).
      * Implemented by any module; the discovery module's home feed collects every bean and merges the sections by {@code position}
@@ -52,9 +58,37 @@ public final class Spi {
      * return an empty list when it has nothing to show. A section is a {@link app.irlaround.api.model.Dtos.HomeSection}.
      */
     public interface HomeSectionProvider {
-        record Positioned(int position, app.irlaround.api.model.Dtos.HomeSection section) { }
+        /**
+         * How the feed varies a section between visits. The strongest candidate always stays first; the other places are filled with a
+         * sample of the next {@code pool} candidates, shuffled, or kept in rank order when the order means something (distance, time).
+         * A pool of 0 turns rotation off.
+         */
+        record Rotation(int pool, boolean keepOrder) {
+            public static final Rotation NONE = new Rotation(0, true);
+            public static final Rotation EVENTS = new Rotation(36, false);
+            public static final Rotation PLACES = new Rotation(60, false);
+            public static final Rotation RANKED = new Rotation(24, true);
+        }
 
+        record Positioned(int position, app.irlaround.api.model.Dtos.HomeSection section, Rotation rotation) {
+            public Positioned(int position, app.irlaround.api.model.Dtos.HomeSection section) {
+                this(position, section, Rotation.NONE);
+            }
+        }
+
+        /** Sections ready to show, in rank order, at most 12 items each. */
         List<Positioned> sections(java.util.UUID cityId, String citySlug, UUID viewer, LatLng near);
+
+        /**
+         * The same sections in two steps, so the feed can drop repeats and vary the choice before anything is loaded: each section
+         * lists more candidates than it shows (cheap placeholders are fine; venue ones implement {@link VenueItem}), and
+         * {@link Offer#load} turns the chosen items into real ones in one batch.
+         */
+        default Offer offer(java.util.UUID cityId, String citySlug, UUID viewer, LatLng near) {
+            return new Offer(sections(cityId, citySlug, viewer, near), chosen -> chosen);
+        }
+
+        record Offer(List<Positioned> sections, UnaryOperator<List<Positioned>> load) { }
     }
 
     /** Deletes or anonymises a module's personal data when an account is deleted. Runs inside one transaction. */

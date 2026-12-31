@@ -2,6 +2,7 @@ package app.irlaround.api.events;
 
 import java.util.List;
 import java.util.UUID;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Geo;
 import app.irlaround.api.common.Viewer;
 import app.irlaround.api.model.Dtos.LatLng;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@ChangesPublicContent
 public class EventController {
     public record CancelBody(String reason) { }
 

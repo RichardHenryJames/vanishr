@@ -3,8 +3,10 @@ package app.irlaround.api.places;
 import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -14,6 +16,7 @@ import java.util.UUID;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Geo;
 import app.irlaround.api.common.Viewer;
+import app.irlaround.api.media.RealPhotos;
 import app.irlaround.api.model.Dtos.Friends;
 import app.irlaround.api.model.Dtos.HomeSection;
 import app.irlaround.api.model.Dtos.LatLng;
@@ -28,16 +31,21 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Component;
 
 /**
- * Fills a city's home feed with places from day one (before any organizer lists an event) and with the social "I'm going" sections.
- * Positions leave room around the feed's own (100, 200, 300 ...): 150, 350, 450, 650 and 750 with the extra near-you sections right
- * after 750. Each section is at most 12 places, omitted when empty, and every query starts from an index.
+ * Fills a city's home feed with places from day one (before any organizer lists an event), with time-of-day "moment" sections read from
+ * irl.feed_moments, and with the social "I'm going" sections. Positions leave room around the feed's own (100, 200, 300 ...): 150, 220
+ * (moments), 350, 450, 650 and 750 with the extra near-you sections right after 750. Candidates come as ids (up to 60 per section, best
+ * first, plus places with a real photo so the feed can prefer them); only the places the feed chooses are loaded. Sections are omitted
+ * when empty and every query starts from an index.
  */
 @Component
 public class PlacesHomeSections implements Spi.HomeSectionProvider {
     static final int LIMIT = 12;
     static final double NEAR_RADIUS_KM = 8;
     static final int MIN_NEAR = 4;
+    private static final int CANDIDATES = 60;
     private static final int PER_TYPE_IN_POPULAR = 3;
+    /** GET /v1/hangouts accepts at most this many types, so "see all" links carry no more. */
+    private static final int MAX_LINK_TYPES = 10;
 
     private final Db db;
     private final Clock clock;
@@ -53,84 +61,123 @@ public class PlacesHomeSections implements Spi.HomeSectionProvider {
         this.going = going;
     }
 
-    private record Spec(int position, String id, List<UUID> ids, LocalDate from, LocalDate to, boolean plans, boolean nearYou) {
-        Spec(int position, String id, List<UUID> ids, LocalDate from, LocalDate to, boolean plans) {
-            this(position, id, ids, from, to, plans, false);
-        }
-    }
+    /** A candidate place, not loaded yet. */
+    record Place(UUID shownVenueId) implements Spi.VenueItem { }
+
+    /** One of the viewer's own entries, not loaded yet. */
+    record Entry(UUID shownVenueId, LocalDate date) implements Spi.VenueItem { }
 
     private record Picked(List<UUID> ids, boolean byDistance) { }
 
+    private record Moment(String code, int startHour, int endHour, List<String> types, String title, String subtitle, int position) { }
+
+    private record Days(LocalDate today, LocalDate weekStart, LocalDate weekEnd) { }
+
     @Override
     public List<Positioned> sections(UUID cityId, String citySlug, UUID viewer, LatLng near) {
+        Offer offer = offer(cityId, citySlug, viewer, near);
+        return offer.load().apply(offer.sections().stream().map(p -> p.section().items().size() <= LIMIT ? p
+                : new Positioned(p.position(), withItems(p.section(), p.section().items().subList(0, LIMIT)), p.rotation())).toList());
+    }
+
+    @Override
+    public Offer offer(UUID cityId, String citySlug, UUID viewer, LatLng near) {
         ZoneId zone = db.one("SELECT timezone FROM irl.cities WHERE id = :c", Db.p("c", cityId), (rs, i) -> ZoneId.of(rs.getString("timezone"))).orElse(null);
-        if (zone == null) return List.of();
+        if (zone == null) return new Offer(List.of(), chosen -> chosen);
         LocalDate today = LocalDate.now(clock.withZone(zone));
         LocalDate weekStart = today.getDayOfWeek() == DayOfWeek.SATURDAY || today.getDayOfWeek() == DayOfWeek.SUNDAY ? today
                 : today.plusDays(Math.floorMod(DayOfWeek.FRIDAY.getValue() - today.getDayOfWeek().getValue(), 7));
-        LocalDate weekEnd = weekStart.plusDays(Math.floorMod(DayOfWeek.SUNDAY.getValue() - weekStart.getDayOfWeek().getValue(), 7));
-        LocalDate weekAhead = today.plusDays(6);
+        Days days = new Days(today, weekStart, weekStart.plusDays(Math.floorMod(DayOfWeek.SUNDAY.getValue() - weekStart.getDayOfWeek().getValue(), 7)));
+        String lang = Viewer.lang();
 
-        List<Spec> specs = new ArrayList<>();
-        specs.add(new Spec(150, "friends-going-out", viewer == null ? List.of() : friendsGoing(cityId, viewer, today, weekAhead), today, weekAhead, false));
-        specs.add(new Spec(350, "going-this-weekend", goingBetween(cityId, weekStart, weekEnd), weekStart, weekEnd, false));
-        specs.add(new Spec(450, "your-plans-out", List.of(), today, weekAhead, true));
-        specs.add(new Spec(650, "popular-hangouts", popular(cityId), today, weekAhead, false));
-        specs.add(nearby(750, "cafes-near-you", ofTypes(cityId, near, List.of("cafe")), today, weekAhead));
-        specs.add(nearby(751, "restaurants-near-you", ofTypes(cityId, near, List.of("restaurant")), today, weekAhead));
-        specs.add(nearby(752, "parks-and-outdoors", ofTypes(cityId, near, List.of("park", "garden", "lake", "beach", "viewpoint", "trail")), today, weekAhead));
-        specs.add(nearby(753, "nightlife-spots", ofTypes(cityId, near, List.of("bar", "pub", "brewery", "nightclub")), today, weekAhead));
+        List<Positioned> drafts = new ArrayList<>();
+        if (viewer != null) places(drafts, 150, "friends-going-out", friendsGoing(cityId, viewer, today, today.plusDays(6)), lang, citySlug, false, Rotation.NONE);
+        int hour = LocalTime.now(clock.withZone(zone)).getHour();
+        for (Moment moment : moments(lang)) {
+            if (!active(moment.startHour(), moment.endHour(), hour)) continue;
+            Picked picked = ofTypes(cityId, near, moment.types());
+            add(drafts, moment.position(), new HomeSection("moment-" + moment.code(), "hangouts", "carousel", moment.title(), moment.subtitle(),
+                    "/hangouts?city=" + citySlug + "&type=" + String.join(",", moment.types().subList(0, Math.min(MAX_LINK_TYPES, moment.types().size()))),
+                    picked.ids().stream().map(Place::new).toList()), picked.byDistance() ? Rotation.RANKED : Rotation.PLACES);
+        }
+        places(drafts, 350, "going-this-weekend", goingBetween(cityId, days.weekStart(), days.weekEnd()), lang, citySlug, false, Rotation.RANKED);
+        if (viewer != null) {
+            List<Entry> mine = myPlans(cityId, viewer, today).stream().map(p -> new Entry(p.venueId(), p.date())).toList();
+            add(drafts, 450, section("your-plans-out", "going", lang, citySlug, false, mine), Rotation.NONE);
+        }
+        places(drafts, 650, "popular-hangouts", popular(cityId), lang, citySlug, false, Rotation.PLACES);
+        nearby(drafts, 750, "cafes-near-you", ofTypes(cityId, near, List.of("cafe")), lang, citySlug);
+        nearby(drafts, 751, "restaurants-near-you", ofTypes(cityId, near, List.of("restaurant")), lang, citySlug);
+        nearby(drafts, 752, "parks-and-outdoors", ofTypes(cityId, near, List.of("park", "garden", "lake", "beach", "viewpoint", "trail")), lang, citySlug);
+        nearby(drafts, 753, "nightlife-spots", ofTypes(cityId, near, List.of("bar", "pub", "brewery", "nightclub")), lang, citySlug);
+        return new Offer(drafts, chosen -> load(chosen, viewer, near, days));
+    }
 
-        List<GoingService.VenueDate> mine = viewer == null ? List.of() : myPlans(cityId, viewer, today);
+    /** Hours wrap past midnight when the start is later than the end (a night from 20 to 2). */
+    static boolean active(int startHour, int endHour, int hour) {
+        return startHour < endHour ? hour >= startHour && hour < endHour : hour >= startHour || hour < endHour;
+    }
+
+    private void places(List<Positioned> drafts, int position, String id, List<UUID> ids, String lang, String citySlug, boolean nearYou, Rotation rotation) {
+        add(drafts, position, section(id, "hangouts", lang, citySlug, nearYou, ids.stream().map(Place::new).toList()), rotation);
+    }
+
+    private void nearby(List<Positioned> drafts, int position, String id, Picked picked, String lang, String citySlug) {
+        places(drafts, position, id, picked.ids(), lang, citySlug, picked.byDistance(), picked.byDistance() ? Rotation.RANKED : Rotation.PLACES);
+    }
+
+    private static void add(List<Positioned> drafts, int position, HomeSection section, Rotation rotation) {
+        if (!section.items().isEmpty()) drafts.add(new Positioned(position, section, rotation));
+    }
+
+    private static HomeSection section(String id, String kind, String lang, String citySlug, boolean nearYou, List<?> items) {
+        String[] text = SectionText.of(id, lang, nearYou);
+        return new HomeSection(id, kind, "carousel", text[0], text[1], seeAll(id, citySlug), items);
+    }
+
+    private static HomeSection withItems(HomeSection s, List<?> items) {
+        return new HomeSection(s.id(), s.kind(), s.layout(), s.title(), s.subtitle(), s.seeAll(), items);
+    }
+
+    /** Turns the chosen placeholders into cards and plans, loading every place once. */
+    private List<Positioned> load(List<Positioned> chosen, UUID viewer, LatLng near, Days days) {
         Set<UUID> all = new LinkedHashSet<>();
-        specs.forEach(s -> all.addAll(s.ids()));
+        Set<UUID> week = new LinkedHashSet<>();
+        Set<UUID> weekend = new LinkedHashSet<>();
+        List<GoingService.VenueDate> mine = new ArrayList<>();
+        for (Positioned p : chosen) {
+            for (Object item : p.section().items()) {
+                if (item instanceof Entry entry) mine.add(new GoingService.VenueDate(entry.shownVenueId(), entry.date()));
+                else if (item instanceof Place place) (p.section().id().equals("going-this-weekend") ? weekend : week).add(place.shownVenueId());
+            }
+        }
+        all.addAll(week);
+        all.addAll(weekend);
         mine.forEach(m -> all.add(m.venueId()));
         if (all.isEmpty()) return List.of();
 
+        LocalDate today = days.today();
+        LocalDate weekAhead = today.plusDays(6);
         Map<UUID, VenueSummary> venues = cards.summaries(all, near);
-        List<UUID> weekIds = withoutWeekend(specs);
-        Map<UUID, Agg> week = stats.aggregate(weekIds, today, weekAhead, viewer);
-        Map<UUID, Agg> weekend = stats.aggregate(specs.get(1).ids(), weekStart, weekEnd, viewer);
-        Map<UUID, HangoutGoing> weekCards = stats.cards(weekIds, week, null);
-        Map<UUID, HangoutGoing> weekendCards = stats.cards(specs.get(1).ids(), weekend, null);
-        Map<UUID, LocalDate> myWeek = stats.viewerDates(weekIds, today, weekAhead, viewer);
-        Map<UUID, LocalDate> myWeekend = stats.viewerDates(specs.get(1).ids(), weekStart, weekEnd, viewer);
+        Map<UUID, Agg> weekTotals = stats.aggregate(week, today, weekAhead, viewer);
+        Map<UUID, Agg> weekendTotals = stats.aggregate(weekend, days.weekStart(), days.weekEnd(), viewer);
+        Map<UUID, HangoutGoing> weekCards = stats.cards(week, weekTotals, null);
+        Map<UUID, HangoutGoing> weekendCards = stats.cards(weekend, weekendTotals, null);
+        Map<UUID, LocalDate> myWeek = stats.viewerDates(week, today, weekAhead, viewer);
+        Map<UUID, LocalDate> myWeekend = stats.viewerDates(weekend, days.weekStart(), days.weekEnd(), viewer);
 
-        String lang = Viewer.lang();
         List<Positioned> out = new ArrayList<>();
-        for (Spec spec : specs) {
-            if (spec.plans()) {
-                List<GoingPlan> plans = plans(mine, venues, viewer);
-                if (!plans.isEmpty()) out.add(section(spec, "going", lang, citySlug, plans));
-                continue;
-            }
-            boolean weekendSection = spec.id().equals("going-this-weekend");
+        for (Positioned p : chosen) {
+            HomeSection s = p.section();
+            boolean weekendSection = s.id().equals("going-this-weekend");
             Map<UUID, HangoutGoing> source = weekendSection ? weekendCards : weekCards;
             Map<UUID, LocalDate> own = weekendSection ? myWeekend : myWeek;
-            List<HangoutCard> items = new ArrayList<>();
-            for (UUID id : spec.ids()) {
-                VenueSummary venue = venues.get(id);
-                if (venue != null) items.add(HangoutCard.of(venue, source.get(id), own.get(id)));
-            }
-            if (!items.isEmpty()) out.add(section(spec, "hangouts", lang, citySlug, items));
+            List<?> items = s.kind().equals("going") ? plans(mine, venues, viewer)
+                    : s.items().stream().map(Place.class::cast).filter(place -> venues.containsKey(place.shownVenueId()))
+                    .map(place -> HangoutCard.of(venues.get(place.shownVenueId()), source.get(place.shownVenueId()), own.get(place.shownVenueId()))).toList();
+            if (!items.isEmpty()) out.add(new Positioned(p.position(), withItems(s, items), p.rotation()));
         }
         return out;
-    }
-
-    private static Spec nearby(int position, String id, Picked picked, LocalDate from, LocalDate to) {
-        return new Spec(position, id, picked.ids(), from, to, false, picked.byDistance());
-    }
-
-    /** Every place whose card counts people over the next week; the weekend section counts its own range. */
-    private static List<UUID> withoutWeekend(List<Spec> specs) {
-        Set<UUID> ids = new LinkedHashSet<>();
-        for (Spec spec : specs) if (!spec.id().equals("going-this-weekend")) ids.addAll(spec.ids());
-        return new ArrayList<>(ids);
-    }
-
-    private Positioned section(Spec spec, String kind, String lang, String citySlug, List<?> items) {
-        String[] text = SectionText.of(spec.id(), lang, spec.nearYou());
-        return new Positioned(spec.position(), new HomeSection(spec.id(), kind, "carousel", text[0], text[1], seeAll(spec.id(), citySlug), items));
     }
 
     private static String seeAll(String id, String city) {
@@ -148,11 +195,19 @@ public class PlacesHomeSections implements Spi.HomeSectionProvider {
 
     // ------------------------------------------------------------------ queries
 
+    /** The enabled time-of-day sections, with their titles in the request language (English when missing). */
+    private List<Moment> moments(String lang) {
+        return db.list("SELECT code, start_hour, end_hour, venue_types, coalesce(titles ->> :lang, titles ->> 'en') AS title, "
+                        + "coalesce(subtitles ->> :lang, subtitles ->> 'en') AS subtitle, position FROM irl.feed_moments WHERE enabled ORDER BY position, code",
+                Db.p("lang", lang), (rs, i) -> new Moment(rs.getString("code"), rs.getInt("start_hour"), rs.getInt("end_hour"), Db.strings(rs, "venue_types"),
+                        rs.getString("title"), rs.getString("subtitle"), rs.getInt("position")));
+    }
+
     /** Most people going on any day of the range (each person once). */
     private List<UUID> goingBetween(UUID city, LocalDate from, LocalDate to) {
         return db.list("SELECT vv.venue_id FROM irl.venue_visits vv JOIN irl.venues v ON v.id = vv.venue_id AND v.city_id = :city AND v.status = 'active' "
                         + "JOIN irl.users gu ON gu.id = vv.user_id AND gu.status = 'active' WHERE vv.visit_date BETWEEN :from AND :to "
-                        + "GROUP BY vv.venue_id ORDER BY count(DISTINCT vv.user_id) DESC, max(v.popularity) DESC, vv.venue_id LIMIT " + LIMIT,
+                        + "GROUP BY vv.venue_id ORDER BY count(DISTINCT vv.user_id) DESC, max(v.popularity) DESC, vv.venue_id LIMIT " + CANDIDATES,
                 Db.p("city", city, "from", from, "to", to), (rs, i) -> Db.uuid(rs, "venue_id"));
     }
 
@@ -191,17 +246,21 @@ public class PlacesHomeSections implements Spi.HomeSectionProvider {
         return out;
     }
 
-    /** Best places overall, at most three of any one type so the carousel is not all malls. */
+    /** Best places overall, at most three of any one type so the carousel is not all malls; places with a real photo come first. */
     private List<UUID> popular(UUID city) {
         MapSqlParameterSource params = Db.p("city", city);
-        List<Map.Entry<UUID, String>> top = db.list("SELECT id, venue_type FROM irl.venues WHERE city_id = :city AND status = 'active' ORDER BY popularity DESC, id LIMIT 60",
-                params, (rs, i) -> Map.entry(Db.uuid(rs, "id"), rs.getString("venue_type")));
+        String columns = "SELECT v.id, v.venue_type FROM irl.venues v WHERE v.city_id = :city AND v.status = 'active'";
+        String order = " ORDER BY v.popularity DESC, v.id LIMIT " + CANDIDATES * 4;
+        List<Map.Entry<UUID, String>> top = new ArrayList<>(db.list(columns + " AND " + RealPhotos.venueInCity("v") + order, params,
+                (rs, i) -> Map.entry(Db.uuid(rs, "id"), rs.getString("venue_type"))));
+        top.addAll(db.list(columns + order, params, (rs, i) -> Map.entry(Db.uuid(rs, "id"), rs.getString("venue_type"))));
         Map<String, Integer> perType = new LinkedHashMap<>();
+        Set<UUID> seen = new HashSet<>();
         List<UUID> out = new ArrayList<>();
         for (var entry : top) {
-            if (perType.merge(entry.getValue(), 1, Integer::sum) > PER_TYPE_IN_POPULAR) continue;
+            if (!seen.add(entry.getKey()) || perType.merge(entry.getValue(), 1, Integer::sum) > PER_TYPE_IN_POPULAR) continue;
             out.add(entry.getKey());
-            if (out.size() == LIMIT) break;
+            if (out.size() == CANDIDATES) break;
         }
         return out;
     }
@@ -209,13 +268,21 @@ public class PlacesHomeSections implements Spi.HomeSectionProvider {
     /** Nearest places of the types when coordinates were sent and enough are close by, otherwise the most popular ones in the city. */
     private Picked ofTypes(UUID city, LatLng near, List<String> types) {
         MapSqlParameterSource params = Db.p("city", city, "types", types);
+        String where = "SELECT v.id FROM irl.venues v WHERE v.city_id = :city AND v.status = 'active' AND v.venue_type IN (:types)";
         if (near != null) {
             params.addValue("lat", near.lat()).addValue("lng", near.lng()).addValue("radiusM", NEAR_RADIUS_KM * 1000);
-            List<UUID> close = db.list("SELECT id FROM irl.venues WHERE city_id = :city AND status = 'active' AND venue_type IN (:types) AND ST_DWithin(location, " + Geo.POINT
-                    + ", :radiusM) ORDER BY ST_Distance(location, " + Geo.POINT + "), id LIMIT " + LIMIT, params, (rs, i) -> Db.uuid(rs, "id"));
+            String within = where + " AND ST_DWithin(v.location, " + Geo.POINT + ", :radiusM)";
+            String order = " ORDER BY ST_Distance(v.location, " + Geo.POINT + "), v.id LIMIT " + CANDIDATES;
+            List<UUID> close = photographedFirst(within, order, params);
             if (close.size() >= MIN_NEAR) return new Picked(close, true);
         }
-        return new Picked(db.list("SELECT id FROM irl.venues WHERE city_id = :city AND status = 'active' AND venue_type IN (:types) ORDER BY popularity DESC, id LIMIT " + LIMIT,
-                params, (rs, i) -> Db.uuid(rs, "id")), false);
+        return new Picked(photographedFirst(where, " ORDER BY v.popularity DESC, v.id LIMIT " + CANDIDATES, params), false);
+    }
+
+    /** The first candidates of a query, preceded by the first of them with a real photo, so those are never left out by the limit. */
+    private List<UUID> photographedFirst(String where, String order, MapSqlParameterSource params) {
+        Set<UUID> ids = new LinkedHashSet<>(db.column(where + " AND " + RealPhotos.venueInCity("v") + order, params, UUID.class));
+        ids.addAll(db.column(where + order, params, UUID.class));
+        return new ArrayList<>(ids);
     }
 }

@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import app.irlaround.api.places.osm.OsmDataset.Data;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
@@ -22,7 +23,8 @@ import org.springframework.stereotype.Component;
  * Loads the OSM datasets into the database when the application is started with {@code --irl.places.import=<slug|all|a,b>}.
  * Options: {@code --irl.places.dry-run=true} (report only), {@code --irl.places.data-dir=<dir>} (default data/places), and
  * {@code --irl.places.exit=true} (stop the application when done, for scripts). It never calls the network: datasets are
- * produced by scripts/import-places-fetch.mjs.
+ * produced by scripts/import-places-fetch.mjs. A city the database does not have yet is created from cities.json in the
+ * data directory (see {@link CityRegistry}).
  */
 @Component
 @Order(10)
@@ -31,12 +33,15 @@ public class PlacesImportRunner implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(PlacesImportRunner.class);
 
     private final OsmImporter importer;
+    private final CityRegistry registry;
     private final ObjectMapper json;
     private final Environment environment;
     private final ConfigurableApplicationContext context;
 
-    public PlacesImportRunner(OsmImporter importer, ObjectMapper json, Environment environment, ConfigurableApplicationContext context) {
+    public PlacesImportRunner(OsmImporter importer, CityRegistry registry, ObjectMapper json, Environment environment,
+                              ConfigurableApplicationContext context) {
         this.importer = importer;
+        this.registry = registry;
         this.json = json;
         this.environment = environment;
         this.context = context;
@@ -73,12 +78,21 @@ public class PlacesImportRunner implements ApplicationRunner {
     }
 
     private void importOne(String slug, Path directory, boolean dryRun) throws IOException {
-        CityArea city = importer.city(slug).orElseThrow(() -> new IllegalStateException("Unknown city " + slug));
+        CityArea city = city(slug, directory, dryRun);
         Path file = directory.resolve(slug + ".jsonl.gz");
         if (!Files.isRegularFile(file)) throw new IOException("No dataset at " + file + " (run scripts/import-places.ps1 -City " + slug + " -Fetch)");
         Data data = OsmDataset.readFile(file, json);
         log.info("Importing {} from {} ({} OSM objects, fetched {})", slug, file, data.elements().size(), data.meta().get("fetchedAt"));
-        System.out.println(importer.importCity(city, data.elements(), dryRun));
+        System.out.println(importer.importCity(city, data.elements(), data.areas(), dryRun));
+    }
+
+    /** A city the database does not have yet is created from data/places/cities.json (a dry run only reads it). */
+    private CityArea city(String slug, Path directory, boolean dryRun) throws IOException {
+        Optional<CityArea> known = importer.city(slug);
+        if (known.isPresent()) return known.get();
+        if (dryRun) return registry.area(directory, slug).orElseThrow(() -> new IllegalStateException("Unknown city " + slug));
+        if (!registry.createMissing(directory, slug)) throw new IllegalStateException("Unknown city " + slug + " (not in the database or " + CityRegistry.FILE + ")");
+        return importer.city(slug).orElseThrow(() -> new IllegalStateException("Unknown city " + slug));
     }
 
     private static Path dataDirectory(String configured) {

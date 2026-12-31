@@ -15,6 +15,7 @@ import app.irlaround.api.common.ApiException;
 import app.irlaround.api.common.Cursors;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Geo;
+import app.irlaround.api.media.RealPhotos;
 import app.irlaround.api.model.Dtos.LatLng;
 import app.irlaround.api.model.Dtos.VenueSummary;
 import app.irlaround.api.places.GoingStats.Agg;
@@ -38,8 +39,9 @@ public class HangoutsService {
     /** The deepest offset {@link Cursors#decodeOffset} accepts; paging stops there. */
     private static final int MAX_OFFSET = 10_000;
 
+    /** {@code photo}: only places with a real photo of their own, never a stand-in. */
     public record Query(String city, String type, String category, String q, Double lat, Double lng, Double radiusKm, String date, String sort,
-                        String cursor, Integer limit) { }
+                        String cursor, Integer limit, boolean photo) { }
 
     private record CityInfo(UUID id, String slug, ZoneId zone) { }
 
@@ -95,6 +97,7 @@ public class HangoutsService {
         }
         String text = text(query.q(), params);
         if (text != null) where.add(text);
+        if (query.photo()) where.add(cityFilter ? RealPhotos.venueInCity("%1$s") : RealPhotos.venue("%1$s"));
         if (near != null) {
             params.addValue("lat", near.lat()).addValue("lng", near.lng());
             if (sort.equals("distance") || query.radiusKm() != null || !cityFilter) {

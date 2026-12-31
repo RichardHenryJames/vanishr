@@ -2,6 +2,7 @@ package app.irlaround.api.communities;
 
 import java.util.List;
 import java.util.UUID;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Cursors.Page;
 import app.irlaround.api.common.Idempotency;
 import app.irlaround.api.common.Viewer;
@@ -33,6 +34,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@ChangesPublicContent
 public class CommunityController {
     public record MemberChange(String role, String status) { }
 

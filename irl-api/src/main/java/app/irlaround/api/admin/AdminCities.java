@@ -12,34 +12,48 @@ import app.irlaround.api.common.Cursors;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Geo;
 import app.irlaround.api.common.Text;
+import app.irlaround.api.common.Viewer;
 import app.irlaround.api.model.Dtos.City;
 import app.irlaround.api.model.Dtos.LatLng;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Cities are data: an admin adds one (or sets it live) with no code change. The time zone must be a real zone id, the currency
- * a real ISO 4217 code, the centre a valid point.
+ * Cities are data: an admin adds one (or sets it live) with no code change. Its country must be listed in irl.countries (which supplies
+ * the default time zone, currency and language), the time zone must be a real zone id, the currency a real ISO 4217 code, the centre a
+ * valid point. A visible city needs an enabled country.
  */
 @Service
 public class AdminCities {
     static final List<String> STATUSES = List.of("live", "coming_soon", "hidden");
     private static final List<String> FIELDS = List.of("slug", "name", "nameLocal", "countryCode", "timezone", "currency", "locale", "center", "radiusKm",
-            "status", "sortOrder");
+            "status", "sortOrder", "intro");
+    private static final int MAX_INTRO = 400;
+
+    /** An admin's view of a city: the introduction in the request language, and in every language it has. */
+    public record AdminCity(@JsonUnwrapped City city, Map<String, String> intros) { }
+
+    private record CountryDefaults(String currency, String timezone, String language, boolean enabled) { }
 
     private final Db db;
     private final AuditLog audit;
+    private final ObjectMapper json;
 
-    public AdminCities(Db db, AuditLog audit) {
+    public AdminCities(Db db, AuditLog audit, ObjectMapper json) {
         this.db = db;
         this.audit = audit;
+        this.json = json;
     }
 
     /** Ordered by sort order then name; the cursor is a bounded offset because a few hundred cities at most exist. */
-    public Cursors.Page<City> list(String status, String q, String cursor, Integer requestedLimit) {
+    public Cursors.Page<AdminCity> list(String status, String q, String cursor, Integer requestedLimit) {
         if (status != null && !status.isBlank() && !STATUSES.contains(status)) throw ApiException.invalid("status", "Use live, coming_soon or hidden.");
         int limit = Cursors.limit(requestedLimit);
         int offset = Cursors.decodeOffset(cursor);
@@ -55,20 +69,20 @@ public class AdminCities {
             sql.append(" AND (c.name ILIKE :q ESCAPE '\\' OR c.slug ILIKE :q ESCAPE '\\')");
         }
         sql.append(" ORDER BY c.sort_order, c.name, c.id LIMIT :limit OFFSET :offset");
-        List<City> rows = db.list(sql.toString(), p, AdminCities::row);
+        List<AdminCity> rows = db.list(sql.toString(), p, this::row);
         boolean more = rows.size() > limit;
         return new Cursors.Page<>(more ? rows.subList(0, limit) : rows, more ? Cursors.encodeOffset(offset + limit) : null);
     }
 
-    public City one(UUID id) {
-        return db.one(select() + " WHERE c.id = :id", Db.p("id", id), AdminCities::row).orElseThrow(ApiException::notFound);
+    public AdminCity one(UUID id) {
+        return db.one(select() + " WHERE c.id = :id", Db.p("id", id), this::row).orElseThrow(ApiException::notFound);
     }
 
     @Transactional
-    public City create(UUID actor, JsonNode body) {
+    public AdminCity create(UUID actor, JsonNode body) {
         Map<String, Object> values = validate(body, true, null);
         MapSqlParameterSource p = Db.p("slug", values.get("slug"), "name", values.get("name"), "local", values.get("nameLocal"), "country", values.get("countryCode"),
-                "tz", values.get("timezone"), "cur", values.get("currency"), "locale", values.getOrDefault("locale", "en"),
+                "tz", values.get("timezone"), "cur", values.get("currency"), "locale", values.get("locale"), "intro", values.get("intro"),
                 "radius", values.getOrDefault("radiusKm", 40), "status", values.getOrDefault("status", "coming_soon"));
         LatLng center = (LatLng) values.get("center");
         Db.add(p, "lat", center.lat());
@@ -77,8 +91,8 @@ public class AdminCities {
         Db.add(p, "sort", sort != null ? sort : db.value("SELECT coalesce(max(sort_order), 0) + 10 FROM irl.cities", Db.p(), Integer.class));
         UUID id;
         try {
-            id = db.one("INSERT INTO irl.cities (slug, name, name_local, country_code, timezone, currency, locale, center, radius_km, status, sort_order) "
-                    + "VALUES (:slug, :name, :local, :country, :tz, :cur, :locale, " + Geo.POINT + ", :radius, :status, :sort) RETURNING id", p,
+            id = db.one("INSERT INTO irl.cities (slug, name, name_local, country_code, timezone, currency, locale, center, radius_km, status, sort_order, intro) "
+                    + "VALUES (:slug, :name, :local, :country, :tz, :cur, :locale, " + Geo.POINT + ", :radius, :status, :sort, CAST(:intro AS jsonb)) RETURNING id", p,
                     (rs, i) -> Db.uuid(rs, "id")).orElseThrow();
         } catch (DuplicateKeyException e) {
             throw ApiException.conflict("A city with that slug already exists.");
@@ -88,9 +102,9 @@ public class AdminCities {
     }
 
     @Transactional
-    public City patch(UUID actor, UUID id, JsonNode body) {
-        City current = db.one(select() + " WHERE c.id = :id FOR UPDATE OF c", Db.p("id", id), AdminCities::row).orElseThrow(ApiException::notFound);
-        Map<String, Object> values = validate(body, false, current);
+    public AdminCity patch(UUID actor, UUID id, JsonNode body) {
+        AdminCity current = db.one(select() + " WHERE c.id = :id FOR UPDATE OF c", Db.p("id", id), this::row).orElseThrow(ApiException::notFound);
+        Map<String, Object> values = validate(body, false, current.city());
         if (values.isEmpty()) throw ApiException.badRequest("Send at least one field to change.");
         Map<String, String> columns = Map.of("slug", "slug", "name", "name", "nameLocal", "name_local", "countryCode", "country_code", "timezone", "timezone",
                 "currency", "currency", "locale", "locale", "radiusKm", "radius_km", "status", "status", "sortOrder", "sort_order");
@@ -104,6 +118,10 @@ public class AdminCities {
                 Db.add(p, "lat", center.lat());
                 Db.add(p, "lng", center.lng());
                 changes.put("center", "changed");
+            } else if (entry.getKey().equals("intro")) {
+                sql.append(", intro = CAST(:intro AS jsonb)");
+                Db.add(p, "intro", entry.getValue());
+                changes.put("intro", "changed");
             } else {
                 sql.append(", ").append(columns.get(entry.getKey())).append(" = :").append(entry.getKey());
                 Db.add(p, entry.getKey(), entry.getValue());
@@ -144,37 +162,37 @@ public class AdminCities {
         } else if (create) {
             values.put("nameLocal", null);
         }
+        CountryDefaults country = null;
         if (create || body.has("countryCode")) {
-            String country = text(body, "countryCode", errors);
-            if (country == null || !country.matches("[A-Z]{2}")) errors.putIfAbsent("countryCode", "Use a 2-letter country code such as IN.");
-            else values.put("countryCode", country);
+            String code = text(body, "countryCode", errors);
+            if (code == null || !code.matches("[A-Z]{2}")) errors.putIfAbsent("countryCode", "Use a 2-letter country code such as IN.");
+            else {
+                country = country(code);
+                if (country == null) errors.putIfAbsent("countryCode", "Add the country first.");
+                else values.put("countryCode", code);
+            }
+        } else if (body.has("status")) {
+            country = country(current.countryCode());
         }
-        if (create || body.has("timezone")) {
-            String zone = text(body, "timezone", errors);
-            if (zone == null || !ZoneId.getAvailableZoneIds().contains(zone) || !zone.contains("/") && !zone.equals("UTC")) {
+        if (body.has("timezone") || create) {
+            String zone = body.has("timezone") || country == null ? text(body, "timezone", errors) : country.timezone();
+            if (zone == null || !validZone(zone)) {
                 errors.putIfAbsent("timezone", "Use a time zone such as Asia/Kolkata.");
             } else {
                 values.put("timezone", zone);
             }
         }
-        if (create || body.has("currency")) {
-            String currency = text(body, "currency", errors);
-            boolean valid = false;
-            if (currency != null && currency.matches("[A-Z]{3}")) {
-                try {
-                    Currency.getInstance(currency);
-                    valid = true;
-                } catch (IllegalArgumentException ignored) {
-                    // not an ISO 4217 code
-                }
-            }
-            if (!valid) errors.putIfAbsent("currency", "Use a 3-letter currency code such as INR.");
+        if (body.has("currency") || create) {
+            String currency = body.has("currency") || country == null ? text(body, "currency", errors) : country.currency();
+            if (currency == null || !validCurrency(currency)) errors.putIfAbsent("currency", "Use a 3-letter currency code such as INR.");
             else values.put("currency", currency);
         }
         if (body.has("locale")) {
             String locale = text(body, "locale", errors);
             if (locale == null || !locale.matches("[a-z]{2}(-[A-Z]{2})?")) errors.putIfAbsent("locale", "Use a locale such as en or hi.");
             else values.put("locale", locale);
+        } else if (create) {
+            values.put("locale", country == null ? "en" : country.language());
         }
         if (create || body.has("center")) {
             JsonNode center = body.get("center");
@@ -199,16 +217,62 @@ public class AdminCities {
             if (status == null || !STATUSES.contains(status)) errors.putIfAbsent("status", "Use live, coming_soon or hidden.");
             else values.put("status", status);
         }
+        String status = (String) values.getOrDefault("status", current == null ? "coming_soon" : current.status());
+        if (country != null && !country.enabled() && !"hidden".equals(status)) errors.putIfAbsent("status", "Enable the country first.");
         if (body.has("sortOrder")) {
             JsonNode sort = body.get("sortOrder");
             if (!sort.isIntegralNumber() || sort.asInt() < 0 || sort.asInt() > 100_000) errors.putIfAbsent("sortOrder", "Use a number from 0 to 100000.");
             else values.put("sortOrder", sort.asInt());
         }
+        if (body.has("intro")) values.put("intro", intro(body.get("intro"), errors));
         if (!errors.isEmpty()) throw ApiException.invalid(errors);
         return values;
     }
 
-    private static String text(JsonNode body, String field, Map<String, String> errors) {
+    private CountryDefaults country(String code) {
+        return db.one("SELECT currency, default_timezone, languages[1] AS language, status <> 'hidden' AS enabled FROM irl.countries WHERE code = :c",
+                Db.p("c", code), (rs, i) -> new CountryDefaults(rs.getString("currency").strip(), rs.getString("default_timezone"), rs.getString("language"),
+                        rs.getBoolean("enabled"))).orElse(null);
+    }
+
+    /** {"en": "...", "hi": "..."} as JSON text; null (or an empty object) removes the introduction. */
+    private String intro(JsonNode node, Map<String, String> errors) {
+        if (node == null || node.isNull()) return null;
+        Map<String, String> texts = new LinkedHashMap<>();
+        boolean valid = node.isObject();
+        for (var fields = node.fields(); valid && fields.hasNext(); ) {
+            var field = fields.next();
+            String value = field.getValue().isTextual() ? Text.clean(field.getValue().asText()) : null;
+            valid = field.getKey().matches("[a-z]{2}") && value != null && value.codePointCount(0, value.length()) <= MAX_INTRO;
+            if (valid) texts.put(field.getKey(), value);
+        }
+        if (!valid) {
+            errors.putIfAbsent("intro", "Give texts per language such as { \"en\": \"...\" }, at most " + MAX_INTRO + " characters each.");
+            return null;
+        }
+        if (texts.isEmpty()) return null;
+        try {
+            return json.writeValueAsString(texts);
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("Introduction could not be written");
+        }
+    }
+
+    static boolean validZone(String zone) {
+        return ZoneId.getAvailableZoneIds().contains(zone) && (zone.contains("/") || zone.equals("UTC"));
+    }
+
+    static boolean validCurrency(String currency) {
+        if (!currency.matches("[A-Z]{3}")) return false;
+        try {
+            Currency.getInstance(currency);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    static String text(JsonNode body, String field, Map<String, String> errors) {
         JsonNode node = body.get(field);
         if (node == null || node.isNull()) return null;
         if (!node.isTextual()) {
@@ -220,12 +284,21 @@ public class AdminCities {
 
     private static String select() {
         return "SELECT c.id, c.slug, c.name, c.name_local, c.country_code, c.timezone, c.currency, c.locale, " + Geo.columns("c.center", "center")
-                + ", c.radius_km, c.status FROM irl.cities c";
+                + ", c.radius_km, c.status, c.intro::text AS intro FROM irl.cities c";
     }
 
-    private static City row(java.sql.ResultSet rs, int i) throws java.sql.SQLException {
-        return new City(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("name"), rs.getString("name_local"), rs.getString("country_code").strip(),
+    private AdminCity row(java.sql.ResultSet rs, int i) throws java.sql.SQLException {
+        String stored = rs.getString("intro");
+        Map<String, String> intros;
+        try {
+            intros = stored == null ? null : json.readValue(stored, new TypeReference<Map<String, String>>() { });
+        } catch (JsonProcessingException e) {
+            intros = null;
+        }
+        String intro = intros == null ? null : intros.getOrDefault(Viewer.lang(), intros.get("en"));
+        City city = new City(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("name"), rs.getString("name_local"), rs.getString("country_code").strip(),
                 rs.getString("timezone"), rs.getString("currency").strip(), rs.getString("locale"), Geo.read(rs, "center"), rs.getInt("radius_km"),
-                rs.getString("status"));
+                rs.getString("status"), intro, null);
+        return new AdminCity(city, intros);
     }
 }

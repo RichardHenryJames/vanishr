@@ -24,7 +24,7 @@ class PlaceSelectorTest {
             case "cafe" -> new PlaceTypes.Classified(type, "venue", "cafes");
             case "bar", "pub", "brewery", "nightclub" -> new PlaceTypes.Classified(type, "venue", "nightlife");
             case "fast_food", "street_food", "dessert" -> new PlaceTypes.Classified(type, "venue", "quick_bites");
-            case "park", "garden" -> new PlaceTypes.Classified(type, "outdoor", "parks");
+            case "park" -> new PlaceTypes.Classified(type, "outdoor", "parks");
             default -> new PlaceTypes.Classified(type, "venue", type);
         };
         return new Candidate("node/" + (++serial), name, null, type, classified.kind(), classified.group(), List.of(), lat, lng, null, null, null, locality,
@@ -64,38 +64,72 @@ class PlaceSelectorTest {
     void capsKeepTheBestPlacesPerGroup() {
         Random random = new Random(7);
         List<Candidate> all = new ArrayList<>();
-        all.addAll(many("restaurant", 700, random));
-        all.addAll(many("cafe", 450, random));
-        all.addAll(many("bar", 200, random));
-        all.addAll(many("pub", 150, random));
-        all.addAll(many("fast_food", 130, random));
-        all.addAll(many("street_food", 60, random));
-        all.addAll(many("park", 100, random));
-        all.addAll(many("garden", 90, random));
-        all.addAll(many("museum", 130, random));
+        all.addAll(many("restaurant", 1300, random));
+        all.addAll(many("cafe", 900, random));
+        all.addAll(many("bar", 300, random));
+        all.addAll(many("pub", 200, random));
+        all.addAll(many("fast_food", 350, random));
+        all.addAll(many("street_food", 200, random));
+        all.addAll(many("park", 450, random));
+        all.addAll(many("garden", 230, random));
+        all.addAll(many("museum", 230, random));
         all.addAll(many("cinema", 40, random));
         PlaceSelector.Selection selection = PlaceSelector.select(all);
         Map<String, Integer> perType = selection.perType();
-        assertEquals(600, perType.get("restaurant"));
-        assertEquals(400, perType.get("cafe"));
-        assertEquals(250, perType.get("bar") + perType.get("pub"), "bars and pubs share one cap of 250");
-        assertEquals(150, perType.get("fast_food") + perType.get("street_food"), "quick bites share one cap of 150");
-        assertEquals(150, perType.get("park") + perType.get("garden"), "parks and gardens share one cap of 150");
-        assertEquals(100, perType.get("museum"), "every other type has its own cap of 100");
+        assertEquals(1200, perType.get("restaurant"));
+        assertEquals(800, perType.get("cafe"));
+        assertEquals(400, perType.get("bar") + perType.get("pub"), "bars and pubs share one cap");
+        assertEquals(500, perType.get("fast_food") + perType.get("street_food"), "quick bites share one cap");
+        assertEquals(400, perType.get("park"));
+        assertEquals(200, perType.get("garden"), "gardens are not crowded out by parks");
+        assertEquals(200, perType.get("museum"), "every other type has its own cap");
         assertEquals(40, perType.get("cinema"));
-        assertEquals(600 + 400 + 250 + 150 + 150 + 100 + 40, selection.places().size());
-        assertEquals(100 + 50 + 100 + 40 + 40 + 30, selection.cappedOut());
+        assertEquals(1200 + 800 + 400 + 500 + 400 + 200 + 200 + 40, selection.places().size());
+        assertEquals(100 + 100 + 100 + 50 + 50 + 30 + 30, selection.cappedOut());
     }
 
     @Test
     void capsDropTheLowestScoresNotRandomPlaces() {
         List<Candidate> all = new ArrayList<>();
-        for (int i = 0; i < 650; i++) all.add(place("Restaurant " + i, "restaurant", 12.8 + (i / 100) * 0.003, 77.4 + (i % 100) * 0.003, i / 1000.0, null));
+        for (int i = 0; i < 1250; i++) all.add(place("Restaurant " + i, "restaurant", 12.8 + (i / 100) * 0.003, 77.4 + (i % 100) * 0.003, i / 2000.0, null));
         PlaceSelector.Selection selection = PlaceSelector.select(all);
-        assertEquals(600, selection.places().size());
+        assertEquals(1200, selection.places().size());
         assertEquals(50, selection.cappedOut());
         double lowestKept = selection.places().stream().mapToDouble(s -> s.place().score()).min().orElseThrow();
-        assertEquals(0.050, lowestKept, 1e-9, "places 0..49 (the lowest scores) are the ones dropped");
+        assertEquals(0.025, lowestKept, 1e-9, "places 0..49 (the lowest scores) are the ones dropped");
+    }
+
+    @Test
+    void theSamePlaceMappedTwiceIsOneButBranchesStaySeparate() {
+        Candidate garden = place("Lalbagh Botanical Garden", "garden", 12.9507, 77.5848, 0.9, null);
+        Candidate plural = place("Lalbagh Botanical Gardens", "park", 12.9530, 77.5848, 0.3, null);    // 256 m
+        Candidate koshy = place("Koshy's", "restaurant", 12.9750, 77.6010, 0.8, null);
+        Candidate koshyFull = place("Koshy's Restaurant", "restaurant", 12.97527, 77.6010, 0.2, null);  // 30 m
+        Candidate branch = place("Third Wave Coffee", "cafe", 12.9700, 77.6400, 0.5, null);
+        Candidate nextBranch = place("Third Wave Coffee", "cafe", 12.97135, 77.6400, 0.5, null);        // 150 m
+        Candidate outline = new Candidate("way/1", "Cubbon Park", null, "park", "outdoor", "parks", List.of(), 12.9763, 77.5929, null, null,
+                null, null, null, 5, 0.9, 0.9, new Box(12.9700, 77.5850, 12.9830, 77.6000));
+        Candidate node = place("Cubbon Park", "park", 12.9815, 77.5995, 0.2, null);                        // 900 m, inside the outline
+        Candidate fort = place("Tipu Fort", "heritage", 12.9600, 77.5750, 0.9, null);
+        Candidate spelling = place("Tippu Fort", "heritage", 12.9601, 77.5750, 0.2, null);                  // another spelling
+        Candidate nandan = place("Nandan", "cinema", 12.9400, 77.6000, 0.9, null);
+        Candidate aside = place("Nandan (West Bengal Film Centre)", "cinema", 12.94001, 77.6000, 0.2, null);
+        Candidate toit = place("Toit", "brewery", 12.9100, 77.6400, 0.9, null);
+        Candidate misspelt = place("Toit brewery and Resturant", "brewery", 12.91001, 77.6400, 0.2, null);
+        List<String> kept = PlaceSelector.select(List.of(garden, plural, koshy, koshyFull, branch, nextBranch, outline, node, fort, spelling, nandan, aside, toit, misspelt)).places()
+                .stream().map(s -> s.place().osmRef()).sorted().toList();
+        assertEquals(java.util.stream.Stream.of(garden, koshy, branch, nextBranch, outline, fort, nandan, toit).map(Candidate::osmRef).sorted().toList(), kept);
+    }
+
+    @Test
+    void aMissingLocalityComesFromTheSurroundingNeighbourhood() {
+        List<OsmDataset.Area> areas = List.of(new OsmDataset.Area("Basavanagudi", "suburb", 12.9420, 77.5750));
+        Candidate near = place("Near Cafe", "cafe", 12.9500, 77.5750, 0.5, null);                      // 890 m
+        Candidate far = place("Far Cafe", "cafe", 12.9800, 77.5750, 0.5, null);                        // 4.2 km
+        Map<String, String> localities = new java.util.HashMap<>();
+        PlaceSelector.select(List.of(near, far), areas).places().forEach(s -> localities.put(s.place().name(), s.place().locality()));
+        assertEquals("Basavanagudi", localities.get("Near Cafe"));
+        assertNull(localities.get("Far Cafe"));
     }
 
     @Test

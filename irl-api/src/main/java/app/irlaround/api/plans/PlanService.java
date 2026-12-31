@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import app.irlaround.api.IrlProperties;
+import app.irlaround.api.catalog.CatalogService;
 import app.irlaround.api.common.ApiException;
 import app.irlaround.api.common.Cursors;
 import app.irlaround.api.common.Cursors.Page;
@@ -92,9 +93,10 @@ public class PlanService {
     private final RateLimits limits;
     private final IrlProperties properties;
     private final Clock clock;
+    private final CatalogService catalog;
 
     public PlanService(Db db, Users users, Images images, Cards cards, PlanCardsService summaries, Notifier notifier, ConversationService conversations,
-                       Growth growth, RateLimits limits, IrlProperties properties, Clock clock) {
+                       Growth growth, RateLimits limits, IrlProperties properties, Clock clock, CatalogService catalog) {
         this.db = db;
         this.users = users;
         this.images = images;
@@ -106,6 +108,7 @@ public class PlanService {
         this.limits = limits;
         this.properties = properties;
         this.clock = clock;
+        this.catalog = catalog;
     }
 
     // ------------------------------------------------------------------ lookup
@@ -257,6 +260,7 @@ public class PlanService {
         Plan plan = planByToken(token, viewer, false);
         UserSummary host = users.summary(hostId(plan.id(), plan.creatorId()));
         int joined = (int) db.count("SELECT count(*) FROM irl.squad_plan_members WHERE plan_id = :p AND status = 'joined'", Db.p("p", plan.id()));
+        boolean standIns = catalog.standInPhotos();
         List<PreviewOption> options = db.list("SELECT o.title, " + Images.columns("m", "cover") + " FROM irl.squad_plan_options o LEFT JOIN irl.events e ON e.id = o.event_id "
                         + "LEFT JOIN irl.venues v ON v.id = o.venue_id LEFT JOIN irl.media_assets m ON m.id = coalesce("
                         + "CASE WHEN e.id IS NOT NULL THEN irl.event_cover(e.cover_media_id, e.venue_id, e.id, e.primary_category_id) END, "
@@ -265,7 +269,8 @@ public class PlanService {
                         + "WHERE o.plan_id = :p ORDER BY o.position, o.id LIMIT " + MAX_OPTIONS, Db.p("p", plan.id()),
                 (rs, i) -> {
                     var cover = images.read(rs, "cover");
-                    return new PreviewOption(rs.getString("title"), cover == null ? null : cover.urls().get("md"));
+                    // a bare URL can't say it is a stand-in photo, so none is sent while those are switched off
+                    return new PreviewOption(rs.getString("title"), cover == null || cover.representative() && !standIns ? null : cover.urls().get("md"));
                 });
         boolean joinable = plan.open() && "link".equals(plan.joinPolicy()) && joined < plan.maxMembers();
         String timeZone = plan.cityId() == null ? null : db.one("SELECT timezone FROM irl.cities WHERE id = :id", Db.p("id", plan.cityId()),

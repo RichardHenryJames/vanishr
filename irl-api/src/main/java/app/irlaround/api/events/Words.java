@@ -43,8 +43,9 @@ public final class Words {
         return "hi".equals(lang) ? title + " नज़दीक आ रहा है" : title + " is coming up";
     }
 
-    public static String reminderBody(String lang, Instant startsAt, String zone, String place) {
-        Locale locale = Locale.forLanguageTag("hi".equals(lang) ? "hi-IN" : "en-IN");
+    /** The date is written the way the event's country writes it (for example en-IN or hi-IN). */
+    public static String reminderBody(String lang, String country, Instant startsAt, String zone, String place) {
+        Locale locale = Locale.of("hi".equals(lang) ? "hi" : "en", country == null ? "" : country.strip());
         String when = DateTimeFormatter.ofPattern("EEE d MMM, h:mm a", locale).withZone(ZoneId.of(zone)).format(startsAt);
         String line = "hi".equals(lang) ? when + " को शुरू" : "Starts " + when;
         return place == null || place.isBlank() ? line : line + " · " + place;

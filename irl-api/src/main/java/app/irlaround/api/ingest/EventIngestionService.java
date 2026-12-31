@@ -172,9 +172,10 @@ public class EventIngestionService {
         return Result.of(contentChanged ? Outcome.UPDATED : Outcome.UNCHANGED, ex.id(), null);
     }
 
+    /** Coordinates are stored with six decimals, so differences below that are the same place. */
     private static boolean same(Double a, Double b) {
         if (a == null || b == null) return a == null && b == null;
-        return Math.abs(a - b) < 0.0000005;
+        return Math.abs(a - b) < 0.000001;
     }
 
     private static String safeUrl(String value) {

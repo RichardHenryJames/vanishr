@@ -253,6 +253,42 @@ class AdminContentTest extends AdminTestSupport {
         assertThat(slugs).contains("blr", "bom", "del", "hyd", "pnq", "maa", "ccu", "amd").doesNotHaveDuplicates();
     }
 
+    @Test
+    void anAdminAddsACountryWhoseCitiesTakeItsDefaults() throws Exception {
+        TestUser admin = admin(), mod = moderator();
+        Map<String, Object> country = Map.of("code", "NZ", "names", Map.of("en", "New Zealand", "hi", "न्यूज़ीलैंड"), "currency", "NZD",
+                "defaultTimezone", "Pacific/Auckland", "languages", List.of("en"));
+        assertThat(post("/v1/admin/countries", mod, country).status()).isEqualTo(403);
+        Result created = post("/v1/admin/countries", admin, country);
+        assertThat(created.status()).as(created.body()).isEqualTo(201);
+        assertThat(created.json().path("status").asText()).isEqualTo("coming_soon");
+        assertThat(post("/v1/admin/countries", admin, country).status()).isEqualTo(409);
+
+        String slug = "nz" + unique("c").replace("-", "").substring(1, 8).toLowerCase();
+        Map<String, Object> city = new java.util.HashMap<>(Map.of("slug", slug, "name", "Auckland", "countryCode", "NZ",
+                "center", Map.of("lat", -36.85, "lng", 174.76), "intro", Map.of("en", "Harbour walks.")));
+        Result added = post("/v1/admin/cities", admin, city);
+        assertThat(added.status()).as(added.body()).isEqualTo(201);
+        try {
+            assertThat(added.json().path("timezone").asText()).isEqualTo("Pacific/Auckland");
+            assertThat(added.json().path("currency").asText()).isEqualTo("NZD");
+            assertThat(added.json().path("intros").path("en").asText()).isEqualTo("Harbour walks.");
+            assertThat(patch("/v1/admin/countries/NZ", admin, Map.of("status", "hidden")).status()).isEqualTo(409);
+            // admin writes drop the cached catalog, so the new country and city show at once
+            JsonNode meta = get("/v1/meta", null).json();
+            assertThat(ids(meta.path("countries"), "code")).contains("IN", "NZ");
+            assertThat(ids(meta.path("cities"), "slug")).contains(slug);
+        } finally {
+            patch("/v1/admin/cities/" + added.json().path("id").asText(), admin, Map.of("status", "hidden"));
+        }
+        assertThat(patch("/v1/admin/countries/NZ", admin, Map.of("status", "hidden")).status()).isEqualTo(200);
+        assertThat(patch("/v1/admin/cities/" + added.json().path("id").asText(), admin, Map.of("status", "live")).status()).isEqualTo(400);
+        city.put("slug", slug + "x");
+        city.put("countryCode", "FR");
+        assertThat(post("/v1/admin/cities", admin, city).json().at("/error/fields/countryCode").asText()).isEqualTo("Add the country first.");
+        assertThat(ids(get("/v1/meta", null).json().path("countries"), "code")).doesNotContain("NZ");
+    }
+
     // ------------------------------------------------------------------ collections
 
     @Test

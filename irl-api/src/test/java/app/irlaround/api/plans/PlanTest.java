@@ -172,6 +172,8 @@ class PlanTest extends SocialTest {
         JsonNode plan = createPlan(host, "Far away plan", "Pub");
         UUID id = id(plan);
         UUID city = UUID.randomUUID();
+        db.update("INSERT INTO irl.countries (code, names, currency, default_timezone) VALUES ('GB', '{\"en\": \"United Kingdom\"}', 'GBP', 'Europe/London') "
+                + "ON CONFLICT DO NOTHING", Db.p());
         db.update("INSERT INTO irl.cities (id, slug, name, country_code, timezone, currency, center, status) VALUES (:id, :slug, 'Zone city', 'GB', 'Europe/London', 'GBP', "
                         + "ST_SetSRID(ST_MakePoint(-0.12, 51.5), 4326)::geography, 'hidden')",
                 Db.p("id", city, "slug", "tz-" + city.toString().substring(0, 8)));

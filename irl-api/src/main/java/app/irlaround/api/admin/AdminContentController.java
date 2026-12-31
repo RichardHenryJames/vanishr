@@ -1,16 +1,18 @@
 package app.irlaround.api.admin;
 
 import java.util.UUID;
+import app.irlaround.api.admin.AdminCities.AdminCity;
 import app.irlaround.api.admin.AdminCollections.AdminCollection;
 import app.irlaround.api.admin.AdminCollections.CollectionInput;
 import app.irlaround.api.admin.AdminCommunities.AdminCommunityRow;
 import app.irlaround.api.admin.AdminOverview.Overview;
 import app.irlaround.api.admin.AdminVenues.AdminVenueRow;
 import app.irlaround.api.admin.AdminVenues.VenueEdit;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Cursors;
 import app.irlaround.api.model.Dtos.AdminOrganizerRow;
 import app.irlaround.api.model.Dtos.AuditEntry;
-import app.irlaround.api.model.Dtos.City;
+import app.irlaround.api.model.Dtos.Country;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -24,10 +26,11 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * The rest of /v1/admin: overview, audit, venues, organizers, communities, cities and collections. Every method checks the
- * caller's role in the database first; cities are admin only, everything else is for moderators and admins.
+ * The rest of /v1/admin: overview, audit, venues, organizers, communities, cities, countries and collections. Every method checks the
+ * caller's role in the database first; cities and countries are admin only, everything else is for moderators and admins.
  */
 @RestController
+@ChangesPublicContent
 public class AdminContentController {
     /** Optional note, reason or message that goes with an action. */
     public record NoteInput(String reason, String note) {
@@ -43,10 +46,11 @@ public class AdminContentController {
     private final AdminOrganizers organizers;
     private final AdminCommunities communities;
     private final AdminCities cities;
+    private final AdminCountries countries;
     private final AdminCollections collections;
 
     public AdminContentController(Staff staff, AdminOverview overview, AdminAudit auditLog, AdminVenues venues, AdminOrganizers organizers,
-                                  AdminCommunities communities, AdminCities cities, AdminCollections collections) {
+                                  AdminCommunities communities, AdminCities cities, AdminCountries countries, AdminCollections collections) {
         this.staff = staff;
         this.overview = overview;
         this.auditLog = auditLog;
@@ -54,6 +58,7 @@ public class AdminContentController {
         this.organizers = organizers;
         this.communities = communities;
         this.cities = cities;
+        this.countries = countries;
         this.collections = collections;
     }
 
@@ -144,21 +149,41 @@ public class AdminContentController {
     // ------------------------------------------------------------------ cities (admin only)
 
     @GetMapping("/v1/admin/cities")
-    public Cursors.Page<City> cities(@RequestParam(required = false) String status, @RequestParam(required = false) String q,
-                                     @RequestParam(required = false) String cursor, @RequestParam(required = false) Integer limit) {
+    public Cursors.Page<AdminCity> cities(@RequestParam(required = false) String status, @RequestParam(required = false) String q,
+                                          @RequestParam(required = false) String cursor, @RequestParam(required = false) Integer limit) {
         staff.admin();
         return cities.list(status, q, cursor, limit);
     }
 
     @PostMapping("/v1/admin/cities")
     @ResponseStatus(HttpStatus.CREATED)
-    public City createCity(@RequestBody JsonNode body) {
+    public AdminCity createCity(@RequestBody JsonNode body) {
         return cities.create(staff.admin(), body);
     }
 
     @PatchMapping("/v1/admin/cities/{id}")
-    public City patchCity(@PathVariable UUID id, @RequestBody JsonNode body) {
+    public AdminCity patchCity(@PathVariable UUID id, @RequestBody JsonNode body) {
         return cities.patch(staff.admin(), id, body);
+    }
+
+    // ------------------------------------------------------------------ countries (admin only)
+
+    @GetMapping("/v1/admin/countries")
+    public Cursors.Page<Country> countries(@RequestParam(required = false) String status, @RequestParam(required = false) String cursor,
+                                           @RequestParam(required = false) Integer limit) {
+        staff.admin();
+        return countries.list(status, cursor, limit);
+    }
+
+    @PostMapping("/v1/admin/countries")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Country createCountry(@RequestBody JsonNode body) {
+        return countries.create(staff.admin(), body);
+    }
+
+    @PatchMapping("/v1/admin/countries/{code}")
+    public Country patchCountry(@PathVariable String code, @RequestBody JsonNode body) {
+        return countries.patch(staff.admin(), code, body);
     }
 
     // ------------------------------------------------------------------ collections

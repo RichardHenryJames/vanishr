@@ -8,6 +8,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
@@ -21,18 +22,21 @@ import app.irlaround.api.common.Geo;
 import app.irlaround.api.common.Text;
 import app.irlaround.api.events.Cities;
 import app.irlaround.api.media.MediaController;
+import app.irlaround.api.media.PhotoLicence;
 import app.irlaround.api.model.Dtos.ImageRef;
 import app.irlaround.api.places.osm.OsmImporter;
 import app.irlaround.api.venues.VenueService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
 
 /**
  * Loads the curated suggestions in {@code data/curated/*.csv} (public landmarks, outdoor places and ideas: no dates, no prices). Columns:
  * title, description, category, venue, address, locality, lat, lng, kind, image_file, attribution (the photo credit, kept on the image),
- * source_note (where the data came from; naming OpenStreetMap puts its credit on the venue) and an optional city (default blr).
+ * source_note (where the data came from; naming OpenStreetMap puts its credit on the venue), an optional type (an irl.venue_types id;
+ * without it outdoor places are parks and landmarks heritage sites) and an optional city (default the first live city).
  * Each row becomes a venue (confidence suggestion, source curated) and an undated suggestion event at it. Safe to run again: rows are matched
  * by a stable external id and by place name, never duplicated. Files named {@code *.hi.csv} (city, title, description_hi) add the Hindi text,
- * matched by city and title.
+ * matched by city and title. Photos listed in the image directory's manifest.json keep their author, licence and source.
  */
 @Component
 public class CuratedSuggestionLoader {
@@ -46,12 +50,14 @@ public class CuratedSuggestionLoader {
     private final Cities cities;
     private final EventIngestionService ingestion;
     private final MediaController media;
+    private final ObjectMapper json;
 
-    public CuratedSuggestionLoader(Db db, Cities cities, EventIngestionService ingestion, MediaController media) {
+    public CuratedSuggestionLoader(Db db, Cities cities, EventIngestionService ingestion, MediaController media, ObjectMapper json) {
         this.db = db;
         this.cities = cities;
         this.ingestion = ingestion;
         this.media = media;
+        this.json = json;
     }
 
     /** Every *.csv in the directory, in name order. A missing directory loads nothing. Photos come from the sibling {@code photos} directory if present. */
@@ -63,6 +69,7 @@ public class CuratedSuggestionLoader {
     public Result loadDirectory(Path dir, Path images) {
         Counts total = new Counts();
         if (dir == null || !Files.isDirectory(dir)) return total.result();
+        total.licences = licences(images);
         List<Path> files;
         try (Stream<Path> stream = Files.list(dir)) {
             files = stream.filter(f -> f.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".csv")).sorted().toList();
@@ -80,8 +87,13 @@ public class CuratedSuggestionLoader {
 
     public Result loadCsv(String csv, String label, Path images) {
         Counts total = new Counts();
+        total.licences = licences(images);
         load(csv, label, images, total);
         return total.result();
+    }
+
+    private Map<String, PhotoLicence> licences(Path images) {
+        return images == null ? Map.of() : PhotoLicence.byContent(images.resolve("manifest.json"), json);
     }
 
     private static boolean isTranslation(String name) {
@@ -124,6 +136,7 @@ public class CuratedSuggestionLoader {
         int venues, events, updated, skipped;
         final List<String> errors = new ArrayList<>();
         final Map<String, String> hindi = new HashMap<>();
+        Map<String, PhotoLicence> licences = Map.of();
 
         Result result() {
             return new Result(venues, events, updated, skipped, List.copyOf(errors));
@@ -142,11 +155,12 @@ public class CuratedSuggestionLoader {
         }
         UUID source = ensureSource();
         Map<String, String> categories = categories();
+        Set<String> types = new HashSet<>(db.column("SELECT id FROM irl.venue_types", Db.p(), String.class));
         for (int r = 1; r < rows.size(); r++) {
             List<String> row = rows.get(r);
             String at = label + ":" + (r + 1);
             try {
-                String message = importRow(source, categories, row, col, images, out);
+                String message = importRow(source, categories, types, row, col, images, out);
                 if (message != null) {
                     out.skipped++;
                     out.errors.add(at + ": " + message);
@@ -180,11 +194,11 @@ public class CuratedSuggestionLoader {
     }
 
     /** @return null when the row was loaded, else why it was skipped */
-    private String importRow(UUID source, Map<String, String> categories, List<String> row, Map<String, Integer> col, Path images, Counts out) {
+    private String importRow(UUID source, Map<String, String> categories, Set<String> types, List<String> row, Map<String, Integer> col, Path images, Counts out) {
         String title = cell(row, col, "title");
         if (title == null) return "missing title";
         String citySlug = cell(row, col, "city");
-        Cities.Info city = cities.bySlug(citySlug == null ? "blr" : citySlug).filter(c -> !"hidden".equals(c.status())).orElse(null);
+        Cities.Info city = (citySlug == null ? cities.primary() : cities.bySlug(citySlug).filter(c -> !"hidden".equals(c.status()))).orElse(null);
         if (city == null) return "unknown city";
         String category = categories.get(String.valueOf(cell(row, col, "category")).toLowerCase(Locale.ROOT));
         if (category == null) return "unknown category";
@@ -199,6 +213,11 @@ public class CuratedSuggestionLoader {
         if (!cities.contains(city.id(), lat, lng)) return "the place is outside " + city.name();
         String kind = String.valueOf(cell(row, col, "kind")).toLowerCase(Locale.ROOT);
         if (!KINDS.contains(kind)) kind = "venue";
+        String type = cell(row, col, "type");
+        if (type != null) {
+            type = type.toLowerCase(Locale.ROOT);
+            if (!types.contains(type)) return "unknown type";
+        }
         String venueName = cell(row, col, "venue");
         if (venueName == null) venueName = title;
         String description = cell(row, col, "description");
@@ -211,7 +230,7 @@ public class CuratedSuggestionLoader {
 
         boolean[] created = {false};
         String placeCredit = sourceNote != null && sourceNote.contains("OpenStreetMap") ? OsmImporter.ATTRIBUTION : null;
-        UUID venueId = venue(city, venueName, description, address, locality, lat, lng, kind, category, attribution, placeCredit,
+        UUID venueId = venue(city, venueName, description, address, locality, lat, lng, kind, type, category, attribution, placeCredit,
                 cell(row, col, "image_file"), images, created, out);
         if (created[0]) out.venues++;
         String external = "curated:" + sha1(city.slug() + "|" + venueName.toLowerCase(Locale.ROOT) + "|" + title.toLowerCase(Locale.ROOT));
@@ -234,8 +253,8 @@ public class CuratedSuggestionLoader {
         return null;
     }
 
-    private UUID venue(Cities.Info city, String name, String description, String address, String locality, double lat, double lng, String kind, String category, String photoCredit,
-                       String placeCredit, String imageFile, Path images, boolean[] created, Counts out) {
+    private UUID venue(Cities.Info city, String name, String description, String address, String locality, double lat, double lng, String kind, String type, String category,
+                       String photoCredit, String placeCredit, String imageFile, Path images, boolean[] created, Counts out) {
         var existing = db.one("SELECT id, cover_media_id FROM irl.venues WHERE city_id = :c AND status <> 'hidden' AND lower(name) = lower(:n) "
                         + "AND ST_DWithin(location, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, 250) ORDER BY (source = 'curated') DESC, created_at LIMIT 1",
                 Db.p("c", city.id(), "n", name, "lat", lat, "lng", lng), (rs, i) -> new UUID[]{Db.uuid(rs, "id"), Db.uuid(rs, "cover_media_id")}).orElse(null);
@@ -247,16 +266,19 @@ public class CuratedSuggestionLoader {
             // our own rows follow the file; a place from another source only gets the text it was missing
             db.update("UPDATE irl.venues SET description = :d, updated_at = now() WHERE id = :id AND (description IS NULL OR source = 'curated') "
                     + "AND description IS DISTINCT FROM :d AND cast(:d AS text) IS NOT NULL", Db.p("d", truncate(description, 3000), "id", existing[0]));
+            if (type != null)
+                db.update("UPDATE irl.venues SET venue_type = :t, updated_at = now() WHERE id = :id AND source = 'curated' AND venue_type <> :t",
+                        Db.p("t", type, "id", existing[0]));
             return existing[0];
         }
         UUID id = UUID.randomUUID();
-        String type = venueType(kind, category);
+        String venueType = type != null ? type : venueType(kind, category);
         db.update("INSERT INTO irl.venues (id, city_id, slug, name, description, address, locality, location, category_ids, kind, cover_media_id, status, confidence, venue_type, source, attribution) "
                         + "VALUES (:id, :city, :slug, :name, :description, :address, :locality, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, cast(:cats AS text[]), :kind, :cover, "
                         + "'active', 'suggestion', :type, 'curated', :attribution)",
                 Db.p("id", id, "city", city.id(), "slug", uniqueSlug(city.id(), name), "name", truncate(name, 120), "description", truncate(description, 3000),
                         "address", truncate(address, 300), "locality", truncate(locality, 80), "lat", lat, "lng", lng, "cats", "{\"" + category + "\"}", "kind", kind,
-                        "cover", cover, "type", type, "attribution", placeCredit));
+                        "cover", cover, "type", venueType, "attribution", placeCredit));
         created[0] = true;
         return id;
     }
@@ -277,7 +299,10 @@ public class CuratedSuggestionLoader {
                 return null;
             }
             byte[] data = Files.readAllBytes(path);
-            ImageRef ref = media.store(null, data, HexFormat.of().formatHex(app.irlaround.api.security.Tokens.sha256(data)), alt, attribution);
+            String sha = HexFormat.of().formatHex(app.irlaround.api.security.Tokens.sha256(data));
+            ImageRef ref = media.store(null, data, sha, alt, attribution);
+            PhotoLicence licence = out.licences.get(sha);
+            if (licence != null) licence.apply(db, ref.id());
             return ref.id();
         } catch (IOException | RuntimeException e) {
             out.errors.add(file + ": the photo could not be used");

@@ -24,46 +24,45 @@ This is an engineering summary, not legal advice. Have it checked before launch 
 
 ## 2. What is downloaded
 
-`scripts/import-places-fetch.mjs` asks Overpass for **named** objects within the city radius (`irl.cities.center`, `radius_km`), in
-12 small queries per city, one after another, with `[timeout:180]`, a 3 s pause, retry with backoff, the User-Agent
+`scripts/import-places-fetch.mjs` asks Overpass for **named** objects within the city radius. The cities (centre and radius) are the
+entries of [`data/places/cities.json`](../../data/places/cities.json). It runs small queries one after another (restaurants, cafes,
+quick bites, nightlife, parks, outdoors, culture, heritage, notable places of worship, shopping, activities, attractions, books and
+coworking, neighbourhood names), with `[timeout:180]`, a 3 s pause, retry with backoff, the User-Agent
 `IRLAround-places/1.0 (RichardHenryJames repo)` and a raw response cache in `.irl-local/overpass-cache` (never committed).
 A query that keeps failing is repeated as four tiles. If any group still fails, nothing is written for that city.
 
 Only a fixed list of tags is saved. **Phone numbers, email addresses and operator contacts are never written to disk**, and anything that
 looks like one inside a name or description is removed again by the importer.
 
-Each dataset is a gzip of JSON lines: a `meta` line (city, centre, radius, time, attribution, licence) and one OSM object per line.
-The files are complete (no caps), about 1.2 MB in total for the eight metros.
+Each dataset is a gzip of JSON lines: a `meta` line (city, centre, radius, time, attribution, licence), one OSM object per line
+(ways and relations with their bounding box) and one `area` line per neighbourhood (`place=suburb`, `quarter`, `village` ...).
+The files are complete (no caps), about 1.6 MB in total for the nine cities.
 
 ## 3. Mapping
 
-The first matching rule wins, in this order: `amenity`, `craft`, `leisure`, `natural`, `tourism`, `historic`, `shop`.
+The first matching rule wins, in this order: `amenity`, `craft`, `leisure`, water and nature, `tourism`, `historic`, `shop`.
+One tag is not trusted on its own; the name and other tags decide too.
 
 | OSM tags | Venue type | Category | Kind | Cap group (per city) |
 |---|---|---|---|---|
-| `amenity=restaurant` | restaurant | food-cafes | venue | 600 |
-| `amenity=cafe` | cafe | food-cafes | venue | 400 |
-| `amenity=bar` | bar | nightlife | venue | 250 shared by nightlife |
-| `amenity=pub`, `biergarten` | pub (brewery if `microbrewery=yes`) | nightlife | venue | nightlife |
-| `craft=brewery` | brewery | nightlife | venue | nightlife |
-| `amenity=nightclub` | nightclub | nightlife | venue | nightlife |
-| `amenity=fast_food` | fast_food (street_food if the cuisine says so: chaat, pani puri, vada pav ...) | food-cafes | venue | 150 shared by quick bites |
-| `amenity=food_court`, `ice_cream`; `shop=ice_cream`, `bakery` | food_court, dessert | food-cafes | venue | quick bites |
-| `leisure=park`, `garden` | park, garden | free-activities | outdoor | 150 shared by parks |
-| `leisure=nature_reserve` | trail | travel-outdoors | outdoor | 100 |
-| `natural=beach`; `natural=water` + `water=lake/reservoir` | beach, lake | travel-outdoors | outdoor | 100 each |
-| `tourism=viewpoint` | viewpoint | travel-outdoors | outdoor | 100 |
-| `tourism=museum`; `tourism=gallery`, `amenity=arts_centre` | museum, art_gallery | art-culture | venue | 100 each |
-| `amenity=theatre`, `cinema` | theatre, cinema | art-culture | venue | 100 each |
-| `historic=fort/monument/castle/archaeological_site` | heritage | art-culture | landmark | 100 |
-| `amenity=marketplace`; `shop=mall` | market, mall | free-activities | venue | 100 each |
-| `leisure=bowling_alley` | bowling | sports-fitness | venue | 100 |
-| `leisure=amusement_arcade/miniature_golf/trampoline_park` | arcade | sports-fitness | venue | 100 |
-| `leisure=sports_centre`, `stadium` | sports_venue | sports-fitness | venue | 100 |
-| `leisure=water_park`; `tourism=zoo/theme_park/aquarium` | amusement | travel-outdoors | venue | 100 |
-| `shop=books` | bookstore | networking | venue | 100 |
-| `amenity=coworking_space` | coworking | tech-startups | venue | 100 |
-| `tourism=attraction` (nothing above matched; statues and plaques left out) | heritage if it has `historic`, else other | art-culture / none | landmark | 100 |
+| `amenity=restaurant`, `cafe`, `fast_food` | brewery if it brews (`microbrewery`, `craft=brewery`, a brewery name); dessert for sweet and ice-cream shops; cafe for a coffee-only "restaurant"; street_food for chaat and street-food fast food; else restaurant, cafe, fast_food | food-cafes (brewery: nightlife) | venue | restaurants 1200, cafes 800, quick bites 500 |
+| `amenity=food_court`, `ice_cream`; `shop=ice_cream`, `bakery`, `pastry`, `confectionery` | food_court, dessert | food-cafes | venue | quick bites |
+| `amenity=bar`, `pub`, `biergarten`, `nightclub`; `craft=brewery` | bar, pub, nightclub, brewery; liquor shops tagged as bars are left out | nightlife | venue | nightlife 400 |
+| `leisure=park`, `garden` | park, garden | free-activities | outdoor | parks 400, gardens 200 |
+| `leisure=nature_reserve`, waterfalls, national parks, protected nature | trail | travel-outdoors | outdoor | 200 |
+| `natural=beach`; `natural=water` that is a lake or reservoir, or has a lake name | beach, lake | travel-outdoors | outdoor | 200 each |
+| `tourism=viewpoint` | viewpoint | travel-outdoors | outdoor | 200 |
+| `tourism=museum`; `tourism=gallery`, `amenity=arts_centre` | museum, art_gallery | art-culture | venue | 200 each |
+| `amenity=theatre`, `cinema` | theatre (cinema when the name says so), cinema | art-culture | venue | 200 each |
+| comedy venues: theatre, arts centre, bar, pub, nightclub, cafe or restaurant named "comedy club/theatre/store..." or `theatre:genre=comedy` | comedy_club | comedy | venue | 200 |
+| `amenity=music_venue` | live_music | music-concerts | venue | 200 |
+| `historic=fort/monument/temple/tomb/stepwell/palace ...`; places of worship known beyond the neighbourhood (Wikidata, Wikipedia, `historic`, attraction) | heritage (statues and plaques left out) | art-culture | landmark | 300 |
+| `amenity=marketplace`; `shop=mall` | market, mall | free-activities | venue | 200 each |
+| `leisure=bowling_alley`; `amusement_arcade`, `miniature_golf`, `trampoline_park` | bowling, arcade | sports-fitness | venue | 200 each |
+| `leisure=sports_centre`, `stadium`; karting, paintball, escape games, hackerspaces | sports_venue; activity_centre | sports-fitness; workshops | venue | 200 each |
+| `leisure=water_park`; `tourism=zoo/theme_park/aquarium` | amusement | travel-outdoors | venue | 200 |
+| `shop=books`; `amenity=coworking_space` | bookstore; coworking | networking; tech-startups | venue | 200 each |
+| `tourism=attraction` (nothing above matched) | by name: museum, amusement, heritage, viewpoint, lake, trail, garden or street_food; else other; road junctions, offices and the like are left out | | | |
 
 Anything else is ignored, including `historic=memorial` on its own (mostly statues and plaques, not places to go).
 
@@ -71,11 +70,16 @@ Anything else is ignored, including `historic=memorial` on its own (mostly statu
 
 * A name is required: `name:en`, else `name`. The local or Hindi name is kept in `description`.
 * Coordinates must be valid and inside the city radius (250 m tolerance).
-* Skipped: `disused`, `abandoned`, `demolished`, `razed`, `access=private` or `no`.
+* Skipped: `disused`, `abandoned`, `demolished`, `razed`, `access=private` or `no`, `opening_hours=closed` and names that say closed.
+* Skipped as not worth meeting at: generic names ("BBMP Park", "Auditorium 2"), tiny parks, gardens, lakes and malls (by bounding
+  box), office "tech parks", housing-society lawns, shops tagged as malls, markets or bookshops, gyms tagged as sports venues and
+  college auditoriums. Places with a Wikidata or Wikipedia link are kept.
 * Control and invisible characters, emails, phone numbers and links are removed from text. `website` is kept only if it is https.
-* Duplicates: the same normalised name within 60 m is one place (the better described one wins).
-* `locality` comes from `addr:*`; otherwise from the nearest imported place within 1.5 km that has one; otherwise empty.
-  `address` is only built when OSM has a street or house.
+* Duplicates: the same name ignoring case, accents, plurals, "the", spacing and bracketed asides, or one name plus descriptive words
+  ("Koshy's Restaurant") of the same kind, within 60 m (shops), 200 m (venues) or 400 m (parks, lakes, sights), or inside the other's outline.
+  The better described one wins.
+* `locality` comes from `addr:*`, else the neighbourhood the place is in (from the `area` lines), else the nearest place within
+  1.5 km that has one. `address` is only built when OSM has a street or house.
 * Slug: name plus 4 characters derived from the OSM id, so it is stable and unique in the city.
 * Every row: `source='osm'`, `osm_ref='node/1' | 'way/2' | 'relation/3'`, `confidence='confirmed'` (OSM contributors recorded that
   it exists; we have not checked that it is open today), `attribution`, `status='active'`.
@@ -93,11 +97,11 @@ popularity = 0.7 * percentile of score within (city, type) + 0.3 * typeWeight   
 ```
 
 Type weights: mall, amusement 0.70; museum, park, lake, beach, market 0.60; restaurant, cafe, viewpoint, brewery, cinema,
-theatre 0.50; heritage, bar, pub, nightclub, art_gallery, garden 0.45; trail, bowling, arcade, street_food 0.40; sports_venue, bookstore,
-dessert, food_court 0.35; coworking, fast_food, activity_centre 0.30; other 0.25.
+theatre 0.50; heritage, bar, pub, nightclub, art_gallery, garden, comedy_club, live_music 0.45; trail, bowling, arcade, street_food 0.40;
+sports_venue, bookstore, dessert, food_court 0.35; coworking, fast_food, activity_centre 0.30; other 0.25.
 
 Known bias: chains score well (brand, website), and places nobody has described score low however good they are. The caps keep about
-2,500 places in the largest city so the 1 GiB server stays fast.
+4,400 places in the largest city so the 1 GiB server stays fast.
 
 ## 5. Loading and refreshing
 
@@ -108,21 +112,28 @@ Known bias: chains score well (brand, website), and places nobody has described 
 .\scripts\import-places.ps1 -City all
 # refresh: download again, then load
 .\scripts\import-places.ps1 -City all -Fetch -Refresh
-# a new city (it must exist in irl.cities with the same slug)
-.\scripts\import-places.ps1 -City goi -Fetch -Latitude 15.4909 -Longitude 73.8278 -RadiusKm 30
+# a new city: add it to data/places/cities.json (the import creates it, and its country), then
+node data\tools\onboard.mjs goi            # download, then curated list (data/tools/places/goi.json, optional)
+.\scripts\import-places.ps1 -City goi
 ```
 
 The database is `IRL_DATABASE_URL` / `IRL_DATABASE_USER` / `IRL_DATABASE_PASSWORD`, by default the `irl-dev.ps1` database.
 The application can also load at start-up with `--irl.places.import=<slug|all|a,b>` (`--irl.places.dry-run=true`,
-`--irl.places.data-dir=...`, `--irl.places.exit=true`). Each city is one transaction and prints a summary.
+`--irl.places.data-dir=...`, `--irl.places.exit=true`). Each city is one transaction and prints a summary. A city already in the
+database is never changed by `cities.json`; admins own it.
 
 Suggested refresh: every one to three months. Look at the `-DryRun` summary first.
+
+**Curated categories.** A curated suggestion also puts its venue in its category (database trigger, V1801), so a theatre with
+stand-up nights is listed under comedy in Explore; a venue only the curated lists know starts with popularity 0.6 so it is not
+ranked after every unrated place. The import keeps those categories and does not treat them as an edit by a person.
 
 What a refresh does:
 
 | Situation | Result |
 |---|---|
 | New place in OSM | created |
+| Same place as a curated or admin venue | not created: that venue takes the OSM reference and popularity, keeping its content; an earlier imported copy is hidden unless people have plans there |
 | Changed in OSM | updated |
 | **A person edited the row** (content differs from what the importer wrote, `import_hash`) | text, type and position are never overwritten; only popularity and timestamps |
 | **An admin hid the place** | left hidden |
@@ -205,7 +216,7 @@ with `[demo]`; `reset()` removes only rows of demo users. Never enable it in pro
 
 * Legal review of the ODbL obligations (section 1) and of the privacy wording (section 6).
 * OSM can be wrong, out of date or vandalised; there is no verification of opening state. Provide a "report this place" path.
-* Coverage differs a lot by city (Ahmedabad and Kolkata have far fewer places than Bengaluru), and most places have no locality.
+* Coverage differs a lot by city (Ranchi, Ahmedabad and Kolkata have far fewer places than Bengaluru), and many places have no street address.
 * Overpass is a free shared service: keep refreshes occasional. A production-scale refresh should use a regional extract instead.
 
 ## 12. Performance

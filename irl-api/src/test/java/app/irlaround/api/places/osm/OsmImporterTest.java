@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -19,11 +21,13 @@ import app.irlaround.api.places.PlacesIntegrationTest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
 
 /** The importer against a recorded Overpass response and a real PostGIS database: mapping, cleaning, idempotency and the rules that protect people's edits. */
 class OsmImporterTest extends PlacesIntegrationTest {
     @Autowired OsmImporter importer;
+    @Autowired CityRegistry registry;
     @Autowired ObjectMapper objectMapper;
 
     List<OsmElement> fixture() throws IOException {
@@ -191,6 +195,22 @@ class OsmImporterTest extends PlacesIntegrationTest {
         assertEquals(summary.selected(), importer.importCity(city, changed, false).unchanged());
     }
 
+    /** Curated suggestions add categories (V1801); the import must keep them and still treat the place as unedited. */
+    @Test
+    void categoriesAddedByCuratedSuggestionsStayAndNeverFreezeThePlace() throws Exception {
+        CityArea city = scratchCity();
+        List<OsmElement> elements = fixture();
+        importer.importCity(city, elements, false);
+        OsmElement flea = named(elements, "Sunday Flea");
+        db.update("UPDATE irl.venues SET category_ids = array_append(category_ids, 'networking') WHERE osm_ref = :r", Db.p("r", flea.ref()));
+        List<OsmElement> changed = new ArrayList<>(elements);
+        changed.set(changed.indexOf(flea), withTag(flea, "name", "Sunday Flea Market"));
+        ImportSummary summary = importer.importCity(city, changed, false);
+        assertEquals(1, summary.updated(), summary.toString());
+        assertEquals(0, summary.protectedEdits(), summary.toString());
+        assertEquals(List.of("free-activities", "networking"), row(city, flea.ref()).get("category_ids"));
+    }
+
     @Test
     void editsMadeByPeopleAreNeverOverwritten() throws Exception {
         CityArea city = scratchCity();
@@ -311,6 +331,61 @@ class OsmImporterTest extends PlacesIntegrationTest {
         assertEquals(0, summary.created(), summary.toString());
         assertTrue(summary.otherCity() > 50, summary.toString());
         assertEquals(0, rows(second).size());
+    }
+
+    @Test
+    void aCuratedPlaceIsLinkedOrShadowsTheImportedCopyButNeverImportedTwice() throws Exception {
+        CityArea city = scratchCity();
+        List<OsmElement> elements = fixture();
+        OsmElement flea = named(elements, "Sunday Flea");
+        UUID curated = curatedVenue(city, "Sunday Flea Market", flea);
+        ImportSummary first = importer.importCity(city, elements, false);
+        assertEquals(1, first.matched(), first.toString());
+        assertEquals("Sunday Flea Market", row(city, flea.ref()).get("name"), "the curated place keeps its content and takes the OSM reference");
+        assertEquals("curated", row(city, flea.ref()).get("source"));
+        assertEquals(0, rows(city).stream().filter(r -> "Sunday Flea".equals(r.get("name"))).count(), "no second copy");
+
+        db.update("DELETE FROM irl.venues WHERE id = :id", Db.p("id", curated));
+        importer.importCity(city, elements, false);
+        curatedVenue(city, "Sunday Flea Market", flea);
+        for (int run = 0; run < 2; run++) {
+            ImportSummary summary = importer.importCity(city, elements, false);
+            assertEquals(1, summary.matched(), summary.toString());
+            assertEquals("hidden", row(city, flea.ref()).get("status"), "the earlier imported copy is hidden");
+            assertEquals(true, row(city, flea.ref()).get("import_hidden"));
+        }
+    }
+
+    private UUID curatedVenue(CityArea city, String name, OsmElement at) {
+        UUID id = newVenue(city.id(), name, "market", 0.5, at.lat(), at.lon());
+        db.update("UPDATE irl.venues SET source = 'curated', osm_ref = NULL WHERE id = :id", Db.p("id", id));
+        return id;
+    }
+
+    @Test
+    void aCityListedInTheRegistryIsCreatedOnceWithItsCountry(@TempDir Path dir) throws Exception {
+        Files.writeString(dir.resolve(CityRegistry.FILE), """
+                {"countries":{"ZZ":{"names":{"en":"Testland"},"currency":"NPR","timezone":"Asia/Kathmandu","languages":["en"]}},
+                 "cities":[{"slug":"testville","name":"Testville","country":"ZZ","lat":27.7172,"lng":85.324,"radiusKm":20,"status":"coming_soon"}]}
+                """);
+        try {
+            assertTrue(registry.createMissing(dir, "testville"));
+            assertTrue(registry.createMissing(dir, "testville"), "an existing city is left as it is");
+            assertEquals("Asia/Kathmandu", importer.city("testville").orElseThrow().timezone(), "defaults come from the country");
+            assertEquals(1, db.count("SELECT count(*) FROM irl.cities WHERE slug = 'testville' AND country_code = 'ZZ'", Db.p()));
+            assertFalse(registry.createMissing(dir, "nowhere"));
+        } finally {
+            db.update("DELETE FROM irl.cities WHERE slug = 'testville'", Db.p());
+            db.update("DELETE FROM irl.countries WHERE code = 'ZZ'", Db.p());
+        }
+    }
+
+    @Test
+    void theCitysOwnNameDoesNotTellPlacesApart() {
+        assertEquals("Maidan", OsmImporter.withoutCityName("Kolkata Maidan", "Kolkata"));
+        assertEquals("Jama Masjid,", OsmImporter.withoutCityName("Jama Masjid, Delhi", "Delhi NCR"));
+        assertEquals("Punekar", OsmImporter.withoutCityName("Punekar", "Pune"), "only whole words");
+        assertEquals("Delhi", OsmImporter.withoutCityName("Delhi", "Delhi NCR"), "a name that is only the city stays");
     }
 
     @Test

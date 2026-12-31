@@ -218,7 +218,7 @@ public class DemoEventSeeder implements Spi.DemoSeeder {
         db.update("INSERT INTO irl.events (id, city_id, slug, title, description, primary_category_id, venue_id, organizer_id, created_by, location, location_name, address, starts_at, ends_at, "
                 + "timezone, price_min, price_max, currency, is_free, cover_media_id, visibility, confidence, status, cancelled_reason, source_id, external_id, last_verified_at, dedupe_key, "
                 + "interested_count, going_count, save_count, share_count, published_at) SELECT :id, :city, :slug, :title, :description, :category, v.id, :organizer, :host, v.location, :locationName, "
-                + ":address, :startsAt, :endsAt, :tz, :min, :max, 'INR', :free, :cover, 'public', 'demo', :status, :reason, :source, :ext, now(), :key, 0, 0, 0, :shares, :published "
+                + ":address, :startsAt, :endsAt, :tz, :min, :max, (SELECT c.currency FROM irl.cities c WHERE c.id = :city), :free, :cover, 'public', 'demo', :status, :reason, :source, :ext, now(), :key, 0, 0, 0, :shares, :published "
                 + "FROM irl.venues v WHERE v.id = :venue", p);
         if (free && !category.equals("free-activities") && random.nextInt(3) == 0)
             db.update("INSERT INTO irl.event_categories (event_id, category_id) VALUES (:e, 'free-activities') ON CONFLICT DO NOTHING", Db.p("e", id));

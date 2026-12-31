@@ -1,6 +1,7 @@
 package app.irlaround.api.admin;
 
 import java.util.UUID;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Cursors;
 import app.irlaround.api.model.Dtos.AdminUserRow;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@ChangesPublicContent
 public class AdminUsersController {
     public record ReasonInput(String reason) { }
 

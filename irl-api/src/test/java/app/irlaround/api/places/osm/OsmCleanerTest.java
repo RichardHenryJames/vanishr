@@ -66,7 +66,7 @@ class OsmCleanerTest {
                 new Case(Map.of("amenity", "biergarten", "name", "A1"), "pub", "venue", "nightlife"),
                 new Case(Map.of("amenity", "nightclub", "name", "A1"), "nightclub", "venue", "nightlife"),
                 new Case(Map.of("leisure", "park", "name", "A1"), "park", "outdoor", "parks"),
-                new Case(Map.of("leisure", "garden", "name", "A1"), "garden", "outdoor", "parks"),
+                new Case(Map.of("leisure", "garden", "name", "A1"), "garden", "outdoor", "garden"),
                 new Case(Map.of("leisure", "nature_reserve", "name", "A1"), "trail", "outdoor", "trail"),
                 new Case(Map.of("natural", "beach", "name", "A1"), "beach", "outdoor", "beach"),
                 new Case(Map.of("tourism", "viewpoint", "name", "A1"), "viewpoint", "outdoor", "viewpoint"),
@@ -195,6 +195,33 @@ class OsmCleanerTest {
         assertEquals(12.978, park.lat(), 1e-9);
         assertTrue(park.osmRef().startsWith("way/"));
         assertTrue(clean("Reflection Lake").candidate().osmRef().startsWith("relation/"));
+    }
+
+    @Test
+    void tagsAloneAreNotTrusted() {
+        assertEquals("brewery", PlaceTypes.classify(Map.of("amenity", "restaurant", "name", "Toit Brewpub")).venueType());
+        assertEquals("cafe", PlaceTypes.classify(Map.of("amenity", "restaurant", "cuisine", "coffee_shop", "name", "Third Wave")).venueType());
+        assertEquals("dessert", PlaceTypes.classify(Map.of("amenity", "restaurant", "name", "Sharma Sweets")).venueType());
+        assertEquals("restaurant", PlaceTypes.classify(Map.of("amenity", "restaurant", "name", "Sharma Sweets and Restaurant")).venueType());
+        assertNull(PlaceTypes.classify(Map.of("amenity", "bar", "name", "Raj Wine Shop")), "a liquor store is not a bar");
+        assertEquals("cinema", PlaceTypes.classify(Map.of("amenity", "theatre", "name", "PVR Cinemas")).venueType());
+        assertNull(PlaceTypes.classify(Map.of("amenity", "place_of_worship", "name", "Street Shrine")));
+        assertEquals("heritage", PlaceTypes.classify(Map.of("amenity", "place_of_worship", "name", "Old Temple", "wikidata", "Q1")).venueType());
+        assertEquals("trail", PlaceTypes.classify(Map.of("tourism", "attraction", "name", "Hundru Falls")).venueType());
+        assertNull(PlaceTypes.classify(Map.of("tourism", "attraction", "name", "City Circle")));
+        assertEquals("comedy_club", PlaceTypes.classify(Map.of("amenity", "theatre", "name", "The Comedy Theatre")).venueType());
+        assertEquals("live_music", PlaceTypes.classify(Map.of("amenity", "music_venue", "name", "Blue Note")).venueType());
+    }
+
+    @Test
+    void leavesOutWhatNobodyWouldMeetAt() {
+        assertEquals(OsmCleaner.Skip.GENERIC_NAME, clean(Map.of("leisure", "park", "name", "BBMP Park")).skip());
+        assertEquals(OsmCleaner.Skip.NOT_A_HANGOUT, clean(Map.of("leisure", "park", "name", "Manyata Tech Park")).skip());
+        assertEquals(OsmCleaner.Skip.NOT_A_HANGOUT, clean(Map.of("leisure", "sports_centre", "name", "Iron Gym")).skip());
+        assertEquals(OsmCleaner.Skip.CLOSED_OR_PRIVATE, clean(Map.of("amenity", "cinema", "name", "Maya CINEMA -CLOSED")).skip());
+        Box tiny = new Box(12.97000, 77.59000, 12.97020, 77.59020);                                     // about 500 square metres
+        OsmElement lawn = new OsmElement("way", 9, 12.97, 77.59, 2, Map.of("leisure", "park", "name", "Lotus Lawn"), tiny);
+        assertEquals(OsmCleaner.Skip.TOO_SMALL, CLEANER.clean(lawn, BLR).skip());
     }
 
     @Test

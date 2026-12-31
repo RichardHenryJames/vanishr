@@ -131,6 +131,25 @@ class CatalogTest extends CoreIntegrationTest {
     // ------------------------------------------------------------------ cities
 
     @Test
+    void eachCityListsOnlyTheCategoriesAndPlaceTypesItHas() throws Exception {
+        String slug = citySlug("has", "live");
+        db.update("INSERT INTO irl.venues (city_id, slug, name, location, category_ids, venue_type) "
+                + "SELECT id, 'a-cafe', 'A Cafe', center, '{food-cafes}', 'cafe' FROM irl.cities WHERE slug = :s", Db.p("s", slug));
+        db.update("INSERT INTO irl.venues (city_id, slug, name, location, category_ids, venue_type, status) "
+                + "SELECT id, 'a-bar', 'A Bar', center, '{nightlife}', 'bar', 'hidden' FROM irl.cities WHERE slug = :s", Db.p("s", slug));
+        catalog.invalidate();
+        for (JsonNode city : List.of(findCity(get("/v1/meta", null).json().get("cities"), slug), get("/v1/cities/" + slug, null).json())) {
+            assertEquals(List.of("food-cafes"), StreamSupport.stream(city.at("/content/categoryIds").spliterator(), false).map(JsonNode::asText).toList(),
+                    "hidden places do not count");
+            assertEquals(List.of("cafe"), StreamSupport.stream(city.at("/content/venueTypeIds").spliterator(), false).map(JsonNode::asText).toList());
+        }
+    }
+
+    private static JsonNode findCity(JsonNode cities, String slug) {
+        return StreamSupport.stream(cities.spliterator(), false).filter(c -> c.get("slug").asText().equals(slug)).findFirst().orElseThrow();
+    }
+
+    @Test
     void citiesListsLiveAndComingSoonButNeverHiddenOnes() throws Exception {
         String soon = citySlug("soon", "coming_soon");
         String hidden = citySlug("hid", "hidden");
@@ -221,6 +240,21 @@ class CatalogTest extends CoreIntegrationTest {
     void theCatalogOfFeatureFlagsHasTheDocumentedKeys() throws Exception {
         Set<String> keys = new java.util.HashSet<>();
         get("/v1/meta", null).json().get("features").fieldNames().forEachRemaining(keys::add);
-        assertEquals(Set.of("map", "plans", "communities", "messaging", "organizers", "instagramShare", "phoneLogin"), keys);
+        assertEquals(Set.of("map", "plans", "communities", "messaging", "organizers", "instagramShare", "phoneLogin", "standInPhotos"), keys);
+        assertFalse(get("/v1/meta", null).json().at("/features/standInPhotos").asBoolean(), "stand-in photos are off until switched on");
+    }
+
+    @Test
+    void countriesAndCityIntroductionsAreServedInTheRequestLanguage() throws Exception {
+        JsonNode india = StreamSupport.stream(get("/v1/meta", null).json().get("countries").spliterator(), false)
+                .filter(c -> c.get("code").asText().equals("IN")).findFirst().orElseThrow();
+        assertEquals("भारत", india.at("/names/hi").asText());
+        assertEquals("INR", india.get("currency").asText());
+        assertEquals("Asia/Kolkata", india.get("defaultTimezone").asText());
+        assertTrue(get("/v1/cities/blr", null).json().get("intro").asText().startsWith("Bengaluru plans"));
+        JsonNode hindi = call(MockMvcRequestBuilders.get("/v1/cities").header("Accept-Language", "hi"), null, null).json();
+        String intro = StreamSupport.stream(hindi.spliterator(), false).filter(c -> c.get("slug").asText().equals("blr"))
+                .map(c -> c.get("intro").asText()).findFirst().orElseThrow();
+        assertTrue(intro.startsWith("बेंगलुरु"), intro);
     }
 }

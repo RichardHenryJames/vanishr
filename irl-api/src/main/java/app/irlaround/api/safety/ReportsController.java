@@ -1,6 +1,7 @@
 package app.irlaround.api.safety;
 
 import java.util.UUID;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Idempotency;
 import app.irlaround.api.common.Viewer;
 import app.irlaround.api.safety.ReportService.ReportInput;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** POST /v1/reports: any signed-in user. 204 on success; the same target twice while open is 409 duplicate. */
 @RestController
+@ChangesPublicContent // enough reports hide an item at once
 public class ReportsController {
     /** Stored so an Idempotency-Key replay returns the same empty success. */
     public record Ack(boolean ok) { }

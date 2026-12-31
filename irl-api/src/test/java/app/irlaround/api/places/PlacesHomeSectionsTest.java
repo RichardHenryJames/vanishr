@@ -71,7 +71,7 @@ class PlacesHomeSectionsTest extends PlacesIntegrationTest {
         db.update("UPDATE irl.venues SET status = 'hidden' WHERE id = :v", Db.p("v", closed));
 
         var out = sections(city, null, null);
-        assertEquals(List.of("popular-hangouts", "cafes-near-you", "restaurants-near-you", "parks-and-outdoors"), List.copyOf(out.keySet()));
+        assertEquals(List.of("moment-morning", "popular-hangouts", "cafes-near-you", "restaurants-near-you", "parks-and-outdoors"), List.copyOf(out.keySet()));
         assertEquals(650, out.get("popular-hangouts").position());
         assertEquals(750, out.get("cafes-near-you").position());
 
@@ -136,8 +136,8 @@ class PlacesHomeSectionsTest extends PlacesIntegrationTest {
         visit(blocked, hidden, TODAY.plusDays(2), "public");
 
         var out = sections(city, me, null);
-        assertEquals(List.of("friends-going-out", "going-this-weekend", "your-plans-out", "popular-hangouts", "cafes-near-you", "parks-and-outdoors"), List.copyOf(out.keySet()));
-        assertEquals(List.of(150, 350, 450, 650, 750, 752), out.values().stream().map(Spi.HomeSectionProvider.Positioned::position).toList());
+        assertEquals(List.of("friends-going-out", "moment-morning", "going-this-weekend", "your-plans-out", "popular-hangouts", "cafes-near-you", "parks-and-outdoors"), List.copyOf(out.keySet()));
+        assertEquals(List.of(150, 220, 350, 450, 650, 750, 752), out.values().stream().map(Spi.HomeSectionProvider.Positioned::position).toList());
 
         HomeSection friends = out.get("friends-going-out").section();
         assertEquals(List.of("Plan Park", "Pal Cafe"), names(friends), "private and blocked entries never make a place a friends pick");
@@ -183,6 +183,24 @@ class PlacesHomeSectionsTest extends PlacesIntegrationTest {
         HomeSection far = sections(city, null, new LatLng(19.07, 72.87)).get("cafes-near-you").section();
         assertEquals("Cafes to try", far.title(), "too few places close by: city favourites, honestly labelled");
         assertEquals("Far Popular", names(far).get(0));
+    }
+
+    @Test
+    void momentSectionsFollowTheCitysClockAndWrapPastMidnight() {
+        UUID city = newCity(IST);
+        newVenue(city, "Night Owl", "bar", 0.5);
+        newVenue(city, "Dawn Cafe", "cafe", 0.5);
+        clock.set(Instant.parse("2026-12-30T19:00:00Z")); // 00:30 in India
+        var night = sections(city, null, null);
+        assertTrue(night.containsKey("moment-night"), night.keySet().toString());
+        assertEquals(List.of("Night Owl"), names(night.get("moment-night").section()));
+        assertEquals("Out tonight", night.get("moment-night").section().title());
+        assertEquals("/hangouts?city=" + citySlug(city) + "&type=bar,pub,brewery,restaurant", night.get("moment-night").section().seeAll());
+        assertFalse(night.containsKey("moment-morning"));
+        clock.set(Instant.parse("2026-12-30T21:00:00Z")); // 02:30: between night and morning
+        assertTrue(sections(city, null, null).keySet().stream().noneMatch(id -> id.startsWith("moment-")));
+        clock.set(Instant.parse("2026-12-30T23:30:00Z")); // 05:00
+        assertEquals(List.of("Dawn Cafe"), names(sections(city, null, null).get("moment-morning").section()));
     }
 
     @Test

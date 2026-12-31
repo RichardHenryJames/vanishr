@@ -38,8 +38,9 @@ import org.testcontainers.utility.DockerImageName;
  */
 @SpringBootTest(classes = IrlDevApplication.class)
 @AutoConfigureMockMvc
-// Most tests exercise the review queues; AutoModerationTest switches automatic publishing on.
-@TestPropertySource(properties = "irl.moderation.auto-publish=false")
+// Most tests exercise the review queues; AutoModerationTest switches automatic publishing on. Tests change the database directly
+// between requests, so the home feed is not cached (HomeFeedCacheApiTest switches it on).
+@TestPropertySource(properties = {"irl.moderation.auto-publish=false", "irl.home-cache-seconds=0"})
 public abstract class IrlIntegrationTest {
     static final PostgreSQLContainer<?> DATABASE = new PostgreSQLContainer<>(
             DockerImageName.parse("postgis/postgis:17-3.5-alpine").asCompatibleSubstituteFor("postgres"))

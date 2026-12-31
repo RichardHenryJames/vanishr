@@ -2,6 +2,7 @@ package app.irlaround.api.discovery;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -11,13 +12,17 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.common.Text;
 import app.irlaround.api.model.Dtos.HomeSection;
 import app.irlaround.api.spi.Spi;
 import com.fasterxml.jackson.databind.JsonNode;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
@@ -73,6 +78,30 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
         return Instant.now().plus(d).truncatedTo(ChronoUnit.SECONDS);
     }
 
+    /** Time-of-day sections depend on when the tests run; PlacesHomeSectionsTest covers them with a fixed clock. */
+    @BeforeEach
+    void noMomentSections() {
+        db.update("UPDATE irl.feed_moments SET enabled = false", Db.p());
+    }
+
+    @AfterEach
+    void momentSectionsBack() {
+        db.update("UPDATE irl.feed_moments SET enabled = true", Db.p());
+    }
+
+    /** Events and venues (separate id spaces) appear once across sections. */
+    private static void assertEachItemOnce(JsonNode feed) {
+        Set<String> seen = new HashSet<>();
+        for (JsonNode s : feed.get("sections")) {
+            String kind = s.get("kind").asText();
+            if (!List.of("events", "venues", "hangouts").contains(kind)) continue;
+            for (JsonNode item : s.get("items")) {
+                String key = (kind.equals("events") ? "event " : "venue ") + item.get("id").asText();
+                assertTrue(seen.add(key), s.get("id").asText() + " repeats " + key);
+            }
+        }
+    }
+
     @Test
     void anonymousFeedHasTheDocumentedSectionsInOrder() throws Exception {
         City city = newCity("hfull");
@@ -80,30 +109,33 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
         UUID tonight = event(city).at(today.atTime(23, 30).atZone(IST).toInstant()).counts(1, 0, 0, 0).save();
         UUID tomorrow = event(city).at(today.plusDays(1).atTime(0, 30).atZone(IST).toInstant()).save();
         UUID popular = event(city).at(in(Duration.ofDays(9))).counts(10, 5, 5, 1).save();
+        UUID top = event(city).at(in(Duration.ofDays(3))).counts(60, 30, 30, 5).save();
         for (int i = 0; i < 15; i++) event(city).at(in(Duration.ofDays(20 + i))).counts(1, 0, 0, 0).save();
         UUID faraway = event(city).at(in(Duration.ofDays(70))).save();
-        venue(city, "Feed Hall", city.lat(), city.lng(), "theatre", 0.9);
+        UUID buzz = event(city).at(in(Duration.ofDays(40))).save();
+        for (int i = 0; i < 4; i++) venue(city, "Feed Hall " + i, city.lat(), city.lng(), "theatre", 0.9 - i * 0.1);
+        db.update("UPDATE irl.venues SET created_at = now() - interval '30 days' WHERE city_id = :c", Db.p("c", city.id()));
         TestUser fan = newUser("fan");
-        db.update("INSERT INTO irl.event_saves (event_id, user_id) VALUES (:e, :u)", Db.p("e", popular, "u", fan.id()));
+        db.update("INSERT INTO irl.event_saves (event_id, user_id) VALUES (:e, :u)", Db.p("e", buzz, "u", fan.id()));
         JsonNode feed = feed(city, "", null);
         assertEquals(city.slug(), feed.get("city").get("slug").asText());
         assertFalse(feed.get("curatedOnly").asBoolean());
         assertNotNull(feed.get("generatedAt").asText());
         List<String> order = texts(feed.get("sections"), "id");
-        List<String> expected = new ArrayList<>(List.of("featured", "categories", "happening-today", "this-weekend", "popular-near-you", "trending", "venues"));
-        expected.retainAll(order);
+        List<String> expected = List.of("featured", "categories", "happening-today", "popular-near-you", "popular-hangouts", "trending", "venues");
         assertEquals(expected, order.stream().filter(expected::contains).toList(), order.toString());
-        assertTrue(order.containsAll(List.of("featured", "categories", "happening-today", "popular-near-you", "trending", "venues")), order.toString());
         assertFalse(order.contains("curated-suggestions"));
         assertFalse(order.contains("friends-interested"));
+        assertEachItemOnce(feed);
         assertEquals("hero", section(feed, "featured").get("layout").asText());
-        assertEquals(1, section(feed, "featured").get("items").size(), "without featured slots, the top ranked event");
+        assertEquals(List.of(top.toString()), itemIds(feed, "featured"), "without featured slots, the top ranked event");
         assertEquals(List.of(tonight.toString()), itemIds(feed, "happening-today"), "00:30 tomorrow is not today");
         assertEquals(popular.toString(), itemIds(feed, "popular-near-you").get(0));
         assertEquals(12, itemIds(feed, "popular-near-you").size(), "at most 12 items");
         assertFalse(itemIds(feed, "popular-near-you").contains(faraway.toString()), "beyond 60 days");
         assertEquals("Popular in Test " + city.slug(), section(feed, "popular-near-you").get("title").asText());
-        assertEquals(List.of(popular.toString()), itemIds(feed, "trending"));
+        assertEquals(List.of(buzz.toString()), itemIds(feed, "trending"));
+        assertEquals(1, itemIds(feed, "venues").size(), "the other three halls are already under popular hangouts");
         assertEquals("chips", section(feed, "categories").get("layout").asText());
         assertEquals(12, section(feed, "categories").get("items").size());
         assertFalse(section(feed, "featured").get("items").get(0).get("reasons").isEmpty());
@@ -113,13 +145,74 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
     }
 
     @Test
+    void theVariantRotatesTheChoiceRepeatably() throws Exception {
+        City city = newCity("hvar");
+        for (int i = 0; i < 30; i++) event(city).at(in(Duration.ofDays(10 + i % 20))).counts(1 + i, 0, 0, 0).save();
+        for (int i = 0; i < 20; i++) venue(city, "Variant Cafe " + i, city.lat(), city.lng(), "cafe", 0.9 - i * 0.02);
+        JsonNode three = feed(city, "?variant=3", null);
+        assertEquals(3, three.get("variant").asInt());
+        assertEachItemOnce(three);
+        assertEquals(three.get("sections"), feed(city, "?variant=3", null).get("sections"), "the same variant gives the same feed");
+        assertNotEquals(three.get("sections"), feed(city, "?variant=4", null).get("sections"), "another variant shows other things");
+        int unnamed = feed(city, "", null).get("variant").asInt();
+        assertTrue(unnamed >= 0 && unnamed < 16);
+        assertEquals(400, get("/v1/cities/" + city.slug() + "/home?variant=16", null).status());
+        assertEquals(400, get("/v1/cities/" + city.slug() + "/home?variant=-1", null).status());
+    }
+
+    @Test
+    void realPhotosComeBeforeStandInsInEverySection() throws Exception {
+        City city = newCity("hpho");
+        slot(city, event(city).at(in(Duration.ofDays(50))).save(), 0, -1, 5);
+        UUID standIn = media(true);
+        UUID big = event(city).at(in(Duration.ofDays(20))).counts(40, 0, 0, 0).save();
+        UUID photographed = event(city).at(in(Duration.ofDays(20))).counts(2, 0, 0, 0).save();
+        db.update("UPDATE irl.events SET cover_media_id = :m WHERE id = :e", Db.p("m", standIn, "e", big));
+        db.update("UPDATE irl.events SET cover_media_id = :m WHERE id = :e", Db.p("m", media(false), "e", photographed));
+        UUID busy = venue(city, "Busy Cafe", city.lat(), city.lng(), "cafe", 0.9);
+        UUID pretty = venue(city, "Pretty Cafe", city.lat(), city.lng(), "cafe", 0.1);
+        UUID visited = venue(city, "Visited Cafe", city.lat(), city.lng(), "cafe", 0.05);
+        db.update("UPDATE irl.venues SET cover_media_id = :m WHERE id = :v", Db.p("m", standIn, "v", busy));
+        db.update("UPDATE irl.venues SET cover_media_id = :m WHERE id = :v", Db.p("m", media(false), "v", pretty));
+        db.update("INSERT INTO irl.venue_photos (media_id, venue_id, user_id) VALUES (:m, :v, :u)", Db.p("m", media(false), "v", visited, "u", newUser("visitor").id()));
+        JsonNode feed = feed(city, "", null);
+        assertEquals(List.of(photographed.toString(), big.toString()), itemIds(feed, "popular-near-you"));
+        assertEquals(List.of(pretty.toString(), visited.toString(), busy.toString()), itemIds(feed, "popular-hangouts"));
+        assertFalse(section(feed, "popular-near-you").get("items").get(0).get("cover").get("representative").asBoolean());
+        db.update("DELETE FROM irl.featured_slots WHERE city_id = :c", Db.p("c", city.id()));
+        assertEquals(List.of(photographed.toString()), itemIds(feed(city, "", null), "featured"), "the hero prefers a real photo");
+    }
+
+    private UUID media(boolean standIn) {
+        UUID id = UUID.randomUUID();
+        db.update("INSERT INTO irl.media_assets (id, width, height, bytes, sha256, object_keys, stock) VALUES (:id, 4, 3, 1, :sha, "
+                        + "CAST('{\"sm\":\"a-sm.jpg\",\"md\":\"a-md.jpg\",\"lg\":\"a-lg.jpg\"}' AS jsonb), :stock)",
+                Db.p("id", id, "sha", id.toString(), "stock", standIn));
+        return id;
+    }
+
+    @Test
+    void newThisWeekListsRecentlyPublishedEvents() throws Exception {
+        City city = newCity("hnew");
+        slot(city, event(city).at(in(Duration.ofDays(50))).save(), 0, -1, 5);
+        UUID fresh = event(city).at(in(Duration.ofDays(20))).published(Instant.now().minus(Duration.ofDays(2))).save();
+        event(city).at(in(Duration.ofDays(20))).save(); // published ten days ago
+        event(city).suggestion().published(Instant.now()).save(); // an idea is not news
+        JsonNode feed = feed(city, "", null);
+        assertEquals(List.of(fresh.toString()), itemIds(feed, "new-this-week"));
+        assertEquals("New this week", section(feed, "new-this-week").get("title").asText());
+    }
+
+    @Test
     void thisWeekendSectionFollowsTheCityClock() throws Exception {
         City city = newCity("hwk");
+        slot(city, event(city).at(in(Duration.ofDays(30))).save(), 0, -1, 5);
         var window = app.irlaround.api.events.Windows.weekend(Instant.now(), IST);
         UUID inside = event(city).at(window.end().minus(Duration.ofMinutes(5))).save();
         UUID after = event(city).at(window.end().plus(Duration.ofMinutes(5))).save();
         JsonNode feed = feed(city, "", null);
-        assertTrue(itemIds(feed, "this-weekend").contains(inside.toString()));
+        // on Sunday it is already listed under "happening today", and nothing is listed twice
+        assertTrue(itemIds(feed, "this-weekend").contains(inside.toString()) || itemIds(feed, "happening-today").contains(inside.toString()));
         assertFalse(itemIds(feed, "this-weekend").contains(after.toString()));
     }
 
@@ -148,8 +241,9 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
     @Test
     void popularNearYouUsesTheRadiusWhenCoordinatesAreSent() throws Exception {
         City city = newCity("hnear");
-        UUID close = event(city).counts(1, 0, 0, 0).save();
-        UUID far = event(city).where(city.lat() + 0.4, city.lng()).counts(30, 0, 0, 0).save();
+        slot(city, event(city).at(in(Duration.ofDays(50))).save(), 0, -1, 5);
+        UUID close = event(city).at(in(Duration.ofDays(20))).counts(1, 0, 0, 0).save();
+        UUID far = event(city).at(in(Duration.ofDays(20))).where(city.lat() + 0.4, city.lng()).counts(30, 0, 0, 0).save();
         JsonNode feed = feed(city, "?lat=" + city.lat() + "&lng=" + city.lng(), null);
         assertEquals(List.of(close.toString()), itemIds(feed, "popular-near-you"));
         assertEquals("Popular near you", section(feed, "popular-near-you").get("title").asText());
@@ -172,10 +266,11 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
         setProfile(privateFriend, "public", "private");
         List<String> interests = db.column("SELECT DISTINCT ON (category_id) id FROM irl.interests WHERE category_id IN ('comedy', 'music-concerts') ORDER BY category_id, id", Db.p(), String.class);
         for (String interest : interests) db.update("INSERT INTO irl.user_interests (user_id, interest_id) VALUES (:u, :i)", Db.p("u", ana.id(), "i", interest));
-        UUID liked = event(city).category("comedy").save();
-        UUID followed = event(city).category("food-cafes").save();
-        UUID shy = event(city).category("food-cafes").save();
-        UUID trolls = event(city).category("comedy").by(troll).save();
+        slot(city, event(city).category("sports-fitness").at(in(Duration.ofDays(50))).save(), 0, -1, 5);
+        UUID liked = event(city).category("comedy").at(in(Duration.ofDays(20))).save();
+        UUID followed = event(city).category("food-cafes").at(in(Duration.ofDays(20))).save();
+        UUID shy = event(city).category("food-cafes").at(in(Duration.ofDays(20))).save();
+        UUID trolls = event(city).category("comedy").by(troll).at(in(Duration.ofDays(20))).save();
         attend(followed, friend, "interested");
         attend(shy, privateFriend, "going");
         block(ana, troll);
@@ -200,12 +295,13 @@ class HomeFeedApiTest extends DiscoveryTestSupport {
         venue(city, "Hidden Spot", city.lat(), city.lng(), "park", 0.99, "hidden", "user");
         JsonNode feed = feed(city, "", null);
         assertTrue(feed.get("curatedOnly").asBoolean());
-        assertEquals(List.of("categories", "curated-suggestions", "popular-hangouts", "parks-and-outdoors", "venues"), texts(feed.get("sections"), "id"));
+        assertEquals(List.of("categories", "curated-suggestions", "popular-hangouts"), texts(feed.get("sections"), "id"), "the one park is listed once");
         assertEquals(List.of(idea.toString()), itemIds(feed, "curated-suggestions"));
         assertEquals("suggestion", section(feed, "curated-suggestions").get("items").get(0).get("confidence").asText());
-        assertEquals("Curated suggestions", section(feed, "curated-suggestions").get("title").asText());
-        assertEquals(List.of(hall.toString()), itemIds(feed, "venues"));
-        assertEquals("park", section(feed, "venues").get("items").get(0).get("venueType").asText());
+        assertEquals("Ideas for you", section(feed, "curated-suggestions").get("title").asText());
+        assertTrue(section(feed, "curated-suggestions").get("subtitle").isNull());
+        assertEquals(List.of(hall.toString()), itemIds(feed, "popular-hangouts"));
+        assertEquals("park", section(feed, "popular-hangouts").get("items").get(0).get("venueType").asText());
     }
 
     @Test

@@ -33,7 +33,8 @@ Secrets come from the environment only. Never commit values.
 | `irl.review.email`, `irl.review.code` | `IRL_REVIEW_EMAIL`, `IRL_REVIEW_CODE` | empty | Store-review sign-in, see below | only during a review |
 | `irl.analytics-retention-days` | `IRL_ANALYTICS_RETENTION_DAYS` | `60` | Raw analytics rows kept | optional |
 | `irl.min-app-version.android` / `.ios` / `.web` | `IRL_MINAPPVERSION_ANDROID` ... | `1.0.0` | Older clients are asked to update | optional |
-| `irl.features.<name>` | `IRL_FEATURES_<NAME>` | on, except `phoneLogin` | `map`, `plans`, `communities`, `messaging`, `organizers`, `instagramShare`, `phoneLogin` | optional |
+| `irl.features.<name>` | `IRL_FEATURES_<NAME>` | on, except `phoneLogin` | `map`, `plans`, `communities`, `messaging`, `organizers`, `instagramShare`, `phoneLogin`. `standInPhotos` (off) is switched in the `irl.app_settings` table, which overrides these | optional |
+| `irl.home-cache-seconds` | `IRL_HOMECACHESECONDS` | `60` | Server cache of the anonymous home feed; `0` turns it off | keep |
 | `irl.jobs.enabled` | `IRL_JOBS_ENABLED` | `true` | Retention and rollup schedule | keep on (one instance) |
 | `irl.social.jobs.enabled` | `IRL_SOCIAL_JOBS_ENABLED` | `true` | Plan reminders and notification maintenance | keep on |
 

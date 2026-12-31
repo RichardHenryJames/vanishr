@@ -31,14 +31,18 @@ public class AnalyticsData implements Spi.ErasureContributor, Spi.ExportContribu
     @Override
     public Map<String, Object> export(UUID userId) {
         long total = db.count("SELECT count(*) FROM irl.analytics_events WHERE user_id = :u", Db.p("u", userId));
-        List<Map<String, Object>> recent = db.list("SELECT occurred_at, name, surface, platform, props::text AS props FROM irl.analytics_events WHERE user_id = :u "
-                + "ORDER BY occurred_at DESC, id DESC LIMIT " + EXPORTED_EVENTS, Db.p("u", userId), (rs, i) -> {
+        List<Map<String, Object>> recent = db.list("SELECT occurred_at, name, surface, platform, props::text AS props, utm_source, utm_medium, utm_campaign, "
+                + "referrer_host FROM irl.analytics_events WHERE user_id = :u ORDER BY occurred_at DESC, id DESC LIMIT " + EXPORTED_EVENTS, Db.p("u", userId), (rs, i) -> {
                     Map<String, Object> row = new LinkedHashMap<>();
                     row.put("at", (Instant) Db.instant(rs, "occurred_at"));
                     row.put("name", rs.getString("name"));
                     row.put("surface", rs.getString("surface"));
                     row.put("platform", rs.getString("platform"));
                     row.put("props", rs.getString("props"));
+                    row.put("utmSource", rs.getString("utm_source"));
+                    row.put("utmMedium", rs.getString("utm_medium"));
+                    row.put("utmCampaign", rs.getString("utm_campaign"));
+                    row.put("referrerHost", rs.getString("referrer_host"));
                     return row;
                 });
         Map<String, Object> section = new LinkedHashMap<>();

@@ -57,9 +57,9 @@ public class PlacesController {
                                                               @RequestParam(required = false) Double lat, @RequestParam(required = false) Double lng,
                                                               @RequestParam(required = false) Double radiusKm, @RequestParam(required = false) String date,
                                                               @RequestParam(required = false) String sort, @RequestParam(required = false) String cursor,
-                                                              @RequestParam(required = false) Integer limit) {
+                                                              @RequestParam(required = false) Integer limit, @RequestParam(required = false) Boolean photo) {
         UUID viewer = Viewer.idOrNull();
-        var page = hangouts.search(new HangoutsService.Query(city, type, category, q, lat, lng, radiusKm, date, sort, cursor, limit), viewer);
+        var page = hangouts.search(new HangoutsService.Query(city, type, category, q, lat, lng, radiusKm, date, sort, cursor, limit, Boolean.TRUE.equals(photo)), viewer);
         return json(page, viewer == null && lat == null && lng == null);
     }
 

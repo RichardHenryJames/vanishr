@@ -14,11 +14,21 @@ public final class Dtos {
 
     public record LatLng(double lat, double lng) { }
 
-    /** {@code representative}: an illustrative photo of the kind of place, not of this one; clients label it so. */
-    public record ImageRef(UUID id, Map<String, String> urls, int width, int height, String color, String alt, String attribution, boolean representative) { }
+    /**
+     * {@code representative}: an illustrative photo of the kind of place, not of this one; clients label it so. {@code license},
+     * {@code licenseUrl} and {@code sourceUrl} are known for third-party library photos (null otherwise).
+     */
+    public record ImageRef(UUID id, Map<String, String> urls, int width, int height, String color, String alt, String attribution, boolean representative,
+                           String license, String licenseUrl, String sourceUrl) { }
 
+    /** {@code intro}: the city's own introduction in the request language. {@code content}: what the city has, in the catalog lists. */
     public record City(UUID id, String slug, String name, String nameLocal, String countryCode, String timezone, String currency,
-                       String locale, LatLng center, int radiusKm, String status) { }
+                       String locale, LatLng center, int radiusKm, String status, String intro, CityContent content) { }
+
+    /** Categories (with places, upcoming events or communities) and place types a city has, so clients can hide empty filters. */
+    public record CityContent(List<String> categoryIds, List<String> venueTypeIds) { }
+
+    public record Country(String code, Map<String, String> names, String currency, String defaultTimezone, List<String> languages, String status) { }
 
     public record CityRef(String slug, String name) { }
 
@@ -29,7 +39,8 @@ public final class Dtos {
     public record VenueType(String id, String categoryId, Map<String, String> names, String icon) { }
 
     public record Meta(List<City> cities, List<Category> categories, List<Interest> interests, List<VenueType> venueTypes,
-                       Map<String, String> minAppVersion, Map<String, Boolean> features, String webBaseUrl, String googleClientId) { }
+                       Map<String, String> minAppVersion, Map<String, Boolean> features, String webBaseUrl, String googleClientId,
+                       List<Country> countries) { }
 
     public record UserSummary(UUID id, String username, String displayName, ImageRef avatar) { }
 
@@ -113,7 +124,8 @@ public final class Dtos {
 
     public record HomeSection(String id, String kind, String layout, String title, String subtitle, String seeAll, List<?> items) { }
 
-    public record HomeFeed(City city, Instant generatedAt, List<HomeSection> sections, boolean curatedOnly) { }
+    /** {@code variant} is the rotation that was used (0..15). */
+    public record HomeFeed(City city, Instant generatedAt, List<HomeSection> sections, boolean curatedOnly, int variant) { }
 
     public record Location(String name, String citySlug, LatLng center, long venueCount) { }
 

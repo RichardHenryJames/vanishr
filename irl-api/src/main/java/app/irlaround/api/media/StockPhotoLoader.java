@@ -17,12 +17,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.annotation.Order;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Component;
 
 /**
  * Keeps the photos in {@code data/photos/manifest.json} in step with the database at every start: {@code category} and {@code type}
  * photos fill the representative pools (table irl.stock_photos), {@code place-osm} photos become the cover of that
- * OpenStreetMap place when it has none. Photos removed from the manifest leave the pools, so a takedown needs only a new file list.
+ * OpenStreetMap place when it has none, and every stored library photo gets its author, licence and source ({@link PhotoLicence}).
+ * Photos removed from the manifest leave the pools and the places, so a takedown needs only a new file list.
  */
 @Component
 @Order(20) // after the places import, so that new places get their photo on the same start
@@ -58,9 +60,18 @@ public class StockPhotoLoader implements ApplicationRunner {
             return;
         }
         Path base = file.toAbsolutePath().getParent().normalize();
+        // A library photo no longer listed (taken down, or replaced by a better file) comes off its places; this run and the
+        // curated lists then fill the empty covers again. Covers people uploaded (with an owner) are never touched.
+        List<String> listed = new ArrayList<>();
+        for (JsonNode item : items) listed.add(item.path("sha256").asText());
+        int dropped = listed.isEmpty() ? 0 : db.update("UPDATE irl.venues v SET cover_media_id = NULL, updated_at = now() FROM irl.media_assets m "
+                + "WHERE v.cover_media_id = m.id AND m.owner_id IS NULL AND m.attribution IS NOT NULL AND m.sha256 NOT IN (:listed)", Db.p("listed", listed));
         Set<String> wanted = new LinkedHashSet<>();
+        List<MapSqlParameterSource> licences = new ArrayList<>();
         int pooled = 0, places = 0, failed = 0;
         for (JsonNode item : items) {
+            PhotoLicence licence = PhotoLicence.of(item);
+            if (!licence.isEmpty()) licences.add(licence.params().addValue("sha", item.path("sha256").asText()));
             String kind = item.path("kind").asText();
             List<String> pools = pools(item);
             String osmRef = kind.equals("place-osm") ? item.path("osmRef").asText(null) : null;
@@ -86,10 +97,13 @@ public class StockPhotoLoader implements ApplicationRunner {
                 failed++;
             }
         }
+        // author, licence and source of every library photo stored so far, including those loaded before these were kept
+        db.batch(PhotoLicence.BY_CONTENT, licences);
         int removed = wanted.isEmpty() ? 0
                 : db.update("DELETE FROM irl.stock_photos WHERE pool || ' ' || media_id::text NOT IN (:keep)", Db.p("keep", wanted));
-        if (pooled + places + removed + failed > 0)
-            log.info("Photos: {} added to representative pools, {} removed, {} places given their own photo, {} unusable", pooled, removed, places, failed);
+        if (pooled + places + removed + dropped + failed > 0)
+            log.info("Photos: {} added to representative pools, {} removed, {} places given their own photo, {} old place photos dropped, {} unusable",
+                    pooled, removed, places, dropped, failed);
     }
 
     private static List<String> pools(JsonNode item) {

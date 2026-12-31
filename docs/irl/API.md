@@ -16,8 +16,8 @@ Base URL in development: `http://localhost:8080` (profile `irl`, TLS off in dev)
 * **Time:** UTC ISO-8601. Clients display in the city's `timezone`. "Today", "tomorrow" and "weekend" are evaluated in the city's time zone (weekend = Friday 17:00 to Sunday 23:59).
 * **Distance:** only returned when the request has `lat` and `lng`. The server never stores them and never logs them. Ordering by distance uses `ST_Distance` on `geography` with the GiST index (`ST_DWithin` first).
 * **Blocks:** content authored by users who blocked the viewer, or whom the viewer blocked, is excluded from every list and 404s on direct access (messages, comments, posts, profiles, plans).
-* **Caching:** anonymous requests without `lat`/`lng` get `Cache-Control: public, max-age=30, stale-while-revalidate=120` and a strong `ETag` on detail endpoints; any request with `Authorization` or coordinates gets `private, no-store`. Always `Vary: Authorization, Accept-Language`.
-* **Language:** `Accept-Language` (`en`, `hi`) only affects server-generated strings (ranking reasons, push text). Entity names come in `names` maps.
+* **Caching:** anonymous requests without `lat`/`lng` get `Cache-Control: public, max-age=30, stale-while-revalidate=120` and a strong `ETag` on detail endpoints and the home feed; any request with `Authorization` or coordinates gets `private, no-store`. Always `Vary: Authorization, Accept-Language`.
+* **Language:** `Accept-Language` (`en`, `hi`) only affects server-generated strings (ranking reasons, section titles, push text) and city introductions (`City.intro`). Entity names come in `names` maps.
 * **Rate limits** (per user, or per IP-hash when anonymous; fixed windows in Redis): auth 10/min/IP, email code 3/10 min/address, search 60/min, writes 60/min, event create 10/day (non-organizers 3/day), messages 30/min, reports 10/day, uploads 20/hour, analytics 30 batches/min.
 * **Privacy:** user coordinates are never persisted. Email addresses are never returned to anyone except their owner and admins.
 
@@ -25,11 +25,15 @@ Base URL in development: `http://localhost:8080` (profile `irl`, TLS off in dev)
 
 | Method | Path | Auth | Notes |
 |---|---|---|---|
-| GET | `/v1/meta` | public | `MetaResponse`: live and coming-soon cities, categories, interests, **venue types**, feature flags. Cache 5 min. |
-| GET | `/v1/cities` | public | `City[]` (status live or coming_soon). `content` (when the server sends it): `categoryIds` and `venueTypeIds` the city has something for; clients offer only those filters. |
+| GET | `/v1/meta` | public | `MetaResponse`: live and coming-soon cities and countries, categories, interests, **venue types**, feature flags. Cache 5 min (`private` when signed in). |
+| GET | `/v1/cities` | public | `City[]` (status live or coming_soon), each with its `intro` in the request language (English when missing, null when none) and `content`: `categoryIds` with places, upcoming public events or communities, and `venueTypeIds` with places (refreshed every 10 minutes). Clients offer only those filters. |
 | GET | `/v1/cities/{slug}` | public | `City`. |
 | POST | `/v1/cities/{slug}/waitlist` | public | `{ email }` for coming-soon cities. 204. |
+| GET | `/v1/credits/photos?cursor&limit` | public | `Page<PhotoCredit>`: author, licence and source of every third-party library photo, one entry per source page, for the credits page. Anonymous responses are cached for a day. |
 | GET | `/v1/seo/sitemap?type=events\|venues\|communities\|cities&page=1` | public | `{ urls: {path, lastModified}[], hasMore }`, 5000 per page, published public content only. |
+
+Feature flags: the built-in defaults, overridden by `irl.features.*` and then by boolean rows of `irl.app_settings`. `standInPhotos` (default **false**)
+controls representative stand-in photos (see "Places"). Countries and their cities are data: see "Admin".
 
 ## Auth
 
@@ -81,7 +85,7 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 
 | Method | Path | Auth | Notes |
 |---|---|---|---|
-| GET | `/v1/cities/{slug}/home?lat&lng` | public | `HomeFeed`. See "Home feed". |
+| GET | `/v1/cities/{slug}/home?lat&lng&radiusKm&variant` | public | `HomeFeed`. See "Home feed". |
 | GET | `/v1/collections/{id}?lat&lng` | public | `CollectionDetail`: a **published** curated collection (the ones the home feed lists; drafts and hidden cities are 404) with its `items` in the curator's order, each `{ type: 'event'\|'venue'\|'community', event\|venue\|community }`. Only public content is returned, the same for everyone: published public events (completed or cancelled ones drop out), active places, active public communities. Content from blocked people is left out. `lat,lng` fill `distanceKm`. Cached like other detail endpoints. |
 | GET | `/v1/events` | public | `Page<EventCard>` filtered by `EventQuery`. Default sort `relevance` (ranking below) when `city` is given. |
 | GET | `/v1/events/map?city&bbox=west,south,east,north&category&when&from&to&free&priceMax&q` | public | `MapResponse`, at most 300 pins, ordered by ranking; `truncated` when more exist. Date and price filters mean the same as on `GET /v1/events`. Uses `&&` on the GiST index. |
@@ -115,7 +119,7 @@ New accounts are created with a generated username (`name` plus digits) and `dis
 
 ## Places, hangouts and "I'm going"
 
-Every live city starts with real places (restaurants, cafes, bars, parks, lakes, museums, cinemas, markets, malls, viewpoints ...) imported from OpenStreetMap (ODbL; attribution `© OpenStreetMap contributors` is stored in `venues.attribution` and **must be displayed** wherever the place appears), plus curated landmarks and organizer-created venues. Venue types come from `MetaResponse.venueTypes` (localised names and icons). Most places have no photo of their own, so the API serves a representative photo of the venue type with `ImageRef.representative = true`; clients label it "Representative image" and never save it as anyone's own picture (see CONTENT.md). The type-coloured card remains the fallback if an image fails to load.
+Every live city starts with real places (restaurants, cafes, bars, parks, lakes, museums, cinemas, markets, malls, viewpoints ...) imported from OpenStreetMap (ODbL; attribution `© OpenStreetMap contributors` is stored in `venues.attribution` and **must be displayed** wherever the place appears), plus curated landmarks and organizer-created venues. Venue types come from `MetaResponse.venueTypes` (localised names and icons). Most places have no photo of their own, so the API serves a representative photo of the venue type with `ImageRef.representative = true`. Clients show those only while `features.standInPhotos` is on (otherwise they draw the type-coloured fallback art), label them "Representative image" and never save them as anyone's own picture (see CONTENT.md). Bare URL fields can't carry that flag, so `MapPin.coverUrl` and `PlanPreview.options[].coverUrl` are null for stand-ins while the flag is off. Third-party library photos carry `ImageRef.license`, `licenseUrl` and `sourceUrl` next to `attribution`.
 
 People can say **"I'm going to this place on this date"** and see who else is going. This reveals a person's future whereabouts, so it is built to be safe by default:
 
@@ -134,7 +138,7 @@ People can say **"I'm going to this place on this date"** and see who else is go
 | GET | `/v1/hangouts?city&type&category&q&lat&lng&radiusKm&date&sort=popular\|distance\|going&cursor&limit&photo` | public | `Page<HangoutCard>`: places ranked by `popular` (default: popularity score + going counts), `distance` (needs `lat,lng`; ST_DWithin first) or `going` (most people going on `date`, default today). `photo=true` keeps only places with a real photo of their own (never a stand-in). `date` defaults to today in the city time zone. `going.friends` lists followed people going on that date. Signed in, `viewerGoing`/`viewerDate` say whether (and first when) the caller plans to be there on the card's date, or within the section's week or weekend on the home feed. Keyset/offset cursors as elsewhere. |
 | POST | `/v1/plans` | user | unchanged; `PlanInput.options[].venueId` lets a "going" overlap become a Squad Plan (`plan_from_going` analytics). |
 
-Home feed additions (provided to the feed through `Spi.HomeSectionProvider`, kind `hangouts` or `going`): `going-this-weekend` (places with the most people going Friday to Sunday), `friends-going-out` (signed in: places where people the viewer follows are going in the next 7 days), `your-plans-out` (signed in: the viewer's own upcoming entries with overlap), and `popular-hangouts`, `cafes-near-you`, `restaurants-near-you`, `parks-and-outdoors`, `nightlife-spots` (by popularity, or distance when coordinates are sent). These keep every city's home feed full on day one, before any organizer has listed an event.
+Home feed additions (provided to the feed through `Spi.HomeSectionProvider`, kind `hangouts` or `going`): time-of-day `moment-<code>` sections (see "Home feed"), `going-this-weekend` (places with the most people going Friday to Sunday), `friends-going-out` (signed in: places where people the viewer follows are going in the next 7 days), `your-plans-out` (signed in: the viewer's own upcoming entries with overlap), and `popular-hangouts`, `cafes-near-you`, `restaurants-near-you`, `parks-and-outdoors`, `nightlife-spots` (by popularity, or distance when coordinates are sent). These keep every city's home feed full on day one, before any organizer has listed an event.
 
 ## Over-the-air updates (self-hosted update server)
 
@@ -142,20 +146,31 @@ The app's update URL points at this API (`GET /v1/ota/manifest`), so updates nee
 
 ### Home feed (`GET /v1/cities/{slug}/home`)
 
-Anonymous works. Sections are omitted when empty; each holds at most 12 items (hero: 5). Order and ids:
+Anonymous works. Sections are omitted when empty; each holds at most 12 items (hero: 5; the category chips: all). Order and ids:
 
-1. `featured` (hero): active `featured_slots` for the city, else the top ranked upcoming event.
+1. `featured` (hero): active `featured_slots` for the city, else the top ranked upcoming event (the top one with a real photo, when there is one).
 2. `categories` (chips): all categories.
-3. `happening-today`: starts today (city time zone), ordered by start time, then ranking.
-4. `friends-interested` (signed in): events where people the viewer follows are going or interested.
-5. `this-weekend`.
-6. `popular-near-you`: popularity within `radiusKm` of `lat,lng` if given, else city-wide.
-7. `trending`: highest saves + interested + shares in the last 72 hours.
-8. `by-interest` (signed in): one `events` section per top 2 user interests (id `interest-<id>`).
-9. `collections`: published curated collections.
-10. `communities`: by member count, interest overlap boosted.
-11. `plans` (signed in): `spontaneous-plans`: open `voting` plans in the city from people the viewer follows, or the viewer's own.
-12. `venues`: recommended venues by upcoming count and proximity.
+3. `moment-<code>` (kind `hangouts`): places for the time of day, from `irl.feed_moments` (enabled rows whose hours include the city's local hour; a row wraps past midnight when its start is after its end). Seeded: `morning` 05-11, `lunch` 11-16, `evening` 16-20, `night` 20-02.
+4. `curated-suggestions` ("Ideas for you", no subtitle): only in a sparse city.
+5. `happening-today`: starts today (city time zone), ordered by start time, then ranking.
+6. `friends-interested` (signed in): events where people the viewer follows are going or interested.
+7. `this-weekend`.
+8. `new-this-week`: events published in the last 7 days that have not ended (suggestions excluded).
+9. `popular-near-you`: popularity within `radiusKm` of `lat,lng` if given, else city-wide.
+10. `trending`: highest saves + interested + shares in the last 72 hours.
+11. `by-interest` (signed in): one `events` section per top 2 user interests (id `interest-<id>`).
+12. `new-places`: places people or staff added in the last 7 days (bulk imports do not count).
+13. `collections`: published curated collections.
+14. `communities`: by member count, interest overlap boosted.
+15. `plans` (signed in): `spontaneous-plans`: open `voting` plans in the city from people the viewer follows, or the viewer's own.
+16. `venues`: recommended venues by upcoming count and proximity.
+
+The places sections of "Places, hangouts and I'm going" sit between these.
+
+* **Once each:** an event or place appears in one section only (an undated suggestion also counts as its venue); a later section fills up with its next candidates (the viewer's `your-plans-out` is never trimmed).
+* **Real photos first:** in every section, items with a real photo (`cover.representative = false`) come before stand-ins and items without a photo; the viewer's own `your-plans-out` keeps date order.
+* **Variety:** `variant` (0-15, else 400) rotates which items are shown. Within each photo group the strongest stays first and the rest are sampled from the next candidates, repeatably for the same city, variant and 4-hour slot of the city's day. Without `variant` the server uses one that changes every slot; `HomeFeed.variant` says which was used.
+* **Caching:** anonymous requests without coordinates are cached on the server for `irl.home-cache-seconds` (60) per city, language and variant, and dropped after successful writes through content and admin endpoints.
 
 `curatedOnly=true` and `suggestion` items fill the feed when the city has fewer than 3 confirmed upcoming events, and the client says "Curated suggestions".
 
@@ -244,7 +259,7 @@ Voting is **approval voting**: each member can vote for any number of options; t
 | DELETE | `/v1/conversations/{id}/messages/{messageId}` | sender/mod | Soft delete. You can always remove your own; others' can be removed by community owners and moderators (community chat), the plan host (plan chat) and platform moderators (event chat), shown to clients as `Conversation.canModerate`. System messages can't be removed. |
 | POST | `/v1/reports` | user | `ReportInput`. Same target twice while open: 409 `duplicate`. 204 otherwise. |
 | PUT | `/v1/uploads/images` | user | Raw body, `Content-Type: image/jpeg` or `image/png`, at most 5 MB and 12 megapixels; magic bytes are checked, metadata (EXIF, GPS) stripped, re-encoded to three JPEG variants. Optional `?alt=`. Returns `ImageRef`. |
-| POST | `/v1/analytics/events` | public | `AnalyticsBatch` (max 50 events). Unknown names ignored. 202. |
+| POST | `/v1/analytics/events` | public | `AnalyticsBatch` (max 50 events). Unknown names ignored. 202. Optional acquisition fields `utmSource`, `utmMedium`, `utmCampaign` (letters, digits, spaces and `_.+~-`, 64 max) and `referrerHost` (a host, never a URL); anything else is dropped. |
 
 Push: FCM data message `{ type, title, body, target }`. Pushes honour `Preferences.notifications`; one push per conversation per 5 minutes; no push for an action the recipient caused; reminders at 24 h and 2 h before (`day_before`, `two_hours`) for `going` (and `interested` at 24 h only).
 
@@ -261,7 +276,8 @@ Push: FCM data message `{ type, title, body, target }`. Pushes honour `Preferenc
 | GET | `/v1/admin/organizers?status=pending` | `Page<AdminOrganizerRow>`; `POST /v1/admin/organizers/{id}/verify\|reject` (`{note}`) updates notification `organizer_verified` / `organizer_rejected`. |
 | GET | `/v1/admin/communities?status`, `POST /v1/admin/communities/{id}/approve\|hide\|remove` | |
 | GET | `/v1/admin/reports?status=open&targetType` | `Page<AdminReport>`. `POST /v1/admin/reports/{id}/resolve` `{ action: 'dismiss' \| 'hide' \| 'remove' \| 'warn' \| 'suspend', note }` records a `moderation_actions` row and an `audit_log` entry. |
-| GET/POST/PATCH | `/v1/admin/cities` | **A**. Status, centre, radius, time zone, currency. A city goes live by `status='live'`. |
+| GET/POST/PATCH | `/v1/admin/cities` | **A**. Status, centre, radius, time zone, currency, `intro` per language. A city goes live by `status='live'`. Its country must exist and be enabled; time zone, currency and locale default to the country's. Returns `AdminCity` (`intro` in the request language plus `intros`). |
+| GET/POST/PATCH | `/v1/admin/countries`, `/v1/admin/countries/{code}` | **A**. `Country` (`code` ISO 3166-1, `names` with at least `en`, `currency`, `defaultTimezone`, `languages`, `status`). Hiding needs its cities hidden first. |
 | GET/POST/PATCH | `/v1/admin/sources` | `EventSourceRow` (with `cityId`, `termsUrl`, `refreshIntervalMinutes`); a source with `permission_status != 'permitted'` cannot be enabled (database constraint). |
 | POST | `/v1/admin/imports/csv?sourceId&cityId&dryRun=true` | Body `text/csv`; header columns: `title,description,category,starts_at,ends_at,venue,address,lat,lng,price_min,price_max,currency,booking_url,organizer,external_id,image_url`. Dry run reports without writing. Returns `ImportResult`. Imported rows publish only when the source is `permitted` and `kind` is csv/partner/editorial; `image_url` is ignored (images are uploaded separately so licences are clear). |
 | GET/POST | `/v1/admin/collections` | Curated collections of events/venues/communities. |

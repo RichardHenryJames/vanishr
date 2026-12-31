@@ -6,6 +6,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
@@ -28,7 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class PlanDemoSeeder implements Spi.DemoSeeder {
     private static final Logger log = LoggerFactory.getLogger(PlanDemoSeeder.class);
 
-    /** When a sample happens, in India time: the next (or, for past plans, the previous) such weekday. */
+    /** When a sample happens, in the host's city time: the next (or, for past plans, the previous) such weekday. */
     private record When(DayOfWeek day, LocalTime time, int weeksBack) {
         Instant resolve(ZonedDateTime now) {
             LocalDate today = now.toLocalDate();
@@ -98,7 +99,7 @@ public class PlanDemoSeeder implements Spi.DemoSeeder {
             UUID host = people.get(i % people.size());
             if (db.exists("SELECT 1 FROM irl.squad_plans WHERE creator_id = :h AND title = :t", Db.p("h", host, "t", s.title()))) continue;
             Instant now = Instant.now();
-            Instant starts = s.when().resolve(now.atZone(ZoneId.of("Asia/Kolkata")));
+            Instant starts = s.when().resolve(now.atZone(zoneOf(host)));
             Instant closes = now.plus(Duration.ofHours(s.votingHours()));
             if (closes.isAfter(starts.minus(Duration.ofHours(1)))) closes = starts.minus(Duration.ofHours(1));
             UUID plan = UUID.randomUUID();
@@ -136,6 +137,12 @@ public class PlanDemoSeeder implements Spi.DemoSeeder {
             created++;
         }
         log.info("Demo plans ready ({} new)", created);
+    }
+
+    /** The host's city's time zone (their plans are made there); UTC for someone without a city. */
+    private ZoneId zoneOf(UUID host) {
+        return db.one("SELECT c.timezone FROM irl.users u JOIN irl.cities c ON c.id = u.city_id WHERE u.id = :h", Db.p("h", host), (rs, i) -> ZoneId.of(rs.getString(1)))
+                .orElse(ZoneOffset.UTC);
     }
 
     private static String token() {

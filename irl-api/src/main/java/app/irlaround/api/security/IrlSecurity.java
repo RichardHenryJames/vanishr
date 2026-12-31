@@ -49,7 +49,7 @@ public class IrlSecurity {
             "/v1/events/*/attendees", "/v1/events/*/comments", "/v1/venues", "/v1/venues/*", "/v1/organizers/*",
             "/v1/organizers/by-slug/*", "/v1/search", "/v1/search/**", "/v1/communities", "/v1/communities/*",
             "/v1/communities/*/events", "/v1/users/*", "/v1/users/*/followers", "/v1/users/*/following",
-            "/v1/plans/shared/*", "/v1/collections/*", "/v1/media/**", "/v1/seo/**", "/v1/dev/**"};
+            "/v1/plans/shared/*", "/v1/collections/*", "/v1/media/**", "/v1/credits/photos", "/v1/seo/**", "/v1/dev/**"};
     static final String[] PUBLIC_POST = {"/v1/auth/**", "/v1/analytics/events", "/v1/events/*/share", "/v1/cities/*/waitlist"};
 
     @Bean

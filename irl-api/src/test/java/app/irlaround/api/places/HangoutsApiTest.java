@@ -113,6 +113,26 @@ class HangoutsApiTest extends PlacesIntegrationTest {
     }
 
     @Test
+    void photoKeepsOnlyPlacesWithARealPhoto() throws Exception {
+        UUID city = newCity(IST);
+        UUID real = newVenue(city, "Real Picture", "cafe", 0.2);
+        UUID standIn = newVenue(city, "Stand In", "cafe", 0.9);
+        newVenue(city, "No Picture", "cafe", 0.8);
+        cover(real, false);
+        cover(standIn, true);
+        assertEquals(List.of("Real Picture"), names(list(city, "photo=true", null)));
+        assertEquals(List.of("Stand In", "No Picture", "Real Picture"), names(list(city, "", null)));
+    }
+
+    private void cover(UUID venue, boolean stock) {
+        UUID media = UUID.randomUUID();
+        db.update("INSERT INTO irl.media_assets (id, width, height, bytes, sha256, object_keys, stock) VALUES (:id, 4, 3, 1, :sha, "
+                        + "CAST('{\"sm\":\"a-sm.jpg\",\"md\":\"a-md.jpg\",\"lg\":\"a-lg.jpg\"}' AS jsonb), :stock)",
+                Db.p("id", media, "sha", media.toString(), "stock", stock));
+        db.update("UPDATE irl.venues SET cover_media_id = :m WHERE id = :v", Db.p("m", media, "v", venue));
+    }
+
+    @Test
     void filtersByTypeCategoryAndText() throws Exception {
         UUID city = newCity(IST);
         newVenue(city, "Coffee Lab", "cafe", 0.9);

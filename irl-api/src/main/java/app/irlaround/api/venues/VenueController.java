@@ -1,6 +1,7 @@
 package app.irlaround.api.venues;
 
 import java.util.UUID;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Geo;
 import app.irlaround.api.common.RateLimits;
 import app.irlaround.api.common.Viewer;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@ChangesPublicContent
 public class VenueController {
     private final VenueService venues;
     private final VenuePhotos photos;

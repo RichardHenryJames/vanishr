@@ -2,6 +2,7 @@ package app.irlaround.api.importer;
 
 import java.util.UUID;
 import app.irlaround.api.admin.Staff;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Cursors;
 import app.irlaround.api.importer.AdminSources.SourceInput;
 import app.irlaround.api.importer.AdminSources.SourceRun;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** /v1/admin/sources and /v1/admin/imports/csv for moderators and admins. */
 @RestController
+@ChangesPublicContent
 public class ImporterController {
     private final Staff staff;
     private final AdminSources sources;

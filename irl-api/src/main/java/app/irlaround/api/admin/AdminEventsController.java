@@ -4,6 +4,7 @@ import java.util.UUID;
 import app.irlaround.api.admin.AdminFeatured.FeaturedInput;
 import app.irlaround.api.admin.AdminFeatured.FeaturedPatch;
 import app.irlaround.api.admin.AdminFeatured.FeaturedSlot;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Cursors;
 import app.irlaround.api.model.Dtos.AdminEventRow;
 import app.irlaround.api.model.Dtos.DuplicateGroup;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** Events, featured slots and duplicates under /v1/admin. Moderators and admins. */
 @RestController
+@ChangesPublicContent
 public class AdminEventsController {
     /** reason is required for reject, optional elsewhere. */
     public record ReasonInput(String reason) { }

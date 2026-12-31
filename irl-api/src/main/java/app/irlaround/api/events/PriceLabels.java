@@ -3,6 +3,7 @@ package app.irlaround.api.events;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Currency;
+import java.util.Locale;
 import java.util.Map;
 import app.irlaround.api.model.Dtos.Price;
 
@@ -14,7 +15,8 @@ public final class PriceLabels {
     private PriceLabels() { }
 
     public static Price of(boolean free, BigDecimal min, BigDecimal max, String currency, String lang) {
-        String code = currency == null ? "INR" : currency.strip().toUpperCase();
+        // ISO 4217 "XXX" means no currency: the amount is shown without a symbol rather than guessing one
+        String code = currency == null || currency.isBlank() ? "XXX" : currency.strip().toUpperCase(Locale.ROOT);
         boolean hindi = "hi".equals(lang);
         boolean zero = (min == null || min.signum() == 0) && (max == null || max.signum() == 0);
         if (free || (min != null && zero)) return new Price(true, null, null, code, hindi ? "मुफ़्त" : "Free");
@@ -27,8 +29,10 @@ public final class PriceLabels {
         return new Price(false, min, max, code, label);
     }
 
+    /** The amount with the currency's symbol and decimal places (none for yen, two for rupees); rupees use lakh grouping. */
     public static String money(BigDecimal amount, String currency) {
-        BigDecimal rounded = amount.setScale(2, RoundingMode.HALF_UP);
+        int digits = decimals(currency);
+        BigDecimal rounded = amount.setScale(digits, RoundingMode.HALF_UP);
         boolean whole = rounded.stripTrailingZeros().scale() <= 0;
         String plain = (whole ? rounded.setScale(0, RoundingMode.HALF_UP) : rounded).abs().toPlainString();
         int dot = plain.indexOf('.');
@@ -37,11 +41,21 @@ public final class PriceLabels {
         return symbol(currency) + group(integer, "INR".equals(currency)) + fraction;
     }
 
+    private static int decimals(String code) {
+        try {
+            int digits = Currency.getInstance(code).getDefaultFractionDigits();
+            return digits < 0 ? 2 : digits;
+        } catch (IllegalArgumentException e) {
+            return 2;
+        }
+    }
+
     private static String symbol(String code) {
+        if ("XXX".equals(code)) return "";
         String known = SYMBOLS.get(code);
         if (known != null) return known;
         try {
-            String symbol = Currency.getInstance(code).getSymbol(java.util.Locale.ENGLISH);
+            String symbol = Currency.getInstance(code).getSymbol(Locale.ENGLISH);
             return symbol.equals(code) ? code + " " : symbol;
         } catch (IllegalArgumentException e) {
             return code + " ";

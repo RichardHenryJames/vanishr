@@ -316,17 +316,38 @@ class IngestionTest extends DiscoveryTestSupport {
     }
 
     @Test
-    void theShippedCuratedFilesLoadCompletelyInAllEightCities() {
+    void theShippedCuratedFilesLoadCompletelyInEveryCity() throws java.io.IOException {
         Path curated = Path.of("..", "data", "curated");
         assertTrue(Files.isDirectory(curated), curated.toAbsolutePath().toString());
+        long cities;
+        try (var files = Files.list(curated)) {
+            cities = files.map(f -> f.getFileName().toString()).filter(f -> f.endsWith("-suggestions.csv") && !f.startsWith("all-")).count();
+        }
         removeCurated();
         try {
             var result = loader.loadDirectory(curated);
             assertEquals(java.util.List.of(), result.errors());
             assertEquals(0, result.skipped());
             assertTrue(result.eventsCreated() >= 100, String.valueOf(result.eventsCreated()));
-            assertEquals(8, intOf("SELECT count(DISTINCT v.city_id) FROM irl.venues v WHERE v.source = 'curated'"));
+            assertEquals(cities, intOf("SELECT count(DISTINCT v.city_id) FROM irl.venues v WHERE v.source = 'curated'"));
             assertEquals(0, intOf("SELECT count(*) FROM irl.events e JOIN irl.venues v ON v.id = e.venue_id WHERE v.source = 'curated' AND e.description_hi IS NULL"));
+            assertEquals(0, intOf("SELECT count(*) FROM irl.events e JOIN irl.venues v ON v.id = e.venue_id WHERE v.source = 'curated' AND NOT v.category_ids @> ARRAY[e.primary_category_id]"),
+                    "Explore lists a curated place under the category of each of its suggestions");
+        } finally {
+            removeCurated();
+        }
+    }
+
+    @Test
+    void theOptionalTypeColumnChoosesThePlaceType() throws Exception {
+        City city = newCity("curt");
+        String at = city.lat() + "," + city.lng();
+        try {
+            var result = loader.loadCsv(HEADER.strip() + ",type\n"
+                    + city.slug() + ",Old Market,Stalls.,free-activities,Old Market,,," + at + ",landmark,,,,Market\n"
+                    + city.slug() + ",Odd Place,Odd.,free-activities,Odd Place,,," + at + ",venue,,,,spaceport\n", "t.csv", null);
+            assertEquals(java.util.List.of("t.csv:3: unknown type"), result.errors());
+            assertEquals("market", db.value("SELECT venue_type FROM irl.venues WHERE id = :id", Db.p("id", venueNamed(city, "Old Market")), String.class));
         } finally {
             removeCurated();
         }

@@ -20,6 +20,7 @@ import java.util.UUID;
 import javax.imageio.ImageIO;
 import app.irlaround.api.common.Db;
 import app.irlaround.api.media.MediaController;
+import app.irlaround.api.media.PhotoLicence;
 import app.irlaround.api.security.Tokens;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -89,6 +90,7 @@ public class DemoCovers {
                 UUID id;
                 try {
                     id = store(owner, Files.readAllBytes(path), alt, credit);
+                    PhotoLicence.of(item).apply(db, id);
                 } catch (RuntimeException e) {
                     continue;
                 }

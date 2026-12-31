@@ -78,7 +78,7 @@ public class EventJobs {
                 + remind(now, "two_hours", now, now.plus(Duration.ofHours(2)), List.of("going"));
     }
 
-    private record Due(UUID user, UUID event, String locale, String title, String citySlug, String slug, Instant startsAt, String zone, String place) { }
+    private record Due(UUID user, UUID event, String locale, String title, String citySlug, String slug, String country, Instant startsAt, String zone, String place) { }
 
     private int remind(Instant now, String kind, Instant from, Instant to, List<String> statuses) {
         int sent = 0;
@@ -92,16 +92,16 @@ public class EventJobs {
                                 + "claimed AS (INSERT INTO irl.reminder_log (user_id, event_id, kind) SELECT a.user_id, a.event_id, :kind FROM irl.event_attendees a "
                                 + "JOIN events_due d ON d.id = a.event_id JOIN irl.users u ON u.id = a.user_id AND u.status = 'active' WHERE a.status IN (:statuses) "
                                 + "ON CONFLICT DO NOTHING RETURNING user_id, event_id) "
-                                + "SELECT c.user_id, c.event_id, u.locale, e.title, ci.slug AS city_slug, e.slug, e.starts_at, e.timezone, coalesce(v.name, e.location_name) AS place "
+                                + "SELECT c.user_id, c.event_id, u.locale, e.title, ci.slug AS city_slug, ci.country_code, e.slug, e.starts_at, e.timezone, coalesce(v.name, e.location_name) AS place "
                                 + "FROM claimed c JOIN irl.users u ON u.id = c.user_id JOIN irl.events e ON e.id = c.event_id JOIN irl.cities ci ON ci.id = e.city_id "
                                 + "LEFT JOIN irl.venues v ON v.id = e.venue_id",
                         Db.p("from", from, "to", to, "kind", kind, "statuses", statuses),
                         (rs, i) -> new Due(Db.uuid(rs, "user_id"), Db.uuid(rs, "event_id"), rs.getString("locale"), rs.getString("title"), rs.getString("city_slug"),
-                                rs.getString("slug"), Db.instant(rs, "starts_at"), rs.getString("timezone"), rs.getString("place")));
+                                rs.getString("slug"), rs.getString("country_code"), Db.instant(rs, "starts_at"), rs.getString("timezone"), rs.getString("place")));
                 for (Due d : rows) {
                     String lang = Words.lang(d.locale());
                     notifications.create(d.user(), "event_reminder", Words.reminderTitle(lang, kind, d.title()),
-                            Words.reminderBody(lang, d.startsAt(), d.zone(), d.place()), null,
+                            Words.reminderBody(lang, d.country(), d.startsAt(), d.zone(), d.place()), null,
                             new TargetRef("event", d.event(), d.citySlug(), d.slug(), null), "reminder:" + d.event() + ":" + kind);
                 }
                 return rows;

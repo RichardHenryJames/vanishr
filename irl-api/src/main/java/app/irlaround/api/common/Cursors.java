@@ -61,6 +61,18 @@ public final class Cursors {
         }
     }
 
+    /** Keyset cursor on a unique text column; an empty string before the first page. */
+    public static String encodeText(String value) {
+        return encode("s|" + value);
+    }
+
+    public static String decodeText(String cursor) {
+        if (cursor == null || cursor.isBlank()) return "";
+        String value = decode(cursor);
+        if (!value.startsWith("s|")) throw ApiException.invalid("cursor", "The page cursor is not valid.");
+        return value.substring(2);
+    }
+
     /** Builds a page from a query that fetched limit+1 rows. */
     public static <R, T> Page<T> page(List<R> rows, int limit, Function<R, String> cursorOf, Function<List<R>, List<T>> map) {
         boolean more = rows.size() > limit;

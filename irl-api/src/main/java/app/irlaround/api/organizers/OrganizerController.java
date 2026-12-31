@@ -2,6 +2,7 @@ package app.irlaround.api.organizers;
 
 import java.util.List;
 import java.util.UUID;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Cursors;
 import app.irlaround.api.common.Viewer;
 import app.irlaround.api.events.EventAccess;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@ChangesPublicContent
 public class OrganizerController {
     public record VerificationBody(String evidence) { }
 

@@ -2,6 +2,7 @@ package app.irlaround.api.safety;
 
 import java.util.UUID;
 import app.irlaround.api.admin.Staff;
+import app.irlaround.api.common.ChangesPublicContent;
 import app.irlaround.api.common.Cursors;
 import app.irlaround.api.model.Dtos.AdminReport;
 import app.irlaround.api.safety.ReportResolution.ResolveInput;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** The moderation queue for moderators and admins. */
 @RestController
+@ChangesPublicContent
 public class AdminReportsController {
     private final Staff staff;
     private final ReportQueue queue;

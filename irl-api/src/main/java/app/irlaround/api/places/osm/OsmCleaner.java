@@ -17,7 +17,7 @@ import app.irlaround.api.places.osm.CityArea.Candidate;
  * looks like one is scrubbed from the free-text fields.
  */
 public final class OsmCleaner {
-    public enum Skip { NO_NAME, NOT_A_PLACE, CLOSED_OR_PRIVATE, OUTSIDE_AREA, BAD_COORDINATES }
+    public enum Skip { NO_NAME, NOT_A_PLACE, CLOSED_OR_PRIVATE, OUTSIDE_AREA, BAD_COORDINATES, GENERIC_NAME, TOO_SMALL, NOT_A_HANGOUT }
 
     public record Result(Candidate candidate, Skip skip) {
         static Result ok(Candidate candidate) { return new Result(candidate, null); }
@@ -29,6 +29,8 @@ public final class OsmCleaner {
     private static final Pattern EMAIL = Pattern.compile("[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+");
     private static final Pattern PHONE = Pattern.compile("(?<![\\w])\\+?\\d[\\d\\s().-]{6,}\\d(?![\\w])");
     private static final Pattern URL_IN_TEXT = Pattern.compile("(?i)\\b(?:https?://|www\\.)\\S+");
+    /** "Maya CINEMA -CLOSED", "Cafe X (closed)", "permanently closed": mappers often note closures in the name. */
+    private static final Pattern CLOSED_NAME = Pattern.compile("(?i)\\b(permanently closed|closed down|shut down)\\b|[-–(\\[]\\s*closed\\s*[)\\]]?\\s*$");
     private static final double RADIUS_TOLERANCE_KM = 0.25;
 
     private final Map<String, String> categoryByType;
@@ -55,6 +57,8 @@ public final class OsmCleaner {
         if (Geo.haversineKm(city.lat(), city.lng(), element.lat(), element.lon()) > city.radiusKm() + RADIUS_TOLERANCE_KM) {
             return Result.skipped(Skip.OUTSIDE_AREA);
         }
+        Skip rejected = PlaceQuality.reject(type.venueType(), name, tags, element.box());
+        if (rejected != null) return Result.skipped(rejected);
 
         String otherName = null;
         if (english != null && local != null && !local.equalsIgnoreCase(english)) otherName = local;
@@ -70,9 +74,10 @@ public final class OsmCleaner {
 
         double richness = Popularity.richness(tags, element.tagCount());
         double score = Popularity.score(richness, type.venueType());
+        // Six decimals (about 0.1 m): events copy their venue's position at that precision and compare it on every reload.
         Candidate candidate = new Candidate(element.ref(), name, description, type.venueType(), type.kind(), type.group(), List.copyOf(categories),
-                element.lat(), element.lon(), cuisine(tags.get("cuisine")), text(tags.get("opening_hours"), 200), address(tags),
-                locality(tags), website(first(tags, "website", "contact:website")), element.tagCount(), richness, score);
+                Geo.round(element.lat()), Geo.round(element.lon()), cuisine(tags.get("cuisine")), text(tags.get("opening_hours"), 200), address(tags),
+                locality(tags), website(first(tags, "website", "contact:website")), element.tagCount(), richness, score, element.box());
         return Result.ok(candidate);
     }
 
@@ -81,6 +86,12 @@ public final class OsmCleaner {
             String value = tags.get(key);
             if (value != null && !value.equalsIgnoreCase("no")) return true;
         }
+        for (String key : List.of("name", "name:en")) {
+            String value = tags.get(key);
+            if (value != null && CLOSED_NAME.matcher(value).find()) return true;
+        }
+        String hours = tags.get("opening_hours");
+        if (hours != null && (hours.strip().equalsIgnoreCase("closed") || hours.strip().equalsIgnoreCase("off"))) return true;
         String access = tags.get("access");
         return access != null && (access.equalsIgnoreCase("private") || access.equalsIgnoreCase("no"));
     }
@@ -162,10 +173,11 @@ public final class OsmCleaner {
         }
     }
 
-    /** Lower-case letters and digits only, accents removed, a leading "the" dropped: the key duplicates are matched on. */
+    /** Lower-case letters and digits only, Latin accents removed, a leading "the" dropped: the key duplicates are matched on. */
     public static String nameKey(String name) {
-        String folded = Normalizer.normalize(name, Normalizer.Form.NFKD).replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT);
-        String key = folded.replaceAll("[^\\p{L}\\p{N}]+", "");
+        String folded = Normalizer.normalize(name, Normalizer.Form.NFKD).replaceAll("\\p{InCombiningDiacriticalMarks}+", "").toLowerCase(Locale.ROOT);
+        // Vowel signs of Indic scripts are marks too and must stay, or different names would collapse into one.
+        String key = folded.replaceAll("[^\\p{L}\\p{M}\\p{N}]+", "");
         return key.startsWith("the") && key.length() > 6 ? key.substring(3) : key;
     }
 

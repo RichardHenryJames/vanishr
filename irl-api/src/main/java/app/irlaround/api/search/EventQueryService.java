@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import app.irlaround.api.catalog.CatalogService;
 import app.irlaround.api.common.ApiException;
 import app.irlaround.api.common.Cursors;
 import app.irlaround.api.common.Db;
@@ -35,7 +36,6 @@ import org.springframework.transaction.annotation.Transactional;
 /** GET /v1/events (every EventQuery filter, four sort orders) and GET /v1/events/map. */
 @Component
 public class EventQueryService {
-    private static final ZoneId DEFAULT_ZONE = ZoneId.of("Asia/Kolkata");
     private static final String POPULARITY = "(e.save_count + 2 * e.interested_count + 3 * e.going_count + 2 * e.share_count)";
     public static final int MAP_LIMIT = 300;
     private static final Set<String> SORTS = Set.of("relevance", "date", "popular", "distance");
@@ -52,20 +52,23 @@ public class EventQueryService {
     private final FeedData feed;
     private final Images images;
     private final Clock clock;
+    private final CatalogService catalog;
 
-    public EventQueryService(Db db, Cities cities, EventCardsService cards, FeedData feed, Images images, Clock clock) {
+    public EventQueryService(Db db, Cities cities, EventCardsService cards, FeedData feed, Images images, Clock clock, CatalogService catalog) {
         this.db = db;
         this.cities = cities;
         this.cards = cards;
         this.feed = feed;
         this.images = images;
         this.clock = clock;
+        this.catalog = catalog;
     }
 
     // ------------------------------------------------------------------ filters
 
+    /** @param zoneHint where the request looks when it names no city (its coordinates, or the centre of the map) */
     private Filter filter(Caller caller, String city, String q, String category, String when, Instant from, Instant to, Boolean free, BigDecimal priceMax, Double lat,
-                          Double lng, Integer radiusKm, UUID venueId, UUID organizerId, UUID communityId, boolean forceDistance) {
+                          Double lng, Integer radiusKm, UUID venueId, UUID organizerId, UUID communityId, boolean forceDistance, LatLng zoneHint) {
         MapSqlParameterSource p = EventAccess.bind(Db.p(), caller);
         Instant now = clock.instant();
         List<String> where = new ArrayList<>();
@@ -79,7 +82,8 @@ public class EventQueryService {
             where.add("e.city_id = :city");
             p.addValue("city", info.id());
         }
-        ZoneId zone = info == null ? DEFAULT_ZONE : info.zone();
+        LatLng near = Geo.optional("lat", lat, lng);
+        ZoneId zone = info != null ? info.zone() : cities.zoneFor(venueId, near != null ? near : zoneHint);
         Windows.Window window = Windows.of(when, now, zone);
         if (window != null) {
             where.add("e.starts_at >= :wFrom AND e.starts_at < :wTo");
@@ -125,7 +129,6 @@ public class EventQueryService {
                     + "AND c.status = 'active' AND (c.visibility = 'public' " + member + "))");
             p.addValue("community", communityId);
         }
-        LatLng near = Geo.optional("lat", lat, lng);
         Integer radius = null;
         if (near != null) {
             p.addValue("nlat", near.lat()).addValue("nlng", near.lng());
@@ -154,7 +157,7 @@ public class EventQueryService {
         if (sort == null) sort = cityGiven || hasText ? "relevance" : "date";
         if (sort.equals("distance") && (query.lat() == null || query.lng() == null)) throw ApiException.invalid("lat", "Distance sorting needs lat and lng.");
         Filter f = filter(caller, query.city(), query.q(), query.category(), query.when(), query.from(), query.to(), query.free(), query.priceMax(), query.lat(), query.lng(),
-                query.radiusKm(), query.venueId(), query.organizerId(), query.communityId(), sort.equals("distance"));
+                query.radiusKm(), query.venueId(), query.organizerId(), query.communityId(), sort.equals("distance"), null);
         MapSqlParameterSource p = f.params();
         p.addValue("limit", limit + 1);
         List<UUID> ids;
@@ -242,11 +245,13 @@ public class EventQueryService {
         QueryText.useTypoThreshold(db);
         Bbox bbox = Bbox.parse(bboxText);
         if (bbox == null) throw ApiException.invalid("bbox", "Send the map area as bbox=west,south,east,north.");
-        Filter f = filter(caller, city, q, category, when, from, to, free, priceMax, null, null, null, null, null, null, false);
+        LatLng middle = new LatLng((bbox.south() + bbox.north()) / 2, (bbox.west() + bbox.east()) / 2);
+        Filter f = filter(caller, city, q, category, when, from, to, free, priceMax, null, null, null, null, null, null, false, middle);
         String where = f.where() + " AND " + Bbox.sql("e.location");
         bbox.bind(f.params());
         record Pin(MapPin pin, Ranker.Candidate candidate, long total) { }
         String lang = Viewer.lang();
+        boolean standIns = catalog.standInPhotos();
         List<Pin> rows = db.list("SELECT e.id, e.slug, c.slug AS city_slug, e.title, cat.id AS cat_id, cat.color, " + Geo.columns("e.location", "loc")
                         + ", e.starts_at, e.price_min, e.price_max, e.currency, e.is_free, e.save_count, e.interested_count, e.going_count, e.share_count, "
                         + "coalesce(e.published_at, e.created_at) AS published, ARRAY(SELECT ec.category_id FROM irl.event_categories ec WHERE ec.event_id = e.id) AS extra, "
@@ -258,8 +263,10 @@ public class EventQueryService {
                     var price = PriceLabels.of(rs.getBoolean("is_free"), rs.getBigDecimal("price_min"), rs.getBigDecimal("price_max"), rs.getString("currency").strip(), lang);
                     LatLng loc = Geo.read(rs, "loc");
                     UUID id = Db.uuid(rs, "id");
+                    // a bare URL can't say it is a stand-in photo, so none is sent while those are switched off
                     var pin = new MapPin(id, rs.getString("slug"), rs.getString("city_slug"), rs.getString("title"), rs.getString("cat_id"), rs.getString("color"), loc,
-                            Db.instant(rs, "starts_at"), price.label(), price.isFree(), cover == null ? null : cover.urls().get("sm"));
+                            Db.instant(rs, "starts_at"), price.label(), price.isFree(),
+                            cover == null || cover.representative() && !standIns ? null : cover.urls().get("sm"));
                     var candidate = new Ranker.Candidate(id, rs.getString("cat_id"), Db.strings(rs, "extra"), Db.instant(rs, "starts_at"), loc.lat(), loc.lng(),
                             rs.getInt("save_count"), rs.getInt("interested_count"), rs.getInt("going_count"), rs.getInt("share_count"), Db.instant(rs, "published"), 0);
                     return new Pin(pin, candidate, rs.getLong("total"));
