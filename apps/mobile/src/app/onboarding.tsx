@@ -31,7 +31,7 @@ import { Text } from '@/ui/Text';
 type Step = 'welcome' | 'age' | 'city' | 'interests';
 const MIN_INTERESTS = 3;
 
-/** First run: a fresh start, 18+, your city, what you're into. About a minute, and every choice can be changed later. */
+/** First run: a welcome, 18+, your city, what you're into. About a minute, and every choice can be changed later. */
 export default function Onboarding() {
   const onboarded = prefs.use((s) => s.onboardingDone);
   const meta = useMeta();
@@ -205,11 +205,6 @@ function Welcome({ onNext }: { onNext: () => void }) {
         <Animated.View entering={FadeInDown.delay(120).springify().damping(18)}>
           <Text variant="display" align="center" accessibilityRole="header">
             {t('onboarding.welcomeTitle')}
-          </Text>
-        </Animated.View>
-        <Animated.View entering={FadeInDown.delay(200).springify().damping(18)}>
-          <Text tone="secondary" align="center">
-            {t('onboarding.welcomeBody')}
           </Text>
         </Animated.View>
         <Animated.View entering={FadeIn.delay(360)} style={styles.tagline}>

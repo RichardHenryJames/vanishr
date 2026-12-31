@@ -63,7 +63,7 @@ export const en = {
     showReferral: 'Add a referral code', reasonMessage: 'Sign in to chat.', reasonJoin: 'Sign in to join.',
   },
   onboarding: {
-    welcomeTitle: 'A fresh start', welcomeBody: 'Your old chats stay on your old app version. IRL Around is a new app built around real-life plans.',
+    welcomeTitle: 'Welcome to IRL Around',
     welcomeCta: "Let's go", ageTitle: 'Before we start', ageBody: 'IRL Around is for people who are 18 or older. Please confirm your age.',
     ageConfirm: "I'm 18 or older", ageDecline: "I'm younger", ageBlocked: 'IRL Around is only for people 18 and older. Come back when you are.',
     cityTitle: 'Where are you?', cityBody: 'Pick your city to see what is on. You can change it any time.', comingSoon: 'Coming soon',
