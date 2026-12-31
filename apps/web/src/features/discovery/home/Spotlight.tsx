@@ -62,8 +62,9 @@ export function EventPhotoCard({ event, sizes, priority, large = false }: { even
   const when = eventWhen(event, locale, t('time.dateTba'));
   const place = event.venue?.name ?? event.locationName;
   const distance = formatDistance(event.distanceKm);
-  // Ideas are often named after their place; saying it twice adds nothing.
-  const meta = [when, place && place !== event.title ? place : null, distance ? t('cards.away', { distance }) : null].filter(Boolean).join(' · ');
+  // Ideas are often named after their place; saying it twice (even with other punctuation) adds nothing.
+  const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
+  const meta = [when, place && plain(place) !== plain(event.title) ? place : null, distance ? t('cards.away', { distance }) : null].filter(Boolean).join(' · ');
   return (
     <PhotoShell
       image={event.cover}
