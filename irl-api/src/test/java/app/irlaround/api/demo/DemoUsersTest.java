@@ -20,7 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The demo cast: thirty-odd fake people across the eight metros who sign in through the normal flow. */
 class DemoUsersTest extends CoreIntegrationTest {
-    private static final String DEMO = "email LIKE '%@demo.irlaround.invalid'";
+    /** The cast only: the venue seeder's shared host account is on the same domain, and test order decides whether it exists. */
+    private static final String DEMO = "email LIKE '%@demo.irlaround.invalid' AND email::text <> 'hosts@demo.irlaround.invalid'";
     @Autowired DemoUserSeeder seeder;
     @Autowired List<Spi.DemoSeeder> seeders;
     @Autowired IrlProperties properties;
