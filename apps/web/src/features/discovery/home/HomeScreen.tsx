@@ -6,7 +6,7 @@ import { Loader2, LocateFixed, Map as MapIcon, Plus, X } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { Rail } from '@/components/motion/Rail';
-import { useMeta } from '@/components/providers/MetaProvider';
+import { useCityOptions } from '@/components/providers/MetaProvider';
 import { useSession } from '@/components/providers/SessionProvider';
 import { LinkButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -72,7 +72,7 @@ function BlockView({ block }: { block: HomeBlock }) {
 /** Desktop only: the map and the kinds of places. Time filters sit under the title and categories are in the feed. */
 function RightRail({ city }: { city: City }) {
   const { t, locale } = useI18n();
-  const { meta } = useMeta();
+  const { venueTypes } = useCityOptions(city.slug);
   return (
     <aside className="hidden xl:block" aria-label={t('discovery.home.rightRail')}>
       <div className="sticky top-20 flex flex-col gap-4">
@@ -85,13 +85,13 @@ function RightRail({ city }: { city: City }) {
           <span className="block text-secondary text-fg-2">{t('discovery.home.browseMapHint')}</span>
         </Link>
 
-        {meta.venueTypes.length > 0 ? (
+        {venueTypes.length > 0 ? (
           <section className="rounded-card bg-raised p-4 shadow-card">
             <h2 className="mb-2 text-subsection">{t('discovery.home.popularPlaces')}</h2>
             <ul className="flex flex-wrap gap-2">
-              {MAIN_PLACE_TYPES.slice(0, 8)
-                .map((id) => meta.venueTypes.find((v) => v.id === id))
+              {MAIN_PLACE_TYPES.map((id) => venueTypes.find((v) => v.id === id))
                 .filter((v) => v !== undefined)
+                .slice(0, 8)
                 .map((v) => (
                   <li key={v.id}>
                     <Link prefetch={false} href={`/${city.slug}/places?type=${v.id}`} className="press inline-flex min-h-9 items-center gap-1.5 rounded-full bg-sunken px-3 text-caption font-extrabold hover:bg-line">
@@ -127,6 +127,8 @@ export function HomeScreen({ initial, variant, intro, rotation }: HomeScreenProp
   });
   const feed = near.status === 'on' && nearby.data?.city.slug === city.slug ? nearby.data : initial;
   const home = useMemo(() => composeHome(feed.sections), [feed]);
+  const offeredHere = new Set(useCityOptions(city.slug).categories.map((c) => c.id));
+  const tiles = home.categories.filter((c) => offeredHere.has(c.id));
   const empty = home.spotlight.length === 0 && home.soon.length === 0 && home.blocks.length === 0;
   const loadingNear = near.status === 'locating' || (near.status === 'on' && nearby.isFetching);
   const events = `/${city.slug}/events`;
@@ -201,7 +203,7 @@ export function HomeScreen({ initial, variant, intro, rotation }: HomeScreenProp
         )}
       </div>
 
-      <CategoryTiles items={home.categories} city={city.slug} />
+      <CategoryTiles items={tiles} city={city.slug} />
 
       <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_var(--irl-right-rail)] xl:gap-8">
         <div className="flex min-w-0 flex-col gap-8 md:gap-10">

@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { haptic } from '@/components/motion/haptics';
 import { Rail } from '@/components/motion/Rail';
-import { useLocalName, useMeta } from '@/components/providers/MetaProvider';
+import { useCityOptions, useLocalName } from '@/components/providers/MetaProvider';
 import { Button } from '@/components/ui/Button';
 import { Field, TextInput } from '@/components/ui/Form';
 import { ApiIcon } from '@/components/ui/Icon';
@@ -25,6 +25,7 @@ type Panel = 'price' | 'distance' | 'sort' | 'dates';
 export interface FilterBarProps {
   filters: DiscoveryFilters;
   onChange: (next: DiscoveryFilters) => void;
+  citySlug: string;
   timezone: string;
   currency: string;
   /** Which controls to show. The day chips show unless `when` is false. */
@@ -53,9 +54,9 @@ function Pill({ active, onClick, icon, children, popup, pressed }: { active: boo
 }
 
 /** Day, date range, category, price, distance and sort, as chips and sheets. The parent keeps the values in the URL. */
-export function FilterBar({ filters, onChange, timezone, currency, show = { category: true, price: true, distance: true, sort: true }, className }: FilterBarProps) {
+export function FilterBar({ filters, onChange, citySlug, timezone, currency, show = { category: true, price: true, distance: true, sort: true }, className }: FilterBarProps) {
   const { t, tn, locale } = useI18n();
-  const { meta } = useMeta();
+  const { categories } = useCityOptions(citySlug, [filters.category]);
   const localName = useLocalName();
   const near = useNearMe();
   const [panel, setPanel] = useState<Panel | null>(null);
@@ -96,12 +97,12 @@ export function FilterBar({ filters, onChange, timezone, currency, show = { cate
         </Rail>
       ) : null}
 
-      {show.category && meta.categories.length > 0 ? (
+      {show.category && categories.length > 0 ? (
         <Rail label={t('discovery.filters.category')} gap={8} stagger={false}>
           <Pill active={!filters.category} pressed={!filters.category} onClick={() => set({ category: undefined })}>
             {t('discovery.filters.allCategories')}
           </Pill>
-          {meta.categories.map((c) => (
+          {categories.map((c) => (
             <Pill
               key={c.id}
               active={filters.category === c.id}

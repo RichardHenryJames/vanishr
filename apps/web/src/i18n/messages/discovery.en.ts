@@ -141,6 +141,12 @@ export const discoveryEn = {
     openMap: 'Map',
     popularTypes: 'Popular kinds of places',
     loadMore: 'Show more',
+    morePlaces: 'More places',
+    placesHere: 'Places',
+    allTypes: 'Everything',
+    noPlaces: 'Nothing here yet',
+    noPlacesBody: 'We are adding places for this. Try another category.',
+    seeEvents: 'See events',
   },
   search: {
     title: 'Search',

@@ -66,7 +66,7 @@ export function CityEventsScreen({ city, initial, breadcrumbs }: { city: City; i
           </div>
         </div>
       </header>
-      <FilterBar filters={filters} onChange={go} timezone={city.timezone} currency={city.currency} />
+      <FilterBar filters={filters} onChange={go} citySlug={city.slug} timezone={city.timezone} currency={city.currency} />
       <EventResults query={events} empty={browsing ? <PlacesMeanwhile city={city.slug} category={filters.category} fallback={noMatch} /> : noMatch} />
     </div>
   );

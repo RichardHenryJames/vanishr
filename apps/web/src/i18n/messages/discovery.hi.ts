@@ -142,6 +142,12 @@ export const discoveryHi: typeof discoveryEn = {
     openMap: 'नक्शा',
     popularTypes: 'पसंदीदा तरह की जगहें',
     loadMore: 'और दिखाएँ',
+    morePlaces: 'और जगहें',
+    placesHere: 'जगहें',
+    allTypes: 'सब कुछ',
+    noPlaces: 'अभी यहाँ कुछ नहीं है',
+    noPlacesBody: 'हम इसकी जगहें जोड़ रहे हैं। तब तक कोई और श्रेणी देखिए।',
+    seeEvents: 'इवेंट देखें',
   },
   search: {
     title: 'खोज',

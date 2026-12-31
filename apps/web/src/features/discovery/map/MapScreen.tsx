@@ -10,7 +10,7 @@ import { Img } from '@/components/motion/Img';
 import { PlaceArt } from '@/components/motion/PlaceArt';
 import { Rail } from '@/components/motion/Rail';
 import { TransitionLink } from '@/components/motion/ViewTransition';
-import { useLocalName, useMeta } from '@/components/providers/MetaProvider';
+import { useCityOptions, useLocalName, useMeta } from '@/components/providers/MetaProvider';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ApiIcon } from '@/components/ui/Icon';
@@ -90,6 +90,7 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
   const desktop = useMediaQuery('(min-width: 1024px)');
   const categoryIds = useMemo(() => meta.categories.map((c) => c.id), [meta.categories]);
   const filters = parseFilters(new URLSearchParams(search.toString()), categoryIds);
+  const { categories } = useCityOptions(city.slug, [filters.category]);
   // Converted here: the React Compiler gives up on the memoised callbacks if `filters` is passed to a function after them.
   const { when, from, to, free, priceMax } = toEventQuery(filters, { city: city.slug, timezone: city.timezone });
   // A layer in the URL is the visitor's choice. Without one, the first answer decides: no events here means show places.
@@ -246,7 +247,7 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
             </Chip>
           </>
         ) : null}
-        {meta.categories.map((c) => (
+        {categories.map((c) => (
           <Chip key={c.id} active={filters.category === c.id} onClick={() => set({ category: filters.category === c.id ? undefined : c.id })} icon={<ApiIcon name={c.icon} size={14} />}>
             {localName(c.names)}
           </Chip>
@@ -327,7 +328,7 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
   );
 
   return (
-    <div className="fixed inset-x-0 top-16 bottom-[calc(var(--irl-bottom-nav)+env(safe-area-inset-bottom))] z-10 bg-bg sm:bottom-0 sm:start-[72px] xl:start-[var(--irl-sidebar)]">
+    <div className="fixed inset-x-0 top-16 bottom-[calc(var(--irl-bottom-nav)+env(safe-area-inset-bottom))] z-10 bg-bg sm:bottom-0 sm:start-[72px]">
       <h1 className="sr-only">{t('discovery.map.heading', { city: cityName })}</h1>
       <p role="status" className="sr-only">
         {countLabel}

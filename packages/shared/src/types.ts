@@ -50,6 +50,15 @@ export interface City {
   timezone: string; currency: string; locale: string; center: LatLng; radiusKm: number; status: CityStatus;
   /** The city's introduction in the request language (English when there is none); null when the city has none. */
   intro?: string | null;
+  /** What the city has, so clients offer only filters that find something (absent from older servers: offer everything). */
+  content?: { categoryIds: string[]; venueTypeIds: string[] } | null;
+}
+
+/** The items a city has something for, plus any already selected; all of them when the city's content is unknown. */
+export function offered<T extends { id: string }>(items: T[], ids: string[] | undefined, keep: (string | undefined)[] = []): T[] {
+  if (!ids) return items;
+  const has = new Set<string | undefined>([...ids, ...keep]);
+  return items.filter((item) => has.has(item.id));
 }
 
 /** A country cities can be added to. `names` has at least `en` (`hi` falls back to it). */

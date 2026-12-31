@@ -205,7 +205,7 @@ export function createApiClient(config: ApiClientConfig) {
       clearGoing: (id: string, date: string) => del<T.VenueGoing>(`/v1/venues/${enc(id)}/going`, undefined, { query: { date } }),
     },
     hangouts: {
-      list: (q: { city: string; type?: string; category?: string; q?: string; lat?: number; lng?: number; radiusKm?: number; date?: string; sort?: 'popular' | 'distance' | 'going'; cursor?: string; limit?: number }) => get<T.Page<T.HangoutCard>>('/v1/hangouts', q),
+      list: (q: { city: string; type?: string; category?: string; q?: string; lat?: number; lng?: number; radiusKm?: number; date?: string; sort?: 'popular' | 'distance' | 'going'; cursor?: string; limit?: number; photo?: boolean }) => get<T.Page<T.HangoutCard>>('/v1/hangouts', q),
     },
     organizers: {
       create: (b: { name: string; description?: string; cityId?: string; website?: string; instagramHandle?: string; logoImageId?: string }) => post<T.OrganizerDetail>('/v1/organizers', b, { idempotencyKey: newIdempotencyKey() }),

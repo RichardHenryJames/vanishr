@@ -1,101 +1,89 @@
 'use client';
 
-import type { City, CommunitySummary, HangoutCard as HangoutData, Page } from '@irl/shared';
+import type { City, CommunitySummary, Page } from '@irl/shared';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
-import { ArrowRight, Map as MapIcon, Plus } from 'lucide-react';
+import { ArrowRight, Loader2, LocateFixed, Map as MapIcon, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
-import { HangoutCard } from '@/components/cards/PlaceCards';
+import { useMemo, useState } from 'react';
 import { CommunityCard } from '@/components/cards/SocialCards';
 import { Rail } from '@/components/motion/Rail';
-import { useMeta } from '@/components/providers/MetaProvider';
+import { useCityOptions, useMeta } from '@/components/providers/MetaProvider';
 import { Button, LinkButton } from '@/components/ui/Button';
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState';
 import { ApiIcon } from '@/components/ui/Icon';
 import { Tabs } from '@/components/ui/Tabs';
 import { useI18n } from '@/i18n/client';
 import { browserApi } from '@/lib/api/browser';
+import { cn } from '@/lib/cn';
 import { useNearMe } from '@/lib/hooks/useNearMe';
 import { cityLabel, MAIN_PLACE_TYPES, typePlural } from '../content/names';
-import { filtersHref, needsLocation, parseFilters, type DiscoveryFilters } from '../filters';
-import { SearchBox } from '../search/SearchBox';
+import { filtersHref, parseFilters, type DiscoveryFilters } from '../filters';
+import { CategoryTiles } from '../home/CategoryTiles';
 import { EventResults, useEventResults, type EventsInitial } from '../shared/EventResults';
 import { FilterBar } from '../shared/FilterBar';
-import { PlacesMeanwhile } from '../shared/PlacesMeanwhile';
+import { PlaceShowcase, type ShowcaseInitial } from '../shared/PlaceShowcase';
 import { replaceUrl } from '../shared/client';
 
-export const EXPLORE_TABS = ['events', 'places', 'communities'] as const;
+export const EXPLORE_TABS = ['places', 'events', 'communities'] as const;
 export type ExploreTab = (typeof EXPLORE_TABS)[number];
 const GRID = 'stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3';
 
-function PlacesTab({ city, filters }: { city: City; filters: DiscoveryFilters }) {
+/** Places unless the address asks for something dated. */
+export const defaultTab = (filters: DiscoveryFilters): ExploreTab => (filters.when || filters.from || filters.to || filters.price ? 'events' : 'places');
+
+function PlacesTab({ city, filters, initial, onSeeEvents }: { city: City; filters: DiscoveryFilters; initial?: ShowcaseInitial; onSeeEvents: () => void }) {
   const { t, locale } = useI18n();
-  const { meta } = useMeta();
+  const { venueTypes } = useCityOptions(city.slug);
   const near = useNearMe();
-  const coords = needsLocation(filters) ? near.coords : null;
-  const query = useInfiniteQuery({
-    queryKey: ['explore-places', city.slug, filters.category ?? '', filters.km ?? '', coords],
-    queryFn: ({ pageParam }) =>
-      browserApi().hangouts.list({
-        city: city.slug,
-        category: filters.category,
-        sort: coords ? 'distance' : 'popular',
-        lat: coords?.lat,
-        lng: coords?.lng,
-        radiusKm: coords && filters.km ? Number(filters.km) : undefined,
-        cursor: pageParam,
-        limit: 12,
-      }),
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last: Page<HangoutData>) => last.nextCursor ?? undefined,
-    placeholderData: keepPreviousData,
-    staleTime: 60_000,
-  });
-  const places = query.data?.pages.flatMap((p) => p.items) ?? [];
+  const [type, setType] = useState<string>();
+  const types = filters.category
+    ? venueTypes.filter((v) => v.categoryId === filters.category)
+    : MAIN_PLACE_TYPES.map((id) => venueTypes.find((v) => v.id === id)).filter((v) => v !== undefined);
+  const chip = (on: boolean) => cn('press inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 text-meta font-extrabold', on ? 'bg-inverse text-inverse-fg' : 'bg-raised shadow-card hover:bg-sunken');
+  const nearOn = near.status === 'on';
 
   return (
     <div className="flex flex-col gap-4">
       <Rail label={t('discovery.places.typeLabel')} gap={8} stagger={false}>
-        {MAIN_PLACE_TYPES.map((id) => meta.venueTypes.find((v) => v.id === id))
-          .filter((v) => v !== undefined)
-          .map((v) => (
-            <Link key={v.id} href={`/${city.slug}/places?type=${v.id}`} className="press inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-raised px-4 text-meta font-extrabold shadow-card hover:bg-sunken">
-              <ApiIcon name={v.icon} size={16} />
-              {typePlural(v.id, locale, v.names[locale])}
-            </Link>
-          ))}
-      </Rail>
-      {query.isPending ? (
-        <div className={GRID} aria-busy="true">
-          <span className="sr-only">{t('a11y.loadingContent')}</span>
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="skeleton aspect-[3/4] !rounded-card" />
-          ))}
-        </div>
-      ) : query.isError && places.length === 0 ? (
-        <ErrorState compact onRetry={() => void query.refetch()} />
-      ) : places.length === 0 ? (
-        <EmptyState compact title={t('explore.noHangouts')} body={t('explore.noHangoutsBody')} />
-      ) : (
-        <ul className={GRID}>
-          {places.map((p) => (
-            <li key={p.id}>
-              <HangoutCard hangout={p} />
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="flex flex-wrap justify-center gap-3">
-        {query.hasNextPage ? (
-          <Button variant="secondary" loading={query.isFetchingNextPage} loadingLabel={t('common.loading')} onClick={() => void query.fetchNextPage()}>
-            {t('discovery.explore.loadMore')}
-          </Button>
+        <button type="button" aria-pressed={nearOn} disabled={near.status === 'locating'} onClick={nearOn ? near.clear : near.request} className={cn(chip(false), nearOn && '!bg-accent !text-on-accent', 'disabled:opacity-60')}>
+          {near.status === 'locating' ? <Loader2 size={16} aria-hidden="true" className="animate-spin" /> : <LocateFixed size={16} aria-hidden="true" />}
+          {t('home.nearMe')}
+        </button>
+        {types.length > 1 ? (
+          <button type="button" aria-pressed={!type} onClick={() => setType(undefined)} className={chip(!type)}>
+            {t('discovery.explore.allTypes')}
+          </button>
         ) : null}
-        <LinkButton href={filtersHref(`/${city.slug}/places`, {})} variant="ghost" trailing={<ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />}>
-          {t('discovery.city.placesCta')}
-        </LinkButton>
-      </div>
+        {types.length > 1
+          ? types.map((v) => (
+              <button key={v.id} type="button" aria-pressed={type === v.id} onClick={() => setType(v.id)} className={chip(type === v.id)}>
+                <ApiIcon name={v.icon} size={16} />
+                {typePlural(v.id, locale, v.names[locale])}
+              </button>
+            ))
+          : null}
+      </Rail>
+      {near.status === 'denied' || near.status === 'unavailable' ? <p className="text-caption text-fg-2">{t('home.nearMeDenied')}</p> : null}
+      <PlaceShowcase
+        query={{ city: city.slug, category: filters.category, type, lat: near.coords?.lat, lng: near.coords?.lng, radiusKm: near.coords && filters.km ? Number(filters.km) : undefined }}
+        initial={!type && !near.coords ? initial : undefined}
+        empty={
+          <EmptyState
+            compact
+            title={t('discovery.explore.noPlaces')}
+            body={t('discovery.explore.noPlacesBody')}
+            action={
+              <Button variant="secondary" onClick={onSeeEvents}>
+                {t('discovery.explore.seeEvents')}
+              </Button>
+            }
+          />
+        }
+      />
+      <LinkButton href={filtersHref(`/${city.slug}/places`, {})} variant="ghost" className="self-center" trailing={<ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />}>
+        {t('discovery.city.placesCta')}
+      </LinkButton>
     </div>
   );
 }
@@ -150,20 +138,21 @@ function CommunitiesTab({ city, filters }: { city: City; filters: DiscoveryFilte
   );
 }
 
-/** Browse everything in the city: events (with filters), places and communities, with the state kept in the URL. */
-export function ExploreScreen({ city, initial }: { city: City; initial: EventsInitial }) {
+/** Browse everything in the city by interest: places (photo first), events and communities, with the state kept in the URL. */
+export function ExploreScreen({ city, initial, places }: { city: City; initial: EventsInitial; places?: ShowcaseInitial & { category?: string } }) {
   const { t, locale } = useI18n();
   const { meta } = useMeta();
   const search = useSearchParams();
   const categoryIds = useMemo(() => meta.categories.map((c) => c.id), [meta.categories]);
   const filters = parseFilters(new URLSearchParams(search.toString()), categoryIds);
   const requested = search.get('tab');
-  const tab: ExploreTab = EXPLORE_TABS.includes(requested as ExploreTab) ? (requested as ExploreTab) : 'events';
-  const go = (next: DiscoveryFilters, nextTab: ExploreTab = tab) => replaceUrl(filtersHref('/explore', next, { tab: nextTab === 'events' ? undefined : nextTab }));
+  const tab: ExploreTab = EXPLORE_TABS.includes(requested as ExploreTab) ? (requested as ExploreTab) : defaultTab(filters);
+  const go = (next: DiscoveryFilters, nextTab: ExploreTab = tab) => replaceUrl(filtersHref('/explore', next, { tab: nextTab === defaultTab(next) ? undefined : nextTab }));
   const events = useEventResults(city.slug, city.timezone, filters, initial);
   const cityName = cityLabel(city, locale);
   const filtered = Object.keys(filters).length > 0;
-  const browsing = Object.keys(filters).every((k) => k === 'category');
+  const options = useCityOptions(city.slug, [filters.category]);
+  const chips = options.categories.map((c) => ({ id: c.id, name: c.names[locale], color: c.color, icon: c.icon }));
   const noMatch = (
     <EmptyState
       art="no-events"
@@ -172,30 +161,34 @@ export function ExploreScreen({ city, initial }: { city: City; initial: EventsIn
       action={
         <div className="flex flex-wrap justify-center gap-2">
           {filtered ? (
-            <Button variant="secondary" onClick={() => go({})}>
+            <Button variant="secondary" onClick={() => go({}, 'events')}>
               {t('discovery.filters.clearAll')}
             </Button>
           ) : null}
-          <Button onClick={() => go(filters, 'places')}>{t('discovery.city.placesCta')}</Button>
+          <Button onClick={() => go({ category: filters.category }, 'places')}>{t('discovery.city.placesCta')}</Button>
         </div>
       }
     />
   );
 
   return (
-    <div className="flex flex-col gap-5">
-      <header className="flex flex-col gap-3">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <h1 className="text-headline md:text-display">{t('discovery.explore.title')}</h1>
-            <p className="mt-1 hidden text-body text-fg-2 sm:block">{t('discovery.explore.subtitle', { city: cityName })}</p>
-          </div>
+    <div className="flex flex-col gap-4 md:gap-5">
+      <header className="flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-headline md:text-display">{t('discovery.explore.title')}</h1>
+          <p className="mt-1 hidden text-body text-fg-2 sm:block">{t('discovery.explore.subtitle', { city: cityName })}</p>
+        </div>
+        <Link href={filtersHref('/map', filters)} aria-label={t('discovery.explore.openMap')} className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-inverse text-inverse-fg sm:hidden">
+          <MapIcon size={20} aria-hidden="true" />
+        </Link>
+        <div className="hidden shrink-0 sm:block">
           <LinkButton href={filtersHref('/map', filters)} variant="inverse" leading={<MapIcon size={18} aria-hidden="true" />}>
             {t('discovery.explore.openMap')}
           </LinkButton>
         </div>
-        <SearchBox />
       </header>
+
+      <CategoryTiles items={chips} selected={filters.category} onSelect={(category) => go({ ...filters, category })} />
 
       <Tabs
         label={t('discovery.explore.tabsLabel')}
@@ -203,22 +196,25 @@ export function ExploreScreen({ city, initial }: { city: City; initial: EventsIn
         onChange={(next) => go(filters, next)}
         items={[
           {
+            id: 'places',
+            label: t('discovery.explore.tabPlaces'),
+            panel: (
+              <PlacesTab
+                key={filters.category ?? ''}
+                city={city}
+                filters={filters}
+                initial={places && places.category === filters.category ? places : undefined}
+                onSeeEvents={() => go(filters, 'events')}
+              />
+            ),
+          },
+          {
             id: 'events',
             label: t('discovery.explore.tabEvents'),
             panel: (
               <div className="flex flex-col gap-4">
-                <FilterBar filters={filters} onChange={(next) => go(next)} timezone={city.timezone} currency={city.currency} />
-                <EventResults query={events} empty={browsing ? <PlacesMeanwhile city={city.slug} category={filters.category} fallback={noMatch} /> : noMatch} />
-              </div>
-            ),
-          },
-          {
-            id: 'places',
-            label: t('discovery.explore.tabPlaces'),
-            panel: (
-              <div className="flex flex-col gap-4">
-                <FilterBar filters={filters} onChange={(next) => go(next)} timezone={city.timezone} currency={city.currency} show={{ when: false, category: true, distance: true }} />
-                <PlacesTab city={city} filters={filters} />
+                <FilterBar filters={filters} onChange={(next) => go(next)} citySlug={city.slug} timezone={city.timezone} currency={city.currency} show={{ price: true, distance: true, sort: true }} />
+                <EventResults query={events} empty={noMatch} />
               </div>
             ),
           },

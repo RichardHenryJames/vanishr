@@ -9,8 +9,9 @@ import { SideNav } from './SideNav';
 import { TopBar } from './TopBar';
 
 /**
- * The signed-in-or-not app frame. Phone: header plus five-destination bottom bar. Tablet: icon rail. Desktop: left sidebar. Content
- * is centred at the shared content width and leaves room for the bottom bar. Wrap pages in `<Page>` for the standard gutters.
+ * The signed-in-or-not app frame. Phone: header plus five-destination bottom bar. From 640 px: a slim side rail that opens over the
+ * page on hover. Content is centred at the shared content width and leaves room for the bottom bar. Wrap pages in `<Page>` for the
+ * standard gutters.
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useT();
@@ -20,7 +21,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {t('nav.skip')}
       </a>
       <SideNav />
-      <div className="min-h-dvh sm:ps-[72px] xl:ps-[var(--irl-sidebar)]">
+      <div className="min-h-dvh sm:ps-[72px]">
         <OfflineBanner />
         <TopBar />
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[calc(var(--irl-content-max)+4rem)] px-4 pb-[calc(var(--irl-bottom-nav)+2rem)] pt-4 outline-none sm:pb-16 md:px-6 lg:px-8">

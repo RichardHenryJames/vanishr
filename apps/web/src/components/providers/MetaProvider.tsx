@@ -1,6 +1,6 @@
 'use client';
 
-import type { Category, City, Interest, Lang, MetaResponse, VenueType } from '@irl/shared';
+import { offered, type Category, type City, type Interest, type Lang, type MetaResponse, type VenueType } from '@irl/shared';
 import { useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { useLocale } from '@/i18n/client';
@@ -73,6 +73,13 @@ export function useFeature(name: string): boolean {
 export function useCity(): { city: City; cities: City[]; setCity: (slug: string) => void } {
   const { city, cities, setCity } = useMeta();
   return { city, cities, setCity };
+}
+
+/** Categories and place types this city has something for, plus any selected, so filters never lead to an empty list. */
+export function useCityOptions(citySlug: string, keep: (string | undefined)[] = []) {
+  const { meta } = useMeta();
+  const content = meta.cities.find((c) => c.slug === citySlug)?.content;
+  return { categories: offered(meta.categories, content?.categoryIds, keep), venueTypes: offered(meta.venueTypes, content?.venueTypeIds, keep) };
 }
 
 /** Name of a record that carries `names: { en, hi }`, in the active language. */

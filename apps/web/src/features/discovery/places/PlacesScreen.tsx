@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { HangoutCard } from '@/components/cards/PlaceCards';
 import { DateStrip } from '@/components/motion/DateStrip';
 import { Rail } from '@/components/motion/Rail';
-import { useMeta } from '@/components/providers/MetaProvider';
+import { useCityOptions, useMeta } from '@/components/providers/MetaProvider';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { EmptyState, ErrorState } from '@/components/ui/EmptyState';
@@ -177,7 +177,7 @@ export function PlacesScreen({ city, cityName, initial }: { city: City; cityName
         <p className="mt-1 hidden max-w-2xl text-body text-fg-2 sm:block">{t('discovery.places.subtitle')}</p>
       </header>
 
-      <TypeChips query={query} onChange={(types) => update({ types })} />
+      <TypeChips query={query} citySlug={city.slug} onChange={(types) => update({ types })} />
 
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="no-scrollbar -mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
@@ -310,12 +310,12 @@ function PlaceSearch({ initial, onSearch }: { initial: string; onSearch: (q: str
   );
 }
 
-function TypeChips({ query, onChange }: { query: PlacesQuery; onChange: (types: string[]) => void }) {
+function TypeChips({ query, citySlug, onChange }: { query: PlacesQuery; citySlug: string; onChange: (types: string[]) => void }) {
   const { t, locale } = useI18n();
-  const { meta } = useMeta();
+  const { venueTypes } = useCityOptions(citySlug, query.types);
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(false);
-  const byId = new Map(meta.venueTypes.map((v) => [v.id, v]));
+  const byId = new Map(venueTypes.map((v) => [v.id, v]));
   const main = MAIN_PLACE_TYPES.map((id) => byId.get(id)).filter((v): v is VenueType => v !== undefined);
   const group = groupOfTypes(query.types);
   const single = query.types.length === 1 ? query.types[0]! : null;
@@ -329,17 +329,19 @@ function TypeChips({ query, onChange }: { query: PlacesQuery; onChange: (types: 
         <Chip mode="single" selected={query.types.length === 0} onSelectedChange={() => onChange([])}>
           {t('discovery.places.allTypes')}
         </Chip>
-        {(Object.keys(PLACE_GROUPS) as PlaceGroup[]).map((g) => (
-          <Chip key={g} mode="single" selected={group === g} icon={<ApiIcon name={PLACE_GROUPS[g].icon} size={16} />} onSelectedChange={(on) => onChange(on ? PLACE_GROUPS[g].types : [])}>
-            {PLACE_GROUPS[g].label[locale]}
-          </Chip>
-        ))}
+        {(Object.keys(PLACE_GROUPS) as PlaceGroup[])
+          .filter((g) => group === g || PLACE_GROUPS[g].types.some((id) => byId.has(id)))
+          .map((g) => (
+            <Chip key={g} mode="single" selected={group === g} icon={<ApiIcon name={PLACE_GROUPS[g].icon} size={16} />} onSelectedChange={(on) => onChange(on ? PLACE_GROUPS[g].types : [])}>
+              {PLACE_GROUPS[g].label[locale]}
+            </Chip>
+          ))}
         {chips.map((v) => (
           <Chip key={v.id} mode="single" selected={single === v.id} icon={<ApiIcon name={v.icon} size={16} />} onSelectedChange={(on) => onChange(on ? [v.id] : [])}>
             {label(v)}
           </Chip>
         ))}
-        {meta.venueTypes.length > 0 ? (
+        {venueTypes.length > 0 ? (
           <Chip
             selected={false}
             icon={<Plus size={16} aria-hidden="true" />}
@@ -355,7 +357,7 @@ function TypeChips({ query, onChange }: { query: PlacesQuery; onChange: (types: 
       {opened ? (
         <Sheet open={open} onClose={() => setOpen(false)} title={t('discovery.places.chooseType')} snapPoints={[0.7, 0.92]} initialSnap={0}>
           <ul className="stagger grid grid-cols-2 gap-2 pb-2">
-            {meta.venueTypes.map((v) => (
+            {venueTypes.map((v) => (
               <li key={v.id}>
                 <button
                   type="button"

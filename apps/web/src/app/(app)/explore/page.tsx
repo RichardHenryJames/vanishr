@@ -6,6 +6,7 @@ import { ExploreScreen } from '@/features/discovery/explore/ExploreScreen';
 import { parseFilters, toEventQuery } from '@/features/discovery/filters';
 import { searchHref } from '@/features/discovery/search/suggest';
 import { EVENTS_PAGE_SIZE, eventsKey } from '@/features/discovery/shared/eventsKey';
+import { MORE_PAGE, PHOTO_PAGE } from '@/features/discovery/shared/showcaseSizes';
 import { getI18n } from '@/i18n/server';
 import { load, serverApi } from '@/lib/api/server';
 import { getCity, getMeta } from '@/lib/city';
@@ -30,11 +31,21 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
 
   const filters = parseFilters(query, meta.categories.map((c) => c.id));
   const api = serverApi({ token: session?.accessToken, lang: locale, revalidate: 60 });
-  const events = await load(() => api.events.list(toEventQuery(filters, { city: city.slug, timezone: city.timezone, limit: EVENTS_PAGE_SIZE })));
+  const place = { city: city.slug, category: filters.category, sort: 'popular' as const };
+  const [events, photos, more] = await Promise.all([
+    load(() => api.events.list(toEventQuery(filters, { city: city.slug, timezone: city.timezone, limit: EVENTS_PAGE_SIZE }))),
+    load(() => api.hangouts.list({ ...place, photo: true, limit: PHOTO_PAGE })),
+    load(() => api.hangouts.list({ ...place, limit: MORE_PAGE })),
+  ]);
 
   return (
     <Suspense fallback={<Loading />}>
-      <ExploreScreen key={city.slug} city={city} initial={{ key: eventsKey(city.slug, filters), page: events.ok ? events.data : null }} />
+      <ExploreScreen
+        key={city.slug}
+        city={city}
+        initial={{ key: eventsKey(city.slug, filters), page: events.ok ? events.data : null }}
+        places={{ category: filters.category, photos: photos.ok ? photos.data : null, more: more.ok ? more.data : null }}
+      />
     </Suspense>
   );
 }

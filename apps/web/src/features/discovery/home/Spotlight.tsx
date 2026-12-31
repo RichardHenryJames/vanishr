@@ -20,7 +20,7 @@ import { cn } from '@/lib/cn';
 import { todayKey } from '@/lib/dates';
 import { routes } from '@/lib/routes';
 
-const glassPill = 'inline-flex items-center gap-1 rounded-full bg-scrim/60 px-2.5 py-1 text-caption font-extrabold text-on-dark backdrop-blur-md';
+const glassPill = 'inline-flex min-w-0 max-w-full items-center gap-1 rounded-full bg-scrim/60 px-2.5 py-1 text-caption font-extrabold text-on-dark backdrop-blur-md';
 const planButton = 'press inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-4 text-meta font-extrabold text-on-accent shadow-raised hover:bg-accent-press';
 
 interface ShellProps {
@@ -73,8 +73,8 @@ export function EventPhotoCard({ event, sizes, priority, large = false }: { even
       chip={
         <>
           <span className={cn(glassPill, 'spot-chip')}>
-            <ApiIcon name={event.category.icon} size={12} />
-            {event.category.name}
+            <ApiIcon name={event.category.icon} size={12} className="shrink-0" />
+            <span className="truncate">{event.category.name}</span>
           </span>
           {large && event.confidence === 'suggestion' ? (
             <span className="spot-idea">
@@ -154,8 +154,8 @@ export function PlacePhotoCard({ place, sizes, priority, large = false }: { plac
       fallback={<PlaceArt seed={place.id} icon={info.icon} color={info.color} venueType={place.venueType} className="absolute inset-0" />}
       chip={
         <span className={cn(glassPill, 'spot-chip')}>
-          <ApiIcon name={info.icon} size={12} />
-          {info.name}
+          <ApiIcon name={info.icon} size={12} className="shrink-0" />
+          <span className="truncate">{info.name}</span>
         </span>
       }
       action={large ? null : goingButton}

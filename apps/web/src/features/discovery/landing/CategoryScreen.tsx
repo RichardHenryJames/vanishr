@@ -4,7 +4,7 @@ import type { City, HangoutCard as HangoutData } from '@irl/shared';
 import Link from 'next/link';
 import { HangoutCard } from '@/components/cards/PlaceCards';
 import { Rail } from '@/components/motion/Rail';
-import { useMeta } from '@/components/providers/MetaProvider';
+import { useCityOptions, useMeta } from '@/components/providers/MetaProvider';
 import { LinkButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ApiIcon } from '@/components/ui/Icon';
@@ -30,6 +30,7 @@ interface CategoryScreenProps {
 export function CategoryScreen({ city, categoryId, initial, places, breadcrumbs }: CategoryScreenProps) {
   const { t, locale } = useI18n();
   const { meta } = useMeta();
+  const options = useCityOptions(city.slug);
   const filters: DiscoveryFilters = { category: categoryId };
   const events = useEventResults(city.slug, city.timezone, filters, initial);
   const category = meta.categories.find((c) => c.id === categoryId);
@@ -78,7 +79,7 @@ export function CategoryScreen({ city, categoryId, initial, places, breadcrumbs 
       <section>
         <SectionHeader title={t('discovery.category.more', { city: cityName })} />
         <ul className="stagger flex flex-wrap gap-2">
-          {meta.categories
+          {options.categories
             .filter((c) => c.id !== categoryId)
             .map((c) => (
               <li key={c.id}>

@@ -8,7 +8,7 @@ import { useMemo, type ReactNode } from 'react';
 import { EventCard } from '@/components/cards/EventCard';
 import { VenueCard } from '@/components/cards/PlaceCards';
 import { CommunityCard, UserRow } from '@/components/cards/SocialCards';
-import { useLocalName, useMeta } from '@/components/providers/MetaProvider';
+import { useCityOptions, useLocalName, useMeta } from '@/components/providers/MetaProvider';
 import { StatusBadge } from '@/components/ui/Badge';
 import { LinkButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -79,7 +79,7 @@ export function SearchScreen({ city, query, results }: { city: City; query: stri
 
 function SearchStart({ cityName, citySlug }: { cityName: string; citySlug: string }) {
   const { t, locale } = useI18n();
-  const { meta } = useMeta();
+  const { categories, venueTypes } = useCityOptions(citySlug);
   const localName = useLocalName();
   const recent = useRecentSearches();
   const examples = locale === 'hi' ? TRY_HI : TRY_EN;
@@ -129,11 +129,11 @@ function SearchStart({ cityName, citySlug }: { cityName: string; citySlug: strin
         </ul>
       </section>
 
-      {meta.categories.length > 0 ? (
+      {categories.length > 0 ? (
         <section>
           <SectionHeader title={t('discovery.city.categories')} />
           <ul className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {meta.categories.map((c) => (
+            {categories.map((c) => (
               <li key={c.id}>
                 <Link href={`/${citySlug}/events/c/${c.id}`} className="press flex min-h-20 flex-col justify-between gap-2 rounded-card bg-raised p-3 shadow-card hover:bg-sunken">
                   <span className="flex h-9 w-9 items-center justify-center rounded-full" style={{ backgroundColor: `color-mix(in oklab, ${c.color} 22%, transparent)` }}>
@@ -147,11 +147,11 @@ function SearchStart({ cityName, citySlug }: { cityName: string; citySlug: strin
         </section>
       ) : null}
 
-      {meta.venueTypes.length > 0 ? (
+      {venueTypes.length > 0 ? (
         <section>
           <SectionHeader title={t('discovery.explore.popularTypes')} subtitle={cityName} />
           <ul className="flex flex-wrap gap-2">
-            {MAIN_PLACE_TYPES.map((id) => meta.venueTypes.find((v) => v.id === id))
+            {MAIN_PLACE_TYPES.map((id) => venueTypes.find((v) => v.id === id))
               .filter((v) => v !== undefined)
               .map((v) => (
                 <li key={v.id}>
@@ -187,7 +187,7 @@ function EventsTab({ query, results, filters, onFilters, city }: Pick<ResultsPro
   const list = useEventResults(city.slug, city.timezone, { ...filters, q: query });
   return (
     <div className="flex flex-col gap-4">
-      <FilterBar filters={filters} onChange={onFilters} timezone={city.timezone} currency={city.currency} />
+      <FilterBar filters={filters} onChange={onFilters} citySlug={city.slug} timezone={city.timezone} currency={city.currency} />
       <EventResults
         query={list}
         empty={

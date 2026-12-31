@@ -4,7 +4,7 @@ import type { CommunitySummary, Page } from '@irl/shared';
 import { Plus, Search } from 'lucide-react';
 import { useId, useState } from 'react';
 import { CommunityCard } from '@/components/cards/SocialCards';
-import { cityDisplayName, useLocalName, useMeta } from '@/components/providers/MetaProvider';
+import { cityDisplayName, useCityOptions, useLocalName, useMeta } from '@/components/providers/MetaProvider';
 import { useSession } from '@/components/providers/SessionProvider';
 import { Badge } from '@/components/ui/Badge';
 import { LinkButton } from '@/components/ui/Button';
@@ -22,12 +22,13 @@ import { CardsSkeleton, LoadMore } from '../ui/Layout';
 
 export function CommunitiesView({ initial, mine, citySlug }: { initial: Page<CommunitySummary> | null; mine: CommunitySummary[] | null; citySlug: string }) {
   const { t, locale } = useI18n();
-  const { meta, city } = useMeta();
+  const { city } = useMeta();
   const { status } = useSession();
   const localName = useLocalName();
   const searchId = useId();
   const [value, setValue] = useState('');
   const [category, setCategory] = useState<string | null>(null);
+  const { categories } = useCityOptions(citySlug, [category ?? undefined]);
   const q = useDebounced(value.trim());
   const filtered = q !== '' || category !== null;
   const list = usePaged({
@@ -81,7 +82,7 @@ export function CommunitiesView({ initial, mine, citySlug }: { initial: Page<Com
           <Chip mode="single" selected={category === null} onSelectedChange={() => setCategory(null)} className="shrink-0">
             {t('social.communities.all')}
           </Chip>
-          {meta.categories.map((c) => (
+          {categories.map((c) => (
             <Chip key={c.id} mode="single" selected={category === c.id} onSelectedChange={(on) => setCategory(on ? c.id : null)} icon={<ApiIcon name={c.icon} size={16} />} className="shrink-0">
               {localName(c.names)}
             </Chip>

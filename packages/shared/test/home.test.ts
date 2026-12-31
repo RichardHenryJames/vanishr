@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { composeHome, momentOf, type EventCard, type HangoutCard, type HomeSection, type ImageRef } from '../src/index';
+import { composeHome, momentOf, offered, type EventCard, type HangoutCard, type HomeSection, type ImageRef } from '../src/index';
 
 const photo = (representative = false) => ({ representative }) as ImageRef;
 const event = (id: string, cover: ImageRef | null, extra: Partial<EventCard> = {}) => ({ id, cover, startsAt: null, venue: null, ...extra }) as EventCard;
@@ -32,6 +32,12 @@ test('sections with real photos become photo rails and the rest become tabs', ()
   assert.deepEqual(home.blocks.map((b) => [b.type, b.id]), [['photos', 'popular'], ['tabs', 'tabs']]);
   const tabs = home.blocks[1];
   assert.deepEqual(tabs?.type === 'tabs' ? tabs.tabs.map((t) => [t.id, t.places.length]) : [], [['cafes', 4], ['bars', 4]]);
+});
+
+test('a city offers only what it has, keeping the selection', () => {
+  const items = [{ id: 'comedy' }, { id: 'food-cafes' }, { id: 'nightlife' }];
+  assert.deepEqual(offered(items, ['food-cafes'], ['nightlife']).map((i) => i.id), ['food-cafes', 'nightlife']);
+  assert.equal(offered(items, undefined).length, 3, 'unknown content hides nothing');
 });
 
 test('the heading follows the time of day in the city', () => {
