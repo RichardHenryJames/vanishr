@@ -3,7 +3,7 @@ import type { Lang } from '@irl/shared';
 import type { Metadata } from 'next';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { cache } from 'react';
+import { cache, type ReactNode } from 'react';
 import { getI18n } from '@/i18n/server';
 import { LegalScreen } from './LegalScreen';
 import { parseMarkdown, plainText, type Block } from './markdown';
@@ -32,7 +32,11 @@ export async function legalMetadata(slug: LegalSlug): Promise<Metadata> {
   };
 }
 
-export async function LegalPage({ slug }: { slug: LegalSlug }) {
+export async function LegalPage({ slug, children }: { slug: LegalSlug; children?: ReactNode }) {
   const { locale } = await getI18n();
-  return <LegalScreen slug={slug} blocks={await loadLegal(slug, locale)} />;
+  return (
+    <LegalScreen slug={slug} blocks={await loadLegal(slug, locale)}>
+      {children}
+    </LegalScreen>
+  );
 }

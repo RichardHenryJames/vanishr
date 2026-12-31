@@ -3,7 +3,7 @@ import { ErrorState } from '@/components/ui/EmptyState';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { RetryButton } from '@/components/ui/RetryButton';
 import { requirePageCity } from '@/features/discovery/city';
-import { cityIntro } from '@/features/discovery/content/landing';
+import { fallbackCityIntro } from '@/features/discovery/content/landing';
 import { cityLabel } from '@/features/discovery/content/names';
 import { HomeScreen } from '@/features/discovery/home/HomeScreen';
 import { itemListLd } from '@/features/discovery/seo';
@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const [{ city }, { t, locale }] = await Promise.all([requirePageCity(slug), getI18n()]);
   const name = cityLabel(city, locale);
   const title = t('discovery.city.heading', { city: name });
-  const description = cityIntro(city.slug, locale, name);
   const live = city.status === 'live';
   const feed = live ? await feedFor(city.slug) : null;
+  const description = (feed?.ok && feed.data.city.intro) || fallbackCityIntro(locale, name);
   // A city with nothing to show yet is a thin page.
   const thin = !live || (feed?.ok === true && feed.data.sections.every((s) => s.kind === 'categories' || s.items.length === 0));
   return {
@@ -66,7 +66,7 @@ export default async function CityPage({ params }: { params: Params }) {
         ]}
       />
       <CityRoute slug={city.slug} pathFor="/{city}" />
-      <HomeScreen key={city.slug} initial={feed.data} variant="city" rotation={freshVariant()} intro={cityIntro(city.slug, locale, name)} />
+      <HomeScreen key={city.slug} initial={feed.data} variant="city" rotation={freshVariant()} intro={feed.data.city.intro || fallbackCityIntro(locale, name)} />
     </>
   );
 }

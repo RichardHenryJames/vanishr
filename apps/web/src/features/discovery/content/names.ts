@@ -44,6 +44,9 @@ const TYPE_PLURALS: Record<string, Pair> = {
   bookstore: { en: 'Bookstores', hi: 'किताबों की दुकानें' },
   coworking: { en: 'Coworking spaces', hi: 'को-वर्किंग स्पेस' },
   activity_centre: { en: 'Activity centres', hi: 'गतिविधि केंद्र' },
+  comedy_club: { en: 'Comedy clubs', hi: 'कॉमेडी क्लब' },
+  live_music: { en: 'Live music venues', hi: 'लाइव म्यूज़िक के अड्डे' },
+  campus: { en: 'College campuses', hi: 'कॉलेज कैंपस' },
 };
 
 /** Sets of types the home feed links to (`type=park,garden,…`). */

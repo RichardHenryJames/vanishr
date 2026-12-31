@@ -364,5 +364,8 @@ export const discoveryHi: typeof discoveryEn = {
     related: 'IRL Around से और',
     back: 'होम पर लौटें',
     agree: 'आगे बढ़कर आप हमारी {terms} और {privacy} मानते हैं।',
+    photoList: 'हर फ़ोटो और किसने खींची',
+    photoSource: 'असली फ़ोटो',
+    morePhotos: 'और फ़ोटो देखें',
   },
 };

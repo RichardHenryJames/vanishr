@@ -363,5 +363,8 @@ export const discoveryEn = {
     related: 'More from IRL Around',
     back: 'Back to Home',
     agree: 'By continuing you agree to our {terms} and {privacy}.',
+    photoList: 'Every photo and who took it',
+    photoSource: 'Original',
+    morePhotos: 'More photos',
   },
 };

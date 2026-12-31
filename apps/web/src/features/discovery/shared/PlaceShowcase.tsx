@@ -1,6 +1,6 @@
 'use client';
 
-import { hasRealPhoto, type HangoutCard, type Page } from '@irl/shared';
+import { hasRealPhoto, rotated, type HangoutCard, type Page } from '@irl/shared';
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
@@ -30,11 +30,13 @@ const GRID = 'grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 xl:grid-cols-4';
 
 /**
  * Places as a gallery: the ones with a real photo of their own as large cards (with "load more"), then the other popular ones as
- * compact rows, so a category never looks empty and no card pretends to show a place it does not.
+ * compact rows, so a category never looks empty and no card pretends to show a place it does not. `visit` (0-15) changes
+ * which popular places lead, so the page does not open the same way every time; distance order is never changed.
  */
-export function PlaceShowcase({ query, initial, empty }: { query: ShowcaseQuery; initial?: ShowcaseInitial; empty: ReactNode }) {
+export function PlaceShowcase({ query, initial, empty, visit = 0 }: { query: ShowcaseQuery; initial?: ShowcaseInitial; empty: ReactNode; visit?: number }) {
   const { t } = useI18n();
   const sort = query.lat !== undefined ? ('distance' as const) : ('popular' as const);
+  const lead = sort === 'popular' ? visit : 0;
   const key = [query.city, query.category ?? '', query.type ?? '', query.lat, query.lng, query.radiusKm];
   const photos = useInfiniteQuery({
     queryKey: ['showcase-photos', ...key],
@@ -53,8 +55,10 @@ export function PlaceShowcase({ query, initial, empty }: { query: ShowcaseQuery;
     staleTime: 60_000,
   });
 
-  const pictured = [...new Map((photos.data?.pages.flatMap((p) => p.items) ?? []).filter((p) => hasRealPhoto(p.cover)).map((p) => [p.id, p])).values()];
-  const rest = (more.data?.items ?? []).filter((p) => !hasRealPhoto(p.cover)).slice(0, 12);
+  // Only the first page starts elsewhere, so "load more" keeps working through the rest.
+  const gallery = photos.data?.pages.flatMap((p, i) => (i === 0 ? rotated(p.items, lead) : p.items)) ?? [];
+  const pictured = [...new Map(gallery.filter((p) => hasRealPhoto(p.cover)).map((p) => [p.id, p])).values()];
+  const rest = rotated((more.data?.items ?? []).filter((p) => !hasRealPhoto(p.cover)), lead).slice(0, 12);
 
   if ((photos.isPending && pictured.length === 0) || (more.isPending && rest.length === 0)) {
     return (

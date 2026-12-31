@@ -40,7 +40,7 @@ const chip = 'press inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespac
 const PHOTO_ITEM = 'aspect-[3/4] w-[62%] max-w-[240px] sm:w-[230px]';
 
 /** One composed block: a rail of photo cards, tabbed or plain place lists, or a server section with its own card. */
-function BlockView({ block }: { block: HomeBlock }) {
+function BlockView({ block, timezone }: { block: HomeBlock; timezone: string }) {
   const { t } = useI18n();
   switch (block.type) {
     case 'ideas':
@@ -65,7 +65,7 @@ function BlockView({ block }: { block: HomeBlock }) {
         </section>
       );
     case 'section':
-      return <SectionView section={block.section} />;
+      return <SectionView section={block.section} timezone={timezone} />;
   }
 }
 
@@ -238,7 +238,7 @@ export function HomeScreen({ initial, variant, intro, rotation }: HomeScreenProp
           ) : null}
 
           {home.blocks.map((block) => (
-            <BlockView key={block.id} block={block} />
+            <BlockView key={block.id} block={block} timezone={city.timezone} />
           ))}
 
           {auth === 'anonymous' ? (

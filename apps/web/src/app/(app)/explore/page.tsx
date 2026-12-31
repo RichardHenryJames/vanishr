@@ -10,6 +10,7 @@ import { MORE_PAGE, PHOTO_PAGE } from '@/features/discovery/shared/showcaseSizes
 import { getI18n } from '@/i18n/server';
 import { load, serverApi } from '@/lib/api/server';
 import { getCity, getMeta } from '@/lib/city';
+import { freshVariant } from '@/lib/fresh';
 import { param, type SearchParams } from '@/lib/params';
 import { getSession } from '@/lib/session/server';
 import Loading from './loading';
@@ -43,6 +44,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
       <ExploreScreen
         key={city.slug}
         city={city}
+        visit={freshVariant()}
         initial={{ key: eventsKey(city.slug, filters), page: events.ok ? events.data : null }}
         places={{ category: filters.category, photos: photos.ok ? photos.data : null, more: more.ok ? more.data : null }}
       />

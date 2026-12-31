@@ -12,4 +12,4 @@ IRL Around is built on open data and on photos that people have shared for every
 ## Photos
 
 * Photos belong to their authors and are used under the licence shown for each one, mostly from [Wikimedia Commons](https://commons.wikimedia.org) under Creative Commons licences.
-* Open a place or event and press the **i** on its photo to see who took it.
+* Every photo is listed below with its author and licence; on a place or event you can also press the **i** on its photo.

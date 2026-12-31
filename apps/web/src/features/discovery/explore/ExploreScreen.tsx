@@ -32,7 +32,7 @@ const GRID = 'stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3';
 /** Places unless the address asks for something dated. */
 export const defaultTab = (filters: DiscoveryFilters): ExploreTab => (filters.when || filters.from || filters.to || filters.price ? 'events' : 'places');
 
-function PlacesTab({ city, filters, initial, onSeeEvents }: { city: City; filters: DiscoveryFilters; initial?: ShowcaseInitial; onSeeEvents: () => void }) {
+function PlacesTab({ city, filters, initial, visit, onSeeEvents }: { city: City; filters: DiscoveryFilters; initial?: ShowcaseInitial; visit?: number; onSeeEvents: () => void }) {
   const { t, locale } = useI18n();
   const { venueTypes } = useCityOptions(city.slug);
   const near = useNearMe();
@@ -68,6 +68,7 @@ function PlacesTab({ city, filters, initial, onSeeEvents }: { city: City; filter
       <PlaceShowcase
         query={{ city: city.slug, category: filters.category, type, lat: near.coords?.lat, lng: near.coords?.lng, radiusKm: near.coords && filters.km ? Number(filters.km) : undefined }}
         initial={!type && !near.coords ? initial : undefined}
+        visit={visit}
         empty={
           <EmptyState
             compact
@@ -139,7 +140,7 @@ function CommunitiesTab({ city, filters }: { city: City; filters: DiscoveryFilte
 }
 
 /** Browse everything in the city by interest: places (photo first), events and communities, with the state kept in the URL. */
-export function ExploreScreen({ city, initial, places }: { city: City; initial: EventsInitial; places?: ShowcaseInitial & { category?: string } }) {
+export function ExploreScreen({ city, initial, places, visit }: { city: City; initial: EventsInitial; places?: ShowcaseInitial & { category?: string }; visit?: number }) {
   const { t, locale } = useI18n();
   const { meta } = useMeta();
   const search = useSearchParams();
@@ -204,6 +205,7 @@ export function ExploreScreen({ city, initial, places }: { city: City; initial: 
                 city={city}
                 filters={filters}
                 initial={places && places.category === filters.category ? places : undefined}
+                visit={visit}
                 onSeeEvents={() => go(filters, 'events')}
               />
             ),

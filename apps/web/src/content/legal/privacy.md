@@ -1,6 +1,6 @@
 # Privacy Policy: IRL Around
 
-*Effective date: to be set at launch. Draft of 28 December 2026.*
+*Effective date: to be set at launch. Draft of 1 January 2027.*
 
 IRL Around ("IRL", "we") is operated by **AiEdu Services**. It helps adults discover events and places in their city and make plans with other people.
 This policy covers the IRL Around mobile app, website and the service behind them.
@@ -31,7 +31,7 @@ Questions, requests and complaints: **richardhenryjames64@gmail.com**.
 | Reports you file | When you report | Safety and moderation |
 | Device push token | If you allow notifications | To send notifications you have chosen |
 | Search history (signed in) | When you search | To suggest recent searches. You can clear it |
-| Usage events with a random install identifier | While you use IRL | To understand which features work. No IP address is stored with them. You can turn this off and reset the identifier |
+| Usage events with a random install identifier, including the campaign name in the link and the website you came from | While you use IRL | To understand which features work and how people find us. No IP address or full web address is stored with them. You can turn this off and reset the identifier |
 | Location | Only when you tap "Near me" or open a nearby feature | Sent with that request to sort results by distance, then discarded |
 
 We also process technical data needed to run a secure service (for example, your IP address for rate limiting, held briefly in memory and not written to our database).

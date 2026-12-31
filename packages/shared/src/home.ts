@@ -33,6 +33,12 @@ export interface HomeLayout {
 /** A photo of this very place or event. Stand-ins ("representative") do not count, so they never get a big card. */
 export const hasRealPhoto = (image: ImageRef | null | undefined): boolean => !!image && !image.representative;
 
+/** The same items starting elsewhere, so a popular list does not open the same way on every visit (`visit` is 0-15). */
+export function rotated<T>(items: T[], visit: number): T[] {
+  const at = items.length < 2 ? 0 : (visit * 7) % items.length;
+  return at ? [...items.slice(at), ...items.slice(0, at)] : items;
+}
+
 const SPOTLIGHT = 5;
 const SOON = 4;
 const TAB_ROWS = 4;

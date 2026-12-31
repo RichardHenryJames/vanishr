@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { composeHome, momentOf, offered, type EventCard, type HangoutCard, type HomeSection, type ImageRef } from '../src/index';
+import { composeHome, momentOf, offered, rotated, type EventCard, type HangoutCard, type HomeSection, type ImageRef } from '../src/index';
 
 const photo = (representative = false) => ({ representative }) as ImageRef;
 const event = (id: string, cover: ImageRef | null, extra: Partial<EventCard> = {}) => ({ id, cover, startsAt: null, venue: null, ...extra }) as EventCard;
@@ -38,6 +38,13 @@ test('a city offers only what it has, keeping the selection', () => {
   const items = [{ id: 'comedy' }, { id: 'food-cafes' }, { id: 'nightlife' }];
   assert.deepEqual(offered(items, ['food-cafes'], ['nightlife']).map((i) => i.id), ['food-cafes', 'nightlife']);
   assert.equal(offered(items, undefined).length, 3, 'unknown content hides nothing');
+});
+
+test('each visit starts a popular list at a different place', () => {
+  const list = Array.from({ length: 24 }, (_, i) => i);
+  assert.equal(new Set(Array.from({ length: 16 }, (_, visit) => rotated(list, visit)[0])).size, 16);
+  assert.deepEqual(rotated(list, 3).sort((a, b) => a - b), list, 'nothing is lost');
+  assert.deepEqual(rotated(['only'], 5), ['only']);
 });
 
 test('the heading follows the time of day in the city', () => {

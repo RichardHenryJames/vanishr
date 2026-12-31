@@ -1,43 +1,8 @@
 import type { Lang } from '@irl/shared';
 
-/** Hand-written copy for city and category landing pages. Each page says something of its own; nothing is generated filler. */
+/** Hand-written copy for category landing pages. Each page says something of its own; nothing is generated filler. */
 
 type Pair = Record<Lang, string>;
-
-const CITY_INTRO: Record<string, Pair> = {
-  blr: {
-    en: 'Bengaluru plans start late and run long: filter coffee in Basavanagudi, a gig in Indiranagar, a sunrise walk in Cubbon Park. See what is on and who is going.',
-    hi: 'बेंगलुरु में प्लान देर से शुरू होते हैं और देर तक चलते हैं: बसवनगुड़ी की फ़िल्टर कॉफ़ी, इंदिरानगर का कोई गिग, कब्बन पार्क में सुबह की सैर। देखिए क्या चल रहा है और कौन जा रहा है।',
-  },
-  bom: {
-    en: 'Mumbai runs on local trains and last-minute plans. Catch the breeze on Marine Drive, a play at Prithvi or a comedy set in Bandra, then bring your people.',
-    hi: 'मुंबई लोकल ट्रेन और आख़िरी वक़्त के प्लान पर चलती है। मरीन ड्राइव की हवा, पृथ्वी का नाटक या बांद्रा का कॉमेडी शो चुनिए, फिर अपने लोगों को साथ ले चलिए।',
-  },
-  del: {
-    en: 'From Old Delhi food walks to Gurugram taprooms and Noida markets, the NCR has room for every kind of weekend. Pick a side of town and go.',
-    hi: 'पुरानी दिल्ली की खाने-पीने वाली गलियों से गुरुग्राम के टैपरूम और नोएडा के बाज़ारों तक, NCR में हर तरह के वीकेंड की जगह है। अपना इलाक़ा चुनिए और निकल पड़िए।',
-  },
-  hyd: {
-    en: 'Irani chai by the Charminar, lake evenings at Hussain Sagar and late nights in Jubilee Hills: Hyderabad makes plans easy. See what friends are up to.',
-    hi: 'चारमीनार के पास ईरानी चाय, हुसैन सागर की शामें और जुबली हिल्स की रातें: हैदराबाद में प्लान बनाना आसान है। देखिए आपके दोस्त क्या कर रहे हैं।',
-  },
-  pnq: {
-    en: 'Pune balances college energy with slow hill mornings. Trek before breakfast, wander Camp in the evening and catch a gig in Koregaon Park.',
-    hi: 'पुणे में कॉलेज की रौनक भी है और पहाड़ियों की सुकून भरी सुबहें भी। नाश्ते से पहले ट्रेक, शाम को कैंप की सैर और कोरेगाँव पार्क का कोई गिग।',
-  },
-  maa: {
-    en: 'Marina mornings, sabha evenings and filter coffee in Mylapore: Chennai keeps a rhythm of its own. Find your next plan by the sea.',
-    hi: 'मरीना की सुबहें, सभाओं की शामें और मायलापुर की फ़िल्टर कॉफ़ी: चेन्नई की अपनी लय है। समंदर किनारे अपना अगला प्लान ढूँढ़िए।',
-  },
-  ccu: {
-    en: 'Adda is a Kolkata sport. Find the cafes, bookshops, galleries and river walks where good conversations start, then turn them into plans.',
-    hi: 'अड्डा कोलकाता का पसंदीदा शौक़ है। वे कैफ़े, किताबों की दुकानें, गैलरी और नदी किनारे की सैर ढूँढ़िए जहाँ अच्छी बातें शुरू होती हैं, और उन्हें प्लान बनाइए।',
-  },
-  amd: {
-    en: 'Riverfront strolls on the Sabarmati, heritage walks through the old pols and late-night food streets: Ahmedabad does evenings well. See where people are heading.',
-    hi: 'साबरमती रिवरफ़्रंट की सैर, पुराने पोलों की हेरिटेज वॉक और देर रात की खाऊ गलियाँ: अहमदाबाद की शामें ख़ास होती हैं। देखिए लोग कहाँ जा रहे हैं।',
-  },
-};
 
 const CATEGORY_COPY: Record<string, { title: Pair; intro: Pair }> = {
   'music-concerts': {
@@ -92,11 +57,9 @@ const CATEGORY_COPY: Record<string, { title: Pair; intro: Pair }> = {
 
 const fill = (text: string, city: string) => text.replaceAll('{city}', city);
 
-export function cityIntro(slug: string, locale: Lang, city: string): string {
-  return (
-    CITY_INTRO[slug]?.[locale] ??
-    fill(locale === 'hi' ? '{city} के इवेंट, घूमने की जगहें और वहाँ जाने वाले लोग, सब एक जगह।' : 'Events, hangouts and the people going to them in {city}.', city)
-  );
+/** For a city with no introduction of its own (the hand-written ones are in the database, `City.intro`). */
+export function fallbackCityIntro(locale: Lang, city: string): string {
+  return fill(locale === 'hi' ? '{city} के इवेंट, घूमने की जगहें और वहाँ जाने वाले लोग, सब एक जगह।' : 'Events, hangouts and the people going to them in {city}.', city);
 }
 
 export function categoryTitle(id: string, locale: Lang, fallback: string): string {

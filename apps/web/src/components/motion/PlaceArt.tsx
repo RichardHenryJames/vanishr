@@ -43,8 +43,8 @@ export function PlaceArt({ seed, icon, venueType, color, ratio, label, noIcon, c
   // Where the two washes of light sit, so neighbouring cards do not look like copies of each other.
   const [lightX, lightY, shadeX, shadeY] = [rand() * 45, rand() * 35, 55 + rand() * 45, 65 + rand() * 35].map(Math.round);
   const ids = brandAssets.venueArt as string[];
-  // The brand kit has one card per venue type (and `other`); only places without a type fall back to the generated card.
-  const artId = venueType ? (ids.includes(venueType) ? venueType : ids.includes('other') ? 'other' : null) : null;
+  // Types with their own brand card use it; newer ones get the generated card with their icon.
+  const artId = venueType && ids.includes(venueType) ? venueType : null;
   const fg = artId ? 'var(--irl-text-on-dark)' : darkText ? 'var(--irl-text-on-accent)' : 'var(--irl-text-on-dark)';
   // Small per-place variation, so neighbouring cafes do not look like copies of each other.
   const variation = { filter: `hue-rotate(${(h % 9) * 7 - 28}deg)`, transform: h & 16 ? 'scaleX(-1)' : undefined };

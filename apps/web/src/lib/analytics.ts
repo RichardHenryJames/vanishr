@@ -1,4 +1,4 @@
-import type { AnalyticsEventInput, AnalyticsEventName } from '@irl/shared';
+import { campaignFields, hasCampaign, type AnalyticsBatch, type AnalyticsEventInput, type AnalyticsEventName } from '@irl/shared';
 import { COOKIE } from '@/lib/cookies';
 import { getRuntimeConfig } from '@/lib/config';
 
@@ -10,6 +10,7 @@ export type Consent = 'granted' | 'denied';
 
 const CONSENT_KEY = 'irl_analytics_consent';
 const ANON_KEY = 'irl_anon_id';
+const CAMPAIGN_KEY = 'irl_campaign';
 const MAX_BATCH = 20;
 const MAX_QUEUE = 100;
 const FLUSH_MS = 5000;
@@ -74,6 +75,26 @@ function citySlug(): string | null {
   return hit ? decodeURIComponent(hit.slice(COOKIE.city.length + 1)) : null;
 }
 
+type Campaign = Pick<AnalyticsBatch, 'utmSource' | 'utmMedium' | 'utmCampaign' | 'referrerHost'>;
+
+/** How this visit started (the landing link's campaign and the referring site), kept for the tab and sent only with consented events. */
+export function campaign(): Campaign {
+  if (typeof window === 'undefined') return {};
+  try {
+    const landing = campaignFields(window.location.search);
+    const stored = sessionStorage.getItem(CAMPAIGN_KEY);
+    if (stored && !hasCampaign(landing)) return JSON.parse(stored) as Campaign;
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    const found: Campaign = { ...landing, referrerHost: referrer && referrer.host !== window.location.host ? referrer.hostname.toLowerCase() : null };
+    sessionStorage.setItem(CAMPAIGN_KEY, JSON.stringify(found));
+    return found;
+  } catch {
+    return {};
+  }
+}
+// Read on load, before moving around the site drops the landing link's query.
+campaign();
+
 export interface TrackOptions {
   entityType?: AnalyticsEventInput['entityType'];
   entityId?: string | null;
@@ -113,7 +134,7 @@ export async function flush(keepalive = false): Promise<void> {
       method: 'POST',
       keepalive,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ anonId: getAnonId(), platform: 'web', citySlug: citySlug(), events }),
+      body: JSON.stringify({ anonId: getAnonId(), platform: 'web', citySlug: citySlug(), ...campaign(), events }),
     });
   } catch {
     // Analytics must never affect the page. Dropped events are acceptable.

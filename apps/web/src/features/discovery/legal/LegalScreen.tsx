@@ -2,6 +2,7 @@
 
 import { ArrowLeft, LifeBuoy } from 'lucide-react';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { LinkButton } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/client';
 import { cn } from '@/lib/cn';
@@ -9,8 +10,8 @@ import { LEGAL_LINKS, SiteFooter } from '../shared/SiteFooter';
 import { MarkdownView } from './MarkdownView';
 import { plainText, type Block } from './markdown';
 
-/** One trust or legal page: related pages, a table of contents for the long ones and the text itself. */
-export function LegalScreen({ slug, blocks }: { slug: string; blocks: Block[] }) {
+/** One trust or legal page: related pages, a table of contents for the long ones and the text itself (plus any extra content). */
+export function LegalScreen({ slug, blocks, children }: { slug: string; blocks: Block[]; children?: ReactNode }) {
   const { t } = useI18n();
   const sections = blocks.filter((b): b is Extract<Block, { type: 'heading' }> => b.type === 'heading' && b.level === 2);
   return (
@@ -49,6 +50,7 @@ export function LegalScreen({ slug, blocks }: { slug: string; blocks: Block[] })
         ) : null}
         <article className="reveal min-w-0 max-w-3xl">
           <MarkdownView blocks={blocks} />
+          {children}
           <div className="mt-8 flex flex-wrap gap-3">
             <LinkButton href="/" variant="secondary" leading={<ArrowLeft size={16} aria-hidden="true" className="rtl:rotate-180" />}>
               {t('discovery.legal.back')}

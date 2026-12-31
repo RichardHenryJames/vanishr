@@ -27,7 +27,7 @@ function CollectionCard({ collection }: { collection: CollectionRef }) {
 }
 
 /** Server sections that keep their own card: going plans, plans, communities and collections. */
-export function SectionView({ section }: { section: Extract<HomeBlock, { type: 'section' }>['section'] }) {
+export function SectionView({ section, timezone }: { section: Extract<HomeBlock, { type: 'section' }>['section']; timezone: string }) {
   const { t } = useI18n();
   return (
     <section>
@@ -36,7 +36,7 @@ export function SectionView({ section }: { section: Extract<HomeBlock, { type: '
         {section.kind === 'going'
           ? section.items.map((g) => <GoingPlanCard key={`${g.venue.id}-${g.entry.date}`} plan={g} />)
           : section.kind === 'plans'
-            ? section.items.map((p) => <PlanCard key={p.id} plan={p} />)
+            ? section.items.map((p) => <PlanCard key={p.id} plan={p} timezone={timezone} />)
             : section.kind === 'communities'
               ? section.items.map((c) => <CommunityCard key={c.id} community={c} />)
               : section.items.map((c) => <CollectionCard key={c.id} collection={c} />)}
