@@ -188,7 +188,7 @@ export function ExploreScreen({ city, initial }: { city: City; initial: EventsIn
         <div className="flex items-end justify-between gap-4">
           <div>
             <h1 className="text-headline md:text-display">{t('discovery.explore.title')}</h1>
-            <p className="mt-1 text-body text-fg-2">{t('discovery.explore.subtitle', { city: cityName })}</p>
+            <p className="mt-1 hidden text-body text-fg-2 sm:block">{t('discovery.explore.subtitle', { city: cityName })}</p>
           </div>
           <LinkButton href={filtersHref('/map', filters)} variant="inverse" leading={<MapIcon size={18} aria-hidden="true" />}>
             {t('discovery.explore.openMap')}

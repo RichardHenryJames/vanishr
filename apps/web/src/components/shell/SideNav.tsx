@@ -1,6 +1,6 @@
 'use client';
 
-import { MessageCircle, Plus, Settings, ShieldCheck, Store, Users, Vote } from 'lucide-react';
+import { Map as MapIcon, MessageCircle, Plus, Settings, ShieldCheck, Store, Users, Vote, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSession } from '@/components/providers/SessionProvider';
@@ -12,10 +12,20 @@ import { isActiveRoute, NAV } from '@/lib/routes';
 import { useCreateMenu } from './CreateMenu';
 import { UnreadBadge, useUnreadMessages } from './Inbox';
 import { NAV_ITEMS } from './nav-items';
+import { useUnreadNotifications } from './useUnreadNotifications';
+
+interface Destination {
+  href: string;
+  icon: LucideIcon;
+  label: string;
+  badge?: number;
+  badgeLabel?: string;
+  fill?: boolean;
+}
 
 /**
- * Tablet rail (icons only, 640 to 1023 px) and desktop sidebar (icons and labels, 1024 px and up) in one component. The page
- * content is offset by the same widths in AppShell. Create is a lime button that opens the same quick-action sheet as on mobile.
+ * Icon rail from 640 px and a labelled sidebar from 1280 px, so laptops keep their width for content. The page content is offset
+ * by the same widths in AppShell. Create opens the same quick-action sheet as on phones; signing in lives in the header.
  */
 export function SideNav() {
   const { t, tn } = useT();
@@ -23,33 +33,50 @@ export function SideNav() {
   const { status, user } = useSession();
   const create = useCreateMenu();
   const unread = useUnreadMessages();
-  const secondary = [
-    { href: NAV.plans, icon: Vote, label: t('social.nav.plans'), badge: 0 },
-    { href: NAV.communities, icon: Users, label: t('social.nav.communities'), badge: 0 },
-    ...(status === 'authenticated' ? [{ href: NAV.inbox, icon: MessageCircle, label: t('social.nav.inbox'), badge: unread }] : []),
-    ...(user && user.organizerIds.length > 0 ? [{ href: NAV.organizer, icon: Store, label: t('social.nav.organizer'), badge: 0 }] : []),
-    ...(user && user.role !== 'user' ? [{ href: NAV.admin, icon: ShieldCheck, label: t('social.nav.admin'), badge: 0 }] : []),
+  const alerts = useUnreadNotifications();
+
+  const primary: Destination[] = NAV_ITEMS.filter((i) => i.id === 'home' || i.id === 'explore' || i.id === 'activity').map((i) => ({
+    href: i.href,
+    icon: i.icon,
+    label: t(i.label),
+    fill: i.id !== 'explore',
+    ...(i.id === 'activity' && alerts ? { badge: alerts, badgeLabel: tn('nav.notificationsUnread', alerts) } : {}),
+  }));
+  primary.splice(2, 0, { href: '/map', icon: MapIcon, label: t('discovery.footer.map') });
+  const secondary: Destination[] = [
+    { href: NAV.plans, icon: Vote, label: t('social.nav.plans') },
+    { href: NAV.communities, icon: Users, label: t('social.nav.communities') },
+    ...(status === 'authenticated' ? [{ href: NAV.inbox, icon: MessageCircle, label: t('social.nav.inbox'), badge: unread, badgeLabel: unread ? tn('social.nav.inboxUnread', unread) : undefined }] : []),
+    ...(user && user.organizerIds.length > 0 ? [{ href: NAV.organizer, icon: Store, label: t('social.nav.organizer') }] : []),
+    ...(user && user.role !== 'user' ? [{ href: NAV.admin, icon: ShieldCheck, label: t('social.nav.admin') }] : []),
   ];
+
   const link = (active: boolean) =>
-    cn('press flex min-h-12 items-center justify-center gap-3 rounded-control px-3 text-body font-bold transition-colors lg:justify-start', active ? 'bg-accent-soft text-fg' : 'text-fg-2 hover:bg-sunken hover:text-fg');
+    cn('press relative flex h-11 items-center justify-center gap-3 rounded-control px-3 text-meta font-bold transition-colors xl:justify-start', active ? 'bg-accent-soft text-fg' : 'text-fg-2 hover:bg-sunken hover:text-fg');
+
+  const item = ({ href, icon: Icon, label, badge, badgeLabel, fill }: Destination) => {
+    const active = isActiveRoute(pathname, href);
+    return (
+      <Link key={href} href={href} aria-current={active ? 'page' : undefined} aria-label={badgeLabel ?? label} title={label} className={link(active)}>
+        <Icon size={20} strokeWidth={active ? 2.5 : 2} fill={fill && active ? 'currentColor' : 'none'} aria-hidden="true" className="shrink-0" />
+        <span className="hidden truncate xl:inline">{label}</span>
+        {badge ? <UnreadBadge count={badge} className="absolute end-1 top-0.5 xl:static xl:ms-auto" /> : null}
+      </Link>
+    );
+  };
 
   return (
-    <aside className="fixed inset-y-0 start-0 z-30 hidden w-[72px] flex-col border-e border-line bg-surface px-3 py-4 sm:flex lg:w-[var(--irl-sidebar)] lg:px-4">
-      <Link href={NAV.home} aria-label={t('nav.logoLabel')} className="mb-6 flex min-h-11 items-center justify-center px-1 lg:justify-start">
-        <LogoMark size={36} className="lg:hidden" />
-        <Logo size={36} className="hidden lg:inline-flex" />
+    <aside className="fixed inset-y-0 start-0 z-30 hidden w-[72px] flex-col border-e border-line bg-surface px-3 py-3 sm:flex xl:w-[var(--irl-sidebar)]">
+      <Link href={NAV.home} aria-label={t('nav.logoLabel')} className="mb-3 flex h-11 shrink-0 items-center justify-center rounded-control xl:justify-start xl:px-2">
+        <span className="xl:hidden">
+          <LogoMark size={32} />
+        </span>
+        <span className="hidden xl:block">
+          <Logo size={28} />
+        </span>
       </Link>
-      <nav aria-label={t('nav.main')} className="-mx-1 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-1 [scrollbar-width:none] [&>*]:shrink-0">
-        {NAV_ITEMS.filter((i) => i.id !== 'create').map((item) => {
-          const Icon = item.icon;
-          const active = isActiveRoute(pathname, item.href);
-          return (
-            <Link key={item.id} href={item.href} aria-current={active ? 'page' : undefined} aria-label={t(item.label)} title={t(item.label)} className={link(active)}>
-              <Icon size={24} strokeWidth={active ? 2.5 : 2} fill={active && item.id !== 'explore' ? 'currentColor' : 'none'} aria-hidden="true" />
-              <span className="hidden lg:inline">{t(item.label)}</span>
-            </Link>
-          );
-        })}
+      <nav aria-label={t('nav.main')} className="-mx-1 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-1 [scrollbar-width:none] [&>*]:shrink-0">
+        {primary.map(item)}
         <button
           type="button"
           onClick={create.toggle}
@@ -59,42 +86,24 @@ export function SideNav() {
           aria-expanded={create.open}
           aria-label={t('nav.openCreate')}
           title={t('nav.create')}
-          className="press mt-3 flex min-h-12 items-center justify-center gap-2 rounded-control bg-accent px-3 text-button font-bold text-on-accent shadow-card hover:bg-accent-press"
+          className="press my-2 flex h-11 items-center justify-center gap-2 rounded-control bg-accent px-3 text-meta font-extrabold text-on-accent shadow-card hover:bg-accent-press"
         >
-          <Plus size={22} strokeWidth={2.6} aria-hidden="true" className={cn('transition-transform duration-[360ms] [transition-timing-function:var(--ease-bouncy)]', create.open && 'rotate-[135deg]')} />
-          <span className="hidden lg:inline">{t('nav.create')}</span>
+          <Plus size={20} strokeWidth={2.6} aria-hidden="true" className={cn('transition-transform duration-[360ms] [transition-timing-function:var(--ease-bouncy)]', create.open && 'rotate-[135deg]')} />
+          <span className="hidden xl:inline">{t('nav.create')}</span>
         </button>
-        <div className="mt-3 flex flex-col gap-1 border-t border-line pt-3">
-          {secondary.map(({ href, icon: Icon, label, badge }) => {
-            const active = isActiveRoute(pathname, href);
-            return (
-              <Link key={href} href={href} aria-current={active ? 'page' : undefined} aria-label={badge ? tn('social.nav.inboxUnread', badge) : label} title={label} className={cn(link(active), 'relative min-h-11')}>
-                <Icon size={22} strokeWidth={active ? 2.5 : 2} aria-hidden="true" />
-                <span className="hidden lg:inline">{label}</span>
-                {badge ? <UnreadBadge count={badge} className="absolute end-1 top-1 lg:static lg:ms-auto" /> : null}
-              </Link>
-            );
-          })}
-        </div>
+        {secondary.map(item)}
       </nav>
-      <div className="flex flex-col gap-1 border-t border-line pt-3">
-        <Link href={NAV.settings} aria-label={t('nav.settings')} title={t('nav.settings')} aria-current={isActiveRoute(pathname, NAV.settings) ? 'page' : undefined} className={link(isActiveRoute(pathname, NAV.settings))}>
-          <Settings size={22} aria-hidden="true" />
-          <span className="hidden lg:inline">{t('nav.settings')}</span>
-        </Link>
+      <div className="flex shrink-0 flex-col gap-0.5 border-t border-line pt-2">
+        {item({ href: NAV.settings, icon: Settings, label: t('nav.settings') })}
         {status === 'authenticated' && user ? (
-          <Link href={NAV.profile} aria-label={user.displayName} className="press flex min-h-12 items-center justify-center gap-3 rounded-control px-2 hover:bg-sunken lg:justify-start">
+          <Link href={NAV.profile} aria-label={user.displayName} title={user.displayName} aria-current={isActiveRoute(pathname, NAV.profile) ? 'page' : undefined} className="press flex min-h-11 items-center justify-center gap-3 rounded-control px-2 hover:bg-sunken xl:justify-start">
             <Avatar user={user} size={32} />
-            <span className="hidden min-w-0 lg:block">
+            <span className="hidden min-w-0 xl:block">
               <span className="block truncate text-meta font-extrabold leading-tight">{user.displayName}</span>
               <span className="block truncate text-caption text-fg-3">@{user.username}</span>
             </span>
           </Link>
-        ) : (
-          <Link href={NAV.signIn} className={cn(link(false), 'justify-center lg:justify-center bg-inverse text-inverse-fg hover:bg-inverse hover:text-inverse-fg hover:opacity-90')}>
-            <span>{t('nav.signIn')}</span>
-          </Link>
-        )}
+        ) : null}
       </div>
     </aside>
   );

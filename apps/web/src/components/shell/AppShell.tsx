@@ -20,7 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {t('nav.skip')}
       </a>
       <SideNav />
-      <div className="min-h-dvh sm:ps-[72px] lg:ps-[var(--irl-sidebar)]">
+      <div className="min-h-dvh sm:ps-[72px] xl:ps-[var(--irl-sidebar)]">
         <OfflineBanner />
         <TopBar />
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[calc(var(--irl-content-max)+4rem)] px-4 pb-[calc(var(--irl-bottom-nav)+2rem)] pt-4 outline-none sm:pb-16 md:px-6 lg:px-8">

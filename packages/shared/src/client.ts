@@ -128,6 +128,10 @@ export function createApiClient(config: ApiClientConfig) {
       cities: () => get<T.City[]>('/v1/cities'),
       joinWaitlist: (citySlug: string, email: string) => post<void>(`/v1/cities/${enc(citySlug)}/waitlist`, { email }, { auth: 'none' }),
     },
+    credits: {
+      /** Third-party photo credits (author, licence, source), for the credits page. */
+      photos: (cursor?: string, limit?: number) => get<T.Page<T.PhotoCredit>>('/v1/credits/photos', { cursor, limit }, { auth: 'none' }),
+    },
     me: {
       get: () => get<T.Me>('/v1/me'),
       update: (b: Partial<{ displayName: string; username: string; avatarImageId: string | null; cityId: string | null; locale: T.Lang; bio: string | null; website: string | null; instagramHandle: string | null; visibility: T.Visibility3; activityVisibility: T.Visibility3; goingVisibility: T.Visibility3; showAttended: boolean; onboardingDone: boolean }>) => patch<T.Me>('/v1/me', b),
@@ -162,7 +166,8 @@ export function createApiClient(config: ApiClientConfig) {
       block: (id: string) => put<void>(`/v1/users/${enc(id)}/block`),
       unblock: (id: string) => del<void>(`/v1/users/${enc(id)}/block`),
     },
-    home: (citySlug: string, near?: { lat: number; lng: number }) => get<T.HomeFeed>(`/v1/cities/${enc(citySlug)}/home`, near),
+    /** `variant` (0-15) rotates which places and events are shown, so each visit looks fresh while staying cacheable. */
+    home: (citySlug: string, near?: { lat: number; lng: number }, variant?: number) => get<T.HomeFeed>(`/v1/cities/${enc(citySlug)}/home`, { ...near, variant }),
     collections: {
       get: (id: string, near?: { lat: number; lng: number }) => get<T.CollectionDetail>(`/v1/collections/${enc(id)}`, near),
     },
@@ -314,12 +319,15 @@ export function createApiClient(config: ApiClientConfig) {
       communityAction: (id: string, action: 'approve' | 'hide' | 'remove') => post<T.AdminCommunityRow>(`/v1/admin/communities/${enc(id)}/${action}`),
       reports: (q: { status?: string; targetType?: string; cursor?: string }) => get<T.Page<T.AdminReport>>('/v1/admin/reports', q),
       resolveReport: (id: string, action: 'dismiss' | 'hide' | 'remove' | 'warn' | 'suspend', note?: string) => post<void>(`/v1/admin/reports/${enc(id)}/resolve`, { action, note }),
-      cities: (q: { status?: string; q?: string; cursor?: string } = {}) => get<T.Page<T.City>>('/v1/admin/cities', q),
-      // The API rejects unknown fields, so the id goes in the path only.
-      saveCity: (b: Partial<T.City> & { id?: string; sortOrder?: number }) => {
+      cities: (q: { status?: string; q?: string; cursor?: string } = {}) => get<T.Page<T.AdminCity>>('/v1/admin/cities', q),
+      // The API rejects unknown fields, so the id goes in the path only. `intro` is per language, e.g. { en, hi }.
+      saveCity: (b: Partial<Omit<T.City, 'intro'>> & { id?: string; sortOrder?: number; intro?: Record<string, string> | null }) => {
         const { id, ...body } = b;
-        return id ? patch<T.City>(`/v1/admin/cities/${enc(id)}`, body) : post<T.City>('/v1/admin/cities', body);
+        return id ? patch<T.AdminCity>(`/v1/admin/cities/${enc(id)}`, body) : post<T.AdminCity>('/v1/admin/cities', body);
       },
+      countries: (q: { status?: string; cursor?: string } = {}) => get<T.Page<T.Country>>('/v1/admin/countries', q),
+      createCountry: (b: T.Country) => post<T.Country>('/v1/admin/countries', b),
+      updateCountry: (code: string, b: Partial<Omit<T.Country, 'code'>>) => patch<T.Country>(`/v1/admin/countries/${enc(code)}`, b),
       collections: (q: { city?: string; status?: string; cursor?: string } = {}) => get<T.Page<T.AdminCollection>>('/v1/admin/collections', q),
       saveCollection: (b: { id?: string; cityId: string; title: string; subtitle?: string | null; coverImageId?: string | null; position?: number; status: 'draft' | 'published'; items: { type: 'event' | 'venue' | 'community'; id: string }[] }) => {
         const { id, ...body } = b;

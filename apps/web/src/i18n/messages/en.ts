@@ -17,6 +17,8 @@ export const en = {
   },
   common: {
     representative: 'Representative image',
+    photoCredit: 'Photo credit',
+    allCredits: 'All credits',
     loading: 'Loading',
     retry: 'Try again',
     cancel: 'Cancel',
@@ -47,7 +49,7 @@ export const en = {
   },
   badge: {
     sample: 'Sample',
-    suggestion: 'Curated suggestion',
+    suggestion: 'Idea',
     verified: 'Verified',
     free: 'Free',
     cancelled: 'Cancelled',
@@ -98,6 +100,12 @@ export const en = {
     waitlistDone: 'You are on the list for {city}.',
     waitlistError: 'We could not add you. Check the email and try again.',
     unavailable: 'Cities could not be loaded. Showing {city}.',
+    search: 'Search cities',
+    useLocation: 'Use my location',
+    locating: 'Finding you…',
+    noneNearby: 'We are not near you yet. Pick a city below.',
+    locationDenied: 'Location is not available. Pick a city below.',
+    noMatch: 'No city called “{q}” yet.',
   },
   states: {
     emptyTitle: 'Nothing here yet',
@@ -332,14 +340,13 @@ export const en = {
   },
   consent: {
     title: 'Help us improve IRL Around?',
-    body: 'Allow anonymous usage statistics. No messages, email or location, and no third party gets them.',
+    body: 'Share anonymous usage stats? No messages, email or location, and no third party gets them.',
     accept: 'Allow',
     decline: 'No thanks',
   },
   home: {
     title: 'Home',
     heroTitle: 'What is happening in {city}',
-    curatedNote: 'These are curated suggestions. Real events appear here as organizers add them.',
     emptyTitle: 'We are still filling up {city}',
     emptyBody: 'Events and places for this city will appear here soon. Explore the hangouts in the meantime.',
     nearMe: 'Near me',
@@ -350,7 +357,9 @@ export const en = {
     signedOutTitle: 'Find your people. Discover your city.',
     signedOutBody: 'See what is on, find places to hang out, and say where you are going so friends can join.',
     signUp: 'Join IRL Around',
-    sectionCurated: 'Curated suggestions',
+    surprise: 'Surprise me',
+    surpriseTitle: 'How about this?',
+    surpriseAnother: 'Show me another',
   },
   explore: {
     title: 'Explore',

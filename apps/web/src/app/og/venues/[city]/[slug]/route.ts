@@ -20,8 +20,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cit
     title: venue.name,
     lines: [[venue.locality, cityName].filter(Boolean).join(', '), en.going.subtitle],
     badge: venue.confidence === 'demo' ? en.badge.sample : null,
-    image: await inlineImage(venue.cover?.urls.lg),
+    // A shared image cannot link to a credit, so an exact photo carries its own; stand-ins are left out.
+    image: await inlineImage(venue.cover?.representative ? undefined : venue.cover?.urls.lg),
     color: category?.color,
-    attribution: venue.attribution,
+    attribution: venue.cover?.representative ? null : venue.cover?.attribution,
   });
 }

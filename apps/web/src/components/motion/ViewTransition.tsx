@@ -86,7 +86,8 @@ export function TransitionLink({ sharedId, onClick, href, ...props }: LinkProps 
     },
     [href, onClick, props.target, router, sharedId],
   );
-  return <Link href={href} onClick={handle} {...props} />;
+  // No prefetch: detail pages are dynamic, so it would only fetch a loading shell for every card on screen.
+  return <Link prefetch={false} href={href} onClick={handle} {...props} />;
 }
 
 /** `router.back()` inside the same transition, so a detail page's hero flies back into its card. */

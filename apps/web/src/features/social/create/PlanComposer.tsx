@@ -128,7 +128,6 @@ function OptionRow({ option, index, error, onChange, onRemove }: { option: Draft
           image={option.cover}
           sizes="56px"
           ratio={1}
-          credit="tooltip"
           className="h-14 w-14 shrink-0 rounded-control"
           fallback={<PlaceArt seed={option.eventId ?? option.venueId ?? option.key} icon={option.icon} color={option.color} venueType={option.venueType} className="absolute inset-0" />}
         />

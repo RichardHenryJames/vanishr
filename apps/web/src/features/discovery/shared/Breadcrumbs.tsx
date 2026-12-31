@@ -6,10 +6,10 @@ export interface Crumb {
   path: string;
 }
 
-/** Visible breadcrumb trail; the same items feed the BreadcrumbList JSON-LD. The last item is the current page. */
+/** Visible breadcrumb trail (from tablets up; phones have the back button); the same items feed the BreadcrumbList JSON-LD. */
 export function Breadcrumbs({ items, label }: { items: Crumb[]; label: string }) {
   return (
-    <nav aria-label={label} className="no-scrollbar -mx-4 mb-3 overflow-x-auto px-4 md:mx-0 md:px-0">
+    <nav aria-label={label} className="no-scrollbar -mx-4 mb-3 hidden overflow-x-auto px-4 sm:block md:mx-0 md:px-0">
       <ol className="flex items-center gap-1 whitespace-nowrap text-caption font-bold text-fg-2">
         {items.map((item, i) => (
           <li key={`${item.path}-${i}`} className="flex items-center gap-1">

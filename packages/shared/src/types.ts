@@ -35,6 +35,10 @@ export interface ImageRef {
   attribution: string | null;
   /** An illustrative photo for this kind of place, not of this one: label it where it is shown, and never save it as someone's own. */
   representative?: boolean;
+  /** Licence name (e.g. "CC BY-SA 4.0"), its deed and the source page of third-party library photos; null for people's uploads. */
+  license?: string | null;
+  licenseUrl?: string | null;
+  sourceUrl?: string | null;
 }
 
 /** The person's own picture, for edit forms: a representative stand-in counts as none. */
@@ -44,6 +48,13 @@ export type CityStatus = 'live' | 'coming_soon' | 'hidden';
 export interface City {
   id: Uuid; slug: string; name: string; nameLocal: string | null; countryCode: string;
   timezone: string; currency: string; locale: string; center: LatLng; radiusKm: number; status: CityStatus;
+  /** The city's introduction in the request language (English when there is none); null when the city has none. */
+  intro?: string | null;
+}
+
+/** A country cities can be added to. `names` has at least `en` (`hi` falls back to it). */
+export interface Country {
+  code: string; names: Record<Lang, string>; currency: string; defaultTimezone: string; languages: string[]; status: CityStatus;
 }
 
 export interface Category { id: string; names: Record<Lang, string>; icon: string; color: string }
@@ -55,9 +66,12 @@ export interface MetaResponse {
   interests: Interest[];
   venueTypes: VenueType[];
   minAppVersion: { android: string; ios: string; web: string };
+  /** Includes `standInPhotos` (default false): whether stand-in (`representative`) images may be shown where there is no real photo. */
   features: Record<string, boolean>;
   /** Base URL used to build public share links, e.g. https://irlaround.app */
   webBaseUrl: string;
+  /** Live and coming-soon countries. */
+  countries?: Country[];
 }
 
 // ------------------------------------------------------------------ users
@@ -171,7 +185,9 @@ export interface EventInput {
 
 export interface MapPin {
   id: Uuid; slug: string; citySlug: string; title: string; categoryId: string; color: string;
-  location: LatLng; startsAt: IsoTime | null; priceLabel: string; isFree: boolean; coverUrl: string | null;
+  location: LatLng; startsAt: IsoTime | null; priceLabel: string; isFree: boolean;
+  /** Null when there is no photo, or only a stand-in one while `standInPhotos` is off. */
+  coverUrl: string | null;
 }
 export interface MapResponse { pins: MapPin[]; total: number; truncated: boolean }
 
@@ -268,6 +284,8 @@ export interface HomeFeed {
   city: City; generatedAt: IsoTime; sections: HomeSection[];
   /** True when the city has no confirmed events yet; the feed then shows curated suggestions and says so. */
   curatedOnly: boolean;
+  /** The rotation used (0..15): the requested `variant`, else one that changes every 4 hours. */
+  variant?: number;
 }
 
 export interface SearchResults {
@@ -347,7 +365,9 @@ export interface PlanPreview {
   title: string; timeLabel: string | null; startsAt: IsoTime | null; status: PlanStatus; host: UserSummary;
   /** IANA zone of the plan's city, as on PlanSummary. */
   timeZone?: string | null;
-  memberCount: number; maxMembers: number; options: { title: string; coverUrl: string | null }[]; joinable: boolean;
+  memberCount: number; maxMembers: number;
+  /** `coverUrl` is null when there is no photo, or only a stand-in one while `standInPhotos` is off. */
+  options: { title: string; coverUrl: string | null }[]; joinable: boolean;
 }
 export interface PlanInput {
   title: string; description?: string | null; timeLabel?: string | null; startsAt?: IsoTime | null; endsAt?: IsoTime | null;
@@ -408,9 +428,24 @@ export interface AnalyticsEventInput {
   name: AnalyticsEventName; occurredAt?: IsoTime; entityType?: 'event' | 'venue' | 'community' | 'plan' | 'organizer' | null;
   entityId?: Uuid | null; surface?: string | null; props?: Record<string, string | number | boolean>;
 }
-export interface AnalyticsBatch { anonId: Uuid; platform: 'android' | 'ios' | 'web'; citySlug?: string | null; events: AnalyticsEventInput[] }
+export interface AnalyticsBatch {
+  anonId: Uuid; platform: 'android' | 'ios' | 'web'; citySlug?: string | null;
+  /** How the visit started: campaign fields from the landing URL (letters, digits, spaces and `_.+~-`, up to 64 characters). */
+  utmSource?: string | null; utmMedium?: string | null; utmCampaign?: string | null;
+  /** The referring site's host only (e.g. "www.google.com"), never a full URL. */
+  referrerHost?: string | null;
+  events: AnalyticsEventInput[];
+}
+
+/** `GET /v1/credits/photos`: one entry per source page of a third-party library photo. */
+export interface PhotoCredit {
+  id: Uuid; author: string | null; license: string | null; licenseUrl: string | null; sourceUrl: string; alt: string | null; thumbnailUrl: string;
+}
 
 // ------------------------------------------------------------------ admin
+
+/** A city as admins see it: `intro` in the request language plus every stored language. */
+export interface AdminCity extends City { intros: Record<string, string> | null }
 
 export interface AdminUserRow extends UserSummary {
   email: string | null; role: 'user' | 'moderator' | 'admin'; status: 'active' | 'suspended' | 'deleted';

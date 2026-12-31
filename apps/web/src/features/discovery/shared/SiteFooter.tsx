@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useMeta } from '@/components/providers/MetaProvider';
+import { LanguageToggle } from '@/components/shell/Toggles';
 import { Logo } from '@/components/ui/Logo';
 import { useI18n } from '@/i18n/client';
 import { cn } from '@/lib/cn';
@@ -14,6 +15,7 @@ export const LEGAL_LINKS = [
   { href: '/child-safety', key: 'discovery.footer.childSafety' },
   { href: '/delete-account', key: 'discovery.footer.deleteAccount' },
   { href: '/support', key: 'discovery.footer.support' },
+  { href: '/credits', key: 'discovery.footer.credits' },
 ] as const;
 
 /** Internal links for people and search engines: cities, the main lists, and the trust and legal pages. */
@@ -34,12 +36,12 @@ export function SiteFooter({ className }: { className?: string }) {
           <p className={heading}>{t('discovery.footer.explore')}</p>
           <ul>
             <li>
-              <Link href={`/${city.slug}/events`} className={link}>
+              <Link prefetch={false} href={`/${city.slug}/events`} className={link}>
                 {t('discovery.footer.events')}
               </Link>
             </li>
             <li>
-              <Link href={`/${city.slug}/places`} className={link}>
+              <Link prefetch={false} href={`/${city.slug}/places`} className={link}>
                 {t('discovery.footer.places')}
               </Link>
             </li>
@@ -62,7 +64,7 @@ export function SiteFooter({ className }: { className?: string }) {
               .filter((c) => c.status === 'live')
               .map((c) => (
                 <li key={c.id}>
-                  <Link href={`/${c.slug}`} className={link}>
+                  <Link prefetch={false} href={`/${c.slug}`} className={link}>
                     {cityLabel(c, locale)}
                   </Link>
                 </li>
@@ -74,7 +76,7 @@ export function SiteFooter({ className }: { className?: string }) {
           <ul>
             {LEGAL_LINKS.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={link}>
+                <Link prefetch={false} href={item.href} className={link}>
                   {t(item.key)}
                 </Link>
               </li>
@@ -82,9 +84,10 @@ export function SiteFooter({ className }: { className?: string }) {
           </ul>
         </nav>
       </div>
-      <p className="mt-6 text-caption text-fg-3">
-        {t('discovery.footer.madeIn')} {t('discovery.places.osm')}
-      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-caption text-fg-3">{t('discovery.footer.madeIn')}</p>
+        <LanguageToggle />
+      </div>
     </footer>
   );
 }

@@ -337,7 +337,6 @@ export function EventScreen({ event, similar, breadcrumbs, cityName, now }: Even
                   ) : null}
                 </div>
               </div>
-              {event.venueDetail?.attribution ? <p className="mt-2 text-caption text-fg-3">{event.venueDetail.attribution}</p> : null}
             </section>
           ) : null}
 
@@ -351,7 +350,6 @@ export function EventScreen({ event, similar, breadcrumbs, cityName, now }: Even
                   image={event.organizer.logo}
                   sizes="48px"
                   ratio={1}
-                  credit="tooltip"
                   className="w-12 shrink-0 rounded-full"
                   fallback={<span className="absolute inset-0 flex items-center justify-center bg-violet-soft text-subsection font-extrabold">{event.organizer.name.slice(0, 1).toUpperCase()}</span>}
                 />

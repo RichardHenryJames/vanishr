@@ -16,6 +16,8 @@ export interface PlaceArtProps {
   /** Aspect ratio of the box. Leave undefined to fill a parent that already has a size. */
   ratio?: number;
   label?: string;
+  /** Leave the icon out where text covers the picture (the hero). */
+  noIcon?: boolean;
   className?: string;
 }
 
@@ -30,20 +32,22 @@ const FALLBACKS = [
 
 /**
  * Deterministic branded card for places that have no photo (most OpenStreetMap places do not): the venue type's colour as a
- * gradient, a large type icon and a quiet ring pattern. Never a stock photo, never misleading about what the place looks like.
+ * soft mesh gradient with the type icon on a frosted disc. Never a stock photo, never misleading about what the place looks like.
  */
-export function PlaceArt({ seed, icon, venueType, color, ratio, label, className }: PlaceArtProps) {
+export function PlaceArt({ seed, icon, venueType, color, ratio, label, noIcon, className }: PlaceArtProps) {
   const h = hashString(seed);
   const fallback = FALLBACKS[h % FALLBACKS.length]!;
   const base = color && /^#[0-9a-f]{6}$/i.test(color) ? color : fallback.css;
   const darkText = color && /^#[0-9a-f]{6}$/i.test(color) ? prefersDarkText(color) : fallback.darkText;
   const rand = seededRandom(h);
-  const rings = Array.from({ length: 3 }, (_, i) => ({ cx: 20 + rand() * 60, cy: 20 + rand() * 60, r: 22 + i * 16 + rand() * 8 }));
-  const dots = Array.from({ length: 14 }, () => ({ cx: rand() * 100, cy: rand() * 100, r: 0.6 + rand() * 1.1 }));
+  // Where the two washes of light sit, so neighbouring cards do not look like copies of each other.
+  const [lightX, lightY, shadeX, shadeY] = [rand() * 45, rand() * 35, 55 + rand() * 45, 65 + rand() * 35].map(Math.round);
   const ids = brandAssets.venueArt as string[];
   // The brand kit has one card per venue type (and `other`); only places without a type fall back to the generated card.
   const artId = venueType ? (ids.includes(venueType) ? venueType : ids.includes('other') ? 'other' : null) : null;
   const fg = artId ? 'var(--irl-text-on-dark)' : darkText ? 'var(--irl-text-on-accent)' : 'var(--irl-text-on-dark)';
+  // Small per-place variation, so neighbouring cafes do not look like copies of each other.
+  const variation = { filter: `hue-rotate(${(h % 9) * 7 - 28}deg)`, transform: h & 16 ? 'scaleX(-1)' : undefined };
 
   return (
     <div
@@ -52,28 +56,24 @@ export function PlaceArt({ seed, icon, venueType, color, ratio, label, className
       style={{
         aspectRatio: ratio,
         color: fg,
-        background: `linear-gradient(150deg, color-mix(in oklab, ${base} 90%, var(--irl-surface-sunken)) 0%, color-mix(in oklab, ${base} 58%, var(--irl-inverse)) 100%)`,
+        background: [
+          `radial-gradient(120% 90% at ${lightX}% ${lightY}%, color-mix(in oklab, ${base} 45%, white) 0%, transparent 60%)`,
+          `radial-gradient(110% 100% at ${shadeX}% ${shadeY}%, color-mix(in oklab, ${base} 45%, var(--irl-inverse)) 0%, transparent 65%)`,
+          `linear-gradient(135deg, ${base}, color-mix(in oklab, ${base} 70%, var(--irl-inverse)))`,
+        ].join(', '),
       }}
       data-place-art={artId ?? 'generated'}
     >
       {artId ? (
-        <ThemedImg light={`/brand/venue-art/${artId}.svg`} dark={`/brand/venue-art/${artId}-dark.svg`} width={800} height={600} className="absolute inset-0 h-full w-full object-cover" />
-      ) : (
-        <>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full opacity-30" aria-hidden="true">
-            {rings.map((r, i) => (
-              <circle key={i} cx={r.cx} cy={r.cy} r={r.r} fill="none" stroke="currentColor" strokeWidth="0.6" />
-            ))}
-            {dots.map((d, i) => (
-              <circle key={i} cx={d.cx} cy={d.cy} r={d.r} fill="currentColor" />
-            ))}
-          </svg>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="block w-[34%] max-w-24 opacity-90 drop-shadow-sm" style={{ aspectRatio: '1' }}>
-              <ApiIcon name={icon} size="100%" strokeWidth={1.5} />
+        <ThemedImg light={`/brand/venue-art/${artId}.svg`} dark={`/brand/venue-art/${artId}-dark.svg`} width={800} height={600} className="absolute inset-0 h-full w-full object-cover" style={variation} />
+      ) : noIcon ? null : (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="flex aspect-square w-[42%] max-w-24 items-center justify-center rounded-full backdrop-blur-sm" style={{ background: 'color-mix(in oklab, currentColor 14%, transparent)' }}>
+            <span className="block aspect-square w-[52%]">
+              <ApiIcon name={icon} size="100%" strokeWidth={1.6} />
             </span>
-          </div>
-        </>
+          </span>
+        </div>
       )}
       {label ? (
         <span className="absolute bottom-2 start-2 rounded-full px-2 py-0.5 text-caption font-bold backdrop-blur-sm" style={{ background: 'color-mix(in oklab, currentColor 16%, transparent)' }}>

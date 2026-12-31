@@ -97,7 +97,7 @@ export const layout = {
   desktopMin: 1024,
   wideMin: 1280,
   contentMax: 1180,
-  sidebar: 264,
+  sidebar: 224,
   rightRail: 340,
   bottomNav: 64,
   tapTarget: 44,

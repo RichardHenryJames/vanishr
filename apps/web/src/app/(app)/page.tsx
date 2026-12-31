@@ -9,6 +9,7 @@ import { getI18n } from '@/i18n/server';
 import { load, serverApi } from '@/lib/api/server';
 import { getCity } from '@/lib/city';
 import { serverEnv } from '@/lib/env';
+import { freshVariant } from '@/lib/fresh';
 import { organizationLd } from '@/lib/seo';
 import { getSession } from '@/lib/session/server';
 
@@ -19,13 +20,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const [city, { locale }, session] = await Promise.all([getCity(), getI18n(), getSession()]);
-  const feed = await load(() => serverApi({ token: session?.accessToken, lang: locale, revalidate: 60, tags: [`home-${city.slug}`] }).home(city.slug));
+  const variant = freshVariant();
+  const feed = await load(() => serverApi({ token: session?.accessToken, lang: locale, revalidate: 60, tags: [`home-${city.slug}`] }).home(city.slug, undefined, variant));
   if (!feed.ok) return <ErrorState offline={feed.unavailable} action={<RetryButton />} />;
   const site = serverEnv().siteUrl;
   return (
     <>
       <JsonLd data={[organizationLd(site), websiteLd(site)]} />
-      <HomeScreen key={city.slug} initial={feed.data} variant="home" />
+      <HomeScreen key={city.slug} initial={feed.data} variant="home" rotation={variant} />
     </>
   );
 }

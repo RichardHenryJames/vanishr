@@ -319,7 +319,7 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
         onClick={locate}
         aria-label={t('discovery.map.nearMe')}
         title={t('discovery.map.nearMe')}
-        className="press absolute bottom-40 end-3 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-raised shadow-raised lg:bottom-6"
+        className="press absolute bottom-48 end-3 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-raised shadow-raised lg:bottom-6"
       >
         <LocateFixed size={20} aria-hidden="true" className={cn(near.status === 'locating' && 'animate-pulse', near.coords && 'text-violet')} />
       </button>
@@ -327,7 +327,7 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
   );
 
   return (
-    <div className="fixed inset-x-0 top-16 bottom-[calc(var(--irl-bottom-nav)+env(safe-area-inset-bottom))] z-10 bg-bg sm:bottom-0 sm:start-[72px] lg:start-[var(--irl-sidebar)]">
+    <div className="fixed inset-x-0 top-16 bottom-[calc(var(--irl-bottom-nav)+env(safe-area-inset-bottom))] z-10 bg-bg sm:bottom-0 sm:start-[72px] xl:start-[var(--irl-sidebar)]">
       <h1 className="sr-only">{t('discovery.map.heading', { city: cityName })}</h1>
       <p role="status" className="sr-only">
         {countLabel}
@@ -368,7 +368,7 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
             <div className="pointer-events-auto flex justify-center">{layerSwitch}</div>
             <div className="pointer-events-auto">{chips}</div>
           </div>
-          <div className="absolute inset-x-0 bottom-16 z-10">
+          <div className="absolute inset-x-0 bottom-24 z-10 lg:bottom-16">
             {active.isError ? (
               <div role="alert" className="mx-4 flex items-center justify-between gap-2 rounded-card bg-raised p-3 text-secondary font-bold shadow-raised">
                 {t('discovery.map.loadError')}
@@ -397,7 +397,7 @@ export function MapScreen({ city, cityName, start }: { city: City; cityName: str
       )}
 
       {!desktop ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center">
+        <div className="pointer-events-none absolute inset-x-0 bottom-10 z-20 flex justify-center">
           <button
             type="button"
             onClick={() => replaceUrl(url(filters, { view: view === 'list' ? 'map' : 'list' }))}

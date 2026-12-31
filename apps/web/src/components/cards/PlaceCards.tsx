@@ -31,7 +31,7 @@ export function useVenueTypeInfo(typeId: string) {
 }
 
 /** Photo when the place has one, otherwise the deterministic branded art for its type. Always carries the required credit. */
-export function PlaceCover({ venue, sizes, ratio, priority, className, credit = 'overlay', children }: { venue: VenueSummary; sizes: string; ratio: number; priority?: boolean; className?: string; credit?: 'overlay' | 'tooltip'; children?: React.ReactNode }) {
+export function PlaceCover({ venue, sizes, ratio, priority, className, children }: { venue: VenueSummary; sizes: string; ratio: number; priority?: boolean; className?: string; children?: React.ReactNode }) {
   const info = useVenueTypeInfo(venue.venueType);
   return (
     <Img
@@ -40,17 +40,12 @@ export function PlaceCover({ venue, sizes, ratio, priority, className, credit = 
       ratio={ratio}
       priority={priority}
       vtCover
-      credit={credit}
       className={className}
       fallback={<PlaceArt seed={venue.id} icon={info.icon} color={info.color} venueType={venue.venueType} className="absolute inset-0" />}
     >
       {children}
     </Img>
   );
-}
-
-function Attribution({ text }: { text: string | null }) {
-  return text ? <p className="mt-1.5 truncate text-[11px] font-medium leading-tight text-fg-3">{text}</p> : null;
 }
 
 function TypeChip({ typeId }: { typeId: string }) {
@@ -76,7 +71,7 @@ function DistanceChip({ km }: { km: number | null }) {
 }
 
 /** Quick "I'm going" for a place on one day. Optimistic; signed-out taps open the sign-in dialog; visibility follows the user's default. */
-function useQuickGoing(venue: Pick<VenueSummary, 'id'>, date: string, initial: boolean) {
+export function useQuickGoing(venue: Pick<VenueSummary, 'id'>, date: string, initial: boolean) {
   const { t, locale } = useI18n();
   const gate = useAuthGate();
   const toast = useToast();
@@ -164,7 +159,6 @@ export function HangoutCard({ hangout, priority, className }: { hangout: Hangout
             <BurstButton pressed={quick.going} onPressedChange={quick.request} label={quick.going ? t('cards.youAreGoing') : t('cards.imGoing')} icon={Check} idleIcon={Footprints} drawOnPress size="md" />
           </div>
         </div>
-        <Attribution text={hangout.attribution} />
       </div>
     </article>
   );
@@ -201,7 +195,6 @@ export function VenueCard({ venue, priority, className }: { venue: VenueSummary;
           {venue.upcomingCount > 0 ? <span>{tn('cards.upcoming', venue.upcomingCount)}</span> : null}
           {venue.goingThisWeek > 0 ? <span className="text-fg">{tn('cards.goingThisWeek', venue.goingThisWeek)}</span> : null}
         </div>
-        <Attribution text={venue.attribution} />
       </div>
     </article>
   );
@@ -241,7 +234,6 @@ export function GoingPlanCard({ plan, className }: { plan: GoingPlan; className?
             {tn('profile.goingOverlap', plan.overlap.count)}
           </p>
         ) : null}
-        <Attribution text={venue.attribution} />
       </div>
     </article>
   );

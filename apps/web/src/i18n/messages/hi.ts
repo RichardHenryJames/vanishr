@@ -18,6 +18,8 @@ export const hi: Dictionary = {
   },
   common: {
     representative: 'सांकेतिक तस्वीर',
+    photoCredit: 'फ़ोटो क्रेडिट',
+    allCredits: 'सभी क्रेडिट',
     loading: 'लोड हो रहा है',
     retry: 'फिर कोशिश करें',
     cancel: 'रद्द करें',
@@ -48,7 +50,7 @@ export const hi: Dictionary = {
   },
   badge: {
     sample: 'नमूना',
-    suggestion: 'चुना हुआ सुझाव',
+    suggestion: 'आइडिया',
     verified: 'सत्यापित',
     free: 'मुफ़्त',
     cancelled: 'रद्द',
@@ -99,6 +101,12 @@ export const hi: Dictionary = {
     waitlistDone: '{city} की सूची में आपका नाम जुड़ गया है।',
     waitlistError: 'हम आपको जोड़ नहीं पाए। ईमेल जाँचकर फिर कोशिश करें।',
     unavailable: 'शहरों की सूची नहीं मिल पाई। अभी {city} दिख रहा है।',
+    search: 'शहर खोजें',
+    useLocation: 'मेरी लोकेशन से चुनें',
+    locating: 'आपकी जगह ढूँढ रहे हैं…',
+    noneNearby: 'आपके आस-पास हम अभी नहीं पहुँचे हैं। नीचे से कोई शहर चुनें।',
+    locationDenied: 'लोकेशन नहीं मिल पा रही। नीचे से कोई शहर चुनें।',
+    noMatch: '“{q}” नाम का कोई शहर अभी नहीं है।',
   },
   states: {
     emptyTitle: 'यहाँ अभी कुछ नहीं है',
@@ -333,14 +341,13 @@ export const hi: Dictionary = {
   },
   consent: {
     title: 'IRL Around को बेहतर बनाने में मदद करेंगे?',
-    body: 'गुमनाम इस्तेमाल के आँकड़े इकट्ठा करने दें। संदेश, ईमेल या लोकेशन नहीं, और किसी बाहरी कंपनी को कुछ नहीं जाता।',
+    body: 'गुमनाम आँकड़े भेजने दें? आपके संदेश, ईमेल या लोकेशन नहीं जाते, और किसी बाहरी कंपनी को कुछ नहीं।',
     accept: 'ठीक है',
     decline: 'अभी नहीं',
   },
   home: {
     title: 'होम',
     heroTitle: '{city} में क्या चल रहा है',
-    curatedNote: 'ये हमारे चुने हुए सुझाव हैं। जैसे-जैसे आयोजक इवेंट जोड़ेंगे, असली इवेंट यहीं दिखने लगेंगे।',
     emptyTitle: '{city} में अभी तैयारी चल रही है',
     emptyBody: 'इस शहर के इवेंट और जगहें जल्द यहाँ दिखेंगी। तब तक घूमने-मिलने की जगहें देखिए।',
     nearMe: 'मेरे पास',
@@ -351,7 +358,9 @@ export const hi: Dictionary = {
     signedOutTitle: 'अपने लोगों को ढूँढ़िए। अपना शहर खोजिए।',
     signedOutBody: 'देखिए क्या चल रहा है, घूमने-मिलने की जगहें ढूँढ़िए, और बताइए कि आप कहाँ जा रहे हैं ताकि दोस्त साथ आ सकें।',
     signUp: 'IRL Around से जुड़ें',
-    sectionCurated: 'चुने हुए सुझाव',
+    surprise: 'कुछ भी दिखाओ',
+    surpriseTitle: 'ये कैसा रहेगा?',
+    surpriseAnother: 'कुछ और दिखाओ',
   },
   explore: {
     title: 'खोजें',

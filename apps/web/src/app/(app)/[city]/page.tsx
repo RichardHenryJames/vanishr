@@ -12,6 +12,7 @@ import { ComingSoon } from '@/features/discovery/shared/ComingSoon';
 import { getI18n } from '@/i18n/server';
 import { load, serverApi } from '@/lib/api/server';
 import { serverEnv } from '@/lib/env';
+import { freshVariant } from '@/lib/fresh';
 import { breadcrumbLd } from '@/lib/seo';
 import { getSession } from '@/lib/session/server';
 
@@ -19,7 +20,7 @@ type Params = Promise<{ city: string }>;
 
 const feedFor = async (slug: string) => {
   const [{ locale }, session] = await Promise.all([getI18n(), getSession()]);
-  return load(() => serverApi({ token: session?.accessToken, lang: locale, revalidate: 60, tags: [`home-${slug}`] }).home(slug));
+  return load(() => serverApi({ token: session?.accessToken, lang: locale, revalidate: 60, tags: [`home-${slug}`] }).home(slug, undefined, freshVariant()));
 };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -65,7 +66,7 @@ export default async function CityPage({ params }: { params: Params }) {
         ]}
       />
       <CityRoute slug={city.slug} pathFor="/{city}" />
-      <HomeScreen key={city.slug} initial={feed.data} variant="city" intro={cityIntro(city.slug, locale, name)} />
+      <HomeScreen key={city.slug} initial={feed.data} variant="city" rotation={freshVariant()} intro={cityIntro(city.slug, locale, name)} />
     </>
   );
 }

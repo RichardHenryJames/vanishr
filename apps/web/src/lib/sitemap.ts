@@ -7,7 +7,7 @@ export type SitemapType = (typeof SITEMAP_TYPES)[number];
 export const MAX_SITEMAP_PAGES = 20;
 
 /** Pages that exist without any data. City, category and place-type pages are listed in `landing-1.xml`. */
-export const STATIC_PATHS = ['/', '/explore', '/map', '/search', '/privacy', '/terms', '/community-guidelines', '/child-safety', '/delete-account', '/support'];
+export const STATIC_PATHS = ['/', '/explore', '/map', '/search', '/privacy', '/terms', '/community-guidelines', '/child-safety', '/delete-account', '/support', '/credits'];
 
 /** Only types whose pages exist: a sitemap must never list URLs that answer 404. */
 export function enabledSitemapTypes(): SitemapType[] {

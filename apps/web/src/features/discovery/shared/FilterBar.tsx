@@ -116,7 +116,7 @@ export function FilterBar({ filters, onChange, timezone, currency, show = { cate
       ) : null}
 
       {show.price || show.distance || show.sort ? (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
           {show.price ? (
             <Pill active={Boolean(filters.price)} popup onClick={() => open('price')} icon={<IndianRupee size={15} aria-hidden="true" />}>
               {filters.price ? priceLabel(filters.price, currency, locale, t) : t('discovery.filters.price')}

@@ -8,7 +8,7 @@ import { getI18n } from '@/i18n/server';
 import { LegalScreen } from './LegalScreen';
 import { parseMarkdown, plainText, type Block } from './markdown';
 
-export const LEGAL_PAGES = ['privacy', 'terms', 'community-guidelines', 'child-safety', 'delete-account', 'support'] as const;
+export const LEGAL_PAGES = ['privacy', 'terms', 'community-guidelines', 'child-safety', 'delete-account', 'support', 'credits'] as const;
 export type LegalSlug = (typeof LEGAL_PAGES)[number];
 
 /** The page's Markdown in the reader's language, falling back to English. */

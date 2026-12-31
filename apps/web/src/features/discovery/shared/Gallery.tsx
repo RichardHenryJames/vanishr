@@ -5,6 +5,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Img } from '@/components/motion/Img';
 import { prefersReducedMotion } from '@/components/motion/useReducedMotion';
 import { sharedElementName } from '@/components/motion/ViewTransition';
+import { useFeature } from '@/components/providers/MetaProvider';
 import { useI18n } from '@/i18n/client';
 import { cn } from '@/lib/cn';
 
@@ -23,6 +24,8 @@ interface GalleryProps {
   art: ReactNode;
   /** Aspect classes of the hero. */
   ratio?: string;
+  /** Aspect classes when there is no photo: shorter, so the details start higher. */
+  artRatio?: string;
   className?: string;
   /** A control drawn over the bottom corner of the photo on screen (e.g. report it). */
   action?: (image: ImageRef) => ReactNode;
@@ -32,8 +35,10 @@ interface GalleryProps {
  * The hero of a detail page: one photo (or the branded art), or a snap slider when there are several, with dots and a counter. The
  * first slide is the shared element that the card morphed into.
  */
-export function Gallery({ sharedId, title, images, art, ratio = 'aspect-[4/3] md:aspect-[16/9]', className, action }: GalleryProps) {
+export function Gallery({ sharedId, title, images: allImages, art, ratio = 'aspect-[4/3] md:aspect-[16/9]', artRatio = 'aspect-[16/9] md:aspect-[21/9]', className, action }: GalleryProps) {
   const { t } = useI18n();
+  const standIns = useFeature('standInPhotos');
+  const images = standIns ? allImages : allImages.filter((image) => !image.representative);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -53,9 +58,10 @@ export function Gallery({ sharedId, title, images, art, ratio = 'aspect-[4/3] md
           sizes="(min-width: 1024px) 1024px, 100vw"
           ratio={0}
           priority
+          credit="button"
           viewTransitionName={sharedElementName(sharedId)}
           fallback={art}
-          className={ratio}
+          className={images.length ? ratio : artRatio}
         />
         {overlay}
       </div>
@@ -67,7 +73,7 @@ export function Gallery({ sharedId, title, images, art, ratio = 'aspect-[4/3] md
       <div ref={track} onScroll={onScroll} tabIndex={0} className="hero-track" style={{ viewTransitionName: sharedElementName(sharedId) }}>
         {images.map((image, i) => (
           <div key={image.id} className="hero-slide" role="group" aria-roledescription="slide" aria-label={t('discovery.event.photo', { n: i + 1, total: images.length })}>
-            <Img image={image} sizes="(min-width: 1024px) 1024px, 100vw" ratio={0} priority={i === 0} fallback={art} className={ratio} />
+            <Img image={image} sizes="(min-width: 1024px) 1024px, 100vw" ratio={0} priority={i === 0} credit="button" fallback={art} className={ratio} />
           </div>
         ))}
       </div>
@@ -83,7 +89,7 @@ export function Gallery({ sharedId, title, images, art, ratio = 'aspect-[4/3] md
           />
         ))}
       </div>
-      <span className="pointer-events-none absolute bottom-3 end-3 rounded-full bg-scrim px-2 py-0.5 text-caption font-extrabold text-on-dark tabular" aria-hidden="true">
+      <span className="pointer-events-none absolute bottom-3 end-12 rounded-full bg-scrim px-2 py-0.5 text-caption font-extrabold text-on-dark tabular" aria-hidden="true">
         {index + 1}/{images.length}
       </span>
       {overlay}

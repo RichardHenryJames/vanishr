@@ -24,7 +24,7 @@ export function SectionHeader({ title, subtitle, seeAllHref, seeAllLabel, as: Ta
       </div>
       {action}
       {seeAllHref && seeAllLabel ? (
-        <Link href={seeAllHref} className="press -me-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-control px-2 text-meta font-extrabold text-fg hover:bg-sunken">
+        <Link prefetch={false} href={seeAllHref} className="press -me-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-control px-2 text-meta font-extrabold text-fg hover:bg-sunken">
           {seeAllLabel}
           <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 [transition-timing-function:var(--ease-bouncy)] group-hover/sh:translate-x-1 group-focus-within/sh:translate-x-1 rtl:rotate-180" />
         </Link>

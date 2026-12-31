@@ -114,7 +114,6 @@ export function PlaceScreen({ venue: initial, timezone, cityName, going, nearby,
               </ul>
             ) : null}
             {venue.confidence === 'demo' ? <p className="text-secondary text-fg-2">{t('place.sampleNote')}</p> : null}
-            {venue.attribution ? <p className="text-caption text-fg-3">{venue.attribution}</p> : null}
             <div className="flex flex-wrap gap-2 pt-1">
               <a href={directionsHref(venue.location)} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'secondary' })}>
                 <Navigation size={18} aria-hidden="true" />
@@ -173,7 +172,6 @@ export function PlaceScreen({ venue: initial, timezone, cityName, going, nearby,
             </h2>
             <MiniMap location={venue.location} title={venue.name} color={info.color} icon={info.icon} href={mapHref(venue.location, 16)} className="lg:aspect-square" />
             {venue.address ? <p className="mt-2 text-secondary text-fg-2">{venue.address}</p> : null}
-            <p className="mt-1 text-caption text-fg-3">{venue.attribution}</p>
           </section>
 
           {hours ? (

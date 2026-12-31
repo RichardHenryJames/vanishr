@@ -115,10 +115,9 @@
     overscroll-behavior-y: none;
   }
 
-  /* Manrope has no Devanagari: Hindi text is set in Noto Sans Devanagari at the same weights, Manrope for the Latin brand names inside it.
-     Line heights come from tokensCss() (1.5x or more for Devanagari matras) and tracking is reset to zero there. */
+  /* Manrope has no Devanagari, so Hindi falls through to Noto Sans Devanagari at the same weights while Latin names, digits and
+     punctuation stay in Manrope. Line heights come from tokensCss() (1.5x or more for matras) and tracking is reset to zero there. */
   html[lang='hi'] body {
-    font-family: var(--font-devanagari), var(--font-manrope), 'Manrope Ext', ui-sans-serif, system-ui, sans-serif;
     line-height: 1.6;
   }
 

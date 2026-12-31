@@ -171,10 +171,10 @@ export function PlacesScreen({ city, cityName, initial }: { city: City; cityName
   );
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4 sm:gap-5">
       <header>
         <h1 className="text-headline md:text-display">{title}</h1>
-        <p className="mt-1 max-w-2xl text-body text-fg-2">{t('discovery.places.subtitle')}</p>
+        <p className="mt-1 hidden max-w-2xl text-body text-fg-2 sm:block">{t('discovery.places.subtitle')}</p>
       </header>
 
       <TypeChips query={query} onChange={(types) => update({ types })} />
@@ -266,7 +266,6 @@ export function PlacesScreen({ city, cityName, initial }: { city: City; cityName
       ) : (
         list
       )}
-      <p className="text-caption text-fg-3">{t('discovery.places.osm')}</p>
     </div>
   );
 }

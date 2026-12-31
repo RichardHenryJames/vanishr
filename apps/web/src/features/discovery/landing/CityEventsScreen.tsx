@@ -1,6 +1,7 @@
 'use client';
 
 import type { City } from '@irl/shared';
+import { Map as MapIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useMemo } from 'react';
@@ -50,14 +51,19 @@ export function CityEventsScreen({ city, initial, breadcrumbs }: { city: City; i
     <div className="flex flex-col gap-5">
       <header>
         <Breadcrumbs items={breadcrumbs} label={t('discovery.city.breadcrumbs')} />
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
+        <div className="flex items-end justify-between gap-3">
+          <div className="min-w-0">
             <h1 className="text-headline md:text-display">{title}</h1>
-            <p className="mt-1 text-body text-fg-2">{t('discovery.events.subtitle')}</p>
+            <p className="mt-1 hidden text-body text-fg-2 sm:block">{t('discovery.events.subtitle')}</p>
           </div>
-          <LinkButton href={filtersHref('/map', filters)} variant="secondary">
-            {t('discovery.city.mapCta')}
-          </LinkButton>
+          <Link href={filtersHref('/map', filters)} aria-label={t('discovery.city.mapCta')} className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-raised shadow-card sm:hidden">
+            <MapIcon size={20} aria-hidden="true" />
+          </Link>
+          <div className="hidden shrink-0 sm:block">
+            <LinkButton href={filtersHref('/map', filters)} variant="secondary">
+              {t('discovery.city.mapCta')}
+            </LinkButton>
+          </div>
         </div>
       </header>
       <FilterBar filters={filters} onChange={go} timezone={city.timezone} currency={city.currency} />

@@ -7,6 +7,7 @@ import { createTranslator } from '@/i18n/translate';
 import { appleAppSiteAssociation, assetLinks } from './app-links';
 import { buildDays, dayInSentence, dayPhrase, todayKey } from './dates';
 import { FALLBACK_META, orderCities, pickCity } from './meta';
+import { nearestCity } from './nearest-city';
 import { parseSitemapName, sitemapIndexXml, urlsetXml } from './sitemap';
 
 function flatten(node: object, prefix = ''): [string, string][] {
@@ -54,6 +55,12 @@ describe('city context', () => {
     expect(pickCity({ cities }, 'soon').slug).toBe('blr');
     expect(pickCity({ cities }, null).slug).toBe('blr');
     expect(orderCities(cities).map((c) => c.slug)).toEqual(['blr', 'del', 'soon']);
+  });
+
+  it('finds the city you are in, and none when you are far from all of them', () => {
+    expect(nearestCity(FALLBACK_META.cities, { lat: 12.93, lng: 77.62 })?.slug).toBe('blr');
+    expect(nearestCity(FALLBACK_META.cities, { lat: 51.5, lng: -0.12 })).toBeNull();
+    expect(nearestCity(cities, { lat: FALLBACK_META.cities[1]!.center.lat, lng: FALLBACK_META.cities[1]!.center.lng })).toBeNull();
   });
 
   it('lists the eight metros when the API is down', () => {

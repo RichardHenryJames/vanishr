@@ -27,13 +27,13 @@ export function eventWhen(event: Pick<EventCardData, 'startsAt' | 'endsAt' | 'ti
   return `${isRelative ? relative : dayPart} · ${timePart}`;
 }
 
-function EventArt({ event, className }: { event: EventCardData; className?: string }) {
-  return <PlaceArt seed={event.id} icon={event.category.icon} color={event.category.color} className={cn('absolute inset-0', className)} />;
+function EventArt({ event, className, noIcon }: { event: EventCardData; className?: string; noIcon?: boolean }) {
+  return <PlaceArt seed={event.id} icon={event.category.icon} color={event.category.color} noIcon={noIcon} className={cn('absolute inset-0', className)} />;
 }
 
 function EventCover({ event, sizes, ratio, priority, children, className }: { event: EventCardData; sizes: string; ratio: number; priority?: boolean; children?: React.ReactNode; className?: string }) {
   return (
-    <Img image={event.cover} sizes={sizes} ratio={ratio} priority={priority} vtCover credit="overlay" className={className} fallback={<EventArt event={event} />}>
+    <Img image={event.cover} sizes={sizes} ratio={ratio} priority={priority} vtCover className={className} fallback={<EventArt event={event} />}>
       {children}
     </Img>
   );
@@ -49,7 +49,7 @@ function Flags({ event }: { event: EventCardData }) {
   );
 }
 
-function SocialProof({ event }: { event: EventCardData }) {
+export function SocialProof({ event }: { event: EventCardData }) {
   const { locale, t, tn } = useI18n();
   const friends = friendsLabel(event.friendsGoing, locale, t, tn);
   if (event.friendsGoing.count > 0 && friends) {
@@ -82,7 +82,9 @@ export function EventCard({ event, variant = 'editorial', priority, className }:
   const { locale, t } = useI18n();
   const href = routes.event(event.citySlug, event.slug);
   const when = eventWhen(event, locale, t('time.dateTba'));
-  const place = event.venue?.name ?? event.locationName;
+  // Ideas are often named after their place; printing the name twice adds nothing.
+  const venueName = event.venue?.name ?? event.locationName;
+  const place = venueName === event.title ? null : venueName;
   const distance = formatDistance(event.distanceKm);
   const title = href ? (
     <TransitionLink href={href} sharedId={event.id} className="stretched focus-visible:outline-offset-4" aria-label={t('cards.viewEvent', { title: event.title })}>
@@ -127,7 +129,14 @@ export function EventCard({ event, variant = 'editorial', priority, className }:
 
   return (
     <article data-vt-card className={cn('press-within relative flex h-full flex-col overflow-hidden rounded-card bg-raised shadow-card', className)}>
-      <EventCover event={event} sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 78vw" ratio={4 / 3} priority={priority}>
+      {/* Without a photo of its own the cover is artwork, so it takes less room on phones. */}
+      <EventCover
+        event={event}
+        sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 78vw"
+        ratio={event.cover && !event.cover.representative ? 4 / 3 : 0}
+        className={event.cover && !event.cover.representative ? undefined : 'aspect-[2/1] sm:aspect-[4/3]'}
+        priority={priority}
+      >
         <div className="absolute start-3 top-3 flex flex-wrap items-center gap-1.5">
           <Badge tone="inverse" icon={<ApiIcon name={event.category.icon} size={12} />}>{event.category.name}</Badge>
           <Flags event={event} />
@@ -159,7 +168,7 @@ export function EventCard({ event, variant = 'editorial', priority, className }:
 
 /** Picture layer of a hero slide. Fills its parent; the carousel parallaxes it. */
 export function EventHeroMedia({ event, priority }: { event: EventCardData; priority?: boolean }) {
-  return <Img image={event.cover} sizes="(min-width: 1180px) 1180px, 100vw" ratio={0} priority={priority} vtCover credit="overlay" className="absolute inset-0 h-full w-full" fallback={<EventArt event={event} />} />;
+  return <Img image={event.cover} sizes="(min-width: 1180px) 1180px, 100vw" ratio={0} priority={priority} vtCover className="absolute inset-0 h-full w-full" fallback={<EventArt event={event} noIcon />} />;
 }
 
 /** Content over the hero scrim: badges, title, when, where, price, and the big Save and Going buttons. */

@@ -83,7 +83,6 @@ export function GoingComposer({ venue, timezone, going }: { venue: VenueDetail; 
             <MapPin size={14} aria-hidden="true" className="shrink-0" />
             <span className="truncate">{[info.name, venue.locality].filter(Boolean).join(' · ')}</span>
           </p>
-          {venue.attribution ? <p className="truncate text-[11px] text-fg-3">{venue.attribution}</p> : null}
         </div>
       </div>
       <GoingPanel venueId={venue.id} timezone={timezone} initial={going} />

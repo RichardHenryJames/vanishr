@@ -21,7 +21,6 @@ export function OptionCover({ option, className }: { option: Pick<PlanOption, 'i
       image={image}
       sizes="72px"
       ratio={1}
-      credit="tooltip"
       className={className}
       fallback={
         <PlaceArt

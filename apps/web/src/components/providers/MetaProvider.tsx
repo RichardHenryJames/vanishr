@@ -65,6 +65,11 @@ export function useMeta(): MetaValue {
   return value;
 }
 
+/** A switch from `/v1/meta`, off when unknown or outside the provider. */
+export function useFeature(name: string): boolean {
+  return useContext(MetaContext)?.meta.features[name] === true;
+}
+
 export function useCity(): { city: City; cities: City[]; setCity: (slug: string) => void } {
   const { city, cities, setCity } = useMeta();
   return { city, cities, setCity };
