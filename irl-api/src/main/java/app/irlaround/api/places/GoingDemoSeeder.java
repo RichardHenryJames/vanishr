@@ -84,9 +84,10 @@ public class GoingDemoSeeder implements Spi.DemoSeeder {
                 List<UUID> hot = new ArrayList<>();
                 for (int h = 0; h < 3; h++) hot.add(places.get(random.nextInt(Math.min(12, places.size()))));
                 for (Person person : crew(people, city, c)) {
-                    if (!busy.add(person.id() + "|" + date)) continue;
                     Random mine = new Random((city.slug() + date + person.username()).hashCode());
                     if (mine.nextDouble() > (weekend ? 0.9 : 0.55)) continue;
+                    // only someone going is taken, so a city borrowing people can still have those who stay home
+                    if (!busy.add(person.id() + "|" + date)) continue;
                     int entries = mine.nextDouble() < 0.2 ? 2 : 1;
                     for (int e = 0; e < entries; e++) {
                         UUID venue = mine.nextDouble() < 0.7 ? hot.get(mine.nextInt(hot.size())) : places.get(mine.nextInt(places.size()));

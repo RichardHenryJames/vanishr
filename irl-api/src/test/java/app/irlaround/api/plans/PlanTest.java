@@ -941,6 +941,7 @@ class PlanTest extends SocialTest {
         JsonNode voting = createPlan(host, "Still voting", "A");
         ok(post("/v1/plans/" + id + "/finalize", host, m("optionId", option(plan, 0))));
         db.update("DELETE FROM irl.notifications WHERE user_id IN (:a, :b)", Db.p("a", host.id(), "b", member.id()));
+        db.update("UPDATE irl.squad_plans SET status = 'completed' WHERE status = 'finalized' AND id <> :id", Db.p("id", id)); // other tests' plans are not due here
 
         assertEquals(0, planService.sendReminders(start.minus(Duration.ofDays(2))));
         assertEquals(0, db.count("SELECT count(*) FROM irl.notifications WHERE user_id = :u AND type = 'plan_update'", Db.p("u", member.id())));
