@@ -11,7 +11,7 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
  */
 
 const VERSION = '1.0.0';
-const VERSION_CODE = 100; // legacy native chat app was 57; the Expo app replaces it on the same Play listing
+const VERSION_CODE = 101; // legacy native chat app was 57; the Expo app replaces it on the same Play listing
 const ANDROID_PACKAGE = 'app.vanishr.android';
 const IOS_BUNDLE_ID = 'app.irlaround.ios';
 const EAS_PROJECT_ID = process.env.IRL_EAS_PROJECT_ID || '0689e966-421e-4dcc-a48e-961dbd9233b0'; // @richardhenryjames/irl-around (created with `eas init`)

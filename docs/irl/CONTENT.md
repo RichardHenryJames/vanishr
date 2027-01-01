@@ -39,8 +39,11 @@ Which picture a screen shows, in order: the item's own photo (organiser upload, 
 blank, and an upload replaces the stand-in without any admin work. `place-osm` photos come from `place-photos.mjs`: the Wikidata image of an imported place
 (unsuitable ones are listed in `REJECTED` there) or a reviewed Commons pick in `osm-picks.json`. Everything is loaded at startup by `StockPhotoLoader`; a photo removed from the manifest
 (or replaced by a new file) leaves the pools and the places on the next start, and empty place covers are filled again (start with
-`IRL_CURATED_AUTOLOAD=true` to refill curated places). Visitors' uploads are never touched. AI-generated images are not used; if ever needed, mark the entry
-`ai: true` with `attributionText: null`.
+`IRL_CURATED_AUTOLOAD=true` to refill curated places). Visitors' uploads are never touched.
+
+AI-generated pictures are a last resort (owner, 1 January 2027): only when no free, high-quality photo exists, and only for a category or a
+kind of place, never as the picture of a named place. Mark the entry `ai: true`, `attributionText: null`, `license: "own"`, `author: "IRL Around"`
+and record `model` and `prompt` (`verify-photos.mjs` enforces this). Like other stand-ins they are shown only while `standInPhotos` is on.
 
 ### 3.2 `manifest.json` schema
 

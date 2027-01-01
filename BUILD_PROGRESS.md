@@ -2,7 +2,7 @@
 
 Updated after each phase. "Verified" means demonstrated by a command or test recorded here; anything else is "not verified".
 
-Branch: `main` (pushed to origin; the `irl-around` work was merged into it on 31 December 2026). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [docs/irl/AZURE.md](docs/irl/AZURE.md) (owner's subscription analysis), [docs/irl/CONTRIBUTING.md](docs/irl/CONTRIBUTING.md) (stream ownership).
+Branch: `main` (pushed to origin; `irl-around` is kept at the same commit). Docs: [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [docs/irl/AZURE.md](docs/irl/AZURE.md) (owner's subscription analysis), [docs/irl/CONTRIBUTING.md](docs/irl/CONTRIBUTING.md) (stream ownership).
 
 ## Live (1 January 2027)
 
@@ -30,17 +30,25 @@ Branch: `main` (pushed to origin; the `irl-around` work was merged into it on 31
 2. After release: `IRL_ANDROID_CERT_SHA256` on the web (Play signing and upload certificates); web origin in the Google OAuth client; test email
    code delivery; unset `IRL_REVIEW_*` after approval.
 3. Owner: keep an offline backup of `.secrets\ota\private-key.pem`.
-4. Store build 101: the old-chats message is gone from onboarding in `main`, but build 100 still has it, and a first launch runs the built-in
-   bundle, so an OTA cannot fix it for new installs. Needs the upload keystore. Also drop the old-chats sentence from the Play release notes.
-5. Product: let people vote or reply on a shared plan without an account; follow places and hosts.
+4. **Store build 101** (ready to build from `main`: `VERSION_CODE` is already 101 in `apps/mobile/app.config.ts`, which does not change
+   the runtime fingerprint). It carries the new home and Explore, the fresh feed and the removal of the old-chats message (build 100 still
+   has it, and a first launch runs the built-in bundle, so an OTA cannot fix that). Needs the existing upload key:
+   1. Use a clean `main` checkout on a short path (for example a worktree at `C:\irl`), then `npm ci` in `apps/mobile`.
+   2. Set `IRL_SIGNING_KEYSTORE`, `IRL_SIGNING_PASSWORD`, `IRL_SIGNING_ALIAS`; JDK 17 and the Android SDK.
+   3. `node scripts/build-aab-local.cjs --profile production-play --env-file <the env file build 100 used>` (it verifies the AAB too).
+   4. `powershell -File scripts\verify-aab.ps1 -BuildJson <out>\build.json -PreviousVersionCode 100 -ExpectedCertSha256 <upload key SHA-256>`.
+   5. Commit the updated `ota-runtimes.json`, upload to Play production, and leave the old-chats sentence out of the release notes.
+5. Old chat clean-up (owner decision): delete its database tables and handle email deletion requests; replace the old APK download on
+   the old website (keep `app-ads.txt` while Play lists that site).
+6. Product: let people vote or reply on a shared plan without an account; follow places and hosts.
 
 ## Changes of 31 December 2026 and 1 January 2027
 
 * Web and app: picture-first home and Explore, slim sidebar, city picker dropdown, filters only for what a city has, credits page with every photo.
 * Server: once-only items with real photos first, 60 s cache and a different mix per visit, time-of-day sections, countries and city text as
-  data, photo licences, photo takedown, campaign fields, patched libraries (Tomcat, Jackson, Netty, Log4j API, PostgreSQL driver).
-* Data: 940 curated places in 9 cities, higher import limits, new types (comedy club, live music, campus), verified photos.
-* Verified: irl-api 710 tests, web 44 unit and 3 browser tests, mobile 23, shared 13; CI green. Not verified: the app on a real device.
+  data, photo licences, photo takedown, campaign fields, patched libraries (Tomcat, Jackson, Log4j API, PostgreSQL driver).
+* The old chat was retired: the server keeps only `/v1` and `/health`, Redis is gone, and the chat's database tables are left as they are.
+* Verified: irl-api 710 tests, server 5, web 44 unit and 3 browser tests, mobile 23, shared 13; CI green. Not verified: the app on a real device.
 
 ## Fixed on 31 December 2026
 
