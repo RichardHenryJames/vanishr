@@ -18,6 +18,7 @@ import app.irlaround.api.security.Tokens;
 import app.irlaround.api.testing.IrlIntegrationTest;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,10 +27,20 @@ class StockPhotoTest extends IrlIntegrationTest {
     @Autowired StockPhotoLoader loader;
     @TempDir Path folder;
 
+    @BeforeEach
+    void standInsOn() {
+        standIns(true);
+    }
+
     /** Other tests must not get representative photos. */
     @AfterEach
     void emptyPools() {
         db.update("DELETE FROM irl.stock_photos", Db.p());
+        standIns(false);
+    }
+
+    private void standIns(boolean on) {
+        db.update("UPDATE irl.app_settings SET value = CAST(:v AS jsonb) WHERE key = 'standInPhotos'", Db.p("v", String.valueOf(on)));
     }
 
     private String photo(String name, int shade) throws IOException {
@@ -127,6 +138,12 @@ class StockPhotoTest extends IrlIntegrationTest {
         assertFalse(own.get("representative").asBoolean());
         assertEquals("Photo: B / CC0", own.get("attribution").asText());
         assertEquals(1, db.count("SELECT count(*) FROM irl.stock_photos WHERE pool = 'type:cafe'", Db.p()), "loading twice adds nothing");
+
+        // switched off, nobody gets a stand-in, including apps that never check the flag
+        standIns(false);
+        JsonNode off = get("/v1/venues/" + cafe, null).json();
+        assertTrue(off.get("cover").isNull() && off.get("images").isEmpty(), off.toString());
+        standIns(true);
 
         Files.writeString(manifest, "[{\"file\": \"own.jpg\", \"kind\": \"type\", \"type\": \"park\", \"sha256\": \"" + ownSha + "\", \"attributionText\": \"Photo: B / CC0\"}]");
         loader.load(manifest);

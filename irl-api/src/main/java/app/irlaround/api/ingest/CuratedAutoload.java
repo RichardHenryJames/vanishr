@@ -7,10 +7,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 /** Loads the curated suggestions at startup when {@code irl.curated.autoload=true} (directory: {@code irl.curated.dir}, default data/curated). */
 @Component
+@Order(25) // after places and their photos, before the place corrections
 @ConditionalOnProperty(prefix = "irl.curated", name = "autoload", havingValue = "true")
 public class CuratedAutoload implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(CuratedAutoload.class);

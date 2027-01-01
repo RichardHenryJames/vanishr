@@ -255,8 +255,11 @@ public class CuratedSuggestionLoader {
 
     private UUID venue(Cities.Info city, String name, String description, String address, String locality, double lat, double lng, String kind, String type, String category,
                        String photoCredit, String placeCredit, String imageFile, Path images, boolean[] created, Counts out) {
-        var existing = db.one("SELECT id, cover_media_id FROM irl.venues WHERE city_id = :c AND status <> 'hidden' AND lower(name) = lower(:n) "
-                        + "AND ST_DWithin(location, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, 250) ORDER BY (source = 'curated') DESC, created_at LIMIT 1",
+        // a listing merged away (places/PlaceCorrections) answers for the place kept instead of being created again
+        var existing = db.one("SELECT t.id, t.cover_media_id FROM irl.venues v JOIN irl.venues t ON t.id = coalesce(v.merged_into, v.id) "
+                        + "WHERE v.city_id = :c AND (v.status <> 'hidden' OR v.merged_into IS NOT NULL) AND lower(v.name) = lower(:n) "
+                        + "AND ST_DWithin(v.location, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, 250) "
+                        + "ORDER BY (v.merged_into IS NULL) DESC, (v.source = 'curated') DESC, v.created_at LIMIT 1",
                 Db.p("c", city.id(), "n", name, "lat", lat, "lng", lng), (rs, i) -> new UUID[]{Db.uuid(rs, "id"), Db.uuid(rs, "cover_media_id")}).orElse(null);
         UUID cover = existing == null ? null : existing[1];
         if (cover == null && imageFile != null) cover = image(imageFile, images, name, photoCredit, out);

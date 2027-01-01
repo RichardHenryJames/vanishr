@@ -50,11 +50,14 @@ Branch: `main` (pushed to origin; `irl-around` is kept at the same commit). Docs
 * The old chat was retired: the server keeps only `/v1` and `/health`, Redis is gone, and the chat's database tables are left as they are.
 * Verified: irl-api 710 tests, server 5, web 44 unit and 3 browser tests, mobile 23, shared 13; CI green. Not verified: the app on a real device.
 
-## Fixed on 2 January 2027
+## Fixed on 1 January 2027
 
 * The API stopped answering about every two hours: the health check's `wget` left its `ssl_client` helper behind, Java (PID 1)
   never reaped it, and the zombies used up the relay's 160-process limit. The watchdog restarted it each time, after an outage of a
   few minutes. Fixed with `init: true` on the relay.
+* The same photo appeared on many places in the Play app (build 100 shows the shared stand-in photos that the web hides). The
+  server now sends stand-ins only while `standInPhotos` is on (V1802). Places listed twice are merged, closed ones hidden and
+  wrong types fixed from `data/places/corrections.csv` (V1803 keeps `merged_into`).
 
 ## Fixed on 31 December 2026
 

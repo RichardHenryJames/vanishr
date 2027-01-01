@@ -1,0 +1,37 @@
+city,place,fix,value
+amd,node/440360564,same-as,way/326681684
+amd,way/172152761,same-as,way/135070029
+amd,name:Mahatma Mandir Convention and Exhibition Centre,type,other
+amd,name:Sabarmati Ashram,type,museum
+bom,node/674906629,same-as,way/53369531
+ccu,way/728977814,same-as,name:Victoria Memorial
+ccu,way/175484375,closed,
+ccu,name:Alipore Zoo,type,amusement
+ccu,name:Rabindra Tirtha,type,museum
+ccu,name:Sundarbans,type,park
+ccu,name:Park Street,type,other
+del,node/1038393170,same-as,way/89583596
+del,way/76849338,same-as,name:Sanjay Lake
+del,way/287658620,same-as,way/488890904
+del,relation/2914318,same-as,name:Humayun's Tomb
+del,way/223456559,same-as,name:Jantar Mantar
+del,node/13288958165,same-as,name:Prime Minister Museum
+del,name:Chandni Chowk,type,market
+del,name:Khan Market,type,market
+del,way/220385655,type,heritage
+del,node/11684986917,type,heritage
+del,node/938523891,type,heritage
+hyd,node/3943151565,same-as,way/29251806
+hyd,node/4683189592,same-as,way/790788316
+hyd,way/105725101,same-as,node/3415677039
+hyd,way/790788316,type,heritage
+hyd,name:Durgam Cheruvu,type,lake
+maa,node/410718772,same-as,name:Periyar Science and Technology Centre
+maa,name:Periyar Science and Technology Centre,type,museum
+maa,name:Cholamandal Artists' Village,type,art_gallery
+maa,name:Dakshin Chitra,type,museum
+maa,name:Guindy National Park,type,park
+maa,name:Valluvar Kottam,type,heritage
+maa,way/211772507,type,museum
+pnq,way/53154871,same-as,name:Empress Garden
+pnq,name:Lal Mahal,type,heritage

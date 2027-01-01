@@ -17,4 +17,8 @@ creates a city (and its country) that the database does not have yet.
 **Adding a city is data only:** add it to `cities.json`, optionally write `data/tools/places/<slug>.json`, then run
 `node data/tools/onboard.mjs <slug>`.
 
+`corrections.csv` holds hand-checked fixes, `city,place,fix,value`, each place an OpenStreetMap id or `name:<name>`.
+`same-as` merges a place listed twice into the one in `value` (events, visits and photo move; the extra listing is hidden),
+`closed` hides a place that no longer exists, and `type` sets its venue type. Every start applies what is still outstanding.
+
 How to load and refresh them: [docs/irl/PLACES.md](../../docs/irl/PLACES.md).
