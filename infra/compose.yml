@@ -37,6 +37,8 @@ services:
     build:
       context: ..
       dockerfile: infra/Dockerfile
+    # The health check's wget leaves its TLS helper behind; Java never reaps it, and zombies used up the process limit in ~2 hours.
+    init: true
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
