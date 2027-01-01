@@ -1,4 +1,11 @@
 city,place,fix,value
+blr,way/38751028,same-as,name:Tipu Sultan's Summer Palace
+blr,name:Muthyala Maduvu,type,trail
+blr,name:V. V. Puram Food Street,type,street_food
+bom,way/438517807,same-as,way/207413391
+bom,way/207413391,type,theatre
+bom,name:Nita Mukesh Ambani Cultural Centre,type,theatre
+bom,node/4119416792,closed,
 amd,node/440360564,same-as,way/326681684
 amd,way/172152761,same-as,way/135070029
 amd,name:Mahatma Mandir Convention and Exhibition Centre,type,other
