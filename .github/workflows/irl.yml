@@ -3,9 +3,9 @@ name: IRL Around
 on:
   push:
     branches: [main, irl-around]
-    paths: ['irl-api/**', 'relay/**', 'client-core/**', 'pom.xml', 'packages/**', 'apps/**', '.github/workflows/irl.yml']
+    paths: ['irl-api/**', 'relay/**', 'pom.xml', 'packages/**', 'apps/**', '.github/workflows/irl.yml']
   pull_request:
-    paths: ['irl-api/**', 'relay/**', 'client-core/**', 'pom.xml', 'packages/**', 'apps/**', '.github/workflows/irl.yml']
+    paths: ['irl-api/**', 'relay/**', 'pom.xml', 'packages/**', 'apps/**', '.github/workflows/irl.yml']
 
 permissions:
   contents: read
@@ -25,8 +25,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      # Testcontainers starts PostGIS and Redis in the runner's Docker.
-      - name: Platform and relay tests
+      # Testcontainers starts PostGIS in the runner's Docker.
+      - name: Platform and server tests
         run: mvn -B -ntp -pl irl-api,relay -am test
 
   shared:

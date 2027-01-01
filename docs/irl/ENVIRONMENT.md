@@ -53,16 +53,16 @@ Google or Apple is reviewing, put the pair in the console's review notes, then u
 ordinary user (never staff), every use is written to `irl.audit_log`, and ten wrong codes within an hour lock it for an hour. Half a configuration
 is refused in every mode.
 
-## Relay and database variables (unchanged by the platform)
+## Server and database variables
 
-`PORT`, `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, `TLS_KEYSTORE`, `TLS_KEYSTORE_PASSWORD`,
-`INTERNAL_CA`, `FCM_ENABLED`, `FCM_PROJECT_ID`, `GOOGLE_WEB_CLIENT_ID`, `GOOGLE_ANDROID_CLIENT_IDS`, `JAVA_TOOL_OPTIONS`. The platform shares the
-relay's `DataSource`, so the database at `DATABASE_URL` must have PostGIS.
+`PORT`, `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `TLS_KEYSTORE`, `TLS_KEYSTORE_PASSWORD`, `INTERNAL_CA`, `FCM_ENABLED`,
+`FCM_PROJECT_ID`, `GOOGLE_WEB_CLIENT_ID`, `GOOGLE_ANDROID_CLIENT_IDS`, `JAVA_TOOL_OPTIONS`. The platform uses the server's `DataSource`,
+so the database at `DATABASE_URL` must have PostGIS. Redis is no longer used; a `REDIS_PASSWORD` left in an older env file is ignored.
 
 ## Azure / compose variables
 
 Set in the host's private env file (`/opt/vanishr/.secrets/local.env`): `VANISHR_HOSTNAME`, `VANISHR_CERT_EMAIL`, `DATABASE_PASSWORD`,
-`REDIS_PASSWORD`, `TLS_KEYSTORE_PASSWORD`, plus for the platform (`infra/compose.irl.yml`): `IRL_JWT_SECRET`, `IRL_PROXY_SECRET`, `IRL_WEB_BASE_URL`,
+`TLS_KEYSTORE_PASSWORD`, plus for the platform (`infra/compose.irl.yml`): `IRL_JWT_SECRET`, `IRL_PROXY_SECRET`, `IRL_WEB_BASE_URL`,
 `IRL_CORS_ORIGINS`, `IRL_MAIL_FROM`, `IRL_MAIL_ACS_ENDPOINT` and `IRL_MAIL_ACS_ACCESS_KEY` (or `IRL_MAIL_PROVIDER=brevo` with `IRL_MAIL_BREVO_API_KEY`), `IRL_OTA_PUBLISH_TOKEN_SHA256`, and optionally `IRL_ADMIN_EMAILS`, `IRL_API_BASE_URL` (default
 `https://$VANISHR_HOSTNAME`), `IRL_GOOGLE_CLIENT_IDS`, `IRL_APPLE_CLIENT_ID`, `IRL_REVIEW_EMAIL`, `IRL_REVIEW_CODE`. The OTA signing key is a
 file, `/opt/vanishr/.secrets/ota/private-key.pem` (readable by UID 10001), see OTA-SERVER.md section 6.

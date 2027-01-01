@@ -1,5 +1,8 @@
 # Manual app and website deployment guide
 
+> **Retired for the server:** the chat relay was removed on 1 January 2027; deploy the current server with
+> [irl/DEPLOYMENT.md](irl/DEPLOYMENT.md). The website steps below still apply to [../download](../download).
+
 These are operator instructions, not a claim that a deployment has completed.
 Use PowerShell **7.4 or later**. Run command blocks in the same terminal from
 the repository root and stop on any failed check.

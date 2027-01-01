@@ -32,7 +32,7 @@ mvn -q -B -pl relay -am -DskipTests package
 This uploads the new relay jar, the IRL overlay, the PostGIS image files and the data (places, curated suggestions, photos). Until the
 database has been moved (`.secrets/irl-enabled` is missing) the stack starts exactly as before, and the new module stays off.
 
-## 3. Switch IRL on (a few minutes of downtime for the legacy chat)
+## 3. Switch IRL on (a few minutes of downtime)
 
 On the VM, as root, in `/opt/vanishr`:
 
@@ -57,8 +57,8 @@ curl.exe -s https://<vm-hostname>/v1/ota/health    # signing true, publicKeySha2
 curl.exe -s https://<web-hostname>/healthz
 ```
 
-Then open the web app, sign in with an email code, check a city's places and run `sh infra/azure/check-host.sh` for memory and restarts. The legacy
-Vanishr chat must still connect. Delete the database dump afterwards (it holds personal data).
+Then open the web app, sign in with an email code, check a city's places and run `sh infra/azure/check-host.sh` for memory and restarts. Delete
+the database dump afterwards (it holds personal data).
 
 ## Running it
 

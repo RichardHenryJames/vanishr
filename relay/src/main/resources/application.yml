@@ -31,22 +31,6 @@ spring:
     password: ${DATABASE_PASSWORD}
     hikari:
       maximum-pool-size: 8
-  data:
-    redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD}
-      ssl:
-        enabled: true
-        bundle: internal
-      timeout: 3s
-      connect-timeout: 3s
-  ssl:
-    bundle:
-      pem:
-        internal:
-          truststore:
-            certificate: ${INTERNAL_CA:}
   jackson:
     deserialization:
       fail-on-unknown-properties: true
@@ -55,21 +39,12 @@ spring:
       enabled: false
   mvc:
     log-request-details: false
-vanishr:
-  google:
-    web-client-id: ${GOOGLE_WEB_CLIENT_ID:}
-    android-client-ids: ${GOOGLE_ANDROID_CLIENT_IDS:}
-  push:
-    enabled: ${FCM_ENABLED:false}
-    project-id: ${FCM_PROJECT_ID:}
 logging:
   level:
     root: WARN
     org.springframework.web: OFF
     org.springframework.security: OFF
     org.springframework.jdbc: OFF
-    io.lettuce: OFF
-    org.signal: OFF
     com.google.auth: OFF
     com.google.api.client: OFF
     com.zaxxer.hikari: OFF

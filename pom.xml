@@ -21,7 +21,6 @@
     <!-- Security patches newer than those in Spring Boot 3.5.16, the last 3.5 release. Drop when Spring Boot catches up. -->
     <jackson.patch.version>2.21.10</jackson.patch.version>
     <tomcat.patch.version>10.1.63</tomcat.patch.version>
-    <netty.patch.version>4.1.142.Final</netty.patch.version>
     <log4j.patch.version>2.25.6</log4j.patch.version>
     <postgresql.patch.version>42.7.15</postgresql.patch.version>
   </properties>
@@ -46,13 +45,6 @@
         <groupId>com.fasterxml.jackson</groupId>
         <artifactId>jackson-bom</artifactId>
         <version>${jackson.patch.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>io.netty</groupId>
-        <artifactId>netty-bom</artifactId>
-        <version>${netty.patch.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

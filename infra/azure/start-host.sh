@@ -23,30 +23,26 @@ if [ ! -f .secrets/local.env ]; then
         exit 1
     fi
     openssl rand -base64 32 > .secrets/tls-password
-    openssl rand -base64 32 > .secrets/redis-password
     openssl rand -base64 32 > .secrets/postgres-password
-    redis_password=$(cat .secrets/redis-password)
     database_password=$(cat .secrets/postgres-password)
     tls_password=$(cat .secrets/tls-password)
-    printf 'bind 0.0.0.0\nport 0\ntls-port 6379\ntls-cert-file /tls/redis.crt\ntls-key-file /tls/redis.key\ntls-ca-cert-file /tls/ca.crt\ntls-auth-clients no\nrequirepass %s\nsave ""\nappendonly no\nmaxmemory 24mb\nmaxmemory-policy noeviction\nslowlog-log-slower-than -1\nslowlog-max-len 0\ndir /data\nloglevel warning\n' "$redis_password" > .secrets/redis.conf
-    printf 'PORT=8443\nDATABASE_PASSWORD=%s\nREDIS_PASSWORD=%s\nTLS_KEYSTORE_PASSWORD=%s\nFCM_ENABLED=false\nVANISHR_HOSTNAME=%s\nVANISHR_CERT_EMAIL=%s\n' \
-        "$database_password" "$redis_password" "$tls_password" "$hostname" "$email" > .secrets/local.env
-    chmod 644 .secrets/redis.conf
+    printf 'PORT=8443\nDATABASE_PASSWORD=%s\nTLS_KEYSTORE_PASSWORD=%s\nFCM_ENABLED=false\nVANISHR_HOSTNAME=%s\nVANISHR_CERT_EMAIL=%s\n' \
+        "$database_password" "$tls_password" "$hostname" "$email" > .secrets/local.env
     rm -f .secrets/*-password
-    unset redis_password database_password tls_password
+    unset database_password tls_password
     renew_certificates=1
-elif ! openssl x509 -checkend $((400 * 86400)) -noout -in .secrets/redis.crt >/dev/null; then
+elif ! openssl x509 -checkend $((400 * 86400)) -noout -in .secrets/postgres.crt >/dev/null; then
     renew_certificates=1
 fi
 
-# Internal certificates between the relay, Redis and PostgreSQL, valid ten years so the server needs no yearly upkeep.
+# Internal certificates between Caddy, the server and PostgreSQL, valid ten years so the server needs no yearly upkeep.
 # The CA key is deleted after signing, so renewing replaces the whole internal set.
 if [ -n "$renew_certificates" ]; then
     sed -n 's/^TLS_KEYSTORE_PASSWORD=//p' .secrets/local.env > .secrets/tls-password
     openssl req -x509 -newkey rsa:3072 -nodes -days 3650 -subj '/CN=Vanishr Internal CA' \
         -addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign,cRLSign' \
         -keyout .secrets/ca.key -out .secrets/ca.crt >/dev/null 2>&1
-    for service in relay redis postgres; do
+    for service in relay postgres; do
         openssl req -new -newkey rsa:3072 -nodes -subj "/CN=$service" \
             -keyout ".secrets/$service.key" -out ".secrets/$service.csr" >/dev/null 2>&1
         printf 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:%s,DNS:localhost,IP:127.0.0.1\n' "$service" > ".secrets/$service.ext"
@@ -55,7 +51,7 @@ if [ -n "$renew_certificates" ]; then
     done
     openssl pkcs12 -export -name relay -inkey .secrets/relay.key -in .secrets/relay.crt \
         -certfile .secrets/ca.crt -out .secrets/relay.p12 -passout file:.secrets/tls-password >/dev/null 2>&1
-    chmod 644 .secrets/ca.crt .secrets/redis.crt .secrets/redis.key .secrets/postgres.crt .secrets/postgres.key .secrets/relay.p12
+    chmod 644 .secrets/ca.crt .secrets/postgres.crt .secrets/postgres.key .secrets/relay.p12
     rm -f .secrets/ca.key .secrets/ca.srl .secrets/relay.key .secrets/relay.crt .secrets/*.csr .secrets/*.ext .secrets/tls-password
 fi
 
@@ -145,7 +141,7 @@ systemctl enable --now vanishr-db-backup.timer vanishr-relay-watchdog.timer
 
 # The unprivileged relay reads the shipped public data (places, suggestions, photos); unpacking under umask 077 hides its folders.
 [ ! -d data ] || chmod -R a+rX data
-# Running containers only read new certificates when recreated.
-docker compose "$@" up --build --wait --wait-timeout "$wait_seconds" ${renew_certificates:+--force-recreate}
+# Running containers only read new certificates when recreated. Orphans are services removed from the compose files.
+docker compose "$@" up --build --wait --wait-timeout "$wait_seconds" --remove-orphans ${renew_certificates:+--force-recreate}
 docker compose "$@" ps --format '{{.Service}} {{.State}} {{.Health}}'
 printf 'Public relay configured: https://%s\n' "$hostname"

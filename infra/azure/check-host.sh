@@ -9,7 +9,7 @@ if docker inspect vanishr-https-1 >/dev/null 2>&1; then
     docker inspect --format '{{json .State.Health}}' vanishr-https-1
     docker inspect --format 'oom={{.State.OOMKilled}} restarts={{.RestartCount}} exit={{.State.ExitCode}}' vanishr-https-1
     docker inspect --format '{{.State.Error}}' vanishr-https-1
-    docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' vanishr-relay-1 vanishr-redis-1 vanishr-postgres-1 vanishr-https-1
+    docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' vanishr-relay-1 vanishr-postgres-1 vanishr-https-1
     cd /opt/vanishr
     set -- --env-file .secrets/local.env
     if [ -e .secrets/google.env ] || [ -e .secrets/firebase/fcm-sender.json ]; then

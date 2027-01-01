@@ -1,5 +1,7 @@
 # Relay API and schema
 
+> **Retired:** these chat endpoints were removed on 1 January 2027. The current API is [irl/API.md](irl/API.md).
+
 All endpoints require HTTPS; WSS is used for events. JSON rejects unknown
 properties. Binary values in JSON use standard Base64. UUIDs are canonical
 strings; timestamps are Unix milliseconds. `Cache-Control: no-store` applies

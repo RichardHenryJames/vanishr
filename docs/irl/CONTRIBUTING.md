@@ -53,7 +53,8 @@ Agents can be cancelled at any time. Before doing anything else read your `docs/
 5. **Honesty:** never claim something works unless a command or test you ran shows it. Report what you could not verify.
 6. **Stay inside the stack:** no new frameworks, no extra databases or brokers, no paid services, no AI calls for ordinary features. Near-zero running cost is a
    requirement (see COSTS.md).
-7. **Platform rules:** `.github/copilot-instructions.md`. Legacy chat code (`android/`, `client-core/`, relay routes, migrations V1..V16) is frozen.
+7. **Platform rules:** `.github/copilot-instructions.md`. The old chat is retired: its server code and migrations are gone; `android/` and
+   `client-core/` are kept for reference and the server does not build them.
 8. Hindi text is written natively, not translated word for word. Every UI string exists in `en` and `hi`.
 9. No dead buttons, no placeholder screens presented as finished, every list has loading, empty and error states, and every screen works at 360 px wide.
 

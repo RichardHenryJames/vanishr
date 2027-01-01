@@ -1,6 +1,7 @@
 # IRL Around: backend
 
-Java 21, Spring Boot, plain SQL. The platform is the `irl-api` module; in production it runs **inside the relay process** and shares its database.
+Java 21, Spring Boot, plain SQL. The platform is the `irl-api` module; in production it runs inside the server application (`relay/`, which
+only adds TLS, `/health` and a deny-by-default rule) and uses its database.
 Contract: [API.md](API.md). Settings: [ENVIRONMENT.md](ENVIRONMENT.md). Rules: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Layout (`irl-api/src/main/java/app/irlaround`)
@@ -13,8 +14,8 @@ Contract: [API.md](API.md). Settings: [ENVIRONMENT.md](ENVIRONMENT.md). Rules: [
 | `api/social`, `communities`, `plans`, `messaging`, `notifications`, `admin`, `safety`, `analytics`, `jobs`, `importer` | Other streams |
 | `dev` | `IrlDevApplication`, the standalone development application (and test application) |
 
-Database: everything lives in schema `irl` of the shared database, migrated by Flyway when `Db` is constructed (`src/main/resources/db/irl`,
-history `irl.flyway_schema_history`). The relay's own Flyway and `public` schema are untouched. Version ranges: core 1010-1099, discovery
+Database: everything lives in schema `irl`, migrated by Flyway when `Db` is constructed (`src/main/resources/db/irl`,
+history `irl.flyway_schema_history`). The retired chat's tables in `public` are left as they are. Version ranges: core 1010-1099, discovery
 1100-1199, social 1200-1299, admin 1300-1399.
 
 ## Run it
@@ -29,7 +30,7 @@ Sign in as any demo person (`demo.aanya@demo.irlaround.invalid`, `demo.admin@...
 from `GET /v1/dev/last-email-code?email=` (exists only with the console sender outside production). `-Start -NoBuild` skips the Maven build.
 The script works in Windows PowerShell 5.1 and PowerShell 7 and from any worktree; all trees share the one database container and port.
 
-Tests (Docker needed): `mvn -q -B -pl irl-api test` (quote `-D` arguments: `"-Dtest=MeTest"`), relay hosting: `mvn -q -B -pl relay -am test`.
+Tests (Docker needed): `mvn -q -B -pl irl-api test` (quote `-D` arguments: `"-Dtest=MeTest"`), server hosting: `mvn -q -B -pl relay -am test`.
 
 ## Conventions
 
@@ -72,12 +73,12 @@ sign-in helpers). Test classes with identical configuration share one Spring con
 `@Scheduled` methods in the owning package, UTC cron, run through `JobRunner.run(name, () -> counts)` (logs counts only, never throws). Every job is
 idempotent and claims rows with `FOR UPDATE SKIP LOCKED`, so a second instance is harmless. `irl.jobs.enabled=false` switches the schedule off.
 
-## Hosting inside the relay
+## Hosting inside the server application
 
-`irl-api` is already a relay dependency; without `irl.enabled=true` it contributes no beans, routes or schema (`IrlDisabledTest`). The `irl` profile
-(`relay/src/main/resources/application-irl.yml`) switches it on. `/v1/**` has its own security chain (order 1, bearer tokens, CORS, its own limits and
-error shape); all other paths keep the relay's chain, TLS requirement and `{"error":"code"}` bodies (`IrlHostingTest`). Images are stored under
-`IRL_MEDIA_DIR` (`/data/irl-media`, a named volume in `infra/compose.irl.yml`); the relay image creates that directory owned by uid 10001.
+`relay/` depends on `irl-api`, and its `irl` profile (`relay/src/main/resources/application-irl.yml`) switches the platform on. `/v1/**` has
+its own security chains (bearer tokens, CORS, limits and error shape); outside `/v1` only `GET /health` exists and everything else is 404
+(`IrlHostingTest`). The old chat that lived in this module is retired. Images are stored under `IRL_MEDIA_DIR` (`/data/irl-media`, a named
+volume in `infra/compose.irl.yml`); the server image creates that directory owned by uid 10001.
 
 ## PostGIS image
 

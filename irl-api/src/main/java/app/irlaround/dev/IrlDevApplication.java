@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServic
 import org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration;
 
 /**
- * Standalone host for development, end-to-end tests and integration tests: plain HTTP on 8080, PostgreSQL only (no Redis,
- * no TLS). Production runs the same code inside the relay application with irl.enabled=true.
+ * Standalone host for development, end-to-end tests and integration tests: plain HTTP on 8080 and PostgreSQL only (no TLS).
+ * Production runs the same code inside the server application (the relay module) with irl.enabled=true.
  */
 @SpringBootApplication(exclude = {UserDetailsServiceAutoConfiguration.class, FlywayAutoConfiguration.class})
 public class IrlDevApplication {

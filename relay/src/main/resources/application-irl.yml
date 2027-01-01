@@ -1,7 +1,7 @@
-# Settings for running the IRL Around platform inside the relay application (profile "irl").
+# Settings for running the IRL Around platform inside the server application (the relay module; profile "irl").
 #
 # Activate with SPRING_PROFILES_ACTIVE=irl (or irl.enabled=true / IRL_ENABLED=true without the profile for the bare minimum).
-# The platform shares the relay's DataSource: its tables live in the "irl" schema of the same database, which therefore has to
+# The platform uses the server's DataSource: its tables live in the "irl" schema of the database, which therefore has to
 # be PostGIS capable. Every value below comes from an environment variable; names and meaning are in docs/irl/ENVIRONMENT.md.
 # Production fails closed: IRL_PRODUCTION defaults to true, and IrlStartupGuard then refuses to start on an unsafe configuration.
 irl:
@@ -14,7 +14,7 @@ irl:
   jwt:
     secret: ${IRL_JWT_SECRET:}
   google:
-    # The web client id first (it is published to the apps), then the Android and iOS ones. Falls back to the relay's own variables.
+    # The web client id first (it is published to the apps), then the Android and iOS ones. Falls back to GOOGLE_* variables.
     client-ids: ${IRL_GOOGLE_CLIENT_IDS:${GOOGLE_WEB_CLIENT_ID:},${GOOGLE_ANDROID_CLIENT_IDS:}}
   apple:
     client-id: ${IRL_APPLE_CLIENT_ID:}

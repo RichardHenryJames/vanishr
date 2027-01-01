@@ -18,7 +18,7 @@ Base URL in development: `http://localhost:8080` (profile `irl`, TLS off in dev)
 * **Blocks:** content authored by users who blocked the viewer, or whom the viewer blocked, is excluded from every list and 404s on direct access (messages, comments, posts, profiles, plans).
 * **Caching:** anonymous requests without `lat`/`lng` get `Cache-Control: public, max-age=30, stale-while-revalidate=120` and a strong `ETag` on detail endpoints and the home feed; any request with `Authorization` or coordinates gets `private, no-store`. Always `Vary: Authorization, Accept-Language`.
 * **Language:** `Accept-Language` (`en`, `hi`) only affects server-generated strings (ranking reasons, section titles, push text) and city introductions (`City.intro`). Entity names come in `names` maps.
-* **Rate limits** (per user, or per IP-hash when anonymous; fixed windows in Redis): auth 10/min/IP, email code 3/10 min/address, search 60/min, writes 60/min, event create 10/day (non-organizers 3/day), messages 30/min, reports 10/day, uploads 20/hour, analytics 30 batches/min.
+* **Rate limits** (per user, or per IP-hash when anonymous; fixed windows held in memory by the server): auth 10/min/IP, email code 3/10 min/address, search 60/min, writes 60/min, event create 10/day (non-organizers 3/day), messages 30/min, reports 10/day, uploads 20/hour, analytics 30 batches/min.
 * **Privacy:** user coordinates are never persisted. Email addresses are never returned to anyone except their owner and admins.
 
 ## Public and meta

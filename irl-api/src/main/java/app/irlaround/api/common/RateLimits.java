@@ -5,8 +5,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Component;
 
 /**
- * Fixed-window limits held in memory: the platform runs as a single instance next to the relay, and keeping these out of
- * the small non-evicting Redis protects the chat relay. Buckets are dropped once their window ends.
+ * Fixed-window limits held in memory: the platform runs as a single instance (share them, for example in Redis, before running
+ * more than one). Buckets are dropped once their window ends.
  */
 @Component
 public class RateLimits {

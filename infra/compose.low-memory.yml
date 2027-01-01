@@ -1,12 +1,5 @@
 # Container limits for the production VM (Standard_B2pls_v2, 4 GB, since 31 December 2026).
 services:
-  redis:
-    mem_limit: 128m
-    memswap_limit: 128m
-    command: ["redis-server", "/config/redis.conf", "--maxmemory", "64mb", "--slowlog-log-slower-than", "-1", "--slowlog-max-len", "0"]
-    healthcheck:
-      interval: 30s
-
   postgres:
     mem_limit: 1g
     memswap_limit: 1g

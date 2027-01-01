@@ -1,5 +1,8 @@
 # Architecture
 
+> **Retired:** the private chat server described here was removed on 1 January 2027. The current system is in
+> [../ARCHITECTURE.md](../ARCHITECTURE.md).
+
 Vanishr is an Android-first one-device-per-account messenger with direct chats
 and invite-only groups of up to 200 members. The
 implementation is a security-focused development foundation, not a reviewed

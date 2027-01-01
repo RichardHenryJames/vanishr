@@ -1,9 +1,4 @@
 services:
-  redis:
-    restart: unless-stopped
-    pids_limit: 64
-    logging: {driver: none}
-
   postgres:
     restart: unless-stopped
     pids_limit: 64

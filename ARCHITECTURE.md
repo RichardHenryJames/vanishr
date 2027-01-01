@@ -1,15 +1,15 @@
 # IRL Around: architecture
 
-Status: decisions made 2026-12-27. The older relay design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and stays valid for the legacy chat.
+Status: decisions made 2026-12-27. The older relay design in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes the private chat,
+whose server was retired on 1 January 2027 (the decisions below were made while it still ran).
 Audit and plan: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Live status: [BUILD_PROGRESS.md](BUILD_PROGRESS.md).
 
 ## 1. Shape of the system
 
 ```
  iOS / Android (Expo, apps/mobile) ──┐
- Browser (Next.js SSR, apps/web)  ───┼──HTTPS /v1──►  Caddy ► relay JVM (Spring Boot)
- Admin (apps/web /admin)  ───────────┘                       ├─ legacy chat modules (unchanged, /auth /keys /messages ...)
-                                                             └─ irl-api module  (/v1/**)  ──► PostgreSQL 17 + PostGIS (schema irl)
+ Browser (Next.js SSR, apps/web)  ───┼──HTTPS /v1──►  Caddy ► server JVM (relay module, Spring Boot)
+ Admin (apps/web /admin)  ───────────┘                       └─ irl-api module  (/v1/**)  ──► PostgreSQL 17 + PostGIS (schema irl)
  Cloudflare R2 (images) ◄── API writes variants        MapLibre + OpenFreeMap tiles (client side, no API key)
  FCM (push) ◄── API sends           Brevo (email OTP) ◄── API sends
 ```
@@ -101,7 +101,7 @@ Full runbook: [docs/irl/OTA.md](docs/irl/OTA.md).
 
 * TLS only (Caddy). HSTS, `nosniff`, `no-referrer` on the `/v1` chain; CORS allows only the configured web origins; CSRF is not applicable (bearer tokens, no cookies on the API).
 * Passwords are never stored. Email codes and refresh tokens are stored as SHA-256 hashes; refresh rotation detects reuse and revokes the family.
-* Per-route rate limits (Redis, existing `RateLimiter`) and per-user write quotas; idempotency keys on create endpoints; image upload limits (5 MB, 12 MP, JPEG or PNG only, re-encoded).
+* Per-route rate limits (in memory, per server) and per-user write quotas; idempotency keys on create endpoints; image upload limits (5 MB, 12 MP, JPEG or PNG only, re-encoded).
 * Privacy: users choose profile and activity visibility; precise coordinates are never stored for users and never shown to others; events and venues have public coordinates by nature; the client sends its location only to rank results and the server discards it.
 * Reports, blocks, suspension, account deletion (anonymise plus erase personal data) and data export are built in.
 * No end-to-end encryption claim for the new messaging (TLS, authentication, authorisation only).
@@ -124,7 +124,7 @@ See [docs/irl/ENVIRONMENT.md](docs/irl/ENVIRONMENT.md) and [docs/irl/DEPLOYMENT.
 
 ## 9. Platform rules (replace the chat-only rules for new code)
 
-The chat rules in `.github/copilot-instructions.md` remain in force for `relay/` legacy code, `android/` and `client-core/`. For `irl-api/`, `apps/`, `packages/`:
+The chat rules in `.github/copilot-instructions.md` apply to the retired app's `android/` and `client-core/`. For `irl-api/`, `apps/`, `packages/`:
 
 * Never log request bodies, tokens, codes, emails or coordinates.
 * Never commit secrets; configuration comes from environment variables listed in docs/irl/ENVIRONMENT.md.
