@@ -114,6 +114,15 @@ class StockPhotoTest extends IrlIntegrationTest {
         loader.load(manifest);
         assertEquals(1, db.count("SELECT count(*) FROM irl.venues WHERE id = :v AND cover_media_id IS NULL", Db.p("v", place)), "a removed photo leaves the place");
         assertEquals(1, db.count("SELECT count(*) FROM irl.venues WHERE id = :v AND cover_media_id = :m", Db.p("v", uploaded, "m", own)), "uploads stay");
+
+        String madeSha = photo("made.jpg", 210);
+        Files.writeString(manifest, "[{\"file\": \"made.jpg\", \"kind\": \"place-osm\", \"osmRef\": \"" + osmRef + "\", \"sha256\": \"" + madeSha
+                + "\", \"ai\": true, \"license\": \"own\"}]");
+        loader.load(manifest);
+        assertEquals(0, db.count("SELECT count(*) FROM irl.venues WHERE id = :v AND cover_media_id IS NULL", Db.p("v", place)));
+        Files.writeString(manifest, item.formatted("other.jpg", "node/0", otherSha));
+        loader.load(manifest);
+        assertEquals(1, db.count("SELECT count(*) FROM irl.venues WHERE id = :v AND cover_media_id IS NULL", Db.p("v", place)), "our own picture leaves too");
     }
 
     @Test

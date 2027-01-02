@@ -65,7 +65,8 @@ public class StockPhotoLoader implements ApplicationRunner {
         List<String> listed = new ArrayList<>();
         for (JsonNode item : items) listed.add(item.path("sha256").asText());
         int dropped = listed.isEmpty() ? 0 : db.update("UPDATE irl.venues v SET cover_media_id = NULL, updated_at = now() FROM irl.media_assets m "
-                + "WHERE v.cover_media_id = m.id AND m.owner_id IS NULL AND m.attribution IS NOT NULL AND m.sha256 NOT IN (:listed)", Db.p("listed", listed));
+                + "WHERE v.cover_media_id = m.id AND m.owner_id IS NULL AND (m.attribution IS NOT NULL OR m.license = 'own') AND m.sha256 NOT IN (:listed)",
+                Db.p("listed", listed));
         Set<String> wanted = new LinkedHashSet<>();
         List<MapSqlParameterSource> licences = new ArrayList<>();
         int pooled = 0, places = 0, failed = 0;

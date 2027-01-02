@@ -123,7 +123,7 @@ for (const code of curatedCities()) {
       withImage += 1;
       const m = manifestByFile.get(r.image_file);
       if (!imageFiles.has(r.image_file) || !m) fail(`${id}: image_file ${r.image_file} is not in data/photos`);
-      else if (r.attribution !== m.attributionText) fail(`${id}: attribution must equal the manifest attributionText`);
+      else if (r.attribution !== (m.attributionText ?? '')) fail(`${id}: attribution must equal the manifest attributionText`);
       if (images.has(r.image_file)) fail(`${id}: ${r.image_file} is used by another place`);
       images.add(r.image_file);
     } else if (r.attribution) fail(`${id}: attribution without image_file`);

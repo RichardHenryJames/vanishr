@@ -43,9 +43,11 @@ blank, and an upload replaces the stand-in without any admin work. `place-osm` p
 
 AI-generated pictures are a last resort (owner, 1 and 2 January 2027): only when no free, high-quality photo exists. A category, a kind of
 place, or a named business (cafe, restaurant, bar, theatre, sports venue...) may have one; public sites (parks, monuments, museums, markets...)
-only ever get real photos. A named place's picture shows the activity, the food or a detail, never a façade or a landmark, with no text,
-logos or faces, and it is not labelled. Mark the entry `ai: true`, `attributionText: null`, `license: "own"`, `author: "IRL Around"` and record
-`model` and `prompt`. `verify-photos.mjs` enforces this and refuses the same picture (or a near copy) on two places.
+only ever get real photos. A named place's picture shows the activity, the food or a detail, never a façade or a landmark, with no text or
+logos, and it is not labelled. **No face is ever visible** (owner, 2 January 2027: generated faces come out wrong), not even a small or blurred
+one: people appear only as hands or strictly from behind, and only a few of them. Every generated picture is checked by eye for this before it
+ships. Mark the entry `ai: true`, `attributionText: null`, `license: "own"`, `author: "IRL Around"` and record `model` and `prompt`.
+`verify-photos.mjs` enforces the fields and refuses the same picture (or a near copy) on two places.
 
 ### 3.2 `manifest.json` schema
 

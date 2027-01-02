@@ -245,12 +245,6 @@
    "alt": "Tipu Sultan's Summer Palace, Bengaluru"
   }
  ],
- "bangalore-skyline": [
-  {
-   "title": "File:UB City at night .jpg",
-   "alt": "Bengaluru skyline"
-  }
- ],
  "bull-temple": [
   {
    "title": "File:Bull Temple, Bangalore, India.jpg",
@@ -339,12 +333,6 @@
   {
    "title": "File:Chhatrapati Shivaji Maharaj Vastu Sangrahalaya.jpg",
    "alt": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya, Mumbai"
-  }
- ],
- "bandra-fort": [
-  {
-   "title": "File:Entrance to Bandra Fort.jpg",
-   "alt": "Bandra Fort and Bandstand, Mumbai"
   }
  ],
  "india-gate": [
@@ -616,8 +604,8 @@
  ],
  "guindy-national-park": [
   {
-   "title": "File:Deer at Guindy National Park.jpg",
-   "alt": "Guindy National Park, Chennai"
+   "title": "File:View of Guindy National Park, Chennai.png",
+   "alt": "The green forest canopy of Guindy National Park stretching to the Chennai skyline."
   }
  ],
  "victoria-memorial": [
@@ -814,8 +802,8 @@
  ],
  "karnala-bird-sanctuary": [
   {
-   "title": "File:Karnala 006.jpg",
-   "alt": "Karnala Bird Sanctuary near Mumbai"
+   "title": "File:View from atop the peak in Karnala bird sanctuary.jpg",
+   "alt": "Monsoon view from the peak in Karnala Bird Sanctuary over a grassy ridge and forested hills."
   }
  ],
  "matheran": [
@@ -1382,12 +1370,6 @@
    "alt": "Mahavir Harina Vanasthali National Park, Hyderabad"
   }
  ],
- "mir-alam-tank": [
-  {
-   "title": "File:Mir Alam tank.jpg",
-   "alt": "Mir Alam Tank, Hyderabad"
-  }
- ],
  "ameenpur-lake": [
   {
    "title": "File:Flamingos at Ameenpur Lake, Hyderabad.jpg",
@@ -1480,8 +1462,8 @@
  ],
  "alipore-zoo": [
   {
-   "title": "File:Alipore Zoological Garden - Kolkata 2011-05-03 2548.JPG",
-   "alt": "Alipore Zoo, Kolkata"
+   "title": "File:Finding for food.jpg",
+   "alt": "A white tiger walking through green grass in its enclosure at Alipore Zoo, Kolkata."
   }
  ],
  "kamla-nehru-zoo": [
@@ -1550,12 +1532,6 @@
    "alt": "Kamala Nehru Park, Mumbai"
   }
  ],
- "joggers-park": [
-  {
-   "title": "File:Joggerspark.JPG",
-   "alt": "Joggers' Park, Mumbai"
-  }
- ],
  "versova-beach": [
   {
    "title": "File:Versova beach.JPG",
@@ -1619,7 +1595,7 @@
  "phoenix-marketcity-pune": [
   {
    "title": "File:Closeup of Phoenix Marketcity Complex in Pune.jpg",
-   "alt": "Phoenix Marketcity, Pune"
+   "alt": "Phoenix Avenue of Stars, the mall once called Phoenix Marketcity, Pune"
   }
  ],
  "anna-centenary-library": [
@@ -2230,8 +2206,8 @@
  ],
  "turahalli-forest": [
   {
-   "title": "File:Sunrise at Turahalli Forest.jpg",
-   "alt": "Turahalli Forest, Bengaluru"
+   "title": "File:Turahalli Forest View point.JPG",
+   "alt": "View over Turahalli Forest from bare rocks at a viewpoint, with city buildings in the distance."
   }
  ],
  "skandagiri": [
@@ -2264,10 +2240,11 @@
    "alt": "Okhla Bird Sanctuary, Delhi NCR"
   }
  ],
- "himayat-sagar": [
+ "worlds-of-wonder": [
   {
-   "title": "File:Himayat Sagar.jpg",
-   "alt": "Himayat Sagar, Hyderabad"
+   "title": "File:Worlds Of Wonder amusement park.jpg",
+   "alt": "Entrance building of Worlds of Wonder in Noida with its large sign, ride posters and ticket counter.",
+   "author": "Nayanhalder57"
   }
  ],
  "shamirpet-lake": [
@@ -2304,12 +2281,6 @@
   {
    "title": "File:Dinosaur and Fossil Park.jpg",
    "alt": "Indroda Nature Park, Ahmedabad"
-  }
- ],
- "sita-falls": [
-  {
-   "title": "File:Sita falls 015.jpg",
-   "alt": "Sita Falls, Ranchi"
   }
  ],
  "hirni-falls": [
@@ -2350,20 +2321,14 @@
  ],
  "chor-bazaar": [
   {
-   "title": "File:Bazaarchitecture62 (4061084030).jpg",
-   "alt": "Chor Bazaar, Mumbai"
+   "title": "File:Bazaarchitecture32 (4060240167).jpg",
+   "alt": "Old books, brass pots, framed pictures and curios laid out on a stall at Chor Bazaar, Mumbai."
   }
  ],
  "garden-of-five-senses": [
   {
    "title": "File:Modern Art Sculpture in Garden of Five Senses, Delhi.jpg",
    "alt": "Garden of Five Senses, Delhi NCR"
-  }
- ],
- "janpath-market": [
-  {
-   "title": "File:India 2007 Delhi bracelets janpath market (2129389201).jpg",
-   "alt": "Janpath Market, Delhi NCR"
   }
  ],
  "khari-baoli": [
@@ -2376,12 +2341,6 @@
   {
    "title": "File:Select Citywalk, Saket, New Delhi..jpg",
    "alt": "Select Citywalk, Delhi NCR"
-  }
- ],
- "sultan-bazaar": [
-  {
-   "title": "File:సుల్తాన్ బజార్ లో చిరు వ్యాపారి స్టాల్.jpg",
-   "alt": "Sultan Bazaar, Hyderabad"
   }
  ],
  "moazzam-jahi-market": [
@@ -2402,22 +2361,10 @@
    "alt": "Theosophical Society Gardens, Chennai"
   }
  ],
- "sowcarpet": [
-  {
-   "title": "File:Jain Mandir,(BHAGWAN SHRI PARSVANATHJI) Mint Street, Chennai - panoramio (1).jpg",
-   "alt": "Sowcarpet, Chennai"
-  }
- ],
  "parimal-garden": [
   {
    "title": "File:Arbour with fountain Parimal Garden.jpg",
    "alt": "Parimal Garden, Ahmedabad"
-  }
- ],
- "majnu-ka-tila": [
-  {
-   "title": "File:Sasha India, View from rooftop in Majnu-ka-tilla.jpg",
-   "alt": "Majnu ka Tila, Delhi NCR"
   }
  ],
  "paranthe-wali-gali": [
@@ -2618,12 +2565,6 @@
    "alt": "Trincas, Kolkata"
   }
  ],
- "natarani": [
-  {
-   "title": "File:Natrani Cafe.jpg",
-   "alt": "Natarani, Ahmedabad"
-  }
- ],
  "jawaharlal-nehru-memorial-hall": [
   {
    "title": "File:Jawaharlal Nehru Memorial Hall, Pune Camp.jpg",
@@ -2678,16 +2619,10 @@
    "alt": "Lamakaan, Hyderabad"
   }
  ],
- "t-works": [
-  {
-   "title": "File:T-Works 1.jpg",
-   "alt": "T-Works, Hyderabad"
-  }
- ],
  "national-zoological-park": [
   {
-   "title": "File:National Zoo Delhi.jpg",
-   "alt": "National Zoological Park, Delhi NCR"
+   "title": "File:Indian Rhinoceros in National Zoological Park Delhi.jpg",
+   "alt": "A one-horned Indian rhinoceros with a crow on its back at the National Zoological Park, Delhi."
   }
  ],
  "national-gallery-of-modern-art-bengaluru": [
@@ -2772,6 +2707,307 @@
   {
    "title": "File:IIT Gandhinagar 2024.jpg",
    "alt": "IIT Gandhinagar, Ahmedabad"
+  }
+ ],
+ "palladium-ahmedabad": [
+  {
+   "title": "File:Palladium Ahmedabad Entrance.jpg",
+   "alt": "The Palladium Ahmedabad mall entrance, a tall glass front set in a patterned tile facade."
+  }
+ ],
+ "iim-ahmedabad": [
+  {
+   "title": "File:Louis I Kahn plaza - panoramio.jpg",
+   "alt": "Brick buildings around the lawn of Louis Kahn Plaza on the IIM Ahmedabad campus."
+  }
+ ],
+ "state-central-library": [
+  {
+   "title": "File:State Central Library-5-cubbon park-bangalore-India.jpg",
+   "alt": "The red, arched State Central Library building and its green lawn in Cubbon Park."
+  }
+ ],
+ "jawaharlal-nehru-planetarium": [
+  {
+   "title": "File:Jawaharlal Nehru Planetarium, Bangalore 02.jpg",
+   "alt": "Entrance of the Jawaharlal Nehru Planetarium in Bengaluru, with steps under a broad canopy."
+  }
+ ],
+ "ramadevara-betta": [
+  {
+   "title": "File:Ramadevarabetta.jpg",
+   "alt": "Small shrines on a rocky hill above a green pond at Ramadevara Betta, Ramanagara."
+  }
+ ],
+ "manchanabele-dam": [
+  {
+   "title": "File:Manchanabele dam reservoir.jpg",
+   "alt": "Sunset over Manchanabele reservoir, with a covered walkway to a tower in the water."
+  }
+ ],
+ "mahalaxmi-temple": [
+  {
+   "title": "File:Mahalaxmi temple (6682688655).jpg",
+   "alt": "The cream-and-gold spire and red-pillared hall of Mahalaxmi Temple in Mumbai under a hazy sky.",
+   "crop": [
+    0,
+    0.03,
+    1,
+    0.74
+   ]
+  }
+ ],
+ "flora-fountain": [
+  {
+   "title": "File:Flora Fountain, Fort, Mumbai.jpg",
+   "alt": "Flora Fountain topped by the statue of Flora, with a stone heritage building behind it in Fort, Mumbai."
+  }
+ ],
+ "seawoods-grand-central": [
+  {
+   "title": "File:Seawoods Grand Central 2.jpg",
+   "alt": "The glass-fronted main entrance of Seawoods Grand Central mall in Navi Mumbai, under a wide canopy."
+  }
+ ],
+ "priyadarshini-park": [
+  {
+   "title": "File:Bombay10.jpg",
+   "alt": "The open lawn of Priyadarshini Park lined with young palms, with Napean Sea Road towers behind.",
+   "author": "Aam422"
+  }
+ ],
+ "iit-bombay": [
+  {
+   "title": "File:IIT Bombay Civil Engineering.jpg",
+   "alt": "IIT Bombay's Civil Engineering building behind a row of tall coconut palms and a green lawn."
+  }
+ ],
+ "mother-house": [
+  {
+   "title": "File:Grave Mother Teresa House Kolkata India - panoramio.jpg",
+   "alt": "Mother Teresa's tomb at Mother House in Kolkata, with 'I thirst for peace' spelled in flower petals."
+  }
+ ],
+ "central-park-salt-lake": [
+  {
+   "title": "File:Central Park Lake view.JPG",
+   "alt": "Lawn and trees beside the lake at Central Park in Salt Lake, Kolkata, on a sunny day."
+  }
+ ],
+ "santragachi-jheel": [
+  {
+   "title": "File:The Painter has left... (7907314168).jpg",
+   "alt": "Sunset sky reflected in Santragachi Jheel, with water towers silhouetted on the far bank."
+  }
+ ],
+ "gariahat-market": [
+  {
+   "title": "File:Gariahat Road and Flyover at Rashbehari Avenue crossing, in Kolkata.jpg",
+   "alt": "Gariahat crossing in Kolkata under the flyover, lined with saree and jewellery shops and pavement stalls.",
+   "crop": [
+    0.08,
+    0.06,
+    0.92,
+    0.64
+   ]
+  }
+ ],
+ "akshardham-temple": [
+  {
+   "title": "File:Delhi Akshardham Temple.JPG",
+   "alt": "The domed pink sandstone mandir of Delhi's Akshardham rising above its gardens and central walkway."
+  }
+ ],
+ "gandhi-smriti": [
+  {
+   "title": "File:Delhi-Birla House-Fontaine-20131006.jpg",
+   "alt": "A fountain and stone bench in a shaded courtyard beside the white house at Gandhi Smriti, Delhi."
+  }
+ ],
+ "kamani-auditorium": [
+  {
+   "title": "File:Odissi dancers and their guru in the Kamani Auditorium Delhi 09.jpg",
+   "alt": "Odissi dancers lined up on the lit stage of Kamani Auditorium, in front of a black curtain."
+  }
+ ],
+ "sanjay-van": [
+  {
+   "title": "File:Deer at Sanjay van 2016.jpg",
+   "alt": "Dense grass and trees in the scrub forest of Sanjay Van, with a tawny animal in a clearing."
+  }
+ ],
+ "waste-to-wonder-park": [
+  {
+   "title": "File:Taj Mahal At Waste to Wonders.jpg",
+   "alt": "Illuminated scrap-built replica of the Taj Mahal at night in Delhi's Waste to Wonder Park."
+  }
+ ],
+ "dilli-haat-ina": [
+  {
+   "title": "File:Dilli Haat - INA.jpg",
+   "alt": "The red entrance arch of Dilli Haat INA framed by green trees under an evening sky.",
+   "crop": [
+    0,
+    0.08,
+    1,
+    0.54
+   ]
+  }
+ ],
+ "sarojini-nagar-market": [
+  {
+   "title": "File:Sarojini Nagar Market.jpg",
+   "alt": "Yellow arched gateway painted 'Sarojini Market' between tall weathered walls under a tree.",
+   "crop": [
+    0,
+    0,
+    1,
+    0.86
+   ]
+  }
+ ],
+ "ambience-mall": [
+  {
+   "title": "File:Mango atrium at Ambience Mall, Gurgaon.jpg",
+   "alt": "Atrium of Ambience Mall, Gurugram, with tiers of shops, escalators and a patterned glass roof."
+  }
+ ],
+ "sanskriti-kendra": [
+  {
+   "title": "File:Sanskriti Museum.JPG",
+   "alt": "An ochre-walled Sanskriti Museums building with a tiled roof, entrance steps and a museum banner."
+  }
+ ],
+ "yamuna-sports-complex": [
+  {
+   "title": "File:YAMUNA SPORT COMPLEX.jpg",
+   "alt": "The main entrance gate of Yamuna Sports Complex, with its name written in Hindi and English."
+  }
+ ],
+ "hindu-college": [
+  {
+   "title": "File:Hindu College, University of Delhi.jpg",
+   "alt": "Hindu College's red and yellow main building behind palm trees and a green lawn.",
+   "crop": [
+    0.06,
+    0.22,
+    0.88,
+    0.62
+   ]
+  }
+ ],
+ "sudha-cars-museum": [
+  {
+   "title": "File:Snap from Sudha Cars Museum Hyderabad 3767.JPG",
+   "alt": "A pink vintage car painted with 'Sudha Cars Museum', mounted above the museum's awning."
+  }
+ ],
+ "osmania-university-arts-college": [
+  {
+   "title": "File:OsmaniaUnivArtsCollege.JPG",
+   "alt": "The granite Arts College of Osmania University behind a lawn and tall palms under a blue sky."
+  }
+ ],
+ "kbr-national-park": [
+  {
+   "title": "File:KBR Park Peacocks.JPG",
+   "alt": "A peacock crossing a walking path through dry woodland in KBR National Park."
+  }
+ ],
+ "gokul-chat": [
+  {
+   "title": "File:Gokul chat Koti Hyderabad.jpg",
+   "alt": "The Gokul Chat shopfront in Koti with its large sign, striped awning and customers outside.",
+   "crop": [
+    0.08,
+    0.08,
+    0.8,
+    0.58
+   ]
+  }
+ ],
+ "panchghagh-falls": [
+  {
+   "title": "File:Panchghagh falls.jpg",
+   "alt": "A Panchghagh Falls cascade rushing over smooth rocks into a pool near Khunti.",
+   "crop": [
+    0,
+    0.18,
+    1,
+    0.72
+   ]
+  }
+ ],
+ "patratu-valley": [
+  {
+   "title": "File:Patratu valley.jpg",
+   "alt": "Winding hill road of Patratu Valley through green forest, with the reservoir beyond."
+  }
+ ],
+ "getalsud-dam": [
+  {
+   "title": "File:Getalsud Dam.jpg",
+   "alt": "An orange sunset reflected on the calm Getalsud Dam reservoir, with a dark treeline beyond."
+  }
+ ],
+ "gp-birla-auditorium": [
+  {
+   "title": "File:Gpbirla audi.jpg",
+   "alt": "The pink-and-white GP Birla Auditorium building at BIT Mesra behind a wide green lawn.",
+   "crop": [
+    0.12,
+    0.12,
+    0.76,
+    0.52
+   ]
+  }
+ ],
+ "bit-mesra": [
+  {
+   "title": "File:Mainbuilding bit.jpg",
+   "alt": "The tower and long main building of Birla Institute of Technology, Mesra, across a wide lawn."
+  }
+ ],
+ "the-music-academy": [
+  {
+   "title": "File:Violin accompaniment by Sri Chandramouli.jpg",
+   "alt": "A Carnatic concert on stage beneath a large Music Academy conference banner in Chennai.",
+   "crop": [
+    0,
+    0,
+    1,
+    0.7
+   ]
+  }
+ ],
+ "kovalam-beach": [
+  {
+   "title": "File:Covelong beach.jpg",
+   "alt": "Wooden fishing catamarans on the sand at Covelong (Kovalam) Beach, with waves and bathers beyond."
+  }
+ ],
+ "ranganathan-street": [
+  {
+   "title": "File:RanganathanStreet April2023.jpg",
+   "alt": "Ranganathan Street in T. Nagar lined with Saravana Stores and other shop signs, April 2023."
+  }
+ ],
+ "tribal-museum": [
+  {
+   "title": "File:Gate of Tribal Research and Training Institute, Pune.jpg",
+   "alt": "Entrance gate of the Tribal Research and Training Institute and Tribal Cultural Museum in Pune."
+  }
+ ],
+ "tigers-point-lonavala": [
+  {
+   "title": "File:Lonavala spot.jpg",
+   "alt": "Hazy view from Tiger Point, Lonavala, across a deep valley to layered, flat-topped cliffs."
+  }
+ ],
+ "ganesh-kala-krida-rangamanch": [
+  {
+   "title": "File:Shree Ganesh Kala Krida Rangmanch, Pune.jpg",
+   "alt": "Pink exterior of Shree Ganesh Kala Krida Rangmanch, its name in Marathi on the facade, in Pune."
   }
  ],
  "type-restaurant": [

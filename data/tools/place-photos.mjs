@@ -24,6 +24,8 @@ const PICKS = JSON.parse(fs.readFileSync(path.join(TOOLS_DIR, 'osm-picks.json'),
 // Elements whose Wikidata image cannot be verified to show the mapped place (their Wikidata item is otherwise fine).
 const REJECTED_REFS = new Set([
   'node/2127352566', // Elephanta "Cave 3": the image is the cave complex, not verifiably this cave
+  'way/80439686', // National Zoological Park: a signboard, or a tree-lined path nothing in which says zoo
+  'way/211772507', // Vivekanandar Illam: a tiny building far off across the sand
 ]);
 const BAD = /\b(logo|map|plan|diagram|painting|drawing|sketch|coat of arms|seal|flag|poster|stamp|portrait|bust|statue of)\b|\.(svg|png|gif|tiff?)$/i;
 // Items whose Wikidata image was rejected on visual review: not a current photo of that place, or unsuitable as a cover.
@@ -50,6 +52,19 @@ const REJECTED = new Set([
   'Q5250803', // Deer Park: overexposed path; no usable photo of the park on Commons
   'Q7338999', // Riwa Fort: an unrecognisable walled yard
   'Q60754378', // Talao Pali: the lake is hidden behind leaves
+  'Q6214734', // Jogeshwari Caves: a dim, noisy interior
+  'Q7458299', // Sewri Fort: mid-restoration, looks like a building site
+  'Q31509', // Taraporewala Aquarium: the facade replaced in 2015, and watermarked
+  'Q15217115', // Experimental Theatre: not this theatre
+  'Q6372818', // Karnala Bird Sanctuary: nothing shows the sanctuary
+  'Q3346440', // Alipore Zoo: only the zoo's library building
+  'Q5765170', // Himayat Sagar: dim, noisy phone shot, the lake a thin strip
+  'Q6872013', // Mir Alam Tank: a weed-choked stream, not the reservoir
+  'Q3764208', // State Library: covered in scaffolding
+  'Q5073228', // Chaplin Theatre: the building was demolished
+  'Q4916535', // Birla Planetarium, Chennai: only the campus gate
+  'Q3364809', // National Zoological Park: a signboard close-up
+  'Q3350092', // Vivekananda House: a tiny building far off across the sand
 ]);
 // Items whose Wikidata image shows the place poorly: this Commons photo of exactly the same place is used instead.
 const PREFERRED = {

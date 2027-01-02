@@ -42,3 +42,10 @@ maa,name:Valluvar Kottam,type,heritage
 maa,way/211772507,type,museum
 pnq,way/53154871,same-as,name:Empress Garden
 pnq,name:Lal Mahal,type,heritage
+bom,way/39490158,same-as,way/654567861
+bom,node/346611983,same-as,way/654567861
+bom,way/39490993,same-as,way/654567861
+bom,node/6813467113,same-as,way/654567861
+pnq,name:Tulshibaug Mandir,same-as,name:Tulshibaug
+pnq,name:Phoenix Marketcity,same-as,way/169256025
+pnq,way/197954185,same-as,name:Okayama Friendship Garden

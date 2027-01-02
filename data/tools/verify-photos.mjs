@@ -1,6 +1,7 @@
 // Verify data/photos: every manifest entry has an existing file with the stated size, dimensions and sha256, an allowed licence and a display-ready
 // attribution; photos are 1200-1600 px on the long edge, encoded at quality 72+ and at most 450 KB.
-// Entries marked "ai" are our own generated category/type pictures: no source page and no credit, but the model and prompt are recorded.
+// Entries marked "ai" are our own generated pictures (category, type, or a business with no free photo): no source page and no
+// credit, but the model and prompt are recorded. No two places may show the same picture.
 // Usage: node verify-photos.mjs [--online]     (--online re-checks every licence against the Wikimedia Commons API, 1 request/second)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,7 +58,7 @@ for (const m of manifest) {
   if (!m.alt || m.alt.length < 10) fail(`${id}: alt text too short`);
   if (!/^#[0-9a-f]{6}$/.test(m.dominantColor ?? '')) fail(`${id}: bad dominantColor`);
   if (m.ai) {
-    if (m.kind !== 'category' && m.kind !== 'type') fail(`${id}: generated pictures may only be category or type images, never a named place`);
+    if (m.kind === 'place-osm') fail(`${id}: generated pictures are not for OpenStreetMap places`);
     if (m.sourceUrl !== null || m.attributionText !== null || m.license !== 'own' || m.author !== 'IRL Around') fail(`${id}: ai entries need sourceUrl=null, attributionText=null, license "own" and author "IRL Around"`);
     if (!m.model || !m.prompt) fail(`${id}: ai entries need model and prompt`);
   } else {
@@ -90,6 +91,27 @@ for (const m of manifest) {
 }
 
 for (const f of fs.readdirSync(PHOTOS)) if (f.endsWith('.jpg') && !seen.has(f)) fail(`${f}: file is not in manifest.json`);
+
+// One picture, one place: the only entries that may share a picture are a curated place and the OpenStreetMap listing of the same
+// place. Near copies (the same shot re-uploaded or resized) count as the same picture: their difference hash and their tiny
+// thumbnail both barely change, while two different smooth scenes (say two sunsets over water) differ in brightness.
+const placed = manifest.filter((m) => (m.kind === 'place' || m.kind === 'place-osm') && fs.existsSync(path.join(PHOTOS, m.file)));
+const prints = await Promise.all(placed.map(async (m) => {
+  const px = await sharp(path.join(PHOTOS, m.file)).greyscale().resize(17, 16, { fit: 'fill' }).raw().toBuffer();
+  const thumb = await sharp(path.join(PHOTOS, m.file)).greyscale().resize(32, 32, { fit: 'fill' }).raw().toBuffer();
+  let bits = 0n;
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) bits = (bits << 1n) | (px[y * 17 + x] > px[y * 17 + x + 1] ? 1n : 0n);
+  return { bits, thumb };
+}));
+const looksAlike = (a, b) => (a.bits ^ b.bits).toString(2).split('1').length - 1 <= 20 && a.thumb.reduce((s, v, i) => s + Math.abs(v - b.thumb[i]), 0) / a.thumb.length <= 8;
+const samePlace = (a, b) => a.city === b.city && new Set([a.kind, b.kind]).size === 2;
+for (let i = 0; i < placed.length; i++) {
+  for (let j = i + 1; j < placed.length; j++) {
+    const a = placed[i], b = placed[j];
+    const same = a.sha256 === b.sha256 || (a.sourceUrl && a.sourceUrl === b.sourceUrl) || looksAlike(prints[i], prints[j]);
+    if (same && !samePlace(a, b)) fail(`${a.file} and ${b.file}: the same picture on two places`);
+  }
+}
 for (const [c, n] of Object.entries(perCategory)) if (n < 3) fail(`category ${c} has ${n} images (need >= 3)`);
 for (const [c, n] of Object.entries(perCity)) if (n < 6) fail(`city ${c} has ${n} landmark images (need >= 6)`);
 
