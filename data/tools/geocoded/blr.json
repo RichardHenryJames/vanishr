@@ -532,6 +532,21 @@
   "wikidata": "Q5105548",
   "commons": "File:Chowdiah Memorial Hall.jpg"
  },
+ "Urvashi Theatre": {
+  "ref": "way/323852398",
+  "name": "Urvashi",
+  "lat": 12.95609,
+  "lng": 77.58544,
+  "via": "dataset",
+  "address": {
+   "road": "Lalbagh Road",
+   "suburb": "Shanti Nagar",
+   "city_district": "Bengaluru Central City Corporation",
+   "city": "Bengaluru",
+   "county": "Bangalore North",
+   "postcode": "560027"
+  }
+ },
  "M. N. Krishna Rao Park": {
   "ref": "way/15802611",
   "name": "MN Krishna Rao Park",

@@ -538,5 +538,17 @@
   { "id": "subhan-bakery", "kind": "place", "city": "hyd", "subject": "Subhan Bakery", "queries": ["Subhan Bakery Hyderabad"] },
   { "id": "t-hub", "kind": "place", "city": "hyd", "subject": "T-Hub", "queries": ["T-Hub Hyderabad"] },
   { "id": "higginbothams", "kind": "place", "city": "maa", "subject": "Higginbothams", "queries": ["Higginbothams Chennai"] },
-  { "id": "iit-madras-research-park", "kind": "place", "city": "maa", "subject": "IIT Madras Research Park", "queries": ["IIT Madras Research Park Chennai"] }
+  { "id": "iit-madras-research-park", "kind": "place", "city": "maa", "subject": "IIT Madras Research Park", "queries": ["IIT Madras Research Park Chennai"] },
+  { "id": "zen-cafe", "kind": "place", "city": "amd", "subject": "Zen Cafe", "queries": ["Zen Cafe Ahmedabad"] },
+  { "id": "ctr", "kind": "place", "city": "blr", "subject": "CTR", "queries": ["CTR Bengaluru"] },
+  { "id": "alliance-francaise-de-bangalore", "kind": "place", "city": "blr", "subject": "Alliance Française de Bangalore", "queries": ["Alliance Française de Bangalore Bengaluru"] },
+  { "id": "shiraz-golden-restaurant", "kind": "place", "city": "ccu", "subject": "Shiraz Golden Restaurant", "queries": ["Shiraz Golden Restaurant Kolkata"] },
+  { "id": "nahoum-and-sons", "kind": "place", "city": "ccu", "subject": "Nahoum and Sons", "queries": ["Nahoum and Sons Kolkata"] },
+  { "id": "someplace-else", "kind": "place", "city": "ccu", "subject": "Someplace Else", "queries": ["Someplace Else Kolkata"] },
+  { "id": "amb-cinemas", "kind": "place", "city": "hyd", "subject": "AMB Cinemas", "queries": ["AMB Cinemas Hyderabad"] },
+  { "id": "shadab", "kind": "place", "city": "hyd", "subject": "Shadab", "queries": ["Shadab Hyderabad"] },
+  { "id": "karachi-bakery", "kind": "place", "city": "hyd", "subject": "Karachi Bakery", "queries": ["Karachi Bakery Hyderabad"] },
+  { "id": "indira-priyadarshini-auditorium", "kind": "place", "city": "hyd", "subject": "Indira Priyadarshini Auditorium", "queries": ["Indira Priyadarshini Auditorium Hyderabad"] },
+  { "id": "sujata-mastani", "kind": "place", "city": "pnq", "subject": "Sujata Mastani", "queries": ["Sujata Mastani Pune"] },
+  { "id": "marz-o-rin", "kind": "place", "city": "pnq", "subject": "Marz-o-Rin", "queries": ["Marz-o-Rin Pune"] }
 ]

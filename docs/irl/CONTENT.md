@@ -51,8 +51,10 @@ place, or a named business (cafe, restaurant, bar, theatre, sports venue...) may
 only ever get real photos. A named place's picture shows the activity, the food or a detail, never a façade or a landmark, with no text or
 logos, and it is not labelled. **No face is ever visible** (owner, 2 January 2027: generated faces come out wrong), not even a small or blurred
 one: people appear only as hands or strictly from behind, and only a few of them. It must pass as an ordinary photograph someone took there:
-anything glossy, symmetrical, cloned or render-like ("looks AI") is rejected. Every generated picture is checked by eye for this before it
-ships. Mark the entry `ai: true`, `attributionText: null`, `license: "own"`, `author: "IRL Around"` and record `model` and `prompt`.
+anything glossy, symmetrical, cloned or render-like ("looks AI") is rejected. Ask for an unedited phone snapshot of one or two simple
+objects (flat light, no warm glow or bokeh, never a whole room, stage or view), with a subject no other place uses. Every generated picture is
+checked by eye for this before it ships, and a place whose picture fails twice gets none: no picture is better than a doubtful one. Mark the
+entry `ai: true`, `attributionText: null`, `license: "own"`, `author: "IRL Around"` and record `model` and `prompt`.
 `verify-photos.mjs` enforces the fields and refuses the same picture (or a near copy) on two places.
 
 ### 3.2 `manifest.json` schema
@@ -165,6 +167,8 @@ Without a `city` value the row goes to the first live city.
 The editable source is `data/tools/places/<city>.json`: `title`, search name(s) `q`, `category`, `type`, `kind` (optional,
 by default from the type; `outdoor` for day trips), `locality`, `en`, `hi`, and optionally `venue`, `photo` (slot) and a
 pinned `osm` (`node/123`) or `wikidata` (`Q123`) reference. Add only places that are verifiably real and still operating.
+Check them against recent news now and then: remove a closed or moved place here and add a `closed` row with its OpenStreetMap id to
+`data/places/corrections.csv`, so the live database hides it too.
 
 ```powershell
 cd data\tools

@@ -3304,6 +3304,102 @@
    ]
   }
  ],
+ "zen-cafe": [
+  {
+   "title": "File:Zen cafe.JPG",
+   "alt": "Wooden tables of Zen Cafe beside the white domes of Amdavad ni Gufa"
+  }
+ ],
+ "ctr": [
+  {
+   "title": "File:Ghee Masala Dosa - CTR Shri Sagar, Bangalore - Karnataka - PXL4702.jpg",
+   "alt": "A ghee masala dosa from CTR Shri Sagar with green chutney",
+   "crop": [
+    0,
+    0.2,
+    1,
+    0.6
+   ]
+  }
+ ],
+ "alliance-francaise-de-bangalore": [
+  {
+   "title": "File:Alliance Française Bangalore.jpg",
+   "alt": "The courtyard gallery inside Alliance Française de Bangalore"
+  }
+ ],
+ "shiraz-golden-restaurant": [
+  {
+   "title": "File:Shiraz Golden Restaurant.jpg",
+   "alt": "Shiraz Golden Restaurant's red and yellow sign at night"
+  }
+ ],
+ "nahoum-and-sons": [
+  {
+   "title": "File:Nahoum & Sons confectionary Calcutta Kolkata.JPG",
+   "alt": "The Nahoum & Sons shopfront in New Market"
+  }
+ ],
+ "someplace-else": [
+  {
+   "title": "File:The Hip Pocket live at Someplace Else, The Park, Kolkata 09.jpg",
+   "alt": "A guitarist playing live at Someplace Else at The Park"
+  }
+ ],
+ "amb-cinemas": [
+  {
+   "title": "File:AMB Mall.jpg",
+   "alt": "The ring chandeliers on the ceiling at AMB Cinemas",
+   "crop": [
+    0,
+    0.18,
+    1,
+    0.55
+   ]
+  }
+ ],
+ "shadab": [
+  {
+   "title": "File:Shadab hotel.JPG",
+   "alt": "Hotel Shadab's blue building near the Charminar",
+   "crop": [
+    0,
+    0.15,
+    1,
+    0.6
+   ]
+  }
+ ],
+ "karachi-bakery": [
+  {
+   "title": "File:Karachi bakery.jpg",
+   "alt": "Karachi Bakery's shopfront opposite Moazzam Jahi Market"
+  }
+ ],
+ "indira-priyadarshini-auditorium": [
+  {
+   "title": "File:Indira Priyadarshini auditorium in Public Gardens, Nampally.jpg",
+   "alt": "The Indira Priyadarshini Auditorium in the Public Gardens"
+  }
+ ],
+ "sujata-mastani": [
+  {
+   "title": "File:Sujata's Mastani.JPG",
+   "alt": "A mango mastani from Sujata Mastani",
+   "crop": [
+    0,
+    0.12,
+    1,
+    0.7
+   ]
+  }
+ ],
+ "marz-o-rin": [
+  {
+   "title": "File:Marz-O-Rin by KankshaR.JPG",
+   "alt": "Marz-O-Rin's red shopfront on MG Road"
+  }
+ ],
  "type-restaurant": [
   {
    "title": "File:\"A\" Lodi Garden restaurant, New Delhi India 2012.jpg",
