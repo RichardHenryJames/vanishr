@@ -54,7 +54,7 @@ public class VenueCardsService implements Spi.VenueCards {
         }
         Map<UUID, VenueSummary> found = new HashMap<>();
         db.list("SELECT v.id, v.slug, c.slug AS city_slug, v.name, v.locality, v.address, " + Geo.columns("v.location", "loc")
-                        + ", v.category_ids, v.kind, v.confidence, v.venue_type, v.attribution, " + distance + " AS dist_m, " + Images.columns("cm", "cover")
+                        + ", v.category_ids, v.kind, v.confidence, v.venue_type, " + distance + " AS dist_m, " + Images.columns("cm", "cover")
                         + " FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id LEFT JOIN irl.media_assets cm ON cm.id = irl.venue_cover(v.cover_media_id, v.id, v.venue_type, v.category_ids) AND cm.status = 'ready' "
                         + "WHERE v.id IN (:ids) AND " + visible("v", caller), params,
                 (rs, i) -> {
@@ -62,7 +62,7 @@ public class VenueCardsService implements Spi.VenueCards {
                     return new VenueSummary(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("city_slug"), rs.getString("name"), rs.getString("locality"),
                             rs.getString("address"), Geo.read(rs, "loc"), cover, Db.strings(rs, "category_ids"), rs.getString("kind"),
                             Geo.km(Db.nullableDouble(rs, "dist_m")), rs.getString("confidence"), 0, rs.getString("venue_type"),
-                            rs.getString("attribution"), 0);
+                            null, 0); // no source credit with a place: the credits page has it
                 }).forEach(v -> found.put(v.id(), v));
         if (found.isEmpty()) return List.of();
         Map<UUID, Integer> upcoming = upcomingCounts(found.keySet());

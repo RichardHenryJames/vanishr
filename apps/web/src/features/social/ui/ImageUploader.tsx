@@ -208,7 +208,7 @@ export function ImageUploader({ value, onChange, aspect, label, round, alt, clas
           style={round ? undefined : { aspectRatio: aspect }}
         >
           {value ? (
-            <Img image={value} sizes={round ? '112px' : '(min-width: 640px) 600px, 100vw'} ratio={0} credit="none" className="absolute inset-0 h-full w-full" />
+            <Img image={value} sizes={round ? '112px' : '(min-width: 640px) 600px, 100vw'} ratio={0} className="absolute inset-0 h-full w-full" />
           ) : (
             <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-fg-2">
               <ImagePlus size={24} aria-hidden="true" />

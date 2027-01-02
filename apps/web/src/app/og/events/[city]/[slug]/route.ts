@@ -21,9 +21,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cit
     title: event.title,
     lines: [formatEventWhen(event.startsAt, event.timezone), [place, cityName].filter(Boolean).join(', ')],
     badge: event.confidence === 'demo' ? en.badge.sample : event.confidence === 'suggestion' ? en.badge.suggestion : null,
-    // A shared image cannot link to a credit, so an exact photo carries its own; stand-ins are left out.
+    // stand-ins are left out
     image: await inlineImage(event.cover?.representative ? undefined : event.cover?.urls.lg),
-    attribution: event.cover?.representative ? null : event.cover?.attribution,
     color: event.category.color,
   });
 }

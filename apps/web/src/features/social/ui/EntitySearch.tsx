@@ -52,7 +52,7 @@ function EventResult({ event, onPick }: { event: EventCard; onPick: () => void }
   const { locale } = useI18n();
   return (
     <button type="button" onClick={onPick} className="press flex min-h-16 w-full items-center gap-3 rounded-card p-2 text-start hover:bg-sunken">
-      <Img image={event.cover} sizes="56px" ratio={1} credit="none" className="w-14 shrink-0 rounded-control" fallback={<PlaceArt seed={event.id} icon={event.category.icon} color={event.category.color} className="absolute inset-0" />} />
+      <Img image={event.cover} sizes="56px" ratio={1} className="w-14 shrink-0 rounded-control" fallback={<PlaceArt seed={event.id} icon={event.category.icon} color={event.category.color} className="absolute inset-0" />} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-body font-extrabold">{event.title}</span>
         <span className="flex items-center gap-1 truncate text-caption text-fg-2">

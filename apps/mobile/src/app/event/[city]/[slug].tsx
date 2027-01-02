@@ -25,7 +25,6 @@ import { Badge } from '@/ui/Badge';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { AvatarStack } from '@/ui/Avatar';
-import { CreditButton } from '@/ui/Credit';
 import { Skeleton } from '@/ui/Skeleton';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { showToast } from '@/ui/Toast';
@@ -193,7 +192,6 @@ function EventView({ card, event, onRefresh, failed }: { card: Event; event: Eve
         hero={
           <Animated.View {...sharedCover('event', card.id)} style={StyleSheet.absoluteFill}>
             <EventCover event={card} size="lg" style={StyleSheet.absoluteFill} />
-            <CreditButton image={shown(card.cover)} placeData={event?.venueDetail?.attribution} />
           </Animated.View>
         }
         actions={

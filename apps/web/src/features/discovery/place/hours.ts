@@ -18,8 +18,6 @@ export interface HoursRow {
 
 export interface FormattedHours {
   rows: HoursRow[];
-  /** True when the data came from OpenStreetMap, which the page must say. */
-  fromOsm: boolean;
 }
 
 // 2024-01-01 was a Monday.
@@ -80,15 +78,15 @@ export function parseOsmHours(raw: string, locale: Lang, words: HoursWords): Hou
   return rows.length ? rows : [{ days: null, time: text }];
 }
 
-/** `VenueDetail.openingHours` is either weekday keys, or `{ raw, source }` for imported places. */
+/** `VenueDetail.openingHours` is either weekday keys, or `{ raw }` for imported places. */
 export function formatOpeningHours(hours: Record<string, string> | null, locale: Lang, words: HoursWords): FormattedHours | null {
   if (!hours) return null;
-  if (hours.raw) return { rows: parseOsmHours(hours.raw, locale, words), fromOsm: Boolean(hours.source) };
+  if (hours.raw) return { rows: parseOsmHours(hours.raw, locale, words) };
   const rows = Object.entries(hours)
     .filter(([key]) => key !== 'source')
     .map(([key, value]) => {
       const index = WEEKDAYS.indexOf(key.toLowerCase().trim());
       return { days: index >= 0 ? weekday(index, locale, 'long') : key, time: value };
     });
-  return rows.length ? { rows, fromOsm: Boolean(hours.source) } : null;
+  return rows.length ? { rows } : null;
 }

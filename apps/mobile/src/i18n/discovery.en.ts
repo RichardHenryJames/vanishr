@@ -76,7 +76,7 @@ export const discoveryEn = {
   venue: {
     goingWeek_one: '{count} person going this week', goingWeek_other: '{count} people going this week', events: 'Events here', hours: 'Opening hours',
     hoursOutdated: 'May be out of date', about: 'About', instagram: 'Instagram', report: 'Report this place',
-    sampleNote: 'Sample place for demonstration.', runBy: 'Run by', mapData: 'Place data: {credit}',
+    sampleNote: 'Sample place for demonstration.', runBy: 'Run by',
     addPhoto: 'Add a photo', addPhotoHint: 'A real photo you took here. No close-ups of other people’s faces.', photoAdded: 'Your photo is up. Thank you!',
     reportPhoto: 'Report this photo',
   },

@@ -58,7 +58,6 @@ export function Gallery({ sharedId, title, images: allImages, art, ratio = 'aspe
           sizes="(min-width: 1024px) 1024px, 100vw"
           ratio={0}
           priority
-          credit="button"
           viewTransitionName={sharedElementName(sharedId)}
           fallback={art}
           className={images.length ? ratio : artRatio}
@@ -73,7 +72,7 @@ export function Gallery({ sharedId, title, images: allImages, art, ratio = 'aspe
       <div ref={track} onScroll={onScroll} tabIndex={0} className="hero-track" style={{ viewTransitionName: sharedElementName(sharedId) }}>
         {images.map((image, i) => (
           <div key={image.id} className="hero-slide" role="group" aria-roledescription="slide" aria-label={t('discovery.event.photo', { n: i + 1, total: images.length })}>
-            <Img image={image} sizes="(min-width: 1024px) 1024px, 100vw" ratio={0} priority={i === 0} credit="button" fallback={art} className={ratio} />
+            <Img image={image} sizes="(min-width: 1024px) 1024px, 100vw" ratio={0} priority={i === 0} fallback={art} className={ratio} />
           </div>
         ))}
       </div>

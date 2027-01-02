@@ -193,7 +193,7 @@ export function PlaceScreen({ venue: initial, timezone, cityName, going, nearby,
                   </div>
                 ))}
               </dl>
-              {hours.fromOsm ? <p className="mt-2 text-caption text-fg-2">{t('discovery.place.hoursOsm')}</p> : null}
+              <p className="mt-2 text-caption text-fg-2">{t('discovery.place.hoursCheck')}</p>
             </section>
           ) : null}
 

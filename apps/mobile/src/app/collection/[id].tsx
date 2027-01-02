@@ -16,7 +16,6 @@ import { Entrance } from '@/motion/Entrance';
 import { useReducedMotionPref } from '@/motion/useMotion';
 import { Text } from '@/ui/Text';
 import { Img } from '@/ui/Img';
-import { CreditButton } from '@/ui/Credit';
 import { PlaceArt } from '@/ui/PlaceArt';
 import { Skeleton } from '@/ui/Skeleton';
 import { Button } from '@/ui/Button';
@@ -102,7 +101,6 @@ export default function CollectionScreen() {
         hero={
           <Animated.View {...coverTag} style={StyleSheet.absoluteFill}>
             {cover ? <Img image={cover} size="lg" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={head.id} categoryId="culture" style={StyleSheet.absoluteFill} />}
-            <CreditButton image={cover} />
           </Animated.View>
         }
         actions={

@@ -15,7 +15,7 @@ import { cn } from '@/lib/cn';
 import { prefersDarkText } from '@/lib/color';
 import { useConfig } from '@/lib/config';
 import { clusterPoints, project, type Bounds, type Cluster, type GeoPoint } from './cluster';
-import { loadMapLibre, webglSupported } from './maplibre';
+import { foldCredit, loadMapLibre, webglSupported } from './maplibre';
 
 export interface MapItem extends GeoPoint {
   title: string;
@@ -135,6 +135,7 @@ export function MapView({ items, center, zoom = 12, selectedId = null, onSelect,
     let cancelled = false;
     let map: MapLibreMap | null = null;
     let timeout: ReturnType<typeof setTimeout> | null = null;
+    let credit: ReturnType<typeof setTimeout> | null = null;
     const fail = () => {
       if (!cancelled) setFailed(true);
     };
@@ -170,6 +171,7 @@ export function MapView({ items, center, zoom = 12, selectedId = null, onSelect,
         instance.once('load', () => {
           if (timeout) clearTimeout(timeout);
           if (cancelled) return;
+          credit = foldCredit(el);
           setEngine({ lib, map: instance });
           setZoom(instance.getZoom());
           moveRef.current?.(viewOf(instance), false);
@@ -183,6 +185,7 @@ export function MapView({ items, center, zoom = 12, selectedId = null, onSelect,
     return () => {
       cancelled = true;
       if (timeout) clearTimeout(timeout);
+      if (credit) clearTimeout(credit);
       setEngine(null);
       map?.remove();
     };

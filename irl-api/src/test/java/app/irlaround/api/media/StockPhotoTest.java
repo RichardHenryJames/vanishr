@@ -72,8 +72,8 @@ class StockPhotoTest extends IrlIntegrationTest {
                 """.formatted(sha, source));
         loader.load(manifest);
         JsonNode cover = get("/v1/venues/" + venue("cinema", null), null).json().get("cover");
-        assertEquals("CC BY 4.0", cover.get("license").asText(), cover.toString());
-        assertEquals(source, cover.get("sourceUrl").asText());
+        assertTrue(cover.get("license").isNull() && cover.get("sourceUrl").isNull() && cover.get("attribution").isNull(),
+                "apps show no credit with a photo: " + cover);
 
         JsonNode credit = null;
         for (String cursor = ""; credit == null && cursor != null; ) {
@@ -132,11 +132,11 @@ class StockPhotoTest extends IrlIntegrationTest {
         JsonNode generic = get("/v1/venues/" + cafe, null).json();
         assertNotNull(generic.get("cover").get("urls"), generic.toString());
         assertTrue(generic.get("cover").get("representative").asBoolean());
-        assertEquals("Photo: A / CC0", generic.get("cover").get("attribution").asText());
+        assertTrue(generic.get("cover").get("attribution").isNull());
         assertEquals(1, generic.get("images").size(), "the gallery shows the same photo");
         JsonNode own = get("/v1/venues/" + landmark, null).json().get("cover");
         assertFalse(own.get("representative").asBoolean());
-        assertEquals("Photo: B / CC0", own.get("attribution").asText());
+        assertTrue(own.get("attribution").isNull(), "library photos are credited on the credits page only");
         assertEquals(1, db.count("SELECT count(*) FROM irl.stock_photos WHERE pool = 'type:cafe'", Db.p()), "loading twice adds nothing");
 
         // switched off, nobody gets a stand-in, including apps that never check the flag

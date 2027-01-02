@@ -1,8 +1,6 @@
 'use client';
 
 import type { ImageRef } from '@irl/shared';
-import { Info } from 'lucide-react';
-import Link from 'next/link';
 import { useCallback, useState, type CSSProperties, type ReactNode } from 'react';
 import { useFeature } from '@/components/providers/MetaProvider';
 import { useI18n } from '@/i18n/client';
@@ -21,8 +19,6 @@ export interface ImgProps {
   imgClassName?: string;
   /** Shown when there is no image or it fails to load (usually a PlaceArt or a calm gradient). */
   fallback?: ReactNode;
-  /** `button` adds a small "i" that reveals the photo's credit (detail pages). Cards and lists show no credit; /credits lists all. */
-  credit?: 'button' | 'none';
   /** Marks this box as the shared element of a card-to-detail view transition (see TransitionLink). */
   vtCover?: boolean;
   viewTransitionName?: string;
@@ -40,9 +36,8 @@ export function srcSetOf(image: ImageRef): string {
  * else) are replaced by the fallback artwork unless the `standInPhotos` switch is on. Server rendered images are visible
  * immediately; the fade only applies to pictures that were not ready at hydration.
  */
-export function Img({ image, sizes, ratio, alt, priority, className, imgClassName, fallback, credit = 'none', vtCover, viewTransitionName, style, children }: ImgProps) {
+export function Img({ image, sizes, ratio, alt, priority, className, imgClassName, fallback, vtCover, viewTransitionName, style, children }: ImgProps) {
   const [state, setState] = useState<'ready' | 'loading' | 'error'>('ready');
-  const [credited, setCredited] = useState(false);
   const { t } = useI18n();
   const standIns = useFeature('standInPhotos');
   const photo = image && (standIns || !image.representative) ? image : null;
@@ -87,32 +82,7 @@ export function Img({ image, sizes, ratio, alt, priority, className, imgClassNam
         fallback
       )}
       {showImage && photo.representative ? (
-        <span className={cn('pointer-events-none absolute bottom-1.5 rounded-xs bg-scrim px-1.5 py-0.5 text-[10px] font-semibold leading-tight text-on-dark', credit === 'button' ? 'end-12' : 'end-1.5')}>{t('common.representative')}</span>
-      ) : null}
-      {showImage && credit === 'button' && photo.attribution ? (
-        <>
-          <button
-            type="button"
-            aria-expanded={credited}
-            aria-label={t('common.photoCredit')}
-            onClick={(event) => {
-              event.preventDefault();
-              event.stopPropagation();
-              setCredited((v) => !v);
-            }}
-            className="absolute bottom-2 end-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-scrim text-on-dark backdrop-blur-sm"
-          >
-            <Info size={15} aria-hidden="true" />
-          </button>
-          {credited ? (
-            <span className="absolute bottom-12 end-2 z-10 max-w-[min(20rem,90%)] rounded-control bg-scrim px-3 py-2 text-caption text-on-dark">
-              {photo.attribution} ·{' '}
-              <Link href="/credits" className="underline">
-                {t('common.allCredits')}
-              </Link>
-            </span>
-          ) : null}
-        </>
+        <span className="pointer-events-none absolute bottom-1.5 end-1.5 rounded-xs bg-scrim px-1.5 py-0.5 text-[10px] font-semibold leading-tight text-on-dark">{t('common.representative')}</span>
       ) : null}
       {children}
     </div>

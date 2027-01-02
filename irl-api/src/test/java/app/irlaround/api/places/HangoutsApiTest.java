@@ -312,7 +312,7 @@ class HangoutsApiTest extends PlacesIntegrationTest {
         assertEquals(venue.toString(), card.get("id").asText());
         assertEquals("Card Place", card.get("name").asText());
         assertEquals("brewery", card.get("venueType").asText());
-        assertEquals("© OpenStreetMap contributors", card.get("attribution").asText());
+        assertTrue(card.get("attribution").isNull(), "places carry no source credit");
         assertEquals(citySlug(city), card.get("citySlug").asText());
         assertEquals("Indiranagar", card.get("locality").asText());
         assertEquals("1 Test Road", card.get("address").asText());

@@ -132,9 +132,9 @@ class VenuesApiTest extends DiscoveryTestSupport {
         db.update("INSERT INTO irl.venue_organizers (venue_id, organizer_id) VALUES (:v, :o)", Db.p("v", id, "o", org));
         JsonNode v = get("/v1/venues/" + id, null).json();
         assertEquals("cafe", v.get("venueType").asText());
-        assertEquals("© OpenStreetMap contributors", v.get("attribution").asText());
+        assertTrue(v.get("attribution").isNull(), "the credits page credits OpenStreetMap, not each place");
         assertEquals("Mo-Fr 09:00-18:00", v.get("openingHours").get("raw").asText());
-        assertEquals("from OpenStreetMap, may be out of date", v.get("openingHours").get("source").asText());
+        assertTrue(v.get("openingHours").path("source").isMissingNode());
         assertEquals(2, v.get("goingThisWeek").asInt(), "today and today+6 count, every visibility; yesterday and +7 do not");
         assertEquals(1, v.get("upcomingCount").asInt());
         assertEquals(1, v.get("upcoming").size());

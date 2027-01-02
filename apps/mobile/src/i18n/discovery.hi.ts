@@ -77,7 +77,7 @@ export const discoveryHi: typeof discoveryEn = {
   venue: {
     goingWeek_one: 'इस हफ़्ते {count} व्यक्ति जा रहा है', goingWeek_other: 'इस हफ़्ते {count} लोग जा रहे हैं', events: 'यहाँ होने वाले इवेंट', hours: 'खुलने का समय',
     hoursOutdated: 'हो सकता है पुराना हो', about: 'इस जगह के बारे में', instagram: 'Instagram', report: 'इस जगह की शिकायत करें',
-    sampleNote: 'यह सिर्फ़ नमूना जगह है।', runBy: 'इन्हें संभालते हैं', mapData: 'जगह की जानकारी: {credit}',
+    sampleNote: 'यह सिर्फ़ नमूना जगह है।', runBy: 'इन्हें संभालते हैं',
     addPhoto: 'फ़ोटो जोड़ें', addPhotoHint: 'यहाँ आपकी खींची असली फ़ोटो लगाएँ। किसी और का चेहरा पास से न दिखे।', photoAdded: 'आपकी फ़ोटो लग गई। धन्यवाद!',
     reportPhoto: 'इस फ़ोटो की शिकायत करें',
   },

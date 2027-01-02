@@ -14,7 +14,6 @@ import { useT } from '@/i18n/useT';
 import { useReducedMotionPref } from '@/motion/useMotion';
 import { Text } from '@/ui/Text';
 import { IconButton } from '@/ui/IconButton';
-import { CreditInset } from '@/ui/Credit';
 import { GlassFill, GlassTargetContext } from '@/ui/Glass';
 import { centred, maxWidths } from '@/ui/layout';
 
@@ -75,9 +74,7 @@ export function DetailScaffold({ title, heroHeight, hero, actions, bottom, refre
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: (bottom ? 96 : space[8]) + insets.bottom }}>
         <View style={{ height: heroHeight, overflow: 'hidden' }}>
-          <CreditInset.Provider value={space[6]}>
-            <Animated.View style={[StyleSheet.absoluteFill, media]}>{hero}</Animated.View>
-          </CreditInset.Provider>
+          <Animated.View style={[StyleSheet.absoluteFill, media]}>{hero}</Animated.View>
           <LinearGradient pointerEvents="none" colors={['rgba(23,26,44,0.45)', 'rgba(23,26,44,0)']} style={[styles.topScrim, { height: insets.top + 72 }]} />
         </View>
         <Animated.View entering={FadeInDown.delay(120).duration(360)} style={[styles.content, centred(maxWidths.column), { backgroundColor: colors.background }]}>

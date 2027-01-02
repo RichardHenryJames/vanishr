@@ -173,13 +173,12 @@ public class VenueService {
 
     public VenueDetail detail(UUID id, Caller caller, LatLng near) {
         VenueSummary summary = cards.load(List.of(id), near, caller).stream().findFirst().orElseThrow(ApiException::notFound);
-        record Extra(String description, List<UUID> imageIds, UUID cover, String website, String instagram, String hoursJson, String hoursRaw, String source,
-                     boolean canEdit) { }
+        record Extra(String description, List<UUID> imageIds, UUID cover, String website, String instagram, String hoursJson, String hoursRaw, boolean canEdit) { }
         Extra x = db.one("SELECT CASE WHEN :hindi THEN coalesce(v.description_hi, v.description) ELSE v.description END AS description, "
-                        + "v.image_ids, v.cover_media_id, v.website, v.instagram_handle, v.opening_hours::text AS hours, v.opening_hours_raw, v.source, "
+                        + "v.image_ids, v.cover_media_id, v.website, v.instagram_handle, v.opening_hours::text AS hours, v.opening_hours_raw, "
                         + canEdit("v", caller) + " AS can_edit FROM irl.venues v WHERE v.id = :id", EventAccess.bind(Db.p("id", id, "hindi", "hi".equals(Viewer.lang())), caller),
                 (rs, i) -> new Extra(rs.getString("description"), Db.uuids(rs, "image_ids"), Db.uuid(rs, "cover_media_id"), rs.getString("website"),
-                        rs.getString("instagram_handle"), rs.getString("hours"), rs.getString("opening_hours_raw"), rs.getString("source"), rs.getBoolean("can_edit")))
+                        rs.getString("instagram_handle"), rs.getString("hours"), rs.getString("opening_hours_raw"), rs.getBoolean("can_edit")))
                 .orElseThrow(ApiException::notFound);
         List<UUID> visitors = photos.visible(id);
         List<UUID> imageIds = new ArrayList<>(new LinkedHashSet<>(x.cover() == null ? x.imageIds() : concat(x.cover(), x.imageIds())));
@@ -196,7 +195,7 @@ public class VenueService {
                         + " AND e.starts_at >= now() - interval '30 days' AND coalesce(e.ends_at, e.starts_at + interval '6 hours') >= now() ORDER BY e.starts_at, e.id LIMIT 12",
                 EventAccess.bind(Db.p("v", id), caller), UUID.class);
         List<EventCard> upcoming = eventCards.load(upcomingIds, caller, near, Viewer.lang());
-        return new VenueDetail(summary, x.description(), gallery, x.website(), x.instagram(), hours(x.hoursJson(), x.hoursRaw(), x.source()), organizers, upcoming,
+        return new VenueDetail(summary, x.description(), gallery, x.website(), x.instagram(), hours(x.hoursJson(), x.hoursRaw()), organizers, upcoming,
                 x.canEdit(), visitors);
     }
 
@@ -207,7 +206,7 @@ public class VenueService {
         return all;
     }
 
-    private Map<String, String> hours(String jsonText, String raw, String source) {
+    private Map<String, String> hours(String jsonText, String raw) {
         Map<String, String> out = new LinkedHashMap<>();
         if (jsonText != null) {
             try {
@@ -217,10 +216,7 @@ public class VenueService {
                 // stored hours that are not valid JSON are ignored
             }
         }
-        if (out.isEmpty() && raw != null && !raw.isBlank()) {
-            out.put("raw", raw);
-            if ("osm".equals(source)) out.put("source", "from OpenStreetMap, may be out of date");
-        }
+        if (out.isEmpty() && raw != null && !raw.isBlank()) out.put("raw", raw);
         return out.isEmpty() ? null : out;
     }
 

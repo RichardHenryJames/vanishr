@@ -19,6 +19,11 @@ export function loadMapLibre(): Promise<Lib> {
   });
 }
 
+/** The map data credit folds into its (i) after five seconds, the longest it must stay open (OSM attribution guidelines). */
+export function foldCredit(container: HTMLElement): ReturnType<typeof setTimeout> {
+  return setTimeout(() => container.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'), 5000);
+}
+
 export function webglSupported(): boolean {
   if (typeof document === 'undefined') return false;
   try {

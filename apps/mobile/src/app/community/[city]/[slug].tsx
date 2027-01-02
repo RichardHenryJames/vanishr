@@ -25,7 +25,6 @@ import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { Button } from '@/ui/Button';
 import { Img } from '@/ui/Img';
-import { CreditButton } from '@/ui/Credit';
 import { PlaceArt } from '@/ui/PlaceArt';
 import { Badge } from '@/ui/Badge';
 import { Icon } from '@/ui/Icon';
@@ -437,7 +436,6 @@ function CommunityView({ community: c, refetch }: { community: CommunityDetail; 
       <Animated.View {...sharedCover('community', c.id)} style={[styles.cover, { paddingTop: insets.top }]}>
         {cover ? <Img image={cover} size="lg" style={StyleSheet.absoluteFill} /> : <PlaceArt seed={c.id} categoryId={c.category?.id} style={StyleSheet.absoluteFill} />}
         <LinearGradient colors={[colors.overlay, 'transparent']} style={styles.scrim} />
-        <CreditButton image={cover} />
       </Animated.View>
       <View style={styles.info}>
         <View style={styles.badges}>

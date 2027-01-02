@@ -46,7 +46,7 @@ public class PlaceCards {
             distance = "ST_Distance(v.location, ST_SetSRID(ST_MakePoint(:nlng, :nlat), 4326)::geography)";
         }
         db.list("SELECT v.id, v.slug, c.slug AS city_slug, v.name, v.locality, v.address, " + Geo.columns("v.location", "loc")
-                        + ", v.category_ids, v.kind, v.confidence, v.venue_type, v.attribution, " + distance + " AS dist_m, " + Images.columns("cm", "cover") + ", "
+                        + ", v.category_ids, v.kind, v.confidence, v.venue_type, " + distance + " AS dist_m, " + Images.columns("cm", "cover") + ", "
                         + "(SELECT count(DISTINCT vv.user_id) FROM irl.venue_visits vv JOIN irl.users gu ON gu.id = vv.user_id AND gu.status = 'active' "
                         + "WHERE vv.venue_id = v.id AND vv.visit_date BETWEEN " + today + " AND " + today + " + 6) AS going_week, "
                         + "(SELECT count(*) FROM irl.events e WHERE e.venue_id = v.id AND e.status = 'published' AND e.visibility = 'public' "
@@ -56,7 +56,7 @@ public class PlaceCards {
                 (rs, i) -> new VenueSummary(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("city_slug"), rs.getString("name"), rs.getString("locality"),
                         rs.getString("address"), Geo.read(rs, "loc"), images.read(rs, "cover"), Db.strings(rs, "category_ids"), rs.getString("kind"),
                         Geo.km(Db.nullableDouble(rs, "dist_m")), rs.getString("confidence"), rs.getInt("upcoming"), rs.getString("venue_type"),
-                        rs.getString("attribution"), rs.getInt("going_week"))).forEach(v -> found.put(v.id(), v));
+                        null, rs.getInt("going_week"))).forEach(v -> found.put(v.id(), v));
         return found;
     }
 

@@ -125,7 +125,6 @@ export const discoveryHi: typeof discoveryEn = {
     loadMore: 'और जगहें दिखाएँ',
     count_one: '{count} जगह',
     count_other: '{count} जगहें',
-    osm: 'जगहों का डेटा © OpenStreetMap contributors',
     youGoingOn: 'आपका जाना पक्का · {date}',
   },
   explore: {
@@ -302,7 +301,7 @@ export const discoveryHi: typeof discoveryEn = {
     urgent: 'किसी की जान को ख़तरा हो, तो पहले 112 पर फ़ोन करें।',
   },
   place: {
-    hoursOsm: 'यह समय OpenStreetMap से है और पुराना हो सकता है, जाने से पहले पक्का कर लें।',
+    hoursCheck: 'समय बदल सकता है, जाने से पहले पक्का कर लें।',
     open247: 'चौबीसों घंटे, हर दिन खुला',
     closed: 'बंद',
     holidays: 'सरकारी छुट्टियाँ',

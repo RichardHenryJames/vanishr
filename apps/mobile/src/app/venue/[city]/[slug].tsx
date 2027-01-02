@@ -26,7 +26,6 @@ import { Icon } from '@/ui/Icon';
 import { Badge } from '@/ui/Badge';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
-import { CreditButton } from '@/ui/Credit';
 import { Skeleton } from '@/ui/Skeleton';
 import { EmptyState, ErrorState } from '@/ui/EmptyState';
 import { EventCard, distanceText } from '@/cards/EventCard';
@@ -156,7 +155,6 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
         hero={
           <Animated.View {...sharedCover('venue', venue.id)} style={StyleSheet.absoluteFill}>
             <VenueCover venue={venue} style={StyleSheet.absoluteFill} />
-            <CreditButton image={shown(venue.cover)} placeData={venue.attribution} />
           </Animated.View>
         }
         actions={
@@ -285,11 +283,9 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
                 </View>
               ))}
             </View>
-            {hours.fromOsm ? (
-              <Text variant="caption" tone="tertiary">
-                {t('discovery.venue.hoursOutdated')}
-              </Text>
-            ) : null}
+            <Text variant="caption" tone="tertiary">
+              {t('discovery.venue.hoursOutdated')}
+            </Text>
           </View>
         ) : null}
 
@@ -330,9 +326,9 @@ function VenueView({ venue, detail, date, onRefresh, failed }: { venue: VenueSum
 const DAY_CODES = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 const DAY_NAMES = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
-/** Data sources write hours as day keys or as a raw OpenStreetMap string; weekday names are localised either way. */
-export function openingHours(hours: Record<string, string> | null, lang: 'en' | 'hi'): { lines: string[]; fromOsm: boolean } {
-  if (!hours) return { lines: [], fromOsm: false };
+/** Data sources write hours as day keys or as a raw day-code string; weekday names are localised either way. */
+export function openingHours(hours: Record<string, string> | null, lang: 'en' | 'hi'): { lines: string[] } {
+  if (!hours) return { lines: [] };
   const format = new Intl.DateTimeFormat(localeTag(lang), { weekday: 'short', timeZone: 'UTC' });
   // 2024-01-01 was a Monday.
   const dayName = (index: number) => format.format(new Date(Date.UTC(2024, 0, 1 + index, 12)));
@@ -341,7 +337,7 @@ export function openingHours(hours: Record<string, string> | null, lang: 'en' | 
       .split(';')
       .map((part) => part.trim().replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (code) => dayName(DAY_CODES.indexOf(code))))
       .filter(Boolean);
-    return { lines, fromOsm: Boolean(hours.source) };
+    return { lines };
   }
   const lines = Object.entries(hours)
     .filter(([key]) => key !== 'source')
@@ -349,7 +345,7 @@ export function openingHours(hours: Record<string, string> | null, lang: 'en' | 
       const index = DAY_NAMES.indexOf(key.toLowerCase().trim());
       return `${index < 0 ? key : dayName(index)}: ${value}`;
     });
-  return { lines, fromOsm: Boolean(hours.source) };
+  return { lines };
 }
 
 const styles = StyleSheet.create({

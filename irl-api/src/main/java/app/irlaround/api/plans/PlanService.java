@@ -230,11 +230,11 @@ public class PlanService {
         if (found != null) return found;
         Map<UUID, VenueSummary> fallback = new LinkedHashMap<>();
         db.list("SELECT v.id, v.slug, c.slug AS city_slug, v.name, v.locality, v.address, ST_Y(v.location::geometry) AS lat, ST_X(v.location::geometry) AS lng, "
-                        + "v.category_ids, v.kind, v.confidence, v.venue_type, v.attribution, " + Images.columns("m", "cover") + " FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id "
+                        + "v.category_ids, v.kind, v.confidence, v.venue_type, " + Images.columns("m", "cover") + " FROM irl.venues v JOIN irl.cities c ON c.id = v.city_id "
                         + "LEFT JOIN irl.media_assets m ON m.id = irl.venue_cover(v.cover_media_id, v.id, v.venue_type, v.category_ids) AND m.status = 'ready' WHERE v.id IN (:ids)", Db.p("ids", ids),
                 (rs, i) -> new VenueSummary(Db.uuid(rs, "id"), rs.getString("slug"), rs.getString("city_slug"), rs.getString("name"), rs.getString("locality"),
                         rs.getString("address"), new LatLng(rs.getDouble("lat"), rs.getDouble("lng")), images.read(rs, "cover"), Db.strings(rs, "category_ids"),
-                        rs.getString("kind"), null, rs.getString("confidence"), 0, rs.getString("venue_type"), rs.getString("attribution"), 0))
+                        rs.getString("kind"), null, rs.getString("confidence"), 0, rs.getString("venue_type"), null, 0))
                 .forEach(v -> fallback.put(v.id(), v));
         return fallback;
     }

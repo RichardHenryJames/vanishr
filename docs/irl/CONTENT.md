@@ -18,7 +18,7 @@ Counts, sizes and coverage at the time of writing are in section 8.
 | Source | Used for | Licence and how it is respected |
 |---|---|---|
 | [Wikimedia Commons](https://commons.wikimedia.org/) (API, descriptive User-Agent `IRLAround-contentprep/1.0 (repo owner contact via GitHub RichardHenryJames)`, at most 1 request per second, responses cached) | Photographs | Only files whose `extmetadata` says CC0, Public domain, CC BY 2.0/3.0/4.0 or CC BY-SA 2.0/3.0/4.0 (`LicenseShortName`), which allow commercial reuse and redistribution with attribution. The licence is verified from the file's own metadata at selection time and again by `build-photos.mjs` and `verify-photos.mjs --online`. |
-| [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org/) (same User-Agent, 1 request per second, cached) | Latitude/longitude and address parts of the curated places | ODbL. Every row carries `source_note = "Coordinates © OpenStreetMap contributors (ODbL)"`; the app must show `© OpenStreetMap contributors` where OSM-derived data appears (API.md "Places"). |
+| [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org/) (same User-Agent, 1 request per second, cached) | Latitude/longitude and address parts of the curated places | ODbL. Every row carries `source_note = "Coordinates © OpenStreetMap contributors (ODbL)"`; `© OpenStreetMap contributors` is credited on the credits page and the map (PLACES.md section 1). |
 | Own text | Descriptions (English) and Hindi descriptions | Written for this project; no text is copied from Wikipedia, Commons or any site. |
 
 Rejected on purpose: NC, ND, GFDL-only, unknown or "fair use" licences; watermarked files; logos; recognisable close-ups of individuals; children; private interiors.
@@ -41,9 +41,11 @@ blank, and an upload replaces the stand-in without any admin work. `place-osm` p
 (or replaced by a new file) leaves the pools and the places on the next start, and empty place covers are filled again (start with
 `IRL_CURATED_AUTOLOAD=true` to refill curated places). Visitors' uploads are never touched.
 
-AI-generated pictures are a last resort (owner, 1 January 2027): only when no free, high-quality photo exists, and only for a category or a
-kind of place, never as the picture of a named place. Mark the entry `ai: true`, `attributionText: null`, `license: "own"`, `author: "IRL Around"`
-and record `model` and `prompt` (`verify-photos.mjs` enforces this). Like other stand-ins they are shown only while `standInPhotos` is on.
+AI-generated pictures are a last resort (owner, 1 and 2 January 2027): only when no free, high-quality photo exists. A category, a kind of
+place, or a named business (cafe, restaurant, bar, theatre, sports venue...) may have one; public sites (parks, monuments, museums, markets...)
+only ever get real photos. A named place's picture shows the activity, the food or a detail, never a façade or a landmark, with no text,
+logos or faces, and it is not labelled. Mark the entry `ai: true`, `attributionText: null`, `license: "own"`, `author: "IRL Around"` and record
+`model` and `prompt`. `verify-photos.mjs` enforces this and refuses the same picture (or a near copy) on two places.
 
 ### 3.2 `manifest.json` schema
 
@@ -75,10 +77,10 @@ An array; each element:
 
 ### 3.3 Attribution display rule (mandatory)
 
-Wherever one of these photos is shown, the app shows its `attributionText` next to the image or, for list cards and heroes where space is tight, on the
-detail page of the place/event, and that text links to `ATTRIBUTION.md` (published with the web app at the "Photo credits" page). Backend: store `attributionText`,
-`license`, `licenseUrl` and `sourceUrl` with the media row; never serve the photo without them. CC BY and CC BY-SA require this; CC0 and public domain do not, but we show it anyway for uniformity.
-Do not crop out or overlay the credit. Do not add a watermark or claim the photo as our own.
+Screens show **no** photo credit or source tag (owner, 2 January 2027). The credits page (web `/credits`, linked from the footer and the app's
+About screen) lists every third-party photo with its author, licence and source (`GET /v1/credits/photos`), which CC BY and CC BY-SA accept as
+reasonable attribution. Backend: store `author`, `license`, `licenseUrl` and `sourceUrl` with the media row; library photos are served without them
+(visitor uploads keep "@user"). Do not add a watermark or claim a third-party photo as our own.
 
 ### 3.4 Refreshing or extending
 

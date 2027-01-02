@@ -17,8 +17,6 @@ export const en = {
   },
   common: {
     representative: 'Representative image',
-    photoCredit: 'Photo credit',
-    allCredits: 'All credits',
     loading: 'Loading',
     retry: 'Try again',
     cancel: 'Cancel',

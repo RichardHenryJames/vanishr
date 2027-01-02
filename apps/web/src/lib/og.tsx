@@ -57,12 +57,11 @@ export interface OgCard {
   image?: string | null;
   /** Category colour used by the artwork when there is no photo. */
   color?: string | null;
-  attribution?: string | null;
 }
 
 const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
 
-export async function renderOg({ kicker, title, lines, badge, image, color, attribution }: OgCard): Promise<ImageResponse> {
+export async function renderOg({ kicker, title, lines, badge, image, color }: OgCard): Promise<ImageResponse> {
   const { fonts, logo } = await assets();
   const tint = color && /^#[0-9a-f]{6}$/i.test(color) ? color : dark.violet;
   const heading = clip(title, 90);
@@ -97,7 +96,6 @@ export async function renderOg({ kicker, title, lines, badge, image, color, attr
                 {clip(line, 70)}
               </div>
             ))}
-            {attribution ? <div style={{ display: 'flex', marginTop: 16, fontSize: 18, fontWeight: 600, opacity: 0.6 }}>{clip(attribution, 90)}</div> : null}
           </div>
         </div>
       </div>

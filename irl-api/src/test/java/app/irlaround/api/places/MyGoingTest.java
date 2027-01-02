@@ -66,7 +66,7 @@ class MyGoingTest extends PlacesIntegrationTest {
         assertEquals("mine", cafeTomorrow.get("entry").get("note").asText());
         JsonNode venue = cafeTomorrow.get("venue");
         assertEquals("cafe", venue.get("venueType").asText());
-        assertEquals("© OpenStreetMap contributors", venue.get("attribution").asText());
+        assertTrue(venue.get("attribution").isNull());
         assertEquals(citySlug(city), venue.get("citySlug").asText());
         assertEquals(5, venue.get("goingThisWeek").asInt(), "me, friend, quiet, stranger and blocked: everyone counts, whatever their visibility");
     }

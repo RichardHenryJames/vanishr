@@ -444,7 +444,7 @@ function Form({ values, patch, editing, restored, staff = false, onDiscard, onSu
                 <ul className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
                   {values.images.map((image, i) => (
                     <li key={image.id} className="relative">
-                      <Img image={image} sizes="160px" ratio={1} credit="none" alt={image.alt ?? t('social.event.photoNumber', { n: i + 1 })} className="rounded-control" />
+                      <Img image={image} sizes="160px" ratio={1} alt={image.alt ?? t('social.event.photoNumber', { n: i + 1 })} className="rounded-control" />
                       <IconButton label={`${t('social.upload.remove')} ${i + 1}`} variant="glass" className="absolute end-1 top-1" onClick={() => patch({ images: values.images.filter((x) => x.id !== image.id) })}>
                         <X size={16} aria-hidden="true" />
                       </IconButton>

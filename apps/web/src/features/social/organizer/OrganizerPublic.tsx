@@ -18,7 +18,7 @@ export function OrganizerLogo({ organizer, size = 96 }: { organizer: Pick<Organi
   return (
     <span className="relative block shrink-0 overflow-hidden rounded-3xl bg-violet-soft" style={{ width: size, height: size }}>
       {organizer.logo ? (
-        <Img image={organizer.logo} sizes={`${size}px`} ratio={1} credit="none" alt={organizer.name} />
+        <Img image={organizer.logo} sizes={`${size}px`} ratio={1} alt={organizer.name} />
       ) : (
         <span aria-hidden="true" className="flex h-full w-full items-center justify-center font-extrabold" style={{ fontSize: size * 0.4 }}>
           {organizer.name.trim().charAt(0).toUpperCase()}

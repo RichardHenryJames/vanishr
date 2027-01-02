@@ -5,7 +5,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 
 /**
  * Remote cover with a dominant-colour placeholder that blurs into the photo. The box size comes from the parent (fixed aspect
- * ratios), so nothing shifts while loading. Photos are never captioned; detail screens add `CreditButton` beside them.
+ * ratios), so nothing shifts while loading. Photos are never captioned; the credits page lists them all.
  */
 export function Img({ image, size = 'md', fit = 'cover', style }: { image: ImageRef; size?: 'sm' | 'md' | 'lg'; fit?: ImageContentFit; style?: StyleProp<ViewStyle> }) {
   const { colors } = useTheme();

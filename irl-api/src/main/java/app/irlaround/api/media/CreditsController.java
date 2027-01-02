@@ -38,8 +38,9 @@ public class CreditsController {
                         + "WHERE m.source_url > :after AND m.status = 'ready' ORDER BY m.source_url, m.created_at, m.id LIMIT " + (size + 1),
                 Db.p("after", Cursors.decodeText(cursor)), (rs, i) -> {
                     ImageRef photo = images.read(rs, "photo");
-                    return new PhotoCredit(photo.id(), rs.getString("author"), photo.license(), photo.licenseUrl(), photo.sourceUrl(), photo.alt(),
-                            photo.urls().get("sm"));
+                    // read from the row: references to library photos carry no credit themselves (Images)
+                    return new PhotoCredit(photo.id(), rs.getString("author"), rs.getString("photo_license"), rs.getString("photo_license_url"),
+                            rs.getString("photo_source_url"), photo.alt(), photo.urls().get("sm"));
                 });
         return cache.respond(request, Cursors.page(rows, size, r -> Cursors.encodeText(r.sourceUrl()), shown -> shown), true, 86_400, 604_800);
     }

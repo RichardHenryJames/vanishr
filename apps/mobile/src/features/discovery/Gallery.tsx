@@ -7,7 +7,6 @@ import { useT } from '@/i18n/useT';
 import { PressableScale } from '@/motion/PressableScale';
 import { Portal } from '@/ui/overlay';
 import { Img } from '@/ui/Img';
-import { CreditButton } from '@/ui/Credit';
 import { Text } from '@/ui/Text';
 import { IconButton } from '@/ui/IconButton';
 
@@ -71,7 +70,6 @@ function Viewer({ images, start, onClose, reportable, onReport }: { images: Imag
             <View style={{ width, height, justifyContent: 'center' }}>
               <View style={{ width, height: height * 0.75 }}>
                 <Img image={item} size="lg" fit="contain" style={StyleSheet.absoluteFill} />
-                <CreditButton image={item} />
               </View>
             </View>
           )}

@@ -48,7 +48,7 @@ function ConversationAvatar({ conversation, size = 48 }: { conversation: Convers
   );
   return (
     <span className="relative block shrink-0 overflow-hidden rounded-full" style={{ width: size, height: size }}>
-      {conversation.avatar ? <Img image={conversation.avatar} sizes={`${size}px`} ratio={1} credit="none" alt="" fallback={fallback} className="absolute inset-0" /> : fallback}
+      {conversation.avatar ? <Img image={conversation.avatar} sizes={`${size}px`} ratio={1} alt="" fallback={fallback} className="absolute inset-0" /> : fallback}
     </span>
   );
 }

@@ -5,7 +5,7 @@ import '@/features/discovery/map/map.css';
 import type { LatLng } from '@irl/shared';
 import type { Map as MapLibreMap, Marker } from 'maplibre-gl';
 import { useEffect, useRef, useState } from 'react';
-import { loadMapLibre, webglSupported } from '@/features/discovery/map/maplibre';
+import { foldCredit, loadMapLibre, webglSupported } from '@/features/discovery/map/maplibre';
 import { useI18n } from '@/i18n/client';
 import { useConfig } from '@/lib/config';
 import { roundPoint } from './geo';
@@ -40,6 +40,7 @@ export default function PinMap({ center, value, onChange }: PinMapProps) {
   useEffect(() => {
     let cancelled = false;
     let timeout: ReturnType<typeof setTimeout> | undefined;
+    let credit: ReturnType<typeof setTimeout> | undefined;
     const fail = () => {
       if (!cancelled) setFailed(true);
     };
@@ -54,7 +55,9 @@ export default function PinMap({ center, value, onChange }: PinMapProps) {
         timeout = setTimeout(fail, 15_000);
         instance.once('load', () => {
           clearTimeout(timeout);
-          if (!cancelled) setReady(true);
+          if (cancelled) return;
+          if (host.current) credit = foldCredit(host.current);
+          setReady(true);
         });
         const element = document.createElement('button');
         element.type = 'button';
@@ -84,6 +87,7 @@ export default function PinMap({ center, value, onChange }: PinMapProps) {
     return () => {
       cancelled = true;
       clearTimeout(timeout);
+      clearTimeout(credit);
       marker.current?.remove();
       map.current?.remove();
       map.current = null;

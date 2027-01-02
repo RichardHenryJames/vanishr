@@ -18,8 +18,6 @@ export const hi: Dictionary = {
   },
   common: {
     representative: 'सांकेतिक तस्वीर',
-    photoCredit: 'फ़ोटो क्रेडिट',
-    allCredits: 'सभी क्रेडिट',
     loading: 'लोड हो रहा है',
     retry: 'फिर कोशिश करें',
     cancel: 'रद्द करें',

@@ -15,8 +15,9 @@ public final class Dtos {
     public record LatLng(double lat, double lng) { }
 
     /**
-     * {@code representative}: an illustrative photo of the kind of place, not of this one; clients label it so. {@code license},
-     * {@code licenseUrl} and {@code sourceUrl} are known for third-party library photos (null otherwise).
+     * {@code representative}: an illustrative photo of the kind of place, not of this one; clients label it so. Library photos
+     * carry no {@code attribution}, {@code license}, {@code licenseUrl} or {@code sourceUrl} (the credits page lists them all);
+     * a visitor's photo is credited to them in {@code attribution}.
      */
     public record ImageRef(UUID id, Map<String, String> urls, int width, int height, String color, String alt, String attribution, boolean representative,
                            String license, String licenseUrl, String sourceUrl) { }

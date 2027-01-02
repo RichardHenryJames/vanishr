@@ -10,9 +10,11 @@ licensed under the [Open Database Licence (ODbL) 1.0](https://opendatacommons.or
 
 Rules:
 
-1. **Credit is required wherever an imported place is shown** (card, detail page, map, share page): `© OpenStreetMap contributors`,
-   linked to <https://www.openstreetmap.org/copyright>. The text is stored in `venues.attribution` and returned as `attribution`
-   in place responses. Clients must show it, not hide it behind a tap on a screen that never mentions it.
+1. **Credit OpenStreetMap on the credits page and the map**, never on cards or place pages (owner decision, 2 January 2027:
+   no third-party credit or tag is shown next to content). The credits page (web `/credits`) says `© OpenStreetMap contributors`
+   with a link to <https://www.openstreetmap.org/copyright>; every map shows the same credit for five seconds, then folds it into
+   an ⓘ that opens it again (allowed by the OSMF attribution guidelines). The text stays in `venues.attribution`, but place
+   responses return `attribution: null`.
 2. **Share-alike applies to the database, not to the app.** `data/places/*.jsonl.gz` (and the test fixture
    `irl-api/src/test/resources/places/overpass-blr-sample.json`) are extracts of OSM, published here under ODbL
    (see [data/places/README.md](../../data/places/README.md)). If the place table, with our cleaning or edits, is ever offered to
@@ -197,7 +199,7 @@ At most 12 items each; empty sections are left out. Titles are written separatel
 
 ## 9. What clients must do
 
-1. Show the OSM credit (section 1) wherever a place with `attribution` appears.
+1. Credit OpenStreetMap only as in section 1 (credits page and map), never next to a place.
 2. Label `representative` pictures "Representative image"; draw the branded card (type colour and icon) only when there is no image.
 3. Show the visibility of a plan before it is saved, with "Followers" preselected (or the person's own default), and explain
    "Private" (counted, never named) and "Public" (strangers can see you).

@@ -124,7 +124,6 @@ export const discoveryEn = {
     loadMore: 'Show more places',
     count_one: '{count} place',
     count_other: '{count} places',
-    osm: 'Place data © OpenStreetMap contributors',
     youGoingOn: "You're going · {date}",
   },
   explore: {
@@ -301,7 +300,7 @@ export const discoveryEn = {
     urgent: 'If someone is in immediate danger, call 112 first.',
   },
   place: {
-    hoursOsm: 'From OpenStreetMap. Hours can be out of date, so check before you go.',
+    hoursCheck: 'Hours can change, so check before you go.',
     open247: 'Open 24 hours, every day',
     closed: 'Closed',
     holidays: 'Public holidays',
