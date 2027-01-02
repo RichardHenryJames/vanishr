@@ -94,5 +94,25 @@ Most content is visible without signing in. For signed-in features, provide the 
 * Release notes (500), en-US: `Discover events and places in your city, see who's going and plan together.`
 * hi-IN: `अपने शहर के इवेंट और घूमने की जगहें देखें, जानें कौन-कौन जा रहा है और साथ में प्लान बनाएँ।`
 
+Release notes for 1.0.1 (101), en-US:
+
+```
+A fresh Home and Explore:
+• Picture-first places and events
+• A new mix every time you open or pull to refresh
+• Only the filters your city has something for
+• Photos that load faster and use less data
+```
+
+hi-IN:
+
+```
+होम और एक्सप्लोर अब नए रूप में:
+• बड़ी तस्वीरों के साथ जगहें और इवेंट
+• ऐप खोलने या रीफ़्रेश करने पर हर बार नया मिक्स
+• सिर्फ़ वही फ़िल्टर, जिनमें आपके शहर में कुछ है
+• कम डेटा में तेज़ी से खुलती तस्वीरें
+```
+
 ## Owner actions before publishing
 Set the review credentials, publish the legal pages, add the Grievance Officer name, review the declarations, complete the Play forms, and confirm the web URL.
