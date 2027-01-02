@@ -63,8 +63,8 @@
       "channel": "production-play",
       "provider": "self",
       "profile": "production-play",
-      "version": "1.0.0",
-      "versionCode": 100,
+      "version": "1.0.1",
+      "versionCode": 101,
       "updateUrl": "https://vanishr-dev-ec0d36067d.hhb5hebdbfagapbu.centralindia.sysgen.cloudapp.azure.com/v1/ota/manifest",
       "envNames": [
         "EXPO_PUBLIC_ADMOB_ANDROID_APP_ID",
@@ -82,9 +82,9 @@
         "IRL_WEB_HOST"
       ],
       "envHash": "381277f4200d302d3e948dca03219a82fc855561207380ecf6e2204bb3d685ec",
-      "commit": "f079f53df386aec8e2f762f4d95f04d114ab35e8",
+      "commit": "e5fb4c3655ef01b77c0a0a2b8ec75d1e9434d6e4",
       "dirty": false,
-      "builtAt": "2026-12-30T17:45:58.850Z"
+      "builtAt": "2027-01-02T13:33:58.298Z"
     }
   ]
 }

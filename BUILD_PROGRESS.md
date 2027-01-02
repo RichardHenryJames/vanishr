@@ -15,7 +15,10 @@ Branch: `main` (pushed to origin; `irl-around` is kept at the same commit). Docs
   `irl-web-v*`, then `scripts\deploy-irl-web.ps1`. Budget alerts are set.
 * Email: Azure Communication Services (`irl-comm-keiaoh`, rg `vanishr-dev-rg`).
 * Android: signed Play AAB 1.0.0 (100) from commit f079f53 passed `verify-aab.ps1`: `apps\mobile\.irl-local\builds\production-play-self-20261230T1730\`.
-  The new home, Explore, fresh feed and other app changes of 31 December and 1 January are in `main` only; they need build 101 or an OTA.
+  The new home, Explore, fresh feed and other app changes of 31 December and 1 January are in build 101 (below) and `main`.
+* Android 1.0.1 (101): signed Play AAB built on 2 January 2027 from commit e5fb4c3; all `verify-aab.ps1` gates passed (previous code 100,
+  upload certificate `c78586eb...`), same runtime `143b21f9...` as build 100, so one OTA reaches both. Not uploaded yet:
+  `apps\mobile\.irl-local\builds\production-play-self-20270102T1755\irl-around-1.0.1-101-production-play.aab`. Not run on a device.
 * Glass design: floating frosted tab bar, detail-page controls and bars over content (app); frosted bars (web). Never on
   content; solid on Android below 12 and with "reduce transparency".
 * Name: **IRL Around**; Play title `IRL Around: Events Near Me`. Meta has its own "IRL: Discover local events" app due 27 April 2027: keep our own
@@ -30,18 +33,18 @@ Branch: `main` (pushed to origin; `irl-around` is kept at the same commit). Docs
 2. After release: `IRL_ANDROID_CERT_SHA256` on the web (Play signing and upload certificates); web origin in the Google OAuth client; test email
    code delivery; unset `IRL_REVIEW_*` after approval.
 3. Owner: keep an offline backup of `.secrets\ota\private-key.pem`.
-4. **Store build 1.0.1 (101)** (ready to build from `main`: both versions are set in `apps/mobile/app.config.ts` and neither changes the
-   runtime fingerprint, so with build 100's `google-services.json` it should keep build 100's latest runtime `143b21f9...`). It carries the
-   new home and Explore, the fresh feed and the removal of the old-chats message (build 100 still has it, and a first launch runs the
-   built-in bundle, so an OTA cannot fix that). Needs the existing upload key and Firebase file, neither of which is in git:
-   1. Use a clean `main` checkout on a short path (for example a worktree at `C:\irl`), then `npm ci` in `apps/mobile`.
+4. **Upload store build 1.0.1 (101)** (built, above) to Play production, with the release notes in `docs/irl/store/google-play.md` and no
+   old-chats sentence. It removes that message, which build 100 still has (a first launch runs the built-in bundle, so an OTA cannot
+   fix it). To rebuild (needs the upload key and `google-services.json`, neither in git):
+   1. Use a clean `main` checkout on a short path (for example a worktree at `C:\irl`), then `npm ci` in `apps/mobile`. `.gitattributes`
+      keeps `apps/mobile/.gitignore` and the OTA certificate LF; CRLF copies change the runtime.
    2. Set `IRL_SIGNING_KEYSTORE`, `IRL_SIGNING_PASSWORD`, `IRL_SIGNING_ALIAS`; JDK 17 and the Android SDK; put `google-services.json`
       at the root of the checkout you build in.
-   3. `node scripts/build-aab-local.cjs --profile production-play --env-file <the env file build 100 used>` (it verifies the AAB too).
-      A lost env file can be recreated: its values are public (API and web URLs above, `/v1/meta` `googleClientId`, the legacy app's
-      AdMob ids, `IRL_GOOGLE_SERVICES_JSON=../../google-services.json`) and must reproduce build 100's `envHash` in `ota-runtimes.json`.
-   4. `powershell -File scripts\verify-aab.ps1 -BuildJson <out>\build.json -PreviousVersionCode 100 -ExpectedCertSha256 c78586ebe29b1faaf3e828a3928366eb71c560461793ed856608e0eddbc5924c`.
-   5. Commit the updated `ota-runtimes.json`, upload to Play production, and leave the old-chats sentence out of the release notes.
+   3. `node scripts/build-aab-local.cjs --profile production-play --env-file <env file>` (it verifies the AAB too). A lost env file can be
+      recreated: its values are public (API and web URLs above, `/v1/meta` `googleClientId`, the legacy app's AdMob ids,
+      `IRL_GOOGLE_SERVICES_JSON=../../google-services.json`) and must reproduce build 100's `envHash` in `ota-runtimes.json`.
+   4. `powershell -File scripts\verify-aab.ps1 -BuildJson <out>\build.json -PreviousVersionCode <last uploaded> -ExpectedCertSha256 c78586ebe29b1faaf3e828a3928366eb71c560461793ed856608e0eddbc5924c`.
+   5. Commit the updated `ota-runtimes.json`.
 5. Old chat clean-up (owner decision): delete its database tables and handle email deletion requests; replace the old APK download on
    the old website (keep `app-ads.txt` while Play lists that site).
 6. Product: let people vote or reply on a shared plan without an account; follow places and hosts.

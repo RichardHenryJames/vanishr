@@ -1,0 +1,4 @@
+# The Expo runtime fingerprint hashes apps/mobile/.gitignore, and the OTA certificate is embedded byte for byte.
+# Keep both LF on every checkout (Git for Windows converts to CRLF by default, which changes the runtime).
+apps/mobile/.gitignore text eol=lf
+apps/mobile/certs/*.crt text eol=lf
