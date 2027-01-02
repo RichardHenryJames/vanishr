@@ -5,24 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DATA_DIR } from './lib.mjs';
 import { encodePhoto, describeFile } from './encode.mjs';
-import { CITIES, curatedCities, loadPlaces } from './cities.mjs';
-
-function csv(text) {
-  const lines = [[]];
-  let cell = '', quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c !== '"') cell += c;
-      else if (text[i + 1] === '"') cell += text[++i];
-      else quoted = false;
-    } else if (c === '"') quoted = true;
-    else if (c === ',') { lines.at(-1).push(cell); cell = ''; }
-    else if (c === '\n') { lines.at(-1).push(cell.replace(/\r$/, '')); cell = ''; lines.push([]); }
-    else cell += c;
-  }
-  return lines.filter((l) => l.length > 1);
-}
+import { CITIES } from './cities.mjs';
+import { curatedRows } from './rows.mjs';
 
 const OUT = path.join(DATA_DIR, 'photos');
 const args = process.argv.slice(2);
@@ -31,16 +15,8 @@ const skip = new Set(skipFile ? fs.readFileSync(skipFile, 'utf8').split(/\r?\n/)
 // A picture redone later replaces the earlier one for the same place.
 const results = [...new Map(args.filter((a) => !a.startsWith('--')).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).done)
   .map((r) => [r.key, r])).values()];
-
 // Each result names a curated row by city and venue; the row gives the place's title and its photo slot, if it asks for one.
-const rows = new Map();
-for (const code of curatedCities()) {
-  const [head, ...lines] = csv(fs.readFileSync(path.join(DATA_DIR, 'curated', `${code}-suggestions.csv`), 'utf8'));
-  const slots = new Map(loadPlaces(code).map((p) => [p.title, p.photo]));
-  for (const r of lines.map((l) => Object.fromEntries(head.map((h, i) => [h, l[i] ?? ''])))) {
-    rows.set(`${code}|${r.venue.toLowerCase()}`, { code, title: r.title, slot: slots.get(r.title) });
-  }
-}
+const rows = curatedRows();
 
 const manifestFile = path.join(OUT, 'manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));

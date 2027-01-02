@@ -323,12 +323,6 @@
    "alt": "Sanjay Gandhi National Park and Kanheri Caves, Mumbai"
   }
  ],
- "mumbai-skyline": [
-  {
-   "title": "File:Bandra-Worli Sealink 21.jpg",
-   "alt": "Mumbai skyline"
-  }
- ],
  "csmvs-museum": [
   {
    "title": "File:Chhatrapati Shivaji Maharaj Vastu Sangrahalaya.jpg",
@@ -381,8 +375,8 @@
  ],
  "lodhi-garden": [
   {
-   "title": "File:Lodhi Gardens on a sunny day.jpg",
-   "alt": "Lodhi Garden, Delhi NCR"
+   "title": "File:Athpula in Lodi Gardens.jpg",
+   "alt": "The Athpula bridge over the lake in Lodhi Gardens, Delhi."
   }
  ],
  "agrasen-ki-baoli": [
@@ -465,8 +459,8 @@
  ],
  "laad-bazaar": [
   {
-   "title": "File:Charminar view from lad bazar.jpg",
-   "alt": "Laad Bazaar, Hyderabad"
+   "title": "File:Laadbazar.jpg",
+   "alt": "A brightly lit pearl and jewellery shop in Laad Bazaar, Hyderabad."
   }
  ],
  "paigah-tombs": [
@@ -646,8 +640,8 @@
  ],
  "prinsep-ghat": [
   {
-   "title": "File:PrincepGhat.jpg",
-   "alt": "Prinsep Ghat, Kolkata"
+   "title": "File:Prinsep Memorial at the Prinsep Ghat, with the Vidyasagar Setu in the backdrop.jpg",
+   "alt": "The white columned Prinsep Memorial at Prinsep Ghat, with the Vidyasagar Setu behind."
   }
  ],
  "eden-gardens": [
@@ -664,8 +658,14 @@
  ],
  "college-street": [
   {
-   "title": "File:College Street WP 20171224 10 57 08 Pro.jpg",
-   "alt": "College Street book market, Kolkata"
+   "title": "File:College Street in Kolkata.jpg",
+   "alt": "Bookshop signboards along College Street in Kolkata.",
+   "crop": [
+    0,
+    0.22,
+    1,
+    0.52
+   ]
   }
  ],
  "kolkata-maidan": [
@@ -1270,8 +1270,14 @@
  ],
  "gel-church": [
   {
-   "title": "File:G.E.L.Church, Ranchi - 4.jpg",
-   "alt": "G.E.L. Church, Ranchi"
+   "title": "File:G.E.L.Church, Ranchi - 1.jpg",
+   "alt": "The red G.E.L. Church and its tower in Ranchi.",
+   "crop": [
+    0,
+    0,
+    1,
+    0.84
+   ]
   }
  ],
  "makalidurga": [
@@ -1756,8 +1762,8 @@
  ],
  "royal-opera-house": [
   {
-   "title": "File:Opera House Churni Road4.JPG",
-   "alt": "Royal Opera House, Mumbai"
+   "title": "File:Royal Opera House, Mumbai (53922).jpg",
+   "alt": "The restored front of the Royal Opera House in Mumbai."
   }
  ],
  "india-international-centre": [
@@ -2315,8 +2321,14 @@
  ],
  "colaba-causeway": [
   {
-   "title": "File:Colaba Causeway,Mumbai - panoramio (1).jpg",
-   "alt": "Colaba Causeway, Mumbai"
+   "title": "File:Colaba Causeway - panoramio (2).jpg",
+   "alt": "Shops, old buildings and black-and-yellow taxis along Colaba Causeway.",
+   "crop": [
+    0.12,
+    0,
+    0.75,
+    1
+   ]
   }
  ],
  "chor-bazaar": [
@@ -2333,14 +2345,14 @@
  ],
  "khari-baoli": [
   {
-   "title": "File:A shop selling Dates in Khari Baoli market.jpg",
-   "alt": "Khari Baoli, Delhi NCR"
+   "title": "File:Dry fruits being sold at Khari Baoli market in Old Delhi.jpg",
+   "alt": "Sacks of dry fruits and shoppers at Khari Baoli market in Old Delhi."
   }
  ],
  "select-citywalk": [
   {
-   "title": "File:Select Citywalk, Saket, New Delhi..jpg",
-   "alt": "Select Citywalk, Delhi NCR"
+   "title": "File:Select Citywalk Mall Interior Of Saket - New Delhi 20221218 185744.jpg",
+   "alt": "The lit atrium inside Select Citywalk mall in Saket."
   }
  ],
  "moazzam-jahi-market": [
@@ -2369,8 +2381,8 @@
  ],
  "paranthe-wali-gali": [
   {
-   "title": "File:Gali Paranthe Wali 2.jpg",
-   "alt": "Paranthe Wali Gali, Delhi NCR"
+   "title": "File:A shop at Paranthe Wali Gali, Delhi, India.jpg",
+   "alt": "The signboard of an old paratha shop in Paranthe Wali Gali, Chandni Chowk."
   }
  ],
  "cafe-goodluck": [
@@ -2946,8 +2958,8 @@
  ],
  "getalsud-dam": [
   {
-   "title": "File:Getalsud Dam.jpg",
-   "alt": "An orange sunset reflected on the calm Getalsud Dam reservoir, with a dark treeline beyond."
+   "title": "File:Getalsud Dam, Jharkhand.jpg",
+   "alt": "The gates and spillway of Getalsud Dam on the Subarnarekha river."
   }
  ],
  "gp-birla-auditorium": [

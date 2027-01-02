@@ -26,6 +26,7 @@ const REJECTED_REFS = new Set([
   'node/2127352566', // Elephanta "Cave 3": the image is the cave complex, not verifiably this cave
   'way/80439686', // National Zoological Park: a signboard, or a tree-lined path nothing in which says zoo
   'way/211772507', // Vivekanandar Illam: a tiny building far off across the sand
+  'node/310504179', // Ambedkar Memorial: the only photo carries a photographer's watermark
 ]);
 const BAD = /\b(logo|map|plan|diagram|painting|drawing|sketch|coat of arms|seal|flag|poster|stamp|portrait|bust|statue of)\b|\.(svg|png|gif|tiff?)$/i;
 // Items whose Wikidata image was rejected on visual review: not a current photo of that place, or unsuitable as a cover.

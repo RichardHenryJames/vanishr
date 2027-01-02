@@ -18,11 +18,13 @@ Counts, sizes and coverage at the time of writing are in section 8.
 | Source | Used for | Licence and how it is respected |
 |---|---|---|
 | [Wikimedia Commons](https://commons.wikimedia.org/) (API, descriptive User-Agent `IRLAround-contentprep/1.0 (repo owner contact via GitHub RichardHenryJames)`, at most 1 request per second, responses cached) | Photographs | Only files whose `extmetadata` says CC0, Public domain, CC BY 2.0/3.0/4.0 or CC BY-SA 2.0/3.0/4.0 (`LicenseShortName`), which allow commercial reuse and redistribution with attribution. The licence is verified from the file's own metadata at selection time and again by `build-photos.mjs` and `verify-photos.mjs --online`. |
+| [Flickr](https://www.flickr.com/), searched through the [Openverse API](https://api.openverse.org/) (free registered key, kept outside the repo) | Photographs of named businesses (cafes, restaurants, bars, shops) | Only CC BY, CC BY-SA, CC0 or public-domain photos that name the place and its city, checked by eye to be that exact place. Added with `add-flickr.mjs`; credited on the credits page like Commons photos. |
 | [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org/) (same User-Agent, 1 request per second, cached) | Latitude/longitude and address parts of the curated places | ODbL. Every row carries `source_note = "Coordinates © OpenStreetMap contributors (ODbL)"`; `© OpenStreetMap contributors` is credited on the credits page and the map (PLACES.md section 1). |
 | Own text | Descriptions (English) and Hindi descriptions | Written for this project; no text is copied from Wikipedia, Commons or any site. |
 
 Rejected on purpose: NC, ND, GFDL-only, unknown or "fair use" licences; watermarked files; logos; recognisable close-ups of individuals; children; private interiors.
-Nothing is scraped; only the two public APIs above are called, with the limits they publish.
+Nothing is scraped; only the public APIs above are called, with the limits they publish. Photos from Google Maps, review or delivery apps,
+business websites or social media are never copied: they belong to their owners, whatever their visibility.
 
 ## 3. Photos
 
@@ -41,11 +43,15 @@ blank, and an upload replaces the stand-in without any admin work. `place-osm` p
 (or replaced by a new file) leaves the pools and the places on the next start, and empty place covers are filled again (start with
 `IRL_CURATED_AUTOLOAD=true` to refill curated places). Visitors' uploads are never touched.
 
+**A real photograph of the actual place always comes first** (owner, 2 January 2027). Search Wikimedia Commons (and Wikipedia, Wikidata and
+OpenStreetMap photo tags) and Flickr Creative Commons before generating anything; a photo must be of that exact place or outlet.
+
 AI-generated pictures are a last resort (owner, 1 and 2 January 2027): only when no free, high-quality photo exists. A category, a kind of
 place, or a named business (cafe, restaurant, bar, theatre, sports venue...) may have one; public sites (parks, monuments, museums, markets...)
 only ever get real photos. A named place's picture shows the activity, the food or a detail, never a façade or a landmark, with no text or
 logos, and it is not labelled. **No face is ever visible** (owner, 2 January 2027: generated faces come out wrong), not even a small or blurred
-one: people appear only as hands or strictly from behind, and only a few of them. Every generated picture is checked by eye for this before it
+one: people appear only as hands or strictly from behind, and only a few of them. It must pass as an ordinary photograph someone took there:
+anything glossy, symmetrical, cloned or render-like ("looks AI") is rejected. Every generated picture is checked by eye for this before it
 ships. Mark the entry `ai: true`, `attributionText: null`, `license: "own"`, `author: "IRL Around"` and record `model` and `prompt`.
 `verify-photos.mjs` enforces the fields and refuses the same picture (or a near copy) on two places.
 

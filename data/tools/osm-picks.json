@@ -16,5 +16,8 @@
   "way/378457163": {"name":"Denmark Tavern and Hotel","title":"File:ডেনমার্ক ট্যাভার্ন রেঁস্তোরা, শ্রীরামপুর.jpg","why":"Commons category or title of this exact place (reviewed by eye)"},
   "way/543750079": {"name":"Biodiversity Park","title":"File:Biodiversity pilon 02.jpg","why":"Commons category and description; replaces the entrance signboard"},
   "way/661188648": {"name":"Khajaguda Lake","title":"File:KhajagudaLake.jpg","why":"Commons title and description; replaces a photo with a person in front"},
-  "way/80429915": {"name":"Rang Mahal","title":"File:PXL 20231129 082155618 Rang Mahal, Lal Qila, Old Delhi 110006 01.jpg","why":"Commons category or title of this exact place (reviewed by eye)"}
+  "way/80429915": {"name":"Rang Mahal","title":"File:PXL 20231129 082155618 Rang Mahal, Lal Qila, Old Delhi 110006 01.jpg","why":"Commons category or title of this exact place (reviewed by eye)"},
+  "way/80442502": {"name":"Lodhi Gardens","title":"File:Athpula in Lodi Gardens.jpg","why":"The garden's own bridge and lake; the Wikidata image is mostly the Bara Gumbad, listed separately"},
+  "way/496634583": {"name":"Mahakali Caves","title":"File:Mahakali caves 01.jpg","why":"The rock-cut front; replaces a photo with a picture frame baked in"},
+  "node/12989819007": {"name":"Partition Museum","title":"File:Partition Museum, Delhi.jpg","why":"The museum's door; cropped to remove a camera date stamp","crop":[0,0,1,0.86]}
 }

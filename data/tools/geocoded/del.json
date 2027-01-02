@@ -934,17 +934,16 @@
   }
  },
  "Ambience Mall": {
-  "ref": "relation/17653225",
+  "ref": "way/267001567",
   "name": "Ambience Mall",
-  "lat": 28.54117,
-  "lng": 77.15491,
+  "lat": 28.50418,
+  "lng": 77.09679,
   "via": "dataset",
   "address": {
-   "road": "Nelson Mandela Marg",
-   "suburb": "Vasant Kunj",
-   "city_district": "South",
-   "city": "New Delhi",
-   "postcode": "110070"
+   "road": "Delhi-Gurugram Expressway",
+   "suburb": "Ambience Island",
+   "city": "Gurugram",
+   "postcode": "122002"
   }
  },
  "DLF CyberHub": {

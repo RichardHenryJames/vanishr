@@ -194,7 +194,7 @@
       { "title": "DLF Mall of India", "q": "DLF Mall of India", "category": "free-activities", "type": "mall", "locality": "Noida",
         "en": "One of the largest malls in the region, in Noida, with entertainment zones and a long list of stores.",
         "hi": "नोएडा में इलाक़े के सबसे बड़े मॉल में से एक, मनोरंजन क्षेत्रों और ढेर सारी दुकानों के साथ।" },
-      { "title": "Ambience Mall", "q": "Ambience Mall", "category": "free-activities", "type": "mall", "locality": "Gurugram",
+      { "title": "Ambience Mall", "q": "Ambience Mall", "osm": "way/267001567", "category": "free-activities", "type": "mall", "locality": "Gurugram",
         "en": "A vast mall on the Delhi-Gurugram border with stores, food courts and a skating rink.",
         "hi": "दिल्ली-गुरुग्राम सीमा पर विशाल मॉल, दुकानों, फ़ूड कोर्ट और स्केटिंग रिंक के साथ।" },
       { "title": "DLF CyberHub", "q": "Cyber Hub", "category": "food-cafes", "type": "food_court", "locality": "Gurugram",

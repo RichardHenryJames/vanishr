@@ -61,6 +61,14 @@ for (const m of manifest) {
     if (m.kind === 'place-osm') fail(`${id}: generated pictures are not for OpenStreetMap places`);
     if (m.sourceUrl !== null || m.attributionText !== null || m.license !== 'own' || m.author !== 'IRL Around') fail(`${id}: ai entries need sourceUrl=null, attributionText=null, license "own" and author "IRL Around"`);
     if (!m.model || !m.prompt) fail(`${id}: ai entries need model and prompt`);
+  } else if (m.flickr) {
+    if (m.kind !== 'place') fail(`${id}: Flickr photos are only for curated places`);
+    if (!/^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+/.test(m.sourceUrl ?? '')) fail(`${id}: sourceUrl must be a Flickr photo page`);
+    if (!licenceAllowed(m.license)) fail(`${id}: licence "${m.license}" is not allowed`);
+    if (!/^https?:\/\/creativecommons\.org\//.test(m.licenseUrl ?? '')) fail(`${id}: licenseUrl "${m.licenseUrl}" missing or unexpected`);
+    if (!m.author) fail(`${id}: author missing`);
+    if (!(m.attributionText ?? '').includes(m.author) || !m.attributionText.includes(m.license) || !m.attributionText.includes('Flickr')) fail(`${id}: attributionText must name author, licence and Flickr`);
+    if (!(m.quality >= MIN_QUALITY)) fail(`${id}: encoded below quality ${MIN_QUALITY} (rebuild it)`);
   } else {
     if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(m.sourceUrl ?? '')) fail(`${id}: sourceUrl must be a Commons file page`);
     if (!licenceAllowed(m.license)) fail(`${id}: licence "${m.license}" is not allowed`);
@@ -84,7 +92,8 @@ for (const m of manifest) {
   const meta = await sharp(buf).metadata();
   if (meta.format !== 'jpeg') fail(`${id}: not a JPEG`);
   if (meta.width !== m.width || meta.height !== m.height) fail(`${id}: dimensions ${meta.width}x${meta.height} differ from manifest ${m.width}x${m.height}`);
-  if (Math.max(meta.width, meta.height) < MIN_EDGE && !m.ai) fail(`${id}: long edge ${Math.max(meta.width, meta.height)} < ${MIN_EDGE}`);
+  // Flickr's standard large size is 1024 px
+  if (Math.max(meta.width, meta.height) < (m.flickr ? 1000 : MIN_EDGE) && !m.ai) fail(`${id}: long edge ${Math.max(meta.width, meta.height)} < ${m.flickr ? 1000 : MIN_EDGE}`);
   if (Math.max(meta.width, meta.height) > MAX_EDGE) fail(`${id}: long edge ${Math.max(meta.width, meta.height)} > ${MAX_EDGE}`);
   if (meta.width < meta.height) fail(`${id}: portrait image (landscape expected)`);
   if (meta.exif || meta.xmp || meta.iptc) fail(`${id}: still carries metadata`);
@@ -117,17 +126,18 @@ for (const [c, n] of Object.entries(perCity)) if (n < 6) fail(`city ${c} has ${n
 
 if (online) {
   const infos = new Map();
+  const commons = manifest.filter((m) => !m.ai && !m.flickr);
   const titleOf = (m) => decodeURIComponent(m.sourceUrl.split('/wiki/')[1]).replace(/_/g, ' ');
-  for (const page of await imageInfoForTitles(manifest.map(titleOf))) {
+  for (const page of await imageInfoForTitles(commons.map(titleOf))) {
     const d = describePage(page);
     if (d) infos.set(page.title, d);
   }
-  for (const m of manifest) {
+  for (const m of commons) {
     const d = infos.get(titleOf(m));
     if (!d) fail(`${m.file}: Commons page not found (deleted?)`);
     else if (d.license !== m.license) fail(`${m.file}: Commons now says "${d.license}", manifest says "${m.license}"`);
   }
-  console.log(`online licence re-check done for ${manifest.length} files`);
+  console.log(`online licence re-check done for ${commons.length} files`);
 }
 
 console.log(`photos: ${manifest.length} files, ${(total / 1024 / 1024).toFixed(1)} MB`);
