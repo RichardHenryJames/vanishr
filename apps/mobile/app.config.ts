@@ -10,7 +10,7 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
  * changes the native fingerprint, which is the runtime version: changing it needs a new store build, never an OTA.
  */
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const VERSION_CODE = 101; // legacy native chat app was 57; the Expo app replaces it on the same Play listing
 const ANDROID_PACKAGE = 'app.vanishr.android';
 const IOS_BUNDLE_ID = 'app.irlaround.ios';
